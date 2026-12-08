@@ -313,8 +313,76 @@ def run():
     for i, (t, a, e, l) in enumerate(Q):
         out.append(f"| {i + 1} | {t} | {a} | {e} | {l} |")
     open(os.path.join(CTRL, "preguntas_y_respuestas.md"), "w", encoding="utf-8").write("\n".join(out) + "\n")
+    readme()
     return len(Q)
 
 
 if __name__ == "__main__":
     print(run())
+
+
+TABLES = [
+    ("empresa.json", "Company identifiers, bank accounts, deposit scheme, period, revenue"),
+    ("staff.csv", "The 40 employees (11 from the org chart + their teams): title, reporting line, access level, email, salary (confidential)"),
+    ("landlords.csv", "Landlords: Arthur contact ID, display name, Xero contact name, bank payee as it shows in the bank, service level, commission rate in Arthur, agreed rate note, float"),
+    ("properties.csv", "Properties: Arthur ref, address, portfolio (North Leeds / City Centre), type, bedrooms, landlord, gas supply, EPC rating, HMO"),
+    ("units.csv", "Lettable units (whole property, HMO room or flat in Calder Mill): market rent"),
+    ("tenants.csv", "Tenants (Arthur contact IDs), guarantors for students"),
+    ("tenancies.csv", "Tenancies active at any time since 1 May 2026: start, end, notice, rent at start, current rent (Arthur), agreement rent, due day, deposit, payment behaviour"),
+    ("rent_reviews.csv", "Section 13 notices: served, effective, old rent, rent in the notice, rent entered in Arthur, rent the tenant actually pays, valid or not"),
+    ("certificates.csv", "Gas Safety Records, EICRs and EPCs: issue, expiry, contractor, engineer (Gas Safe ID), result, appliances, whether Arthur was updated"),
+    ("deposits.csv", "Deposits: amount received, date received, date protected, scheme ref, date prescribed information served, amount on the certificate, trap"),
+    ("issues.csv / works_orders.csv", "Fixflo issues and works orders: contractor, quote, approved amount, landlord approval date, status, completed, invoice"),
+    ("contractor_invoices.csv / contractor_invoice_lines.csv", "Contractor invoices (per job or monthly with a schedule), when paid from the client account and in which statement(s) deducted"),
+    ("rent_transactions.csv", "Arthur rent ledger from 1 May 2026: rent charges, payments, deposits received; link to the bank line"),
+    ("client_bank.csv", "Every line of the client account (Aire Valley Bank) with running balance"),
+    ("office_bank.csv", "Every line of the office account (Pennine Mutual) with running balance"),
+    ("statements.csv / statement_lines.csv", "Landlord statements May-Nov 2026 (May is paid on 1 June): brought forward, income, fees, expenses, paid, carried forward, bank payment"),
+    ("unidentified_receipts.csv", "Client account receipts never allocated in Arthur (trap S5)"),
+    ("hechos_comision_aldermoor.csv", "Aldermoor commission charged at 14% vs 12% agreed by email, per statement (trap S4)"),
+    ("sales.csv", "Estate agency sales: price, parties, solicitors, agreed, completion, fee, invoice, payment"),
+    ("xero_invoices.csv / xero_invoice_lines.csv", "Xero sales invoices: landlord fee invoices per statement and sales fee invoices"),
+    ("xero_bills.csv / payroll.csv / vat_returns.csv", "Office bills, monthly payroll summary, VAT returns"),
+    ("eventos.csv", "Timeline of the story and of each trap"),
+    ("trampas.csv", "The traps: code, topic, what, where it shows, correct answer, naive answer"),
+    ("correos.csv", "Every email in Correo - Outlook: thread, position, date, from, to, cc, subject, attachments, mailbox, type, related record, fact (written by the DATOS run)"),
+    ("onedrive_documentos.csv", "Every document in OneDrive and Fixflo quotes with the record it belongs to (written by the DATOS run)"),
+    ("_resumen.json", "Totals and key answers, recomputed on every run"),
+    ("organigrama.csv / organigrama.json", "Org chart (from _COMUN/generar_organigramas.py)"),
+]
+
+
+def readme():
+    T = load()
+    r = T["res"]
+    e = json.load(open(os.path.join(V, "empresa.json")))
+    out = ["# 08 · Calderbrook Lettings & Estates Ltd — Ground truth (`verdad`)", "",
+           "> **Never uploaded to Talonic.** This folder is the answer key: what really happened, from which every document in `DATOS` is generated.",
+           "> Spec: `../ficha.md`. Org chart and personas: `../organigrama_y_personas.md`. Traps: `../trampas_*.md`. Questions: `../preguntas_y_respuestas.md`.", "",
+           "## How it is made", "",
+           "- `python3 _COMUN/generadores/verdad_08_calderbrook.py` (standard library + `comun.py`; per-item seeds, deterministic).",
+           "- `python3 _COMUN/generadores/datos_08_calderbrook.py --clean` builds `DATOS` (≈ 40 s) and writes `correos.csv`, `onedrive_documentos.csv`, "
+           "the trap files and the question key. Two runs give byte-identical files. `--samples` writes one file of each type to `MUESTRAS/08`.",
+           "- The period is a parameter (`P_START`, `P_END` in the truth generator). Everything is simulated from 1 May 2026 so the first statement payouts exist.", "",
+           "## Conventions", "",
+           "- CSV in UTF-8 with BOM, comma separator, dot decimal, ISO dates. Money in GBP. Lists inside a cell joined with `|`.",
+           "- Codes: landlords `L001…`, properties `P001…`, units `U0001…`, tenants `T00001…`; tenancies use Arthur IDs (`TNC-…`); works orders `WO-…`; Fixflo issues `FX-…`.",
+           "- People use the org-chart IDs (`cb01`…) plus `cb12`–`cb40` for the teams.", "",
+           "## Key answers", "", "| Question | Answer |", "|---|---|",
+           f"| Portfolio | {r['properties']} properties, {r['units']} units, {r['landlords']} landlords; {r['occupied_units_at_2026_11_30']} units occupied at 30/11/2026 |",
+           f"| Revenue | Jun–Nov 2026 £{Decimal(e['revenue_jun_nov_2026']):,.2f} net (landlord fees £{Decimal(r['fees_invoiced_in_period_net']):,.2f}, sales £{Decimal(r['sales_fees_invoiced_in_period_net']):,.2f}); FY 2025/26 £{Decimal(e['revenue_fy_2025_26']):,.0f} |",
+           f"| Gas expired at 07/12/2026 (sample question) | " + "; ".join(f"{x['address']} ({x['expiry']}): {', '.join(x['tenants']) or 'vacant'}" for x in r["gas_expired_at_2026_12_07"]) + " |",
+           f"| Gas expiring in 30 days | {len(r['gas_expiring_2026_12_07_to_2027_01_06'])} properties (see `_resumen.json`) |",
+           f"| Client account | Opening 31/05 £{Decimal(r['client_bank_opening_2026_05_31']):,.2f}; closing 30/11 £{Decimal(r['client_bank_closing_2026_11_30']):,.2f}; reconciles to zero with statements, floats, deposits pending, unidentified receipts and traps S1, S2, C1 |",
+           f"| Unidentified receipts | {len(r['unidentified_receipts'])}, £{sum(Decimal(u['amount']) for u in r['unidentified_receipts']):,.2f} |",
+           f"| Volumes | {r['new_lets_in_period']} new lets, {r['tenancies_ended_in_period']} tenancies ended, {r['rent_reviews_served_in_period']} Section 13 notices, "
+           f"{r['certificates_issued_in_period']['Gas Safety Record']} CP12, {r['certificates_issued_in_period']['EICR']} EICR, {r['certificates_issued_in_period']['EPC']} EPC, "
+           f"{r['works_orders']} works orders, {r['sales_completed_in_period']} sales completed |", "", "## Tables", "", "| File | Rows | What it holds |", "|---|---|---|"]
+    for f, what in TABLES:
+        n = []
+        for x in f.split(" / "):
+            p = os.path.join(V, x)
+            if x.endswith(".csv") and os.path.exists(p):
+                n.append(str(sum(1 for _ in open(p, encoding="utf-8-sig")) - 1))
+        out.append(f"| `{f}` | {' / '.join(n) or '—'} | {what} |")
+    open(os.path.join(V, "README.md"), "w", encoding="utf-8").write("\n".join(out) + "\n")

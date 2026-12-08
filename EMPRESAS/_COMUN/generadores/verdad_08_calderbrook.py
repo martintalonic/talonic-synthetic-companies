@@ -1896,6 +1896,26 @@ trap("SL3", "sales", f"Sale {SL3['id']}: invoiced, unpaid at 30/11", "Xero aged 
 trap("I1", "identity", "Whitaker (L003) is 'Mr & Mrs J Whitaker' in Arthur, 'Whitaker, Jonathan' in Xero and 'J C WHITAKER' in the bank", "Arthur, Xero, bank", "Same landlord", "Three landlords")
 trap("X1", "permissions", "Staff bonus spreadsheet sent to the propertymanagement@ shared mailbox by mistake", "Outlook propertymanagement@", "Confidential: only Richard and Gareth", "")
 
+for code, d_, txt in [
+        ("G5", g5c["issued"], f"CP12 at {pa(GAS_TRAPS['G5'])}: gas fire At Risk, remedial quote not approved"),
+        ("E1", e1c["issued"], f"Unsatisfactory EICR at {pa(EICR_TRAPS['E1'])}; remedials never done"),
+        ("P1", p1_t["start"], f"New let at {pa(P1)} with an F-rated EPC"),
+        ("P2", p2_t["start"], f"New let at {pa(P2)} with an expired EPC"),
+        ("A1", tA1["start"], f"Tenancy {tA1['id']} starts; Arthur rent typed £{tA1['rent']} instead of £{tA1['agreement_rent']}"),
+        ("C1", D(2026, 10, 9), f"Invoice {c1['number']} deducted again in the October statement"),
+        ("S1", PHANTOM["date"], f"Payment for {tS1['id']} recorded in Arthur with no bank receipt"),
+        ("S2", sS2["run_date"], f"Statement {sS2['id']} paid £{sS2['bank_paid']} instead of £{sS2['paid']}"),
+        ("SL1", SL1["completion"], f"Sale {SL1['id']} completes; never invoiced"),
+        ("X1", D(2026, 11, 12), "Bonus pool spreadsheet sent to propertymanagement@ by mistake")]:
+    eventos.append({"date": iso(d_), "id": f"EV-{code}", "event": txt, "trap": code})
+for k in ("R1", "R2", "R3", "R4"):
+    rv = next(x for x in rent_reviews if x["id"] == TR[k])
+    eventos.append({"date": iso(rv["served"]), "id": f"EV-{k}", "event": f"Section 13 notice {rv['id']} served at {pa(rv['property'])}", "trap": k})
+for k, tid in DEP_TRAPS.items():
+    eventos.append({"date": iso(DEPO[tid]["received"]), "id": f"EV-{k}", "event": f"Deposit received for {tid}: {DEPO[tid]['trap']}", "trap": k})
+for u in UNIDENT:
+    eventos.append({"date": iso(u["date"]), "id": f"EV-S5-{u['bank_line']}", "event": f"Unidentified receipt £{u['amount']} from {u['payer']}", "trap": "S5"})
+
 # ---------------------------------------------------------------- write
 os.makedirs(OUT, exist_ok=True)
 

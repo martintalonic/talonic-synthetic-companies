@@ -2,7 +2,7 @@
 
 > Fictional company for Talonic's synthetic test bench. Batch 1, light scope (Jun – Nov 2026).
 > This file lives in `_CONTROL` and is **never uploaded to Talonic**. It is the spec that the ground truth (`_CONTROL/verdad`) and everything in `DATOS` are generated from.
-> Owner: Martin · Version 1.0 · 8 Dec 2026 · figures marked ≈ are targets; exact figures are in `verdad/_resumen.json` and are copied back here once the truth is generated.
+> Owner: Martin · Version 1.1 · 8 Dec 2026 · figures match the generated truth in `verdad/` (`_resumen.json`, `empresa.json`).
 > Org chart and onboarding personas: `_CONTROL/organigrama_y_personas.md`
 
 ## 1. At a glance
@@ -16,8 +16,8 @@
 | Founded | 2009, by Richard Hale (sole shareholder since 2018) |
 | Sector | Residential lettings and property management; estate agency (sales) |
 | Employees | 40 (11 named in the org chart, 29 in their teams) |
-| Managed portfolio | ≈ 560 lettable units in ≈ 520 properties for ≈ 300 landlords, in two portfolios: North Leeds and City Centre |
-| Revenue FY 2025/26 (year to 31 Mar 2026) | ≈ £1.4 million net of VAT (management fees ≈ 68%, letting fees ≈ 9%, other landlord fees ≈ 3%, sales fees ≈ 20%) |
+| Managed portfolio | 566 lettable units in 524 properties for 314 landlords, in two portfolios: North Leeds and City Centre. 557 units let at 30/11/2026 |
+| Revenue | FY 2025/26 (year to 31 Mar 2026): £1,267,798 net of VAT. Jun–Nov 2026: £663,768.70 (landlord fees £548,681.45, sales fees £119,096.50) |
 | Currency | GBP |
 | Financial year | 1 April – 31 March. VAT quarters end in February, May, August and November |
 | Language | British English |
@@ -28,12 +28,12 @@
 ## 2. What the company does
 
 - **Property management (≈ 68% of revenue).** Landlords sign Calderbrook's Terms of Business. Two service levels:
-  - *Fully managed*: 12% of rent received + VAT (14.4%). Calderbrook collects rent, arranges repairs, keeps the safety certificates up to date, protects the deposit and handles check-in and check-out. Repairs up to £300 + VAT are ordered without asking the landlord; above that, a quote and the landlord's written approval.
-  - *Rent collection*: 8% + VAT. Calderbrook collects rent and pays the landlord; the landlord arranges repairs, but Calderbrook still chases the gas and electrical certificates.
-  - Some portfolio landlords have a negotiated rate (9–11%), agreed in a side letter or by email.
-- **Letting fees (≈ 9%).** For each new tenancy the landlord pays 50% of the first month's rent + VAT (minimum £450 + VAT). Tenants pay no fees (Tenant Fees Act 2019).
-- **Other landlord fees (≈ 3%).** Deposit registration £30 + VAT per tenancy; rent review (Section 13 notice) £50 + VAT. Contractors' costs (repairs, gas checks, EICRs, EPCs, inventories) are passed through at cost and deducted from the landlord's statement.
-- **Sales (≈ 20%).** Estate agency: 1.2% of the sale price + VAT, minimum £2,250 + VAT, invoiced on completion and paid by the seller's solicitor.
+  - *Fully managed*: 14% of rent received + VAT (16.8%). Calderbrook collects rent, arranges repairs, keeps the safety certificates up to date, protects the deposit and handles check-in and check-out. Repairs up to £300 + VAT are ordered without asking the landlord; above that, a quote and the landlord's written approval.
+  - *Rent collection*: 9% + VAT. Calderbrook collects rent and pays the landlord; the landlord arranges repairs, but Calderbrook still chases the gas and electrical certificates.
+  - Some portfolio landlords have a negotiated rate (10–13%), agreed in their Terms of Business, a side letter or by email.
+- **Letting fees.** For each new tenancy the landlord pays 60% of the first month's rent + VAT (minimum £495 + VAT). Tenants pay no fees (Tenant Fees Act 2019).
+- **Other landlord fees.** Deposit registration £30 + VAT per tenancy; rent review (Section 13 notice) £50 + VAT. Contractors' costs (repairs, gas checks, EICRs, EPCs, inventories) are passed through at cost and deducted from the landlord's statement.
+- **Sales.** Estate agency: 1.2% of the sale price + VAT (1.25% for some instructions), minimum £2,250 + VAT, invoiced on completion and paid by the seller's solicitor.
 - **Client money.** Rent comes into the client account. Once a month (first working day of the next month) Arthur runs the landlord statements: rent received in the month, less commission and VAT, less contractor invoices paid in the month, less other fees; the net is paid to each landlord by Faster Payment the same day, and the fees go to the office account in one transfer. Contractor invoices are paid from the client account every Friday. Deposits are taken into the client account with the first month's rent and paid to the (custodial) deposit scheme.
 - **Statutory compliance** for every let unit: Gas Safety Record (CP12) every 12 months where there is a gas supply; Electrical Installation Condition Report (EICR) at least every 5 years; Energy Performance Certificate (EPC) valid for 10 years, rating E or better (MEES); smoke and CO alarms; deposit protected and the prescribed information served within 30 days of receipt.
 - **Renters' Rights Act 2025.** From 1 May 2026 every assured shorthold tenancy became an assured periodic tenancy: no fixed terms, no Section 21, and rent can only be increased once a year with a Section 13 notice (Form 4A) giving at least two months' notice, to take effect at the start of a rent period. New lets from 1 May 2026 are periodic from day one, with a written statement of terms. Tenants end a tenancy with two months' notice.
@@ -44,12 +44,12 @@
 
 | Code | Landlord | Units | Terms | Notes for the story |
 |---|---|---|---|---|
-| L001 | Kestrel Residential Ltd | 28 flats at Calder Mill Apartments (LS10) + 6 houses | Fully managed, 9% + VAT (side letter 2023) | Largest client. Statements to its finance team. |
-| L002 | Aldermoor Property Holdings Ltd | ≈ 14 | Fully managed, 12% → **10% from 1 Sep 2026, agreed only by email** | Arthur still charges 12% (trap). |
-| L003 | Mr Jonathan & Mrs Claire Whitaker | ≈ 9 | Fully managed 12% | Known under three names: Arthur "Mr & Mrs J Whitaker", Xero "Whitaker, Jonathan", bank payee "J C WHITAKER". |
-| L004 | Headingley Student Homes LLP | 3 HMOs (18 rooms) | Fully managed 12% | Room-by-room tenancies; HMO compliance. |
-| L005–L010 | Five or six more portfolio landlords (3–8 units) | | | |
-| others | Individual landlords | 1–3 each | Mostly fully managed | Accidental landlords, retirees, a few overseas (NRL scheme, see Open points). |
+| L001 | Kestrel Residential Ltd | 28 flats at Calder Mill Apartments (LS10) + 6 properties | Fully managed, 10% + VAT (side letter 2023) | Largest client. |
+| L002 | Aldermoor Property Holdings Ltd | 14 | Fully managed, 14% → **12% from 1 Sep 2026, agreed only by email** | Arthur still charges 14% (trap S4). |
+| L003 | Mr Jonathan & Mrs Claire Whitaker | 9 | Fully managed 14% | Known under three names: Arthur "Mr & Mrs J Whitaker", Xero "Whitaker, Jonathan", bank payee "J C WHITAKER". |
+| L004 | Headingley Student Homes LLP | 3 HMOs (18 rooms) | Fully managed 14% | Room-by-room tenancies; one HMO has the gas record expired (G3). |
+| L005–L010 | Brookvale Lettings Ltd (12%), Margaret Pickles, Northern Oak Estates Ltd (13%), Imran & Sadia Iqbal (rent collection 9%), Philip Greenwood, Ravenscar Homes Ltd | 4–8 each | | |
+| others | 304 individual landlords and small companies | 1–3 each | ≈ 85% fully managed | Accidental landlords, retirees, a few overseas (NRL, see Open points). |
 
 ## 4. Suppliers
 
@@ -88,7 +88,7 @@
 | 1 May 2026 | Renters' Rights Act in force: every AST becomes an assured periodic tenancy. Calderbrook sends the government information sheet to existing tenants in May |
 | Jun 2026 | First wave of Section 13 rent reviews (notices served from May, effective from July) |
 | Jul 2026 | Gas contractor changes engineers; two checks booked late |
-| Sep 2026 | Aldermoor agrees a 10% rate from 1 Sep by email (never entered in Arthur) |
+| Aug 2026 | Aldermoor agrees 12% + VAT from 1 Sep by email (21/08; never entered in Arthur) |
 | Sep–Oct 2026 | Student HMO changeover in Headingley; peak of new lets |
 | Oct 2026 | A contractor invoice deducted twice from a landlord |
 | Nov 2026 | Gas Safety Records expired at occupied properties; arrears at several tenancies |
@@ -98,21 +98,23 @@ Seeds for traps (detailed in the trap files): expired gas records with tenants i
 
 ## 8. Volumes to generate
 
-| Item | Target | Status |
-|---|---|---|
-| Arthur Online exports | 6 CSV | pending |
-| Fixflo | 2 CSV + ≈ 45 quotes | pending |
-| Xero | GL detail, 6 aged receivables, invoices, bills | pending |
-| Bank | 6 client account PDFs, 6 office CSVs | pending |
-| Outlook | ≈ 350 .eml in 4 mailboxes (≈ 10% noise) | pending |
-| OneDrive: tenancy agreements | ≈ 90 | pending |
-| OneDrive: Section 13 notices | ≈ 120 | pending |
-| OneDrive: compliance certificates | ≈ 340 (CP12 ≈ 250, EICR ≈ 55, EPC ≈ 35) | pending |
-| OneDrive: deposit protection | ≈ 180 (certificate + prescribed information) | pending |
-| OneDrive: landlord statements | 12 statement runs (6 months × 2 portfolios) | pending |
-| OneDrive: contractor invoices | ≈ 200 | pending |
-| OneDrive: terms of business, memoranda of sale | ≈ 60 | pending |
-| **Total** | **≈ 1,450 files** | |
+All generated (`DATOS`, 1,565 files; two runs give identical bytes).
+
+| Item | Generated |
+|---|---|
+| Arthur Online exports | 6 CSV (properties, units, tenancies, tenants, landlords, rent transactions Jun–Nov with balance b/f) |
+| Fixflo | 2 CSV (952 issues, 819 works orders) + 35 contractors' quotes (PDF) |
+| Xero | General Ledger Detail (xlsx), 6 Aged Receivables (xlsx), Invoices and Bills (Xero CSV) |
+| Bank | 6 client account statements (PDF), 6 office account downloads (CSV) |
+| Outlook | 672 .eml in 4 shared mailboxes (≈ 7% noise) |
+| OneDrive: tenancy agreements | 94 |
+| OneDrive: Section 13 notices | 69 |
+| OneDrive: compliance certificates | 261 (CP12 166 + 1 duplicate, EICR 62, EPC 32; includes the earlier certificates still current at trap properties) |
+| OneDrive: deposit protection | 177 (certificate 89, prescribed information 88) |
+| OneDrive: landlord statements | 12 statement runs (6 months × 2 portfolios; 1846 statements) |
+| OneDrive: contractor invoices | 162 |
+| OneDrive: terms of business and side letter, memoranda of sale | 14, 51 |
+| **Total** | **1,565 files** (slightly above the 1,500 guide; the 29 system exports included) |
 
 ## 9. What it tests in Talonic
 
@@ -128,4 +130,6 @@ Seeds for traps (detailed in the trap files): expired gas records with tenants i
 - **Deposit scheme, client money protection, electrical certification body and banks are fictional**, because a document imitating a real scheme's certificate would imitate a real organisation. Gas Safe registration numbers are fictional.
 - **Non-resident landlords** (tax withheld at basic rate) are flagged in Arthur but not modelled in the statements.
 - **Outlook export format**: one `.eml` per message per shared mailbox (a PST is not generated).
-- **Volume**: the managed portfolio is smaller than a real 40-person agency would hold, so the number of certificates stays within the light scope.
+- **Volume**: the managed portfolio is smaller than a real 40-person agency would usually hold, so the number of certificates stays within the light scope. Revenue per head is low (≈ £32k) as a result.
+- **Appliance makes** on gas records use real boiler brand names as plain text (as on any real CP12); no manufacturer document is imitated.
+- **Client money in Xero** is posted as monthly summaries from Arthur's client ledger (common with Arthur), so Xero's client bank differs from the bank by the traps S1, S2 and C1.
