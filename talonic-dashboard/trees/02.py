@@ -76,8 +76,12 @@ TREE = [
                                 r"-\d{8}_\d{6}-Besprechungstranskript\.vtt$")),
           D("Besprechungsnotizen", F("Protokoll ‹Besprechung› ‹Datum›.docx", "docx", r"\.docx$")),
           x=True, rx=r"."))),
-    control([F("trampas_‹tema›.md", "md", r"^trampas_"), F("preguntas_y_respuestas.md", "md", r"^preguntas_y_respuestas\.md$")],
-            []),
+    D("_CONTROL",
+      F("ficha.md", "md", r"^ficha\.md$"), F("organigrama_y_personas.md", "md", r"^organigrama_y_personas\.md$"),
+      F("trampas_‹tema›.md", "md", r"^trampas_"), F("preguntas_y_respuestas.md", "md", r"^preguntas_y_respuestas\.md$"),
+      D("verdad", F("‹tabla›.csv · ‹tabla›_documentos.csv · README.md · empresa.json · organigrama.json · _resumen.json",
+                    ["csv", "md", "json"], r".")),
+      P(D("resultados", F("Resultados de la medición.xlsx", "xlsx", n=1)))),
 ]
 
 DRAFT = False
