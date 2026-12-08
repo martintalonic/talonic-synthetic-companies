@@ -8,7 +8,6 @@ The invoice is described by a neutral dict built in einvoice.py:
          iban, bic, bank, means (58 / 59), mandate}
 Parties: {name, street, plz, city, country, vat, taxno, contact, tel, mail, register}"""
 import re
-import zlib
 from decimal import Decimal
 
 from lxml import etree
