@@ -184,7 +184,7 @@ System exports cover Jan 2025 – Nov 2026; documents cover Jun – Nov 2026 plu
 | SharePoint | 430 files: Verträge 110 (52 contracts/amendments/QSV + 57 price sheets + template), Zertifikate 83 (41 own and supplier certificates + 42 EN 10204 3.1), Qualitätsmanagement 65 (30 8D + 35 first-article reports), Einkauf 41, Vertrieb 131 (36 quotes + 36 calculations + 59 call-off schedules) |
 | E-invoices | 559 incoming (352 XRechnung UBL/CII, 82 ZUGFeRD, 117 PDF, 8 scans) and 108 outgoing ZUGFeRD (Jul – Nov 2026) |
 | Teams | 28 meetings (19 in Jun – Nov 2026 + 9 key earlier ones): .vtt transcripts of 10–40 minutes + notes .docx (56 files) |
-| **Total** | **2,388 files (48 MB), plus ≈ 85,000 rows in system exports. Full run ≈ 45 s, deterministic** |
+| **Total** | **2,388 files (50 MB), plus ≈ 85,000 rows in system exports. Full run ≈ 45 s, deterministic** |
 
 ## 9. What it tests in Talonic
 
