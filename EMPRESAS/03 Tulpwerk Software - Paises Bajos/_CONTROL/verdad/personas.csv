@@ -1,0 +1,24 @@
+﻿id,name,title_local,title_en,reports_to,email,in_org_chart
+tw01,Sanne de Vries,CEO & medeoprichter,CEO & co-founder,,sanne.devries@tulpwerk.nl,true
+tw02,Joost Bakker,CTO & medeoprichter,CTO & co-founder,tw01,joost.bakker@tulpwerk.nl,true
+tw10,Bram Vos,Engineering Manager Product,"Engineering manager, product",tw02,bram.vos@tulpwerk.nl,true
+tw15,Jesse Kok,Engineering Manager Platform,"Engineering manager, platform",tw02,jesse.kok@tulpwerk.nl,true
+tw11,Noor Peters,Head of Product,Head of product,tw02,noor.peters@tulpwerk.nl,true
+tw03,Femke Visser,CFO,CFO,tw01,femke.visser@tulpwerk.nl,true
+tw04,Ruben Janssen,Financieel controller,Financial controller,tw03,ruben.janssen@tulpwerk.nl,true
+tw14,Milan van Dijk,Bedrijfsjurist contracten,Legal & contracts manager,tw03,milan.vandijk@tulpwerk.nl,true
+tw13,Anouk Dekker,People & Culture Lead,People & culture lead,tw03,anouk.dekker@tulpwerk.nl,true
+tw05,Lotte Mulder,VP Sales,VP sales,tw01,lotte.mulder@tulpwerk.nl,true
+tw06,Daan Smit,Teamlead Sales,Sales team lead,tw05,daan.smit@tulpwerk.nl,true
+tw07,Eva Meijer,Head of Customer Success,Head of customer success,tw01,eva.meijer@tulpwerk.nl,true
+tw08,Thijs de Boer,Customer Success Manager,Customer success manager,tw07,thijs.deboer@tulpwerk.nl,true
+tw12,Sem Hendriks,Hoofd Support,Head of support,tw07,sem.hendriks@tulpwerk.nl,true
+tw09,Iris Bos,Hoofd Marketing,Head of marketing,tw01,iris.bos@tulpwerk.nl,true
+tx01,Sophie Brouwer,Medewerker debiteurenbeheer,Accounts receivable clerk,tw04,sophie.brouwer@tulpwerk.nl,false
+tx02,Kevin Bosman,Account Executive,Account executive,tw06,kevin.bosman@tulpwerk.nl,false
+tx03,Fleur van der Linden,Account Executive,Account executive,tw06,fleur.vanderlinden@tulpwerk.nl,false
+tx04,Mehmet Yildiz,Customer Success Manager,Customer success manager,tw07,mehmet.yildiz@tulpwerk.nl,false
+tx05,Lisa van Leeuwen,Customer Success Manager,Customer success manager,tw07,lisa.vanleeuwen@tulpwerk.nl,false
+tx06,Jeroen Schouten,Implementatieconsultant,Implementation consultant,tw07,jeroen.schouten@tulpwerk.nl,false
+tx07,Yara Haddou,Support Engineer,Support engineer,tw12,yara.haddou@tulpwerk.nl,false
+tx08,Tim Verhoeven,Account Executive (DACH),"Account executive, DACH",tw06,tim.verhoeven@tulpwerk.nl,false
