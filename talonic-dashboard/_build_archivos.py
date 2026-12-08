@@ -415,6 +415,17 @@ TREES = {"01": BS, "02": KV, **PLANS}
 
 
 # ---------------------------------------------------------------- resolve against the real folders
+def has_done(node, inherited):
+    """True if the node or a descendant is an existing (not planned) file entry. An empty folder git does not keep,
+    such as _CONTROL/resultados, may then be missing on disk."""
+    s = node["s"] or inherited
+    if s == "p":
+        return False
+    if node["k"] == "f":
+        return True
+    return any(has_done(ch, s) for ch in node["c"])
+
+
 def resolve(node, paths, inherited, claimed):
     """paths: real directories this node stands for. Returns the JSON node."""
     s = node["s"] or inherited
@@ -454,7 +465,7 @@ def resolve(node, paths, inherited, claimed):
             mine = []
     else:
         mine = [os.path.join(p, node["d"]) for p in paths]
-        if s != "p" and not any(os.path.isdir(p) for p in mine):
+        if s != "p" and not any(os.path.isdir(p) for p in mine) and has_done(node, s):
             raise SystemExit(f"missing folder {mine}")
     out["c"] = [resolve(ch, mine, s, claimed) for ch in node["c"]]
     if out.get("x") is None:
