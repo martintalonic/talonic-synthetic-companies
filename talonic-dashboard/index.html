@@ -208,7 +208,7 @@ dialog::backdrop{background:#1b1b1f66}
 .car{width:10px;flex:none;color:var(--ink-3);font-size:9px;transition:transform .15s}
 details[open]>summary .car{transform:rotate(90deg)}
 .fd{font:600 13.5px/1.35 var(--sans);color:var(--ink)}
-details.p>summary .fd{color:var(--ink-2);font-weight:500}
+details.p>summary .fd,details.l>summary .fd{color:var(--ink-2);font-weight:500}
 .rep{font:500 10.5px/1 var(--mono);color:var(--accent-hover);background:var(--accent-tint);border-radius:5px;padding:4px 5px}
 .ctl{font:500 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--ink-2);border-radius:5px;padding:4px 5px}
 .fl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start;padding:5px 8px 5px 26px;margin-left:18px;border-radius:7px}
@@ -226,6 +226,8 @@ details.p>summary .fd{color:var(--ink-2);font-weight:500}
 .sd.d{background:var(--ok)}
 .sd.p{background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--ink-3)}
 .sd.m{background:linear-gradient(90deg,var(--ok) 50%,var(--surface) 50%);box-shadow:inset 0 0 0 1.5px var(--ok)}
+.sd.l{background:var(--surface);box-shadow:none;border:1.5px dashed var(--ink-3);box-sizing:border-box}
+.fl.l .fn,.fl.l .fnames span{color:var(--ink-2)}
 .draft{font:500 10.5px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--info);background:#2667b812;border-radius:6px;padding:7px 9px}
 .about{margin:0;font-size:15px;line-height:1.6}
 @media (max-width:720px){.tree summary,.fl{grid-template-columns:1fr;gap:4px}.fmeta{justify-content:flex-start;padding-left:18px}.cnt{text-align:left;min-width:0}.tree details{margin-left:10px}.fl{margin-left:10px;padding-left:14px}}
@@ -362,7 +364,7 @@ const T={
   fiEyebrow:L('Carpetas y archivos','Folders & files'),
   fiTitle:L('Qué carpetas y archivos tiene cada empresa','Each company’s folders and files'),
   fiNote:L('El árbol de DATOS y _CONTROL de cada empresa: lo que ya existe y lo que falta generar, con el nombre y el tipo de cada archivo. ‹…› marca la parte del nombre que cambia; ×N es la cantidad de archivos (≈ si es estimada).','Each company’s DATOS and _CONTROL tree: what already exists and what is still to be generated, with each file’s name and type. ‹…› marks the part of the name that varies; ×N is the number of files (≈ when estimated).'),
-  fiExists:L('Ya existe','Exists'),fiPlan:L('A generar','To generate'),fiMixed:L('En parte','Partly done'),
+  fiExists:L('Ya existe','Exists'),fiPlan:L('A generar','To generate'),fiMixed:L('En parte','Partly done'),fiLater:L('Después de la medición','After measurement'),
   fiSum:L('{d} archivos ya generados','{d} files generated so far'),fiSumP:L('≈ {p} a generar','≈ {p} to generate'),
   fiDraft:L('Plan preliminar: se confirma al armar la ficha','Draft plan: confirmed when the profile is written'),
   fiOpen:L('Abrir todo','Expand all'),fiClose:L('Cerrar todo','Collapse all'),
@@ -634,7 +636,10 @@ for(const c of C){const a=ARCHD()[c.id];if(a&&a.ficha){c.ficha=a.ficha;c.verdad=
 const loc=()=>lang==='es'?'es-AR':'en-GB';
 const cnum=n=>{if(n==null)return null;if(typeof n==='number')return{v:n,a:false};const v=+String(n).replace(/[^0-9]/g,'');return{v,a:true}};
 const cfmt=(c,pre)=>(c.a?'≈ ':'')+(pre||'')+c.v.toLocaleString(loc());
+/* _CONTROL/resultados holds the measurement results: it fills after the load into Talonic, so it is not a gap in the data */
+const isLater=nd=>nd.d==='resultados';
 function agg(nd){
+  if(isLater(nd))return{d:false,p:false,ty:new Set(),dn:0,pn:0};
   if(nd.f!=null){const c=cnum(nd.n);return{d:nd.s==='d',p:nd.s==='p',ty:new Set(nd.t),dn:nd.s==='d'&&c?c.v:0,pn:nd.s==='p'&&c?c.v:0}}
   const r={d:false,p:false,ty:new Set(),dn:0,pn:0};
   nd.c.forEach(ch=>{const a=agg(ch);r.d=r.d||a.d;r.p=r.p||a.p;a.ty.forEach(x=>r.ty.add(x));r.dn+=a.dn;r.pn+=a.pn});
@@ -642,7 +647,7 @@ function agg(nd){
   return r;
 }
 const stOf=a=>a.d&&a.p?'m':(a.d?'d':'p');
-const stLbl=s=>t(s==='d'?'fiExists':s==='p'?'fiPlan':'fiMixed');
+const stLbl=s=>t(s==='d'?'fiExists':s==='p'?'fiPlan':s==='l'?'fiLater':'fiMixed');
 const tyChips=ty=>[...ty].map(x=>`<span class="ty">${esc(x)}</span>`).join('');
 function fname(nd){
   if(Array.isArray(nd.f)){
@@ -651,18 +656,19 @@ function fname(nd){
   }
   return `<span class="fn">${esc(nd.f)}</span>`;
 }
-function fileRow(nd){
-  const c=cnum(nd.n);
-  return `<div class="fl ${nd.s}"><span class="tn"><span class="sd ${nd.s}" title="${esc(stLbl(nd.s))}"></span>${fname(nd)}</span>
+function fileRow(nd,later){
+  const c=cnum(nd.n), s=later?'l':nd.s;
+  return `<div class="fl ${s}"><span class="tn"><span class="sd ${s}" title="${esc(stLbl(s))}"></span>${fname(nd)}</span>
     <span class="fmeta">${tyChips(nd.t)}<span class="cnt">${c?esc(cfmt(c,'×')):''}</span></span></div>`;
 }
-function dirNode(nd,depth,ctl){
-  const a=agg(nd), st=stOf(a), open=depth===0||(depth===1&&!ctl);
+function dirNode(nd,depth,ctl,later){
+  later=later||isLater(nd);
+  const a=later?(()=>{const r=agg({...nd,d:''});return{...r,dn:0,pn:0}})():agg(nd), st=later?'l':stOf(a), open=depth===0||(depth===1&&!ctl);
   const cnt=a.dn&&a.pn?`${a.dn.toLocaleString(loc())} + ≈ ${a.pn.toLocaleString(loc())}`:(a.dn?a.dn.toLocaleString(loc()):(a.pn?'≈ '+a.pn.toLocaleString(loc()):''));
   const isCtl=depth===0&&nd.d==='_CONTROL';
   return `<details class="${st}"${open?' open':''}><summary><span class="tn"><span class="car" aria-hidden="true">▶</span><span class="sd ${st}" title="${esc(stLbl(st))}"></span><span class="fd">${esc(nd.d)}</span>${nd.x?`<span class="rep" title="${esc(t('fiRep').replace('{n}',nd.x))}">×${nd.x}</span>`:''}${isCtl?`<span class="ctl">${esc(t('fiCtl'))}</span>`:''}</span>
     <span class="fmeta">${tyChips(a.ty)}<span class="cnt">${esc(cnt)}</span></span></summary>
-    ${nd.c.map(ch=>ch.f!=null?fileRow(ch):dirNode(ch,depth+1,ctl||isCtl)).join('')}</details>`;
+    ${nd.c.map(ch=>ch.f!=null?fileRow(ch,later):dirNode(ch,depth+1,ctl||isCtl,later)).join('')}</details>`;
 }
 function renderFiles(){
   const A=ARCHD(), ids=Object.keys(A).sort();
@@ -675,7 +681,7 @@ function renderFiles(){
   const sum=t('fiSum').replace('{d}',o.done.toLocaleString(loc()))+(pn?' · '+t('fiSumP').replace('{p}',pn.toLocaleString(loc())):'');
   $('fiView').innerHTML=`<div class="ft-head"><div><div class="eyebrow" style="margin:0">${fiSel} · ${esc(tr(c.country||''))} · ${esc(tr(c.sector||''))}</div><h3>${esc(c.name||'')}</h3><div class="m">${esc(sum)}</div></div>
       <div class="ft-tools">${o.draft?`<span class="draft">${esc(t('fiDraft'))}</span>`:''}<button type="button" class="chipbtn" data-fiall="1">${esc(t('fiOpen'))}</button><button type="button" class="chipbtn" data-fiall="0">${esc(t('fiClose'))}</button></div></div>
-    <div class="ft-leg"><span><i class="sd d"></i>${esc(t('fiExists'))}</span><span><i class="sd m"></i>${esc(t('fiMixed'))}</span><span><i class="sd p"></i>${esc(t('fiPlan'))}</span></div>
+    <div class="ft-leg"><span><i class="sd d"></i>${esc(t('fiExists'))}</span><span><i class="sd m"></i>${esc(t('fiMixed'))}</span><span><i class="sd p"></i>${esc(t('fiPlan'))}</span><span><i class="sd l"></i>${esc(t('fiLater'))}</span></div>
     <div class="tree">${o.tree.map(n=>dirNode(n,0,false)).join('')}</div>`;
 }
 function renderAll(){renderStatic();renderKpis();renderWhy();renderFilters();renderRows();renderMatrix();renderFiles();renderOrg()}
