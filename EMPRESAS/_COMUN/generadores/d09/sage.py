@@ -60,8 +60,9 @@ def audit_trail():
             if not ctl or not bank:
                 continue
             n += 1
-            out.append([n, ty, _acc(v, ctl[0]), "1200", "0", v["text"][:60], d_uk(v["date"]), refno, "", f"{abs(bank[0]['amount']):.2f}",
-                        "0.00", "T9", "Y", f"{abs(bank[0]['amount']):.2f}", "1200", "N"])
+            amt = bank[0]["amount"] if ty == "SR" else -bank[0]["amount"]
+            out.append([n, ty, _acc(v, ctl[0]), "1200", "0", v["text"][:60], d_uk(v["date"]), refno, "", f"{amt:.2f}",
+                        "0.00", "T9", "Y", f"{amt:.2f}", "1200", "N"])
         else:
             bank = [l for l in lines if l["account"] == "1200"]
             if bank and len(lines) == 2:

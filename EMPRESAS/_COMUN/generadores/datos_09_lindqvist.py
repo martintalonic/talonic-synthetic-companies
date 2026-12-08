@@ -21,8 +21,8 @@ def main(clean=False, samples=False):
         B.use_samples()
     if (clean or samples) and os.path.isdir(B.Out.base):
         shutil.rmtree(B.Out.base)
-    from d09 import fortnox, sap, sage, spain, ic_docs, sharepoint, konsol, others, outlook
-    steps = [("Fortnox (NG, SE)", fortnox.run), ("SAP (DE)", sap.run), ("Sage and OneDrive (UK)", sage.run),
+    from d09 import fortnox, sap, sage, spain, ic_docs, sharepoint, konsol, others, outlook, supplier_pdf
+    steps = [("Fortnox (NG, SE)", fortnox.run), ("Fortnox: supplier invoice images", supplier_pdf.run), ("SAP (DE)", sap.run), ("Sage and OneDrive (UK)", sage.run),
              ("Spain: PDFs", spain.run), ("Intercompany", ic_docs.run), ("SharePoint", sharepoint.run),
              ("Consolidation workbooks", konsol.run), ("UK and Spain: agreements and minutes", others.run), ("Outlook", outlook.run)]
     for label, fn in steps:

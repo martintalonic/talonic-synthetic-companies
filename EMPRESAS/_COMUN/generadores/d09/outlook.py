@@ -286,12 +286,12 @@ def noise(sample=False):
     while d <= END:
         if d.weekday() < 5:
             r = R("noise", d)
-            if r.random() < (0.55 if not sample else 0.02):
+            if r.random() < (0.30 if not sample else 0.02):
                 n = NOISE_SE[r.randint(0, len(NOISE_SE) - 1)]
                 to = [r.choice([ERIK, MARIA, KARIN, EKONOMI])]
                 send(when(d, r.randint(6, 18), r.randint(0, 59)), (n[0], n[1]), to,
                      n[2].format(m=MAN_SV[d.month], w=d.isocalendar()[1], d=d_sv(d)), n[3].format(m=MAN_SV[d.month]), kind="noise")
-            if r.random() < (0.35 if not sample else 0.02):
+            if r.random() < (0.20 if not sample else 0.02):
                 n = NOISE_DE[r.randint(0, len(NOISE_DE) - 1)]
                 send(when(d, r.randint(6, 18), r.randint(0, 59), "DE"), (n[0], n[1]), [r.choice([CLAUDIA, BUCH])],
                      n[2].format(m=MONATE[d.month], w=d.isocalendar()[1], d=d_de(d)), n[3], kind="noise", co="DE")
@@ -330,6 +330,48 @@ def _supplier_pdf_de(p, sp):
     return D.pdf_bytes(st, title=f"Rechnung {p['number']}", author=sp["name"], creator="Rechnungsdruck")
 
 
+# ------------------------------------------------------------------ Sweden: customer remittances and payment reminders
+def customer_mails(sample=False):
+    se = [x for x in V.SALES if x["company"] == "SE" and x["kind"] == "invoice"]
+    # remittance advices from the largest customers: one e-mail per customer and payment day, listing the invoices paid
+    pays = defaultdict(list)
+    for s in se:
+        c = V.CUST[("SE", s["customer"])]
+        if c["tier"] == "A" and s["payments"] and START <= s["payments"][0][0] <= END:
+            pays[(s["customer"], s["payments"][0][0])].append(s)
+    keys = sorted(pays)
+    if sample:
+        keys = keys[:1]
+    for (cid, d) in keys:
+        c = V.CUST[("SE", cid)]
+        r = R("remit", cid, d)
+        if r.random() > 0.45:
+            continue
+        lines = "\n".join(f"  Faktura {s['number']}  {d_sv(s['date'])}  {n_sv(s['total'])} {s['ccy']}" for s in pays[(cid, d)])
+        tot = sum(s["total"] for s in pays[(cid, d)])
+        send(when(d, r.randint(7, 11), r.randint(0, 59)), (f"{c['name']} Leverantörsreskontra", c["ap_email"]), [EKONOMI],
+             f"Betalningsavisering {c['name']} {d_sv(d)}",
+             f"Hej,\n\nVi har idag betalat följande fakturor till bankgiro {CO['SE']['bankgiro']}:\n\n{lines}\n\nSumma: {n_sv(tot)} SEK\n\n"
+             f"Med vänlig hälsning\n{c['name']}\nEkonomiavdelningen", kind="remittance", ref=cid)
+    # payment reminders for invoices more than ten days late
+    late = [s for s in se if s["ccy"] == "SEK" and (not s["payments"] or (s["payments"][0][0] - s["due"]).days > 10)
+            and s["due"] + dt.timedelta(days=10) <= END and s["date"] >= dt.date(2026, 5, 1)]
+    if sample:
+        late = late[:1]
+    for s in late:
+        c = V.CUST[("SE", s["customer"])]
+        d = V.next_bd(s["due"] + dt.timedelta(days=10), "SE")
+        if d < START:
+            continue
+        r = R("remind", s["number"])
+        send(when(d, 7, r.randint(0, 59)), ("Lindqvist Sverige AB via Fortnox", "noreply@fortnox-faktura.se"), [(c["name"], c["ap_email"])],
+             f"Påminnelse faktura {s['number']} från Lindqvist Sverige AB",
+             f"Hej!\n\nVi har ännu inte fått betalt för faktura {s['number']} med förfallodatum {d_sv(s['due'])}, "
+             f"belopp {n_sv(s['total'])} kr. Vänligen betala till bankgiro {CO['SE']['bankgiro']} med fakturanumret som referens.\n"
+             "Har ni redan betalat kan ni bortse från denna påminnelse.\n\nMed vänliga hälsningar\nLindqvist Sverige AB, Kundreskontra\n"
+             "Frågor: ekonomi@lindqvistgroup.se", cc=[EKONOMI], kind="reminder", ref=s["number"])
+
+
 # ------------------------------------------------------------------ write
 def write():
     by_box = defaultdict(list)
@@ -361,6 +403,7 @@ def run(sample=False):
     ic_invoice_mails(sample)
     close_threads(sample)
     fact_threads()
+    customer_mails(sample)
     noise(sample)
     de_flow(sample)
     n = write()

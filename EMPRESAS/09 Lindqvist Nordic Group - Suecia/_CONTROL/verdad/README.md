@@ -62,5 +62,7 @@ More totals in `_resumen.json`. Traps: `../trampas_intercompany.md` and `../tram
 | `iva_declaraciones.csv` | VAT returns per company: period, output, input, payable, due and paid dates |
 | `nominas_resumen.csv` | Monthly payroll totals per company (**HR-sensitive**: only Sofia Lindberg, the CFO and the CEO should see it) |
 | `eventos.csv` | Timeline of the story and the traps |
+| `documentos.csv` | Every file in `DATOS` (1,524): path, type, company, the record it shows (`ref`), date, note, trap. Written by `datos_09_lindqvist.py` |
+| `correos.csv` | Every e-mail message (737): date, sender, recipients, subject, attachments, the exported mailboxes that hold it, Message-ID, kind (`ic_invoice`, `close_request`, `close_reply`, `fact`, `remittance`, `reminder`, `supplier_invoice`, `noise`…), related record and fact |
 | `organigrama.csv`, `organigrama.json` | People, titles, reporting line and access level |
 | `_resumen.json` | Totals and key answers, recomputed on every run |

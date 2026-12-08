@@ -4,6 +4,7 @@ FORTNOX = [F(["Kundfakturor 2026-06-01--2026-11-30", "Leverantörsfakturor 2026-
               "Leverantörsreskontra 2026-11-30"], "xlsx", r"\.xlsx$"),
            F(["Kunder.csv", "Leverantörer.csv"], "csv", r"\.csv$"),
            F("‹LQSE|LQNG›_SIE4_20260601-20261130.se", "se", r"_SIE4_.*\.se$"),
+           D("Leverantörsfakturor - bilagor", D("‹åååå-mm›", F("‹leverantör›_‹fakturanr›.pdf", "pdf", r"\.pdf$"), x=True, rx=r"^\d{4}-\d{2}$")),
            D("Moms", F("Momsdeklaration ‹åååå-mm›.pdf", "pdf", r"^Momsdeklaration"),
              F("Periodisk sammanställning ‹åååå-mm›.pdf", "pdf", r"^Periodisk")),
            D("Rapporter", F("Resultatrapport ‹åååå-mm›.pdf", "pdf", r"^Resultatrapport"),
@@ -55,7 +56,7 @@ TREE = [
         D("Räntor", F("Ränteberäkning koncernlån 2026-27.xlsx", "xlsx", r"\.xlsx$")))),
     control([F("trampas_‹tema›.md", "md", r"^trampas_"), F("preguntas_y_respuestas.md", "md", r"^preguntas_y_respuestas\.md$")], []),
 ]
-DRAFT = True
-FICHA = {"founded": "1987", "rev": {"es": "≈ SEK 2.400 M", "en": "≈ SEK 2.4bn"}, "cust": {"es": "≈ 360", "en": "≈ 360"},
-         "supp": {"es": "≈ 80", "en": "≈ 80"}, "period": {"es": "Jun – nov 2026", "en": "Jun – Nov 2026"},
-         "gen": {"es": "916 archivos", "en": "916 files"}}
+DRAFT = False
+FICHA = {"founded": "1987", "rev": {"es": "≈ SEK 2.400 M", "en": "≈ SEK 2.4bn"}, "cust": {"es": "360", "en": "360"},
+         "supp": {"es": "73", "en": "73"}, "period": {"es": "Jun – nov 2026", "en": "Jun – Nov 2026"},
+         "gen": {"es": "1.524 archivos", "en": "1,524 files"}}

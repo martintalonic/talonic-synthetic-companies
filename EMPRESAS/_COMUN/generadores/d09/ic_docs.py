@@ -40,6 +40,62 @@ def invoices(sample=False):
 
 
 # ------------------------------------------------------------------ agreements
+BOILER = [
+    ("Confidentiality", ["Each party keeps confidential all information about the other parties' business obtained under this Agreement, "
+                         "except as required by law, by a tax authority or by the rules of a stock exchange, and except towards its auditors and advisers."]),
+    ("Information and audit", ["Each party gives Group Finance access to the books and records needed to verify the charges under this Agreement "
+                               "and to prepare transfer-pricing documentation, and answers requests from tax authorities within the time they set."]),
+    ("Taxes", ["Each party bears its own taxes. Where withholding tax applies to a payment, the payer deducts it, pays it to the competent authority "
+               "and delivers the receipt; the parties cooperate to apply any reduced treaty rate or exemption."]),
+    ("Notices", ["Notices are given in writing by e-mail to the finance function of the receiving party (Sweden: ekonomi@lindqvistgroup.se; "
+                 "Germany: buchhaltung@lindqvist-group.de; Spain: administracion@lindqvist.es; United Kingdom: accounts@lindqvist.co.uk) "
+                 "with a copy by letter to the registered office."]),
+    ("Assignment", ["No party may assign or transfer its rights or obligations without the prior written consent of the other parties, "
+                    "except to another company of the Lindqvist Group."]),
+    ("Entire agreement and amendments", ["This Agreement and its annexes contain the entire agreement between the parties on its subject matter. "
+                                         "Amendments are valid only if made in writing and signed by authorised representatives of the parties concerned."]),
+    ("Severability", ["If any provision is held invalid, the remaining provisions remain in force and the parties replace the invalid provision "
+                      "with a valid one that comes as close as possible to its economic purpose."]),
+]
+
+
+def _annex_tp():
+    rows = [["Product group", "Typical articles", "Main manufacturers"],
+            ["Bearings (BRG)", "Deep groove, spherical roller, taper roller, cylindrical roller bearings; housed units", "Brenner Wälzlager GmbH, Rodamientos Navarra S.A."],
+            ["Power transmission (PTR)", "V-belts, timing belts, roller chains and sprockets, couplings, taper bushes, geared motors", "Tecnotrasmissioni Lombarda S.p.A., Kettenwerk Bayreuth GmbH"],
+            ["Pneumatics (PNE)", "ISO cylinders, valves, FRL units, push-in fittings, PU tubing", "Pneumatik Werke Stade GmbH"],
+            ["Hydraulics (HYD)", "Hoses, gear pumps, directional valves, filters, cylinders, fittings", "Hydroflex Oy, Västsvenska Hydraulikcentralen AB"],
+            ["Seals (SEA)", "O-rings, shaft seals, V-rings, packing, hydraulic seal kits", "Dichtungstechnik Rhein-Main GmbH, Svenska Tätningsfabriken AB"],
+            ["Maintenance (MRO)", "Lubricants, pullers, induction heaters, alignment and condition-monitoring tools", "Smörjteknik i Göteborg AB, Verktygsgrossisten Mölndal AB"]]
+    ex = [["Step", "Example: article LQ-BRG-1134 (6208-2RS)", "Value"],
+          ["1", "Landed cost per unit in the item register", "SEK 96.00"], ["2", "Mark-up 6 %", "SEK 5.76"],
+          ["3", "Transfer price in SEK", "SEK 101.76"], ["4", "Price List Rate EUR (budget FY 2026/27)", "11.10"],
+          ["5", "Transfer price in EUR (rounded to the cent)", "EUR 9.17"]]
+    return [D.P("ANNEX 1 – PRODUCT SCOPE", "cl", SC), D.table(rows, [38 * D.mm, 76 * D.mm, 52 * D.mm], font_size=8.5, S=SC), D.Spacer(1, 8),
+            D.P("ANNEX 2 – CALCULATION OF THE TRANSFER PRICE", "cl", SC), D.table(ex, [14 * D.mm, 110 * D.mm, 40 * D.mm], right=(2,), font_size=8.5, S=SC),
+            D.Spacer(1, 8), D.P("ANNEX 3 – PRICE LIST GOVERNANCE", "cl", SC),
+            D.P("The order desk prepares the Internal Price List in the item register; the Group Controller checks the mark-up and the rate against "
+                "this Agreement before the list is activated in the invoicing system; the list, the check and the approval are filed in the Group's "
+                "Intercompany folder. Changes during the year follow the same steps.", "j", SC)]
+
+
+def _annex_loan(co, amt, rate_, basis, date):
+    rows = [["Interest period", "Days", "Basis", "Interest"]]
+    if co == "DE":
+        for a, b, dd in (("01.04.2026", "30.06.2026", 91), ("01.07.2026", "30.09.2026", 92), ("01.10.2026", "31.12.2026", 92)):
+            rows.append([f"{a} – {b}", str(dd), "360", f"EUR {n_en(q(Decimal('4000000') * Decimal(rate_) / 100 * dd / 360))}"])
+    elif co == "UK":
+        for a, b, dd in (("01/12/2025", "31/05/2026", 182), ("01/06/2026", "30/11/2026", 183)):
+            rows.append([f"{a} – {b}", str(dd), "365", f"GBP {n_en(q(Decimal('1500000') * Decimal(rate_) / 100 * dd / 365))}"])
+    else:
+        for a, b in (("01/06/2025", "31/05/2026"), ("01/06/2026", "31/05/2027")):
+            rows.append([f"{a} – {b}", "360", "360", "EUR 54,000.00"])
+    return [D.P("SCHEDULE 1 – INTEREST PERIODS (ILLUSTRATIVE)", "cl", SC), D.table(rows, [62 * D.mm, 20 * D.mm, 20 * D.mm, 50 * D.mm], right=(3,), font_size=9, S=SC),
+            D.Spacer(1, 8), D.P("SCHEDULE 2 – PAYMENT INSTRUCTIONS", "cl", SC),
+            D.P(f"Payments to Lindqvist Nordic Group AB, {CO['NG']['bank']}, IBAN {CO['NG']['iban']}, BIC {CO['NG']['bic']}, quoting the interest note number. "
+                "Payments in EUR or GBP are made in the currency of the Loan without deduction of bank charges.", "j", SC)]
+
+
 def _signers_all():
     return [("Lindqvist Sverige AB", PER["name"], "Verkställande direktör", True),
             ("Lindqvist Deutschland GmbH", JENS["name"], "Geschäftsführer", True),
@@ -85,12 +141,13 @@ def tp_agreement():
                            "(§ 90 Abs. 3 AO), Spanish (art. 18 LIS) and UK (TIOPA 2010, Part 4) law, and assist each other in tax audits."]),
         ("Term", ["This Agreement applies to deliveries from 1 April 2023 and replaces all previous arrangements. It runs until "
                   "terminated by any party with six (6) months' notice to the end of a fiscal year."]),
+    ] + BOILER + [
         ("Governing law and disputes", ["This Agreement is governed by Swedish law. Disputes are settled by arbitration under the Rules for "
                                         "Expedited Arbitrations of the SCC Arbitration Institute; the seat of arbitration is Gothenburg."]),
     ]
     p = folder("Avtal", "Transfer Pricing Agreement 2023 - Lindqvist Sverige - signed.pdf")
     contract.render(p, "TRANSFER PRICING AGREEMENT", "for the supply of goods within the Lindqvist Group", parties, cl, _signers_all(),
-                    place_date="Gothenburg / Hamburg / Paterna / Manchester, 28 March 2023", author="Lindqvist Nordic Group AB",
+                    place_date="Gothenburg / Hamburg / Paterna / Manchester, 28 March 2023", author="Lindqvist Nordic Group AB", annex=_annex_tp(),
                     scan="tp2023", when=dt.datetime(2023, 3, 30, 14, 5))
     return reg(p, "ic_agreement_tp", "SE", date=dt.date(2023, 3, 28))
 
@@ -120,7 +177,7 @@ def msa():
           ("True-up", ["Within three months after the fiscal year, the fees invoiced are compared with the actual Cost Pool plus 5 % "
                        "and the difference is invoiced or credited using the same allocation key."]),
           ("Term", ["This Agreement applies from 1 June 2023 and continues until terminated with six (6) months' notice to the end of a fiscal year."]),
-          ("Governing law", ["Swedish law. Courts of Gothenburg (Göteborgs tingsrätt) as first instance."])]
+          ] + BOILER + [("Governing law", ["Swedish law. Courts of Gothenburg (Göteborgs tingsrätt) as first instance."])]
     signers = [("Lindqvist Nordic Group AB", JOHAN["name"], "Verkställande direktör", True), ("Lindqvist Nordic Group AB", KARIN["name"], "Ekonomidirektör", True)] + _signers_all()
     p = folder("Avtal", "Management Services Agreement 2023 signed.pdf")
     contract.render(p, "MANAGEMENT SERVICES AGREEMENT", "between Lindqvist Nordic Group AB and its subsidiaries", parties, cl, signers,
@@ -168,13 +225,18 @@ def loans():
                              "with thirty (30) days' notice."]),
               ("Subordination and events of default", ["The Loan ranks pari passu with the Borrower's other unsecured debt. Events of default "
                                                        "are non-payment for more than thirty days and insolvency of the Borrower."]),
+              ("Representations", ["The Borrower represents that it is duly incorporated, that this Agreement has been duly authorised by its "
+                                   "management and, where required, its shareholders' resolution, and that the Loan does not breach any other agreement."]),
+              ("Information undertakings", ["The Borrower delivers its monthly trial balance to Group Finance within five business days after each month "
+                                            "end and its audited annual accounts within six months after each fiscal year end."]),
+              ("Costs", ["Each party bears its own costs. No arrangement fee or commitment fee is charged."])] + BOILER[2:] + [
               ("Governing law", ["Swedish law. Courts of Gothenburg."])]
         p = folder("Avtal", f"Loan Agreement NG-{co} {date.year}.pdf")
         contract.render(p, "INTRA-GROUP LOAN AGREEMENT", f"Lindqvist Nordic Group AB (Lender) and {name} (Borrower)",
                         [f"Lindqvist Nordic Group AB, reg. no. 556352-1508 (the \"Lender\"), and {name} (the \"Borrower\") agree as follows:"],
                         cl, [("Lindqvist Nordic Group AB", KARIN["name"], "Group CFO", True), (name, who["name"], tit, True)],
                         place_date=f"Gothenburg, {date.day} {MONTHS_EN[date.month]} {date.year}", author="Lindqvist Nordic Group AB",
-                        scan=f"loan{co}", when=dt.datetime(date.year, date.month, date.day, 15, 0))
+                        annex=_annex_loan(co, amt, rate_, basis, date), scan=f"loan{co}", when=dt.datetime(date.year, date.month, date.day, 15, 0))
         out.append(reg(p, "ic_loan_agreement", "NG", ref=f"LOAN-{co}", date=date))
     return out
 

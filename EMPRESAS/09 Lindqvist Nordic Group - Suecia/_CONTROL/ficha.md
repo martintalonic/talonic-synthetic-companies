@@ -2,7 +2,7 @@
 
 > Fictional company for Talonic's synthetic test bench. Batch 1 ("The extremes").
 > This file lives in `_CONTROL` and is **never uploaded to Talonic**. It is the spec that the ground truth (`_CONTROL/verdad`) and everything in `DATOS` are generated from.
-> Owner: Martin · Version 1.0 · 8 Dec 2026 · figures marked ≈ are design targets; exact figures are in `verdad/_resumen.json` once generated
+> Owner: Martin · Version 1.1 · 8 Dec 2026 · figures match the generated truth in `verdad/` (exact totals in `verdad/_resumen.json`)
 > Org chart and onboarding personas: `_CONTROL/organigrama_y_personas.md`
 
 ## 1. At a glance
@@ -57,7 +57,7 @@
 - **Ashworth Food Systems Ltd** is the UK's largest customer, on a fixed-price framework agreement until 31 March 2027 (in OneDrive): the UK cannot pass on the September price increase to it.
 - **Hollins Packaging Ltd** (UK) moves to a competitor from September 2026.
 
-## 4. Suppliers (≈ 120)
+## 4. Suppliers (73 distinct, 81 supplier records across the five companies)
 
 - **Manufacturers** that supply Sweden's central stock, invoiced in EUR (intra-EU acquisitions) or SEK: bearings, power transmission, hydraulics, pneumatics, seals. All fictional (e.g. *Brenner Wälzlager GmbH*, *Tecnotrasmissioni Lombarda S.p.A.*, *Hydroflex Oy*, *Svenska Tätningsfabriken AB*). From **1 September 2026** the main manufacturers raise prices by ≈ 4%.
 - **Local suppliers** in each country: warehouse rent, freight and haulage, energy, IT, forklifts, packaging, temporary staff, insurance, audit and advisers (Spain: the *gestoría*).
@@ -118,18 +118,21 @@ Names refer to the org chart.
 
 ## 8. Volumes to generate
 
-| Item | Target |
+Status at 8 Dec 2026: **done** (generated in `DATOS`, two runs byte-identical, totals checked against the books).
+
+| Item | Generated |
 |---|---|
-| Fortnox (NG and SE) | ≈ 30 files: invoice lists, registers, open items, 2 SIE4 files, monthly reports, VAT returns |
-| Consolidation | 6 monthly workbooks + mapping + 1 old version |
-| Outlook Sweden | ≈ 600 messages in 4 mailboxes |
-| SharePoint | ≈ 50 documents |
-| SAP Germany | ≈ 25 exports and returns |
-| Outlook Germany | ≈ 250 messages in 2 mailboxes |
-| Spain PDFs | ≈ 80 PDFs |
-| Sage UK and OneDrive | ≈ 50 files |
-| Intercompany | ≈ 135 files (≈ 120 invoices and credit notes) |
-| **Total** | **≈ 1,250 files** |
+| Fortnox (NG and SE) | 400 files: invoice lists, registers and open items (xlsx/csv), 2 SIE4 files (≈ 3,800 vouchers), 24 monthly income/balance reports, 20 VAT returns and EU sales lists, **342 supplier invoice images** (each supplier in its own layout and language) |
+| Consolidation | 8 workbooks: Jun–Nov 2026, the mapping, an earlier September version |
+| Outlook Sweden | 562 `.eml` in 4 mailboxes (Erik, Maria, Karin, `ekonomi@`) |
+| SharePoint | 19 documents: 3 framework agreements, lease, bank facility, 6 board minutes (one confidential) and the AGM minutes, annual report 2025/26, group year-end workbook, 5 monthly board reports, FX table |
+| SAP Germany | 19 exports and returns (line items, G/L journal, 6 monthly balances, master data, 4 UStVA, 4 ZM) |
+| Outlook Germany | 268 `.eml` in 2 mailboxes (Claudia, `buchhaltung@`), with the suppliers' PDF invoices |
+| Spain PDFs | 77 PDFs: 5 complete monthly packs (Jun–Oct), the partial November pack (3 files), 32 scanned IC invoices with Spain's stamp, annual accounts and the minutes of the shareholders' meeting |
+| Sage UK and OneDrive | 37 files: audit trail, lists, 6 aged debtors, 6 aged creditors, 6 trial balances, 3 VAT returns; 6 management accounts, Ashworth agreement, lease, 2 board minutes, 3 MTD receipts |
+| Intercompany | 134 files: 116 invoices, credit notes and interest notes; 7 agreements and annexes; price list; 6 IC reconciliations; 3 balance confirmations; interest workbook |
+| E-mail in total | 737 distinct messages (830 `.eml`, 93 of them in two mailboxes); ≈ 8.5% noise |
+| **Total** | **1,524 files** |
 
 ## 9. What it tests in Talonic
 
