@@ -17,7 +17,7 @@
 | Sector | B2B SaaS: shift and workforce planning for mid-sized organisations (care, retail, logistics, hospitality, facility services, childcare) |
 | Employees | 120 (15 named in the org chart, 8 more named team members in `verdad/personas.csv`) |
 | Customers | 108 in the books: 97 active at 31 May 2026, 8 new and 3 lost in the period, 102 active at 30 Nov 2026 |
-| ARR | EUR 7.55 million contracted at 30 Nov 2026 (MRR 628,993); Stripe bills EUR 7.30 million a year at that date (the gap is the traps) |
+| ARR | EUR 7.55 million contracted at 30 Nov 2026 (MRR 628,993); Stripe bills EUR 7.29 million a year at that date (MRR 607,832) (the gap is the traps) |
 | Revenue 2025 | EUR 6.67 million invoiced, net of VAT |
 | Currency | EUR. BTW 21%; reverse charge ("BTW verlegd") for EU customers |
 | Fiscal year | Calendar year |
@@ -146,16 +146,16 @@ The 28 traps are in `verdad/hechos.csv` and explained in `_CONTROL/trampas_*.md`
 
 | Item | Target |
 |---|---|
-| HubSpot exports | 6 CSV: 116 companies (108 customers + 8 prospects), 353 contacts, 297 deals, 337 line items, 142 tickets, ≈ 1,500 activities |
+| HubSpot exports | 6 CSV: 116 companies (108 customers + 8 prospects), 353 contacts, 297 deals, 337 line items, 142 tickets, 966 activities |
 | Stripe exports | 9 CSV (period Jun–Nov 2026 for transactions; current state for customers and subscriptions) |
-| Stripe PDFs | 215 invoices and 2 credit notes of the period |
-| Exact Online | 5 workbooks, 6 month-end open-item lists, 2 VAT returns (PDF) |
-| DocuSign | 108 onboarding envelopes (Subscription Agreement + Order Form + DPA + certificate; Münster without DPA), 19 upsell and renewal Order Forms with their certificates, 1 declined envelope: ≈ 470 PDFs |
-| Gmail | ≈ 550 messages in 4 mailboxes (.mbox + .eml), ≈ 10% noise |
-| Drive | ≈ 110 files: implementation plans and QBRs of the main accounts, quotes with versions, price lists, MRR sheet, budget 2026, indexation sheet, board decks and cap table, salary overview |
-| Slack | 9 channels and 4 DMs, ≈ 1,400 messages, ≈ 400 day files |
-| Zoom | 16 calls: transcript + notes (32 files) |
-| **Total** | **≈ 1,400 documents plus ≈ 430 export files** |
+| Stripe PDFs | 215 invoices and 2 credit notes of the period (217 PDFs) |
+| Exact Online | 5 workbooks, 6 month-end open-item lists, VAT return and ICP listing for Q2 and Q3 (4 PDFs): 15 files |
+| DocuSign | 108 onboarding envelopes (Subscription Agreement + Order Form + DPA + certificate; Münster without DPA), 19 upsell and renewal Order Forms with their certificates, 1 declined envelope: 471 PDFs |
+| Gmail | 457 messages in 4 mailboxes: 4 .mbox and 533 .eml (79 messages are in two mailboxes); 53 noise messages (11.6%) |
+| Drive | 89 files: 9 implementation plans and 9 kick-off minutes (new customers), 22 QBR decks (11 accounts, Q2 and Q3), 34 quotes with versions, price lists 2025 and 2026, MRR sheet, budget 2026, indexation sheet, renewals tracker, board decks, minutes and cap table, salary files, contract templates |
+| Slack | 9 channels and 4 DMs, 1,032 messages, 460 day files + 4 workspace files |
+| Zoom | 17 calls (5–9 minutes): transcript + notes (34 files) |
+| **Total** | **1,842 files: ≈ 1,350 documents and ≈ 490 export files** |
 
 ## 9. What it tests in Talonic
 
