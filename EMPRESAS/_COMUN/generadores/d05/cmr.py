@@ -374,8 +374,12 @@ def cover_sheet(env, seed):
     hand(img, 78, 69, env["date"].strftime("%d.%m.%Y"), rng, 20)
     hand(img, 78, 79, str(len(env["rows"])), rng, 18)
     y0 = 95
-    d.text((mm(15), mm(y0)), "Lp.   Nr zlecenia / kursu          Nr CMR        Miejsce rozładunku              Uwagi (postój, szkoda, braki)",
-           font=F("Arial-Bold", 10), fill=BLACK)
+    # column heads sit over the columns the driver fills in (x in mm, same as the handwriting below)
+    for x, head in ((15, "Lp."), (24, "Nr zlecenia / kursu"), (70, "Nr CMR"), (98, "Miejsce rozładunku"),
+                    (140, "Uwagi (postój, szkoda, braki)")):
+        d.text((mm(x), mm(y0)), head, font=F("Arial-Bold", 10), fill=BLACK)
+    for x in (22, 68, 96, 138):
+        d.line([mm(x) - 6, mm(y0) - 4, mm(x) - 6, mm(y0 + 7 + 11 * 9) + 20], fill=(170, 170, 170), width=1)
     for i in range(12):
         y = y0 + 7 + i * 9
         d.line([mm(15), mm(y) + 20, mm(195), mm(y) + 20], fill=(150, 150, 150), width=1)
@@ -511,9 +515,9 @@ def plan():
         if dd(o["pod_received"]) is None or dd(o["pod_received"]) > B.TODAY:
             continue
         if k["own"] == "true":
-            drv = k["driver"]
-            blk = dd(o["load_slot"][:10]).isocalendar()[1] // 2
-            env[(drv, blk)].append(o)
+            # the driver hands in the CMRs in an envelope on the day the office receives them (pod_received),
+            # so the date written on the envelope matches the ground truth for every order inside it
+            env[(k["driver"], o["pod_received"])].append(o)
         elif B.SUP[k["subcontractor"]]["invoicing"] == "order":
             if sub_when([o["id"]]) <= B.TODAY:
                 jobs.append(("sub", [o["id"]]))
@@ -538,7 +542,7 @@ def plan():
             for e in lst:
                 drv, blk, ids = e[1], e[2], e[3]
                 v = B.VEH[B.KUR_BY[B.ORD_BY[ids[0]]["kurs"]]["vehicle"]]
-                name, _ = job_name(("env",), B.R("env", drv, blk, ids[0]), dd(e[0]), drv=drv, plate=v["plate"])
+                name, _ = job_name(("env",), B.R("env", drv, blk, ids[0]), dd(e[0]), drv=surname(drv), plate=v["plate"])
                 jobs.append(("env", drv, blk, ids, name))
     seen = defaultdict(int)
     for j in jobs:   # unique names per month folder, decided here (not by the order the workers finish)
@@ -560,6 +564,11 @@ def plan():
 
 SCAN_NAMES = ["SKAN_{d:%Y%m%d}_{t:%H%M%S}.pdf", "Scan{d:%Y-%m-%d}_{t:%H%M%S}.pdf", "koperta {drv} {plate} {d:%d.%m}.pdf",
               "CMR {plate} {d:%d-%m-%Y}.pdf", "{d:%Y%m%d}{t:%H%M%S}_KM-C3550i.pdf"]
+
+
+def surname(drv):
+    """How the billing office names a driver's envelope: by surname, as written on it."""
+    return B.DRV[drv]["name"].split()[-1]
 
 
 def job_name(job, rng, when, drv=None, plate=None):
@@ -590,7 +599,7 @@ def do_job(job):
     if kind == "env":
         _, drv, blk, ids, name = job
         pages, when, v = env_pages(drv, blk, ids)
-        _, t = job_name(job, B.R("env", drv, blk, ids[0]), when, drv=drv, plate=v["plate"])
+        _, t = job_name(job, B.R("env", drv, blk, ids[0]), when, drv=surname(drv), plate=v["plate"])
         path = B.out(FOLDER, "Koperty kierowców", f"{when:%Y-%m}", name)
         save_pdf(pages, path, t)
         return [(os.path.relpath(path, B.OUT), "envelope", "|".join(ids), when.isoformat(), len(pages))]

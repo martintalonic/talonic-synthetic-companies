@@ -5,12 +5,12 @@ T02,CMR escaneado sin firma ni sello del destinatario (casilla 24),ZL/26/09/0183
 T03,Viaje con CMR/ePOD firmado y nunca facturado en KSeF,ZL/26/07/0552|ZL/26/07/0481|ZL/26/11/0259|ZL/26/11/0017|ZL/26/07/0227,
 T04,Espera > 2 h por encima de la franquicia (GPS) no cobrada,ZL/26/06/0489 (załadunek)|ZL/26/07/0220 (załadunek)|ZL/26/07/0312 (załadunek)|ZL/26/07/0477 (załadunek)|ZL/26/08/0105 (rozładunek)|ZL/26/08/0466 (rozładunek)|ZL/26/09/0867 (rozładunek)|ZL/26/10/0209 (załadunek)|ZL/26/10/0457 (rozładunek)|ZL/26/10/0957 (rozładunek)|ZL/26/11/0501 (załadunek)|ZL/26/11/0926 (załadunek),
 T05,Punto de descarga adicional no cobrado,ZL/26/07/0017|ZL/26/07/0748|ZL/26/11/0553|ZL/26/11/0723|ZL/26/11/0844,
-T06,Recargo de combustible de octubre calculado con el índice de agosto (debe ser septiembre),FV/0009/11/2026|FV/0010/10/2026|FVE/033/11/2026|FVE/038/10/2026,
+T06,Recargo de combustible de octubre calculado con el índice de agosto (debe ser septiembre),FV/0009/11/2026|FV/0010/10/2026|FVE/031/11/2026|FVE/040/10/2026,
 T07,"Tarifas 2025 facturadas después de que el aneks fijó el cennik 2026 (Napoje Jantar, jul-ago)",FV/0001/08/2026|FV/0001/09/2026|FV/0002/07/2026|FV/0002/08/2026,
 T08,Factura duplicada: misma orden en dos números KSeF,FV/0013/09/2026|FV/0021/09/2026|ZL/26/09/0023,
 T09,Corrección emitida en KSeF y no registrada en Optima,FK/001/10/2026|FVE/002/09/2026|ZL/26/09/0422,
 T10,CMR con pallets distintos de la orden → reclamación → nota de crédito,ZL/26/10/0532|REK/001/2026|FK/001/11/2026,
-T11,Pago menor por nota de débito del cliente (penalidad por demora),ZL/26/07/0881|REK/025/2026|FVE/058/09/2026,"BA-2026-0871 250,00 EUR"
+T11,Pago menor por nota de débito del cliente (penalidad por demora),ZL/26/07/0881|REK/025/2026|FVE/053/09/2026,"BA-2026-0871 250,00 EUR"
 T12,Factura EUR con IVA 23% convertido al tipo NBP del día de emisión (debe ser el día hábil anterior),FVE/007/08/2026,
 T13,Subcontratista factura un viaje que hizo un camión propio (GPS),ZAK-0102|KR-2610-0411,
 T14,Tarjeta de combustible usada en Polonia mientras el GPS ubica al camión en el extranjero,C043 2026-10-01 19:11|C057 2026-09-11 22:37,

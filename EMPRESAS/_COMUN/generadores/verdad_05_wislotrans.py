@@ -1198,6 +1198,19 @@ for o in ORDERS:
     if o["completed"] and r.random() < 0.05 and o["pod_type"] == "CMR":
         o["photo_pod"] = True  # driver sends a phone photo of the CMR to dispatch (client asked for fast POD)
 
+# own trucks: a driver brings the CMRs of his recent trips back together, in one envelope (up to 6, trips loaded in
+# the same two weeks), so the office receives all of them on the day the last one comes in
+_env = defaultdict(list)
+for o in ORDERS:
+    if o["completed"] and o["pod_type"] == "CMR" and o.get("kurs") and KURS_BY[o["kurs"]]["own"]:
+        _env[(KURS_BY[o["kurs"]]["driver"], o["load_slot"].date().isocalendar()[1] // 2)].append(o)
+for _key in sorted(_env):
+    _lst = sorted(_env[_key], key=lambda o: (o["load_slot"], o["id"]))
+    for _i in range(0, len(_lst), 6):
+        _day = max(o["pod_received"] for o in _lst[_i:_i + 6])
+        for o in _lst[_i:_i + 6]:
+            o["pod_received"] = _day
+
 # ---------------------------------------------------------------- traps on operations
 TRAPS = []        # (id, type, refs, detail)
 EVENTS = []

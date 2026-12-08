@@ -15,6 +15,7 @@
 - CSV in UTF-8 with BOM, comma separator, dot as decimal mark, dates `YYYY-MM-DD`, times `YYYY-MM-DD HH:MM` (local Polish time). Lists inside a cell are joined with `|`. Booleans `true` / `false`.
 - Money in the currency of the row (`currency`); `_pln` columns are converted at the NBP rate of the document. Amounts are net of VAT unless the column says `gross` or `vat`.
 - Codes: clients `K01–K12` (contract) and `S01–S12` (spot); suppliers `P01–P06` (subcontracted carriers) and `D01–D13`; tractors `C001–C104`, trailers `N001–N118`, drivers `KIE-001…`; orders `ZL/26/MM/nnnn`, trips `KR-26MM-nnnn`; people use the org-chart IDs (`wt01`…).
+- POD received (`pod_received`): ePOD on the delivery day. A CMR from an own truck comes back in the driver's envelope, together with the other CMRs of the trips he loaded in the same two weeks (up to 6 per envelope), so all of them share the day the envelope is handed in, which is the date written on its cover sheet in `Escaneos - CMR POD/Koperty kierowców`. Clients invoiced per order get their invoice 0–2 business days after `pod_received`.
 - Period: 1 Jun – 30 Nov 2026. Export (and "today"): 7 Dec 2026. Invoices issued 1–7 Dec for November services are included (they are in KSeF on the export date); Optima is booked up to November.
 
 ## Tables
@@ -59,7 +60,7 @@ Exact lists and amounts are in `../preguntas_y_respuestas.md` (recomputed by `d0
 |---|---|
 | Orders / completed / international | 5,416 / 5,391 / 2,156 |
 | Trips | 5,185: 4,857 own trucks, 328 subcontracted |
-| Sales Jun–Nov (KSeF, net) | PLN 19,144,662.11 = PLN 6,249,398.15 + EUR 3,055,102.65 (at each invoice's NBP rate); 452 invoices + 3 credit notes in 121 sessions |
+| Sales Jun–Nov (KSeF, net) | PLN 19,144,742.50 = PLN 6,249,398.15 + EUR 3,055,102.65 (at each invoice's NBP rate); 452 invoices + 3 credit notes in 117 sessions |
 | Purchases | 221 invoices in KSeF |
 | Diesel bought by card | 1,072,601 litres; own trucks drove 3,937,564 km (37.5% empty) |
 | Claims | 25 |

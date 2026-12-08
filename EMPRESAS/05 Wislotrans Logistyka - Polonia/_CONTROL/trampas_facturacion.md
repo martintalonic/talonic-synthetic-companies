@@ -11,8 +11,8 @@
 **Respuesta correcta.** 
 - `FV/0009/11/2026`: 3.7% sobre 105 480,00 PLN; correcto 3.0% → cobrado de más 738,36 PLN
 - `FV/0010/10/2026`: 3.7% sobre 105 190,00 PLN; correcto 3.0% → cobrado de más 736,33 PLN
-- `FVE/033/11/2026`: 3.7% sobre 6 855,00 EUR; correcto 3.0% → cobrado de más 47,99 EUR
-- `FVE/038/10/2026`: 3.7% sobre 10 325,00 EUR; correcto 3.0% → cobrado de más 72,28 EUR
+- `FVE/031/11/2026`: 3.7% sobre 6 855,00 EUR; correcto 3.0% → cobrado de más 47,99 EUR
+- `FVE/040/10/2026`: 3.7% sobre 10 325,00 EUR; correcto 3.0% → cobrado de más 72,28 EUR
 
 **Lectura ingenua.** Ver que hay recargo y que el porcentaje está en el rango habitual.
 
@@ -58,11 +58,11 @@
 
 ## T11. Pago menor por nota de débito del cliente (Hausmann)
 
-**Qué es.** Hausmann pagó `FVE/058/09/2026` con 250,00 EUR menos: descontó su Belastungsanzeige BA-2026-0871 por demora en la orden `ZL/26/07/0881`.
+**Qué es.** Hausmann pagó `FVE/053/09/2026` con 250,00 EUR menos: descontó su Belastungsanzeige BA-2026-0871 por demora en la orden `ZL/26/07/0881`.
 
 **Dónde se ve.** Mail con la Belastungsanzeige (PDF) y el *Zahlungsavis* en `rozliczenia@`; registro de reclamaciones; Optima.
 
-**Respuesta correcta.** Factura 58 148,89 EUR, pagado 57 898,89 EUR el 28.09.2026; la diferencia es la penalidad aceptada, no una deuda.
+**Respuesta correcta.** Factura 58 148,89 EUR, pagado 57 898,89 EUR el 05.10.2026; la diferencia es la penalidad aceptada, no una deuda.
 
 **Lectura ingenua.** Reclamar 250 EUR como impago.
 

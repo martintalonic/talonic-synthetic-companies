@@ -150,7 +150,7 @@ Aparte hay 2 órdenes sin factura que **no** son trampa: terminaron a fines de n
 
 **Respuesta correcta.** 
 - `KR-2608-0691` (orden `ZL/26/08/0727`): TMS PO 4VY43; CMR y GPS PO 2CF96 — `Escaneos - CMR POD/Koperty kierowców/2026-09/SKAN_20260916_174845.pdf`
-- `KR-2608-0382` (orden `ZL/26/08/0393`): TMS PO 3TC41; CMR y GPS PO 3GX48 — `Escaneos - CMR POD/Koperty kierowców/2026-09/koperta KIE-180 PO3GX48 03.09.pdf`
+- `KR-2608-0382` (orden `ZL/26/08/0393`): TMS PO 3TC41; CMR y GPS PO 3GX48 — `Escaneos - CMR POD/Koperty kierowców/2026-09/SKAN_20260903_155703.pdf`
 
 **Lectura ingenua.** Atribuir el combustible, los peajes y los tiempos del viaje al camión equivocado.
 
