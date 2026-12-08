@@ -56,8 +56,63 @@ def mention(pid):
     return f"<@{UID[pid]}>"
 
 
-def post(ch, when, pid, text, thread=None, reactions=None, fact=None):
+SEEN = {}
+OPEN_NL = ["Btw, ", "Even checken: ", "Vraagje: ", "FYI: ", "Hoi! ", "Oké, ", "Kort: ", "Hé, ", "Zeg, ", "Nou, "]
+OPEN_EN = ["Quick one: ", "FYI ", "Heads up: ", "Hey, ", "Btw ", "So, ", "Ok so ", "Small thing: "]
+TAILS = [" (ticket #{t})", " zie HUB-{t}", " - #{t}", " ref {t}", " vanmiddag nog", " vóór {h}u", " morgen verder",
+         " ✌️", " 🙏", " 👀", " 🤞", " 😬", " 🙂", " (2e keer deze week)", " @ {h}:{m:02d}", " cc {who}"]
+ABBR = [(" vandaag", " vdg"), (" morgen", " mrgn"), (" even ", " ff "), (" please", " pls"), (" zometeen", " zo"),
+        (" volgens mij", " vgm"), (" trouwens", " btw"), (" because", " bc"), (" met ", " m/ "), ("Thanks", "thx")]
+
+
+def _typo(r, text):
+    words = text.split(" ")
+    idx = [i for i, w in enumerate(words) if len(w) >= 6 and w.isalpha()]
+    if not idx:
+        return text
+    i = r.choice(idx)
+    w = words[i]
+    j = r.randint(1, len(w) - 2)
+    words[i] = w[:j] + w[j + 1] + w[j] + w[j + 2:]
+    return " ".join(words)
+
+
+def vary(text, key):
+    """Keep any message of more than 4 words at most 3 times identical: rephrase lightly when needed."""
+    if len(text.split()) <= 4:
+        return text
+    a = 0
+    base = text
+    while SEEN.get(text, 0) >= 3:
+        a += 1
+        r = R("vary", base, a, key)
+        t = base
+        en = any(w in base.lower() for w in (" the ", "can ", "anyone", "someone", " is ", "please", "thanks"))
+        ops = r.sample(["open", "tail", "abbr", "typo", "lower", "nodot", "tail"], r.randint(1, 3) + (a // 4))
+        for op in ops:
+            if op == "open":
+                t = r.choice(OPEN_EN if en else OPEN_NL) + (t[0].lower() + t[1:] if t[:1].isupper() and not t[1:2].isupper() else t)
+            elif op == "tail":
+                t = t.rstrip(".") + r.choice(TAILS).format(t=r.randint(1000, 99999), h=r.randint(9, 17), m=r.randint(0, 59),
+                                                           who=r.choice(["Sem", "Yara", "Bram", "Jesse", "Lisa", "Mehmet", "Sophie", "Kevin"]))
+            elif op == "abbr":
+                for x, y in r.sample(ABBR, 3):
+                    t = t.replace(x, y)
+            elif op == "typo":
+                t = _typo(r, t)
+            elif op == "lower":
+                t = t[:1].lower() + t[1:]
+            elif op == "nodot":
+                t = t.rstrip(".!")
+        text = t
+    SEEN[text] = SEEN.get(text, 0) + 1
+    return text
+
+
+def post(ch, when, pid, text, thread=None, reactions=None, fact=None, varied=False):
     """Add a message; returns its ts (thread parent ts for replies)."""
+    if varied:
+        text = vary(text, (ch, when.isoformat(), pid))
     k = len(MSGS[ch])
     ts = ts_of(when, k + len(text))
     p = PEOPLE[pid]
@@ -103,7 +158,7 @@ def ch_name(ch):
     return ch
 
 
-def thread(ch, start, items, fact=None):
+def thread(ch, start, items, fact=None, varied=False):
     """items: [(pid, minutes_after_previous, text, reactions)]; first is the parent."""
     t = start
     parent = None
@@ -111,7 +166,7 @@ def thread(ch, start, items, fact=None):
         pid, mins, text = it[0], it[1], it[2]
         reac = it[3] if len(it) > 3 else None
         t = t + dt.timedelta(minutes=mins)
-        ts = post(ch, t, pid, text, thread=parent, reactions=reac, fact=fact)
+        ts = post(ch, t, pid, text, thread=parent, reactions=reac, fact=fact, varied=varied)
         if parent is None:
             parent = ts
     return parent
@@ -348,16 +403,20 @@ def story():
 
 # ---------------------------------------------------------------- everyday chatter
 GENERAL = [
-    ("tw01", "Welkom aan iedereen die deze maand is begonnen! Donderdag om 16u all-hands in de Domzaal 🌷"),
-    ("tw13", "Herinnering: vul je vakantiedagen voor de zomer in Tulpwerk in (ja, we eten onze eigen kookkunst)."),
-    ("tw09", "Nieuwe case study over Zorggroep Rijnstreek staat online, deel 'm gerust op LinkedIn."),
-    ("tw02", "Q3 roadmap-review staat in Confluence. Feedback graag voor vrijdag."),
-    ("tw13", "Vrijdag borrel op het dakterras als het droog blijft ☀️"),
-    ("tw01", "Trots op het team: 100+ klanten en de NPS van Q2 is 47. Dank jullie wel!"),
-    ("tw13", "De nieuwe laptops voor engineering zijn binnen, ophalen bij de receptie."),
-    ("tw11", "Discovery-sessies voor de nieuwe budgetmodule: wie een klant heeft die wil meedenken, laat het weten."),
-    ("tw03", "Reminder: declaraties van september uiterlijk 5 oktober indienen."),
-    ("tw09", "We staan op ZorgTech Utrecht (10-11 november), stand 42. Wie wil een dagdeel staan?"),
+    (dt.date(2026, 6, 4), "tw01", "Welkom aan iedereen die in juni is begonnen! Donderdag om 16u all-hands in de Domzaal 🌷"),
+    (dt.date(2026, 6, 15), "tw13", "Herinnering: vul je vakantiedagen voor de zomer in Tulpwerk in (ja, we eten onze eigen kookkunst)."),
+    (dt.date(2026, 7, 7), "tw09", "Nieuwe case study over Zorggroep Rijnstreek staat online, deel 'm gerust op LinkedIn."),
+    (dt.date(2026, 7, 13), "tw02", "Q3 roadmap-review staat in Confluence. Feedback graag voor vrijdag 17 juli."),
+    (dt.date(2026, 7, 9), "tw01", "Trots op het team: 100+ klanten en de NPS van Q2 is 47. Dank jullie wel!"),
+    (dt.date(2026, 8, 26), "tw13", "Vrijdag borrel op het dakterras als het droog blijft ☀️"),
+    (dt.date(2026, 9, 2), "tw13", "De nieuwe laptops voor engineering zijn binnen, ophalen bij de receptie."),
+    (dt.date(2026, 9, 16), "tw11", "Discovery-sessies voor de nieuwe budgetmodule: wie een klant heeft die wil meedenken, laat het weten."),
+    (dt.date(2026, 9, 29), "tw03", "Reminder: declaraties van september uiterlijk 5 oktober indienen."),
+    (dt.date(2026, 10, 12), "tw09", "We staan op ZorgTech Utrecht (10-11 november), stand 42. Wie wil een dagdeel staan?"),
+    (dt.date(2026, 10, 21), "tw02", "Q4 roadmap staat in Confluence: budgetmodule, multi-locatieweergave en Duitse vertaling verlof."),
+    (dt.date(2026, 11, 5), "tw13", "Kantoor is vrijdag 13 november dicht vanwege onderhoud aan de verwarming. Iedereen thuis 🏠"),
+    (dt.date(2026, 11, 18), "tw09", "Nieuwe blog online: 'Vijf fouten bij het roosteren in de thuiszorg'. Delen mag!"),
+    (dt.date(2026, 11, 25), "tw13", "Kerstborrel 18 december bij De Tolhuistuin, aanmelden via het formulier in je mail 🎄"),
 ]
 RANDOM = ["Iemand een oplader voor een MacBook over?", "Wie heeft mijn tulpenmok meegenomen 😅",
           "Koffiemachine op de 2e doet het weer", "Lunchwandeling rondje Griftpark om 12:30?",
@@ -390,13 +449,13 @@ def chatter():
     while d <= P1:
         if d.weekday() < 5:
             r = R("chat", d)
-            if r.random() < 0.18:
-                pid, text = r.choice(GENERAL)
-                post(C("algemeen"), lt(d, r.randint(8, 16), r.randint(0, 59)), pid, text,
-                     reactions=[("tulip", r.sample(list(UID)[:15], r.randint(2, 7)))])
+            for gd, pid, text in GENERAL:
+                if gd == d:
+                    post(C("algemeen"), lt(d, r.randint(8, 16), r.randint(0, 59)), pid, text,
+                         reactions=[("tulip", r.sample(list(UID)[:15], r.randint(2, 7)))])
             for _ in range(r.choice([0, 1, 1, 2])):
                 pid = r.choice(list(PEOPLE))
-                post(C("random"), lt(d, r.randint(9, 17), r.randint(0, 59)), pid, r.choice(RANDOM))
+                post(C("random"), lt(d, r.randint(9, 17), r.randint(0, 59)), pid, r.choice(RANDOM), varied=True)
             if d.weekday() == 1 and (d - P0).days % 14 < 7:
                 rel = round(rel + 0.01, 2)
                 post(C("product-releases"), lt(d, 15, r.randint(0, 30)), r.choice(["tw11", "tw10", "tw15"]),
@@ -406,22 +465,22 @@ def chatter():
                 t0 = lt(d, r.randint(8, 16), r.randint(0, 59))
                 thread(C("support-tier2"), t0, [(r.choice(["tx07", "tw12", "tx07"]), 0,
                                                  r.choice(SUPPORT).format(k=nick(code))),
-                                                (r.choice(["tw12", "tx07", "tw10"]), r.randint(5, 90), r.choice(SUPPORT_RE))])
+                                                (r.choice(["tw12", "tx07", "tw10"]), r.randint(5, 90), r.choice(SUPPORT_RE))], varied=True)
             if r.random() < 0.25:
                 post(C("team-dach"), lt(d, r.randint(9, 17), r.randint(0, 59)), r.choice(["tx08", "tx04", "tx05"]),
-                     r.choice(DACH))
+                     r.choice(DACH), varied=True)
             if r.random() < 0.3:
                 code = r.choice(sorted(c for c in CUST if CUST[c]["status"].startswith("active")))
                 post(C("renewals"), lt(d, r.randint(9, 17), r.randint(0, 59)), CUST[code]["csm"],
                      r.choice(["{k}: verlengingsgesprek gehad, gaan door 👍", "{k} wil meer gebruikers bij de herberekening",
-                               "{k} vraagt om een offerte voor Urenregistratie", "{k} QBR gedaan, tevreden klant"]).format(k=nick(code)))
+                               "{k} vraagt om een offerte voor Urenregistratie", "{k} QBR gedaan, tevreden klant"]).format(k=nick(code)), varied=True)
             if r.random() < 0.35:
                 post(C("finance-ops"), lt(d, r.randint(9, 17), r.randint(0, 59)), r.choice(["tx01", "tw04"]),
                      r.choice(["Maandafsluiting loopt, graag declaraties indienen", "Inkoopfacturen Nordwolk geboekt",
                                "Herinneringen voor openstaande facturen > 14 dagen verstuurd",
                                "Iemand een PO-nummer voor {k}? Hun crediteurenadministratie vraagt erom",
                                "Nieuw factuuradres voor {k} doorgevoerd in Stripe"]).format(
-                         k=nick(r.choice(sorted(CUST)))))
+                         k=nick(r.choice(sorted(CUST)))), varied=True)
         d += dt.timedelta(days=1)
 
 
@@ -503,6 +562,7 @@ def write():
 def run():
     MSGS.clear()
     INDEX.clear()
+    SEEN.clear()
     bots()
     story()
     chatter()

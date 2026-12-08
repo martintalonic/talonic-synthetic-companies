@@ -89,11 +89,13 @@ BANK = {
         "Is de printer weer stuk?", "Pubquiz {day}, nog 2 plekken in ons team", "Wie gaat er mee naar de borrel?"],
         ["", "😂", "", "🙋"],
         ["Ik!", "Ja", "Haha", "Kan niet, meetings 😩", "In de la bij de receptie", "Zeker!", "😂"]),
-    "algemeen": (["tw01", "tw13", "tw09", "tw02", "tw03", "tw11"], [
-        "Welkom aan {x}'s nieuwe teamgenoot!", "All-hands {day} om {t} in de Domzaal.", "Vergeet de enquête niet in te vullen.",
-        "Nieuwe blog online over roosteren in de zorg.", "Kantoor is {day} dicht vanwege onderhoud.",
-        "Reminder: verlofaanvragen voor december graag tijdig."],
-        ["", "🌷", "Dank jullie!"], ["🎉", "Welkom!", "👍"]),
+    "algemeen": (["tw01", "tw13", "tw09", "tw02", "tw03", "tw11", "tw07", "tw05"], [
+        "Welkom {x}'s nieuwe collega in het team, zeg even hoi bij de koffie!", "Gefeliciteerd {x} met {n} jaar Tulpwerk 🎉",
+        "Taart in de keuken voor de verjaardag van {x} 🎂", "Wie heeft {day} een plekje in de auto naar de klant in {k}?",
+        "Vergaderruimte Dom is {day} tussen {t} en {t} gereserveerd voor de klantdemo van {k}.",
+        "Dank aan iedereen die {day} meehielp bij de go-live van {k} 💪", "Shout-out voor {x}: {k} is weer helemaal tevreden.",
+        "Parkeerplaats achter is {day} bezet door een verhuiswagen.", "Fotograaf komt {day} om {t} voor de nieuwe teamfoto's."],
+        ["", "🌷", "Dank jullie!", "👏"], ["🎉", "Welkom!", "👍", "Gefeliciteerd!", "Haha top", "Ik!"]),
 }
 
 
@@ -103,7 +105,7 @@ def daily_counts(d, r):
         return {"engineering": r.randint(0, 3), "random": r.randint(0, 2), "support-tier2": r.randint(0, 2)}
     return {"engineering": r.randint(7, 16), "support-tier2": r.randint(5, 11), "sales": r.randint(3, 9),
             "customer-success": r.randint(3, 8), "finance-ops": r.randint(1, 4), "random": r.randint(4, 10),
-            "algemeen": r.randint(0, 2)}
+            "algemeen": r.randint(0, 1)}
 
 
 def human(d):
@@ -113,13 +115,22 @@ def human(d):
         for i in range(n):
             rr = R("sn", d, ch, i)
             pid = rr.choice(authors)
-            text = (fill(rr, rr.choice(A)) + " " + rr.choice(B)).strip()
+            b = rr.choice(B)
+            text = (fill(rr, rr.choice(A)) + (" " + b[:1].upper() + b[1:] if b else "")).strip()
+            if rr.random() < 0.45:
+                ref = {"engineering": f" (TW-{rr.randint(1200, 4999)})", "support-tier2": f" #{rr.randint(40000, 48999)}",
+                       "sales": f" ({rr.choice(['deal', 'lead', 'demo'])} {rr.randint(2, 31)}/{rr.randint(6, 11)})",
+                       "customer-success": f" ({rr.choice(['QBR', 'call', 'mail', 'ticket'])} {rr.randint(2, 31)}/{rr.randint(6, 11)})",
+                       "finance-ops": f" (boekstuk 26{rr.randint(20, 90)}{rr.randint(1000, 9999)})"}.get(ch, "")
+                text += ref
+            if rr.random() < 0.15:
+                text = text.replace("!", "").replace("?", "??") if rr.random() < 0.5 else text + " " + rr.choice(["😅", "🙈", "🤔", "😄", "🔥", "☕"])
             if rr.random() < 0.12:
                 text = f"{S.mention(rr.choice(ALL))} " + text
             h = rr.randint(8, 18) if d.weekday() < 5 else rr.randint(10, 21)
             when = S.lt(d, h, rr.randint(0, 59), rr.randint(0, 59))
             reac = [(rr.choice(EMOJI), rr.sample(ALL, rr.randint(1, 4)))] if rr.random() < 0.35 else None
-            ts = S.post(S.C(ch), when, pid, text, reactions=reac)
+            ts = S.post(S.C(ch), when, pid, text, reactions=reac, varied=True)
             m = S.MSGS[S.C(ch)][-1]
             if rr.random() < 0.05:
                 m["edited"] = {"user": S.UID[pid], "ts": f"{float(ts) + rr.randint(30, 900):.6f}"}
@@ -137,7 +148,7 @@ def human(d):
             for j in range(nrep):
                 t = t + S.dt.timedelta(minutes=rr.randint(1, 50))
                 S.post(S.C(ch), t, rr.choice(authors), fill(rr, rr.choice(replies)), thread=ts,
-                       reactions=[("+1", [pid])] if rr.random() < 0.2 else None)
+                       reactions=[("+1", [pid])] if rr.random() < 0.2 else None, varied=True)
 
 
 def bots():
