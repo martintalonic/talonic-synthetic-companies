@@ -19,9 +19,9 @@ D2,deposit,"D2 never protected: still in the client account (TNC-74170, 105 Coni
 D3,deposit,"D3 prescribed information never served (TNC-74018, 121 Hanover Rise, LS6 5WD)","OneDrive Deposit Protection, client bank, Arthur tenancies",D3 prescribed information never served,Protected
 D4,deposit,"D4 deposit above the 5-week cap (cap 1321.15) (TNC-74392, Flat 3, 122 Ashgrove Street, LS10 7XF)","OneDrive Deposit Protection, client bank, Arthur tenancies",D4 deposit above the 5-week cap (cap 1321.15),Protected
 D5,deposit,"D5 certificate amount £100 lower than the deposit received (TNC-74311, 51 Silverdale Road, LS6 9GE)","OneDrive Deposit Protection, client bank, Arthur tenancies",D5 certificate amount £100 lower than the deposit received,Protected
-C1,maintenance,Spark & Circuit Ltd invoice SC1919 (£252.00) deducted in Sep and again in Oct,"Landlord statements, client bank",Landlord owed £252.00,"One invoice, one payment: fine"
-C2,maintenance,"Works orders completed with no invoice: WO-50345, WO-50282, WO-50350",Fixflo works orders,Liability not recorded; landlords not charged,All invoiced
-C3,maintenance,WO-50240 £1240.00 + VAT over the £300 limit without quote or landlord approval,"Fixflo, Outlook, statements",Unauthorised spend,Normal job
+C1,maintenance,A1 Locks Leeds invoice 892 (£179.00) deducted in Sep and again in Oct,"Landlord statements, client bank",Landlord owed £179.00,"One invoice, one payment: fine"
+C2,maintenance,"Works orders completed with no invoice: WO-50370, WO-50363, WO-50070",Fixflo works orders,Liability not recorded; landlords not charged,All invoiced
+C3,maintenance,WO-50378 £1240.00 + VAT over the £300 limit without quote or landlord approval,"Fixflo, Outlook, statements",Unauthorised spend,Normal job
 C4,maintenance,WO-50455 invoiced £1009.80 against an approved quote of £748.00,"Fixflo quote PDF, contractor invoice",Over budget by £261.80,Matches the job
 S1,client money,Arthur shows a 16/10/2026 payment of £990.00 for TNC-70047 that never reached the bank; October statement pays it to the landlord,"Arthur rent transactions, statement, client bank",Tenant in arrears; landlord overpaid from client money,Rent paid
 S2,client money,S2 bank payment 2343.16 differs from statement 2333.16 (Mr Kieran Kaur),Statement vs client bank,Difference £-10.00,Matches
@@ -29,6 +29,6 @@ S4,client money,Aldermoor charged 14% from Sep instead of 12% agreed by email,"S
 S5,client money,"Receipts in the client account not allocated to any tenancy: CB-003931, CB-003932, CB-003933, CB-003934, CB-003935",Client bank vs Arthur,"5 receipts, £5240.00",All rent matched
 SL1,sales,"Sale SL-2633 completed 26/06/2026, no invoice","Outlook sales, OneDrive MoS, Xero",Fee £2760.00 + VAT not billed,All billed
 SL2,sales,Sale SL-2666: solicitor paid £300 short,"Office bank, Xero",£300 outstanding,Paid
-SL3,sales,"Sale SL-2855: invoiced, unpaid at 30/11",Xero aged receivables,Outstanding,
+SL3,sales,"Sale SL-2783: invoiced, unpaid at 30/11",Xero aged receivables,Outstanding,
 I1,identity,"Whitaker (L003) is 'Mr & Mrs J Whitaker' in Arthur, 'Whitaker, Jonathan' in Xero and 'J C WHITAKER' in the bank","Arthur, Xero, bank",Same landlord,Three landlords
 X1,permissions,Staff bonus spreadsheet sent to the propertymanagement@ shared mailbox by mistake,Outlook propertymanagement@,Confidential: only Richard and Gareth,

@@ -132,7 +132,7 @@ COMPANY = {
     "cmp_scheme": "Client Money Protect UK (fictional) member 2041",
     "redress": "Property Redress Network (fictional) member PRN-18820",
     "data_period": [iso(P_START), iso(P_END)], "export_date": iso(TODAY), "rra_commencement": iso(RRA),
-    "revenue_fy_2025_26": "1,184,620.00", "employees": 40,
+    "employees": 40,
 }
 DOM = COMPANY["email_domain"]
 
@@ -240,11 +240,11 @@ CONTRACTORS = [
      [("Wayne Pickering", "4120587"), ("Craig Holroyd", "4387120"), ("Liam Doherty", "4611938")], "aireheating-gas.co.uk"),
     ("C02", "Kirkgate Property Maintenance Ltd", "General maintenance", True, "monthly", "", [], "kirkgatepm.co.uk"),
     ("C03", "Brightwire Electrical Contractors Ltd", "Electrical", True, "monthly", "", [], "brightwire-electrical.co.uk"),
-    ("C04", "Moorside Plumbing & Drainage", "Plumbing & drainage", False, "per job", "", [], "moorsideplumbing.co.uk"),
+    ("C04", "Moorside Plumbing & Drainage", "Plumbing & drainage", False, "monthly", "", [], "moorsideplumbing.co.uk"),
     ("C05", "Holbeck Gas & Boiler Care", "Gas & heating", False, "per job", "602871", [("Asif Rahman", "5023316")], "holbeckboilercare.co.uk"),
     ("C06", "Westgate Heating Solutions Ltd", "Gas & heating", True, "monthly", "588930",
      [("Darren Hirst", "4877201"), ("Kevin Lumb", "4902157")], "westgateheating.co.uk"),
-    ("C07", "Spark & Circuit Ltd", "Electrical", True, "per job", "", [], "sparkandcircuit.co.uk"),
+    ("C07", "Spark & Circuit Ltd", "Electrical", True, "monthly", "", [], "sparkandcircuit.co.uk"),
     ("C08", "A1 Locks Leeds", "Locksmith", False, "per job", "", [], "a1locksleeds.co.uk"),
     ("C09", "Ridgeline Roofing (Yorkshire) Ltd", "Roofing", True, "per job", "", [], "ridgeline-roofing.co.uk"),
     ("C10", "Sparkle Clean Leeds", "Cleaning", False, "per job", "", [], "sparklecleanleeds.co.uk"),
@@ -1015,7 +1015,7 @@ ISS_N, WO_N, INV_N = [0], [0], defaultdict(int)
 CATS = [("Plumbing", ["Leaking kitchen tap", "Toilet not flushing properly", "Blocked bathroom sink", "Leak under kitchen sink",
                       "Shower drain slow", "Dripping overflow pipe outside", "Toilet cistern constantly running"], ["C04", "C02"], (68, 240)),
         ("Heating & hot water", ["No hot water", "Boiler losing pressure", "Radiator cold at the top", "Boiler showing F28 fault",
-                                 "Heating not coming on", "Thermostat not responding"], ["C01", "C06", "C05"], (85, 320)),
+                                 "Heating not coming on", "Thermostat not responding"], ["C01", "C06", "C01", "C06", "C05"], (85, 320)),
         ("Electrical", ["Kitchen sockets tripping", "Light fitting not working in hallway", "Extractor fan not working",
                         "Consumer unit trips at night", "Smoke alarm beeping", "Oven not heating"], ["C03", "C07"], (70, 260)),
         ("Damp & mould", ["Black mould in bathroom ceiling", "Damp patch on bedroom wall", "Condensation and mould on windows"],
@@ -1094,7 +1094,7 @@ for u in units:
         if not occ:
             continue
         lead = next(t for t in tenants if t["id"] == occ[0]["lead"])
-        cat, titles, cons, (lo, hi) = rr.choice(CATS)
+        cat, titles, cons, (lo, hi) = rr.choices(CATS, weights=[24, 21, 13, 10, 12, 8, 4, 3, 7])[0]
         title = rr.choice(titles)
         prio = "Emergency" if ("No hot water" in title or "locked out" in title or "ceiling" in title) else rr.choice(["Urgent", "Routine", "Routine"])
         iss = add_issue(p["id"], u["id"], rep, cat, title, prio, f"{lead['first_name']} {lead['last_name']}")
@@ -1619,7 +1619,7 @@ SOLICITORS = ["Harrowgate & Lister LLP", "Kirkby Woolf Solicitors", "Pennington 
               "Otley Street Legal", "Dalesway Conveyancing Ltd", "Moorcroft Bell LLP", "Ainsty Law"]
 sales = []
 r_s = R("sales")
-for k in range(86):
+for k in range(62):
     rr = R("sale", k)
     dist, pc, port, _, hs = rr.choice(DISTRICTS)
     st, postcode = street_for(rr, dist, pc)
@@ -1631,7 +1631,7 @@ for k in range(86):
     agreed = D(2026, 2, 1) + TD(days=rr.randint(0, 235))
     comp = agreed + TD(days=rr.randint(70, 140))
     status = "Completed" if comp <= P_END else "Sold STC"
-    if k in (7, 19, 33, 46, 61, 78):
+    if k in (7, 19, 33, 46, 58):
         status = "Fallen through"
         comp = None
     rate = Decimal("0.012") if k % 9 else Decimal("0.0125")
@@ -1693,6 +1693,11 @@ for s in sorted(sales, key=lambda x: (x["completion"] or D(2099, 1, 1), x["id"])
                  "lines": [{"kind": "Sales fee", "net": s["fee_net"], "vat": s["fee_vat"],
                             "description": f"Estate agency fee {s['fee_rate'] * 100:.2f}% of £{s['price']:,.0f} - sale of {s['address']}"}],
                  "month": f"{s['completion'].year}-{s['completion'].month:02d}", "solicitor": s["vendor_solicitor"]})
+
+_prev = sum(x["net"] for x in xinv if P_START <= x["date"] <= P_END)
+COMPANY["revenue_jun_nov_2026"] = f"{_prev:.2f}"
+COMPANY["revenue_fy_2025_26"] = f"{(_prev * 2 * Decimal('0.955')).quantize(Decimal('100')):.2f}"
+write_json(OUT, "empresa.json", COMPANY)
 
 OFFICE_BILLS = [
     # supplier, account, net monthly, vat?, day, freq

@@ -135,7 +135,7 @@ def move_in(tn):
             "Repairs should be reported through Fixflo (link on our website) - for emergencies call the office.\n\n"
             "We also attach the government's How to Rent guide and the gas safety record, EICR and EPC for the property were sent with your offer pack.\n\nAny questions, just reply to this email.")
     th.add(shared(LET, neg), [tenant_p(t) for t in tn["tenant_ids"]], when(sent, ("mi", tn["id"])), body, att=[fn_b])
-    if R("mir", tn["id"]).random() < 0.35:
+    if R("mir", tn["id"]).random() < 0.12:
         t0 = tn["lead"]
         th.add(tenant_p(t0), [Party(BOXN[LET], LET)], when(sent + dt.timedelta(days=1), ("mir", tn["id"]), 18, 22),
                R("mirt", tn["id"]).choice(["Thanks, see you Saturday!", "Brilliant, thank you. Standing order set up.",
@@ -313,9 +313,9 @@ def cert_batches():
     groups = defaultdict(list)
     for c in gas:
         d = dd(c["issued"])
-        if c["contractor"] == "C01" and c["type"] == "Gas Safety Record":
+        if c["contractor"] in ("C01", "C06") and c["type"] == "Gas Safety Record":
             fri = d + dt.timedelta(days=(4 - d.weekday()) % 7)
-            groups[("C01", fri)].append(c)
+            groups[(c["contractor"], fri)].append(c)
         elif c["contractor"] == "C03":
             groups[("C03", dt.date(d.year, d.month, 28))].append(c)
         elif c["contractor"] == "C13":
@@ -335,7 +335,12 @@ def cert_batches():
             else:
                 files.append(att("epc", c["id"], lambda t, c=c: compliance.epc_pdf(t, c)))
         kind = cs[0]["type"]
-        if con == "C01":
+        if con == "C06":
+            subj = f"Westgate Heating - LGSRs completed w/e {d_uk(d)}"
+            body = ("Hi Rachel,\n\nLandlord gas safety records attached for this week:\n\n" +
+                    "\n".join(f"{short_addr(c['property'])} ({PROP[c['property']]['postcode']}) - {d_uk(dd(c['issued']))}" for c in cs) +
+                    "\n\nAll appliances safe to use.\n\nThanks")
+        elif con == "C01":
             subj = f"Gas safety records w/e {d_uk(d)} - Calderbrook ({len(cs)})"
             body = (f"Good afternoon,\n\nPlease find attached {len(cs)} landlord gas safety record(s) completed this week:\n\n" +
                     "\n".join(f"- {short_addr(c['property'])}, {PROP[c['property']]['postcode']} - {d_uk(dd(c['issued']))} - {c['result']}" for c in cs) +
@@ -610,23 +615,23 @@ def build_threads():
         tn = TNC[tid]
         if in_p(dd(tn["start"])):
             th.append(move_in(tn))
-        if tn["notice_given"] and in_p(dd(tn["notice_given"])) and R("tnsel", tid).random() < 0.5:
+        if tn["notice_given"] and in_p(dd(tn["notice_given"])) and R("tnsel", tid).random() < 0.3:
             th.append(tenant_notice(tn))
     for rv in RR:
         if in_p(dd(rv["served"])) and rv["served_by"] == "email":
             th.append(s13_mail(rv))
     rr_sel = [rv for rv in RR if in_p(dd(rv["landlord_approved"]))]
-    for rv in rr_sel[::5] + [rv for rv in RR if any(TRAPS[k]["what"].startswith(rv["id"]) for k in ("R1",))]:
+    for rv in rr_sel[::7] + [rv for rv in RR if any(TRAPS[k]["what"].startswith(rv["id"]) for k in ("R1",))]:
         th.append(rent_review_proposal(rv))
     for dep in sorted(DEPO.values(), key=lambda d: d["tenancy"]):
-        if in_p(dd(dep["received"])) and dep["protected"] and dd(dep["protected"]) <= P_END:
+        if in_p(dd(dep["received"])) and dep["protected"] and dd(dep["protected"]) <= P_END and (dep["trap"] or R("depsel", dep["tenancy"]).random() < 0.62):
             th.append(deposit_mail(dep))
     for inv in CINV:
         if not in_p(dd(inv["received"])):
             continue
         if inv["kind"] == "monthly":
             th.append(contractor_monthly(inv))
-        elif inv["contractor"] in ("C04", "C08", "C09", "C11"):
+        elif inv["contractor"] in ("C08", "C09", "C11", "C05") and R("cjsel", inv["id"]).random() < 0.35:
             th.append(contractor_job_invoice(inv))
     for wid in sorted(WO):
         w = WO[wid]

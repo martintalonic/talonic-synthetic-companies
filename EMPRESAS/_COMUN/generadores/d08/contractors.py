@@ -71,6 +71,8 @@ def inv_name(inv):
     d = dd(inv["date"])
     l = CINVL[inv["id"]][0]
     a = abbrev(short_addr(l["property"])) if l["property"] else ""
+    if inv["kind"] == "monthly" and c in ("C04", "C07"):
+        return f"Moorside inv {inv['number']} {d:%B %Y}.pdf" if c == "C04" else f"Invoice {inv['number']} - {d:%B %Y} schedule.pdf"
     return {"C01": f"AHG Invoice {inv['number']} {d:%B %Y}.pdf", "C02": f"KPM {inv['number']} monthly schedule {d:%m-%Y}.pdf",
             "C03": f"BW-Invoice-{inv['number'].replace('BW-', '')}.pdf", "C04": f"Moorside inv {inv['number']} {a}.pdf",
             "C05": f"HBC invoice {inv['number']}.pdf", "C06": f"{inv['number']}.pdf", "C07": f"Invoice {inv['number']} - {a}.pdf",

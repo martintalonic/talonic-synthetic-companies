@@ -55,6 +55,8 @@ def main(clean=False, samples=False):
         docs.append({"type": "quote", "record": "", "path": os.path.join("Mantenimiento - Fixflo", "Quotes", w)})
     D.write_text(os.path.join(V, "onedrive_documentos.csv"),
                  "﻿" + D.csv_text([["type", "record", "path"]] + [[d["type"], d["record"], d["path"]] for d in docs], sep=",", lineterm="\n"), "utf-8")
+    from d08 import control
+    print(f"Traps and questions (_CONTROL): {control.run()} questions")
     n = sum(len(fs) for _, _, fs in os.walk(OUT))
     print(f"files in DATOS: {n}  total {time.time() - t:.1f} s")
 
