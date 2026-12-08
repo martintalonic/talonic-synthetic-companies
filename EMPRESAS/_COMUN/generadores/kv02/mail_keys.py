@@ -627,13 +627,13 @@ def k22(S):
     m2 = forward(m1, kv("kv04"), [kv("kv03")], at("2026-09-17", 10, 14),
                  "Hallo Jörg,\n\ndie Mail kommt mir komisch vor. Der Absender ist stahlkontor-sud.de, bei uns im Stammsatz steht "
                  "stahlkontor-sued.de. Außerdem wollen sie, dass wir auch die fälligen Rechnungen schon auf das neue Konto "
-                 "zahlen, und telefonisch sind sie angeblich nicht erreichbar. Freitag ist Zahllauf, da wären zwei Rechnungen "
-                 "von Stahlkontor dabei.\n\nSoll ich das ändern oder lieber nicht? Daniel habe ich in Kopie genommen.\n\n"
+                 "zahlen, und telefonisch sind sie angeblich nicht erreichbar. Im Zahlvorschlag für den 25.09. sind zwei "
+                 "Rechnungen von Stahlkontor.\n\nSoll ich das ändern oder lieber nicht? Daniel habe ich in Kopie genommen.\n\n"
                  "Viele Grüße\nMelanie", cc=[kv("kv13")])
     m3 = reply(m2, kv("kv03"), at("2026-09-17", 10, 31),
                "Hallo Melanie,\n\nauf keinen Fall ändern und auf die Mail nicht antworten. Gut aufgepasst! Wir rufen morgen "
                "früh gemeinsam bei Stahlkontor an – unter der Festnetznummer aus dem Stammsatz, nicht unter einer Nummer aus "
-               "der Mail. Die beiden Rechnungen nimmst du bis dahin aus dem Zahlvorschlag.\n\nJörg")
+               "der Mail. Bis dahin bitte nichts am Stammsatz anfassen.\n\nJörg")
     m4 = reply(m3, kv("kv13"), at("2026-09-17", 11, 2),
                "Hi,\n\ndie Domain stahlkontor-sud.de ist erst vor 5 Tagen registriert worden, Absender-IP gehört zu einem "
                "Anonymisierungsdienst. Ich setze die Domain auf die Blockliste und schicke nachher eine Warnung an alle.\n\n"
@@ -641,8 +641,8 @@ def k22(S):
     m5 = reply(m4, kv("kv04"), at("2026-09-18", 8, 47),
                "Hallo zusammen,\n\nJörg und ich haben eben bei Stahlkontor Süd angerufen (Frau Bauer, Buchhaltung, Nummer aus "
                f"dem Stammsatz {s['tel']}): Es gibt keine Änderung der Bankverbindung, die Mail ist nicht von ihnen. Frau "
-               "Bauer informiert ihre IT. Die Bankverbindung in SAP bleibt wie sie ist, die beiden Rechnungen gehen am Freitag "
-               "ganz normal raus.\n\nViele Grüße\nMelanie")
+               "Bauer informiert ihre IT. Die Bankverbindung in SAP bleibt wie sie ist, die beiden Rechnungen gehen am 25.09. "
+               "ganz normal auf das bekannte Konto raus.\n\nViele Grüße\nMelanie")
     S.thread([m1, m2, m3, m4, m5], "hecho", "K22", HECHO["K22"]["hecho"], thread="CORREO-K22")
     m6 = send(kv("kv13"), [A("Alle Mitarbeitenden", f"alle@{DOMAIN}")], "Achtung: gefälschte Lieferanten-E-Mails (Bankdaten)",
               at("2026-09-17", 15, 30),

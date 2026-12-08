@@ -187,6 +187,18 @@ def m018(m, d_):  # Brno kick-off, English
     T.say(FN, "Logistics: we ship with our forwarder Spedition Ammertal, delivery FCA Reutlingen, as in the agreement. Packaging in KLT boxes, standard size, as you asked.")
     T.say(ek, "Okay. Invoices please in English and by e-mail to our accounts payable.")
     T.say(FN, "Of course. Supply within the EU, so no German VAT, your VAT number will be on every invoice.")
+    T.say(qm, "One more point on quality: we need your IATF certificate and the signed quality agreement before the first delivery.")
+    T.say(MK, "The certificate I can send today. The quality agreement is with our quality manager, Dr. Lange, she will send it to you this week.")
+    T.say(qm, "And the 8D process: we expect a first response within twenty-four hours and the full report within ten working days.")
+    T.say(FN, "That's the same as with our German customers, no problem.")
+    T.say(ek, "About the labels: we need our part number as a barcode on every box. Code 128, with the quantity.")
+    T.say(FN, "We use VDA 4902 labels, they have the customer part number and the quantity as barcodes. I'll send you a sample label.")
+    T.say(ek, "Okay, if our goods receipt can scan it, that's fine. Please send the sample to me and to our warehouse.")
+    T.say(MK, "Michael, one technical question: for the shaft with the gear, drawing revision B, the tolerance on the bearing seat is h5. We grind that, but we need to know which surface roughness you really need. The drawing says Rz 2.")
+    T.say(qm, "Rz 2 is correct, it's a sealing surface. Can you measure that?")
+    T.say(MK, "Yes, we have a profilometer in the measuring room. We will include it in the first article report.")
+    T.say(se, "Good. And contacts: for call-offs Michael, for quality Nadine, for anything commercial me.")
+    T.say(FN, "On our side: for orders and call-offs our sales back office, I'll send you the shared address, for technical questions Michael, and for everything else me.")
     T.say(se, "Good. Payment terms are thirty days, as agreed.")
     T.say(FN, "Correct. Anything else from your side?")
     T.say(se, "No, that's it. We're looking forward to working with you.")
@@ -195,6 +207,8 @@ def m018(m, d_):  # Brno kick-off, English
     return dict(title="Kick-off Brno Precision Assemblies", org="kv07", hh=(9, 30), T=T, lang="en", external=ext,
                 agenda=["Monthly call-off schedules", "First article inspection", "Logistics and invoicing"],
                 results=["Monthly call-off as Excel by the 20th of the previous month: month 1 firm, months 2–3 forecast.",
+                         "IATF certificate and quality agreement before the first delivery; 8D: 24 h first response, report within 10 working days.",
+                         "VDA 4902 labels; sample label to purchasing and warehouse. Shaft rev. B: bearing seat h5, Rz 2 measured in the first article report.",
                          "Customer part number with drawing revision is enough; revision changes announced before the call-off.",
                          "First article inspection per VDA 2 (5 parts), 3.1 certificates, cleanliness analysis VDA 19 for shafts.",
                          "Delivery FCA Reutlingen via Spedition Ammertal, KLT packaging.",
@@ -216,7 +230,8 @@ def m026(m, d_):  # SAP master data Hessler
     T.say(FN, "Ja, der ist von Ende März. Ich habe ihn damals an Katrin und Sabine geschickt. Das Formular hat offenbar keiner ausgefüllt.")
     T.say(TH, "Okay. Schick mir den Nachtrag mit der Preisliste, dann pflege ich die Sonderpreise. Welche Nummern?")
     T.say(FN, "Alle Ventilgehäuse von Hessler, alles mit KV-VG. Minus vier Prozent. Wellen und Bolzen bleiben.")
-    T.say(TH, "Ich teile mal den Bildschirm. Das ist die Sonderpreisliste für K13550. Ich sehe einundvierzig Positionen mit KV-VG.")
+    nvg = len({x["artikel"] for x in V.precios if x["kunde"] == "C2" and x["artikel"].startswith("KV-VG") and x["quelle"].startswith("SAP")})
+    T.say(TH, f"Ich teile mal den Bildschirm. Das ist die Sonderpreisliste für K13550. Ich sehe {nvg} Positionen mit KV-VG.")
     T.say(FN, "Das passt.")
     T.say(TH, "Ich lege eine neue Periode an. Gültig ab wann?")
     T.say(FN, "Ab heute. Fünfzehnter September.")
@@ -228,7 +243,7 @@ def m026(m, d_):  # SAP master data Hessler
     T.say(FN, "Ja, mach ich. Danke.")
     return dict(title="Abstimmung Sonderpreise Hessler", org="kv07", hh=(8, 15), T=T,
                 agenda=["Sonderpreise Hessler (K13550) gemäß Nachtrag 2"],
-                results=["Sonderpreise Ventilgehäuse (KV-VG) Hessler in SAP auf −4 % umgestellt, gültig ab 15.09.2025.",
+                results=[f"Sonderpreise Ventilgehäuse (KV-VG, {nvg} Positionen) Hessler in SAP auf −4 % umgestellt, gültig ab 15.09.2025.",
                          "Wellen/Bolzen unverändert.",
                          "Stammdatenänderungen künftig immer über das Formular Stammdatenänderung an die ERP-Administration."],
                 tasks=[("Nachtrag 2 mit Preisliste an ERP-Administration", "Florian Neumann", D(2025, 9, 15)),
@@ -430,17 +445,17 @@ def build(m, d_):
     code = STATUS.get(m["id"])
     if code:
         T = spec["T"]
-        host = [c[0] for c in T.cues if c[0].startswith(tuple(person(k)["name"] for k in ("kv06", "kv07", "kv10", "P1226")))]
-        host = host[0] if host else T.cues[0][0]
+        names = [c[0] for c in T.cues]
+        host = next((person(k)["name"] for k in ("P1226", "kv07", "kv06", "kv10") if person(k)["name"] in names), names[0])
         guest = [c[0] for c in T.cues if c[0] not in [person(k)["name"] for k in ("kv02", "kv06", "kv07", "kv10", "kv15", "P1226", "P1224")]][0]
         S = Tx(m["id"] + "-status")
-        S.say(host, "Bevor wir einsteigen, ganz kurz zum Stand der Lieferungen, das machen wir ja immer so.")
+        S.say(host, "Wenn Sie noch fünf Minuten haben: ganz kurz zum Stand der Lieferungen, das machen wir ja immer so.")
         S.ack(guest)
         res = seg_status(S, code, d_, host, guest)
         res += seg_calloff_lines(S, code, d_, host, guest)
         res += seg_projects(S, code, d_, host, guest)
-        S.say(host, "Gut, danke. Dann zum eigentlichen Thema.")
-        at = T.turns[2] if len(T.turns) > 2 else len(T.cues)
+        S.say(host, "Gut, danke. Das war's von meiner Seite.")
+        at = T.turns[-2] if len(T.turns) > 3 else len(T.cues)
         T.cues[at:at] = S.cues
         spec["results"] = res + spec["results"]
         spec["agenda"] = ["Stand Lieferungen und Abrufe"] + spec["agenda"]

@@ -63,6 +63,10 @@ def fmt_list(lst):
     return [fmt_addr(a) for a in lst]
 
 
+def plain(a):
+    return f"{a[0]} <{a[1]}>" if a[0] else a[1]
+
+
 def names(lst):
     return "; ".join(f"{a[0]} <{a[1]}>" if a[0] else a[1] for a in lst)
 
@@ -114,7 +118,7 @@ class Msg:
     def quote_block(self, lang="de"):
         """The previous message as Outlook (or a classic client) quotes it under a reply."""
         if lang == "en":
-            hdr = [f"From: {fmt_addr(self.frm)}",
+            hdr = [f"From: {plain(self.frm)}",
                    f"Sent: {WD_EN[self.date.weekday()]}, {MON_EN[self.date.month - 1]} {self.date.day}, "
                    f"{self.date.year} {self.date.strftime('%I:%M %p').lstrip('0')}",
                    f"To: {names(self.to)}"]
@@ -122,7 +126,7 @@ class Msg:
                 hdr.append(f"Cc: {names(self.cc)}")
             hdr.append(f"Subject: {self.subject}")
         else:
-            hdr = [f"Von: {fmt_addr(self.frm)}",
+            hdr = [f"Von: {plain(self.frm)}",
                    f"Gesendet: {WD[self.date.weekday()]}, {self.date.day}. {MON[self.date.month - 1]} {self.date.year} "
                    f"{self.date.strftime('%H:%M')}",
                    f"An: {names(self.to)}"]

@@ -360,11 +360,11 @@ def shipping(S, sample=False):
             lines.append(f"{dd(e['datum'])}  {c['kurzname'][:22]:<22}  Auftrag {e['auftraege'].replace('|', ', '):<18}  "
                          f"{qty(dec(e['gewicht_kg']), 'kg'):>12}  {e['spediteur']}" + ("  (kostenlose Ersatzlieferung)" if e["kostenlos"] == "true" else ""))
         tot = sum(dec(e["gewicht_kg"]) for e in es)
-        m = send(kv("kv11"), [kv("kv06"), kv("kv07")], f"Versandplanung KW {w:02d}/{y}", tstamp(send_day, ("vp", y, w), 13, 16),
+        m = send(kv("kv11"), [kv("kv06"), kv("kv08")], f"Versandplanung KW {w:02d}/{y}", tstamp(send_day, ("vp", y, w), 13, 16),
                  f"Hallo zusammen,\n\nhier die Versandplanung für KW {w} ({len(es)} Sendungen, ca. {qty(tot.quantize(Decimal(1)), 'kg')}):\n\n"
                  + "\n".join(lines) + "\n\nÄnderungen bitte bis Montag 10 Uhr an mich. Ammertal ist für Mo/Mi/Fr gebucht.\n\n"
                  "Gruß\nUwe\n\n--\nUwe Krüger · Leiter Logistik & Versand · Tel. " + person("kv11")["tel"],
-                 cc=[kv("kv08")])
+                 cc=[kv("P1207"), kv("P1226")])
         S.post(m, "versandplanung", f"KW{w:02d}/{y}", thread=f"VP-{y}-{w:02d}")
 
 
@@ -515,7 +515,7 @@ def internal(S, sample=False):
         if is_bd(d_) and not (D(2026, 8, 3) <= d_ <= D(2026, 8, 14)):
             days.append(d_)
         d_ += dt.timedelta(days=1)
-    picks = sorted(r.sample(days, 36))
+    picks = sorted(r.sample(days, 20))
     if sample:
         picks = picks[:1]
     custs = ["Brennwald", "Hessler", "Rheintal", "Feldberg", "Lauterbach", "Alpstein", "Donautal", "Klein", "Gaiser"]

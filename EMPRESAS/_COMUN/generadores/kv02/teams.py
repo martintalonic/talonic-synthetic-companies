@@ -9,6 +9,7 @@ Folders (OneDrive of the organiser, as Teams stores them):
     Reuniones - Teams/<Organisator>/Besprechungsnotizen/<each organiser's own naming>.docx
 """
 import datetime as dt
+import re
 from collections import defaultdict
 from decimal import Decimal
 
@@ -58,7 +59,7 @@ class Tx:
         self.turns.append(len(self.cues))
         fw = text.split(" ", 1)[0]
         if self.lang == "de" and fw in LOWER_OK and len(text) > 40 and self.r.random() < 0.16:
-            text = self.r.choice(["Ähm, ", "Also, ", "Ja, also ", "Na ja, "]) + fw.lower() + text[len(fw):]
+            text = self.r.choice(["Ähm, ", "Also, ", "Ähm, ", "Ja, also "]) + fw.lower() + text[len(fw):]
         sents = [s.strip() for s in _split(text) if s.strip()]
         buf = []
         for s in sents:
@@ -97,16 +98,24 @@ class Tx:
 
 
 def _split(text):
+    """Sentences, without cutting after abbreviations, ordinals ('12. Oktober') or 'Mio. €'."""
     out_, cur = [], ""
     for i, ch in enumerate(text):
         cur += ch
-        if ch in ".?!" and (i + 1 == len(text) or text[i + 1] == " ") and not cur.rstrip().endswith(
-                ("z. B.", "ca.", "Nr.", "bzw.", "Dr.", "u. a.", "d. h.", "inkl.", "Stk.", "KW.", "ggf.")):
+        if ch in ".?!" and (i + 1 == len(text) or text[i + 1] == " "):
+            nxt = text[i + 2:i + 3]
+            prev = cur[:-1].split(" ")[-1] if cur[:-1].split(" ") else ""
+            if i + 1 < len(text) and (not nxt.isupper() or prev.isdigit() or prev in ABBR):
+                continue
             out_.append(cur)
             cur = ""
     if cur:
         out_.append(cur)
     return out_
+
+
+ABBR = {"z.", "B.", "ca.", "Nr.", "bzw.", "Dr.", "u.", "a.", "d.", "h.", "inkl.", "Stk.", "KW.", "ggf.", "Mio", "T€", "Pos.",
+        "LS", "St.-Nr.", "Abs.", "S.", "z", "ca", "Nr", "bzw", "Dr", "inkl", "Stk", "ggf", "Pos", "Abs"}
 
 
 def _ts(t):
@@ -753,8 +762,9 @@ def management(m, d_):
     pipe = sum(dec(x["betrag"]) for x in dls)
     stages = defaultdict(lambda: [0, Decimal(0)])
     for x in dls:
-        stages[x["stage"]][0] += 1
-        stages[x["stage"]][1] += dec(x["betrag"])
+        st = x["stage"] if x["stage"] not in ("Gewonnen", "Verloren") else "Verhandlung"
+        stages[st][0] += 1
+        stages[st][1] += dec(x["betrag"])
     won = [x for x in V.hubspot_deals if x["stage"] == "Gewonnen" and a.isoformat() <= x["abschluss"] <= b.isoformat()]
     lost = [x for x in V.hubspot_deals if x["stage"] == "Verloren" and a.isoformat() <= x["abschluss"] <= b.isoformat()]
     offers = [x for x in V.ofertas if a.isoformat() <= x["datum"] <= b.isoformat()]
@@ -785,19 +795,24 @@ def management(m, d_):
         if pv and r.random() < 0.6:
             ch = (v - pv) / pv
             T.say(AK, r.choice([f"{short(k)} {'mehr' if ch > 0 else 'weniger'} als im Vormonat, warum?", f"Und {short(k)}?", "Woran liegt das?"]))
-            T.say(KW_, r.choice([
-                f"Bei {short(k)} schwanken die Abrufe, das ist normal. Über das Quartal gleicht sich das aus.",
-                f"{short(k)} baut gerade Lager ab, das sehen wir in den Abrufen.",
-                f"{short(k)} hat ein neues Projekt angekündigt, das kommt aber erst im nächsten Jahr.",
-                f"Bei {short(k)} ist eine Sammelrechnung in den Monat gefallen, das verschiebt die Zahlen.",
-                f"{short(k)} hat Ferien in der Linie gehabt, das wussten wir vorher."]))
+            if ch > 0:
+                opts = [f"{short(k)} hat mehr abgerufen, die fahren gerade ein neues Projekt hoch.",
+                        f"Bei {short(k)} ist ein Nachholeffekt aus dem Vormonat drin.",
+                        f"{short(k)} hat einen Zusatzabruf geschickt, weil ein anderer Lieferant ausgefallen ist."]
+            else:
+                opts = [f"{short(k)} baut gerade Lager ab, das sehen wir in den Abrufen.",
+                        f"Bei {short(k)} schwanken die Abrufe, das ist normal. Über das Quartal gleicht sich das aus.",
+                        f"{short(k)} hatte Stillstandstage in der Linie, das wussten wir vorher."]
+            if cust(k)["sammelrechnung"] == "true":
+                opts.append(f"Bei {short(k)} hängt das auch an der Sammelrechnung, die Lieferungen vom Monatsende landen manchmal im nächsten Monat.")
+            T.say(KW_, r.choice(opts))
     results += [f"Umsatz {mname}: {mio(rev)} netto (Vorjahr {mio(rev_py)}, {'+' if delta >= 0 else '−'}{pct(abs(delta))}); kumuliert {mio(ytd)} (Vorjahr {mio(ytd_py)}).",
                 "Umsatz nach Branchen: " + "; ".join(f"{ind_de[k]} {mio(v)}" for k, v in sorted(by_ind.items(), key=lambda x: -x[1])) + ".",
                 "Top-Kunden: " + "; ".join(f"{short(k)} {teur(v)}" for k, v in top) + "."]
     if gus:
-        T.say(SV, f"Gutschriften im {mname}: {len(gus)} Stück, zusammen {teur(sum(dec(f['netto']) for f in gus))}, " +
+        T.say(SV, f"Gutschriften im {mname}: {len(gus)} Stück, zusammen {eur_s(sum(dec(f['netto']) for f in gus))}, " +
                   ", ".join(f"{short(f['kunde'])} {f['grund']}" for f in gus[:4]) + ".")
-        results.append(f"Gutschriften {mname}: {len(gus)}, {teur(sum(dec(f['netto']) for f in gus))} netto.")
+        results.append(f"Gutschriften {mname}: {len(gus)}, {de(sum(dec(f['netto']) for f in gus))} € netto.")
     T.say(SV, f"Deckungsbeitrag auf Basis Herstellkosten: {mio(db)} auf {mio(rv)} Teileumsatz, das sind {pct(db / rv if rv else 0)}.")
     mtop = sorted(((k, v) for k, v in mg.items() if v[0] > 30000), key=lambda x: x[1][1] / x[1][0])
     if mtop:
@@ -805,7 +820,10 @@ def management(m, d_):
         k, (rv_, db_) = mtop[0]
         T.say(SV, f"Am schlechtesten ist {short(k)} mit {pct(db_ / rv_)}. Am besten {short(mtop[-1][0])} mit {pct(mtop[-1][1][1] / mtop[-1][1][0])}.")
         T.say(AK, f"Warum ist {short(k)} so schlecht?")
-        T.say(KW_, f"{short(k)} ruft viele kleine Mengen ab, da fressen uns die Rüstkosten. Ich spreche das beim nächsten Preisgespräch an, notfalls mit Mindestmengen.")
+        if k in ("C1", "C2", "C3"):
+            T.say(KW_, f"{short(k)} hat Festpreise aus dem Rahmenvertrag und verhandelt jedes Jahr hart, da ist wenig Luft. Dazu kommen die vielen Abrufpositionen.")
+        else:
+            T.say(KW_, f"{short(k)} ruft viele kleine Mengen ab, da fressen uns die Rüstkosten. Ich spreche das beim nächsten Preisgespräch an, notfalls mit Mindestmengen.")
         T.say(SB, "Aus Fertigungssicht wäre eine Mindestmenge von fünfhundert Stück je Abrufposition sinnvoll.")
         results.append(f"Deckungsbeitrag (Basis Herstellkosten): {mio(db)} = {pct(db / rv if rv else 0)} vom Teileumsatz; "
                        "je Kunde: " + "; ".join(f"{short(k)} {pct(v[1] / v[0])}" for k, v in sorted(mtop, key=lambda x: -x[1][0])[:6]) + ".")
@@ -855,8 +873,12 @@ def management(m, d_):
         for x in lost:
             reasons[x["verlustgrund"] or "ohne Angabe"] += 1
         T.say(KW_, "Verloren meistens wegen " + ", ".join(f"{k} ({v})" for k, v in sorted(reasons.items(), key=lambda x: -x[1])[:2]) + ".")
-        T.say(AK, "Beim Preis verlieren wir also immer noch am meisten?" if any("Preis" in k for k in reasons) else "Gut zu wissen.")
-        T.say(KW_, "Bei Musterteilen ja. Da sind die Osteuropäer zwanzig Prozent günstiger. Bei Serien zählt die Liefertreue.")
+        if any("Preis" in k for k in reasons):
+            T.say(AK, "Beim Preis verlieren wir also immer noch am meisten?")
+            T.say(KW_, "Bei Musterteilen ja. Da sind die Osteuropäer zwanzig Prozent günstiger. Bei Serien zählt die Liefertreue.")
+        else:
+            T.say(AK, "Lieferzeit und Kapazität, das ist ärgerlich. Das Geschäft wäre da gewesen.")
+            T.say(KW_, "Ja. Solange die Langdreher voll sind, sagen wir lieber ab, als einen Termin zuzusagen, den wir nicht halten.")
     T.say(KW_, r.choice(["Zwei größere Musteraufträge sind in der Kalkulation bei Michael.",
                          "Die Medizintechnik ist gerade der aktivste Bereich, Elena hat drei neue Anfragen.",
                          "Bei Automotive ist es ruhig, die Kunden halten sich mit neuen Projekten zurück."]))
@@ -1054,6 +1076,7 @@ def write_meeting(m, spec):
                           ("Location", "Microsoft Teams"), ("Kleinert & Vogt", ", ".join(parts)),
                           ("Brno Precision Assemblies", ", ".join(ext)), ("Minutes", author)])]
     en = spec.get("lang") == "en"
+    spec["results"] = [re.sub(r"(?<!\.)\.\.(?!\.)", ".", x) for x in spec["results"]]
     blocks += [("h2", "Agenda" if en else "Tagesordnung"), ("numbers", spec["agenda"]),
                ("h2", "Results" if en else "Ergebnisse"), ("bullets", spec["results"]),
                ("h2", "Action items" if en else "Aufgaben"),

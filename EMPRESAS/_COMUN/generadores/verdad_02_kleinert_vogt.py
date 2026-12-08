@@ -1841,6 +1841,25 @@ for co in HS_CO:
                           rolle=ROLES[j] if j < len(ROLES) else rng.choice(ROLES), owner=co["owner"],
                           erstellt=max(co["erstellt"], D(2021, 1, 1))))
 HS_CT = HS_CT[:700]
+# contacts of Czech companies get Czech names (own generator: the main random sequence stays unchanged)
+_rcz = random.Random("kv02-cz-names")
+CZ_F = ["Jana", "Petra", "Lucie", "Kateřina", "Tereza", "Veronika", "Markéta", "Hana"]
+CZ_M = ["Jan", "Tomáš", "Martin", "Petr", "Jiří", "Lukáš", "Ondřej", "Pavel", "Radek"]
+CZ_L_M = ["Novák", "Dvořák", "Černý", "Procházka", "Kučera", "Veselý", "Horák", "Němec", "Marek", "Pokorný"]
+_czf = {co["hubspot_id"] for co in HS_CO if co.get("land") == "CZ"}
+_czl = _rcz.sample(CZ_L_M, len(CZ_L_M))
+for ct in HS_CT:
+    if ct["firma"] in _czf:
+        last = _czl.pop() if _czl else _rcz.choice(CZ_L_M)
+        if _rcz.random() < 0.5:
+            nm = f"{_rcz.choice(CZ_M)} {last}"
+        else:
+            last = (last[:-1] + "á") if last.endswith("ý") else (last[:-2] + "ková" if last.endswith("ek") else
+                    last[:-1] + "ová" if last.endswith("a") else last + "ová")
+            nm = f"{_rcz.choice(CZ_F)} {last}"
+        import unicodedata as _ud
+        _a = _ud.normalize("NFKD", email(nm, [co for co in HS_CO if co["hubspot_id"] == ct["firma"]][0]["domain"]))
+        ct["name"], ct["email"] = nm, _a.encode("ascii", "ignore").decode()
 STAGES = ["Anfrage eingegangen", "Machbarkeit/Kalkulation", "Angebot versendet", "Verhandlung", "Gewonnen", "Verloren"]
 
 
