@@ -382,6 +382,8 @@ def speakers(call):
 
 def run():
     INDEX.clear()
+    from . import zoom_talk
+    zoom_talk.SEEN.clear()
     paths = []
     for call in CALLS:
         lang = call.get("lang", "nl")
@@ -394,26 +396,31 @@ def run():
             w, l, n = SECTOR_EN[ind]
             cao = ""
         fill = dict(c2=spk["c2"].split()[0], pct=r.randint(71, 93), w=w, l=l, n=n, cao=cao, k=r.randint(4, 23))
-        seq = (OPEN_NL if lang == "nl" else OPEN_EN)[:]
-        if r.random() < 0.7:
-            seq += (USAGE_NL if lang == "nl" else USAGE_EN)
-        pool = BLOCKS_NL if lang == "nl" else BLOCKS_EN
-        picks = r.sample(range(len(pool)), min(len(pool), r.randint(3, 5)))
-        before, after = picks[:len(picks) // 2], picks[len(picks) // 2:]
-        for b in before:
-            seq += [(role, r.choice(vs)) for role, vs in pool[b]]
-        seq += call["main"]
-        for b in after:
-            seq += [(role, r.choice(vs)) for role, vs in pool[b]]
-        seq += (CLOSE_NL if lang == "nl" else CLOSE_EN)
+        from . import zoom_talk as ZT
+        opening = [(role, txt.format(**fill)) for role, txt in (OPEN_NL if lang == "nl" else OPEN_EN)]
+        closing = [(role, txt.format(**fill)) for role, txt in (CLOSE_NL if lang == "nl" else CLOSE_EN)]
+        x, target, seq, before, main, after, nxt, closing = ZT.build(call, lang, opening, call["main"], closing)
+
+        def est(items):
+            return sum(max(1.8, len(t) / 11.0) + 0.9 + (len(t) % 7) * 0.8 for _, t in items)
+        tail = nxt + closing
+        i = 0
+        while est(seq) < target * 0.45 - est(main) / 2 and i < 60:
+            seq += before[i % len(before)]()
+            i += 1
+        seq += main
+        i = 0
+        while est(seq) + est(tail) < target and i < 80:
+            seq += after[(i + r.randint(0, 5)) % len(after)]()
+            i += 1
+        seq += tail
         cues = []
-        for role, txt in seq:
-            t = txt.format(**fill)
-            # people talk in short turns: long turns are split into two cues by Zoom
-            parts = [t] if len(t) < 120 else [t[:t.find(". ", 60) + 1] or t, t[t.find(". ", 60) + 2:]] if t.find(". ", 60) > 0 else [t]
-            for part in parts:
+        for j, (role, txt) in enumerate(seq):
+            t = txt.strip()
+            parts = [t] if len(t) < 120 or t.find(". ", 60) < 0 else [t[:t.find(". ", 60) + 1], t[t.find(". ", 60) + 2:]]
+            for q, part in enumerate(parts):
                 if part.strip():
-                    cues.append((spk.get(role, spk["tw"]), part.strip()))
+                    cues.append((spk.get(role, spk["tw"]), ZT.speech_vary(part.strip(), (call["code"], j, q), lang)))
         h, mi = call["time"]
         local = dt.datetime(call["date"].year, call["date"].month, call["date"].day, h, mi, r.randint(0, 59), tzinfo=TZ)
         utc = local.astimezone(UTC)

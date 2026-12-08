@@ -58,7 +58,7 @@ Kleine Reus Kinderopvang (C030): Order Form con 12% de descuento por 36 meses (E
 
 - **Respuesta correcta:** Cobrado de más EUR 2.013,92 (jul y oct).
 - **Lectura ingenua:** La factura coincide con la lista de precios.
-- **Dónde se ve:** DocuSign Order Form, Stripe subscription price, invoices Jul and Oct 2026; Gmail `lotte.mulder@tulpwerk.nl` · 2026-06-01 · «Akkoord korting Kleine Reus Kinderopvang (12%)»; Gmail `lotte.mulder@tulpwerk.nl` · 2026-06-01 · «Re: Akkoord korting Kleine Reus Kinderopvang (12%)»; Zoom `DATOS/Llamadas de venta - Zoom/2026-06-10 14.00.04 Kleine Reus - laatste ronde voorstel/GMT20260610-120004_Recording.transcript.vtt`
+- **Dónde se ve:** DocuSign Order Form, Stripe subscription price, invoices Jul and Oct 2026; Gmail `lotte.mulder@tulpwerk.nl` · 2026-06-01 · «Akkoord korting Kleine Reus Kinderopvang (12%)»; Gmail `lotte.mulder@tulpwerk.nl` · 2026-06-01 · «Re: Akkoord korting Kleine Reus Kinderopvang (12%)»; Zoom `DATOS/Llamadas de venta - Zoom/2026-06-10 14.00.40 Kleine Reus - laatste ronde voorstel/GMT20260610-120040_Recording.transcript.vtt`
 - **En la verdad:** `hechos.csv` (T04), clientes C030
 
 ## T05. Descuento que Stripe aplica de más
@@ -76,7 +76,7 @@ Hotelgroep Duinrand (C080) avisó la baja el 12/06/2026 para el 31/08 (en plazo)
 
 - **Respuesta correcta:** Devolver EUR 10.672,20.
 - **Lectura ingenua:** Cliente activo que paga a tiempo.
-- **Dónde se ve:** Gmail (Eva Meijer), HubSpot deals, Stripe invoices/charges Sep-Nov 2026; Gmail `eva.meijer@tulpwerk.nl` · 2026-06-12 · «Opzegging overeenkomst Tulpwerk»; Gmail `eva.meijer@tulpwerk.nl` · 2026-06-15 · «Re: Opzegging overeenkomst Tulpwerk»; Slack `#renewals` · 2026-06-12; Zoom `DATOS/Llamadas de venta - Zoom/2026-06-16 10.30.37 Duinrand - exitgesprek/GMT20260616-083037_Recording.transcript.vtt`
+- **Dónde se ve:** Gmail (Eva Meijer), HubSpot deals, Stripe invoices/charges Sep-Nov 2026; Gmail `eva.meijer@tulpwerk.nl` · 2026-06-12 · «Opzegging overeenkomst Tulpwerk»; Gmail `eva.meijer@tulpwerk.nl` · 2026-06-15 · «Re: Opzegging overeenkomst Tulpwerk»; Slack `#renewals` · 2026-06-12; Zoom `DATOS/Llamadas de venta - Zoom/2026-06-16 10.30.25 Duinrand - exitgesprek/GMT20260616-083025_Recording.transcript.vtt`
 - **En la verdad:** `hechos.csv` (T06), clientes C080
 
 ## T07. Upsell firmado que nunca llegó a Stripe
@@ -85,7 +85,7 @@ Thuiszorg Vechtstreek (C003): OF-2026-002 del 14/07/2026 (1.250 usuarios + Urenr
 
 - **Respuesta correcta:** Facturado de menos EUR 18.776,80 hasta el 30/11.
 - **Lectura ingenua:** Si Stripe no lo cobra, no se vendió.
-- **Dónde se ve:** DocuSign, HubSpot deals (Expansion), Stripe subscription/invoices; Gmail `lotte.mulder@tulpwerk.nl` · 2026-07-10 · «Uitbreiding Tulpwerk Thuiszorg Vechtstreek»; Gmail `lotte.mulder@tulpwerk.nl` · 2026-07-14 · «Re: Uitbreiding Tulpwerk Thuiszorg Vechtstreek»; Gmail `finance@tulpwerk.nl` · 2026-07-15 · «Fwd: Uitbreiding Tulpwerk Thuiszorg Vechtstreek»; Zoom `DATOS/Llamadas de venta - Zoom/2026-07-09 13.30.22 Vechtstreek - uitbreiding wijkteams/GMT20260709-113022_Recording.transcript.vtt`
+- **Dónde se ve:** DocuSign, HubSpot deals (Expansion), Stripe subscription/invoices; Gmail `lotte.mulder@tulpwerk.nl` · 2026-07-10 · «Uitbreiding Tulpwerk Thuiszorg Vechtstreek»; Gmail `lotte.mulder@tulpwerk.nl` · 2026-07-14 · «Re: Uitbreiding Tulpwerk Thuiszorg Vechtstreek»; Gmail `finance@tulpwerk.nl` · 2026-07-15 · «Fwd: Uitbreiding Tulpwerk Thuiszorg Vechtstreek»; Zoom `DATOS/Llamadas de venta - Zoom/2026-07-09 13.30.49 Vechtstreek - uitbreiding wijkteams/GMT20260709-113049_Recording.transcript.vtt`
 - **En la verdad:** `hechos.csv` (T07), clientes C003
 
 ## T09. Nombres distintos en cada sistema
@@ -130,7 +130,7 @@ Fietsenhuis Brandsma (C044): +120 usuarios el 15/09/2026; Stripe prorratea hasta
 
 - **Respuesta correcta:** Ambos correctos: factura de prorrateo EUR 6.833,74.
 - **Lectura ingenua:** Stripe cobró de menos el upsell.
-- **Dónde se ve:** HubSpot Expansion deal, Stripe invoice (subscription_update); Gmail `lotte.mulder@tulpwerk.nl` · 2026-09-07 · «Uitbreiding Tulpwerk Fietsenhuis Brandsma»; Gmail `lotte.mulder@tulpwerk.nl` · 2026-09-11 · «Re: Uitbreiding Tulpwerk Fietsenhuis Brandsma»; Zoom `DATOS/Llamadas de venta - Zoom/2026-09-08 11.00.36 Brandsma - nieuwe vestigingen/GMT20260908-090036_Recording.transcript.vtt`
+- **Dónde se ve:** HubSpot Expansion deal, Stripe invoice (subscription_update); Gmail `lotte.mulder@tulpwerk.nl` · 2026-09-07 · «Uitbreiding Tulpwerk Fietsenhuis Brandsma»; Gmail `lotte.mulder@tulpwerk.nl` · 2026-09-11 · «Re: Uitbreiding Tulpwerk Fietsenhuis Brandsma»; Zoom `DATOS/Llamadas de venta - Zoom/2026-09-08 11.00.34 Brandsma - nieuwe vestigingen/GMT20260908-090034_Recording.transcript.vtt`
 - **En la verdad:** `hechos.csv` (T13), clientes C044
 
 ## T14. Implementación cobrada dos veces y deal a precio de lista
@@ -139,7 +139,7 @@ DC Moerdijk-Zuid (C062): implementación EUR 12.000 en factura manual (25/08) y 
 
 - **Respuesta correcta:** Devolver EUR 14.520,00; el ACV es el del Order Form.
 - **Lectura ingenua:** El importe de HubSpot es el contractual.
-- **Dónde se ve:** Stripe invoices, DocuSign Order Form, HubSpot deal; Slack `#finance-ops` · 2026-08-25; Zoom `DATOS/Llamadas de venta - Zoom/2026-08-12 10.00.53 DC Moerdijk-Zuid - onderhandeling/GMT20260812-080053_Recording.transcript.vtt`
+- **Dónde se ve:** Stripe invoices, DocuSign Order Form, HubSpot deal; Slack `#finance-ops` · 2026-08-25; Zoom `DATOS/Llamadas de venta - Zoom/2026-08-12 10.00.40 DC Moerdijk-Zuid - onderhandeling/GMT20260812-080040_Recording.transcript.vtt`
 - **En la verdad:** `hechos.csv` (T14), clientes C062
 
 ## T15. Fecha de renovación mal cargada en el CRM
@@ -148,7 +148,7 @@ Wachtpost Beveiliging (C091): contrato hasta el 31/12/2026, HubSpot dice 31/03/2
 
 - **Respuesta correcta:** Renueva en la ventana de 90 días.
 - **Lectura ingenua:** Renueva en abril de 2027.
-- **Dónde se ve:** DocuSign agreement (start 1 Jan 2024, 36 months), HubSpot deal; Gmail `` · 2026-11-23 · «Einddatum contract»; Gmail `eva.meijer@tulpwerk.nl` · 2026-11-24 · «Re: Einddatum contract»; Slack `#cs-escalaties` · 2026-11-12; Zoom `DATOS/Llamadas de venta - Zoom/2026-11-19 11.00.01 Wachtpost - QBR Q4/GMT20261119-100001_Recording.transcript.vtt`
+- **Dónde se ve:** DocuSign agreement (start 1 Jan 2024, 36 months), HubSpot deal; Gmail `` · 2026-11-23 · «Einddatum contract»; Gmail `eva.meijer@tulpwerk.nl` · 2026-11-24 · «Re: Einddatum contract»; Slack `#cs-escalaties` · 2026-11-12; Zoom `DATOS/Llamadas de venta - Zoom/2026-11-19 11.00.20 Wachtpost - QBR Q4/GMT20261119-100020_Recording.transcript.vtt`
 - **En la verdad:** `hechos.csv` (T15), clientes C091
 
 ## T16. Preaviso tardío: la renovación vale
@@ -175,7 +175,7 @@ Hotel Am Stadtpark Münster (C131) rechazó el DPA en DocuSign (pide AVV en alem
 
 - **Respuesta correcta:** Riesgo RGPD: procesa datos sin DPA.
 - **Lectura ingenua:** El sobre estándar incluye el DPA.
-- **Dónde se ve:** DocuSign (declined envelope certificate), Gmail (Milan); Gmail `milan.vandijk@tulpwerk.nl` · 2026-07-22 · «Data Processing Agreement Tulpwerk»; Gmail `milan.vandijk@tulpwerk.nl` · 2026-07-24 · «Re: Data Processing Agreement Tulpwerk»; Gmail `milan.vandijk@tulpwerk.nl` · 2026-07-27 · «Re: Data Processing Agreement Tulpwerk»; Zoom `DATOS/Llamadas de venta - Zoom/2026-07-21 15.00.56 Hotel Am Stadtpark Münster - kick-off/GMT20260721-130056_Recording.transcript.vtt`
+- **Dónde se ve:** DocuSign (declined envelope certificate), Gmail (Milan); Gmail `milan.vandijk@tulpwerk.nl` · 2026-07-22 · «Data Processing Agreement Tulpwerk»; Gmail `milan.vandijk@tulpwerk.nl` · 2026-07-24 · «Re: Data Processing Agreement Tulpwerk»; Gmail `milan.vandijk@tulpwerk.nl` · 2026-07-27 · «Re: Data Processing Agreement Tulpwerk»; Zoom `DATOS/Llamadas de venta - Zoom/2026-07-21 15.00.47 Hotel Am Stadtpark Münster - kick-off/GMT20260721-130047_Recording.transcript.vtt`
 - **En la verdad:** `hechos.csv` (T21), clientes C131
 
 ## T23. Escala de precios no aplicada
