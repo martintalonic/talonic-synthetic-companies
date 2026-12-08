@@ -75,7 +75,7 @@ Written by the DATOS generator (`datos_03_tulpwerk.py`), one row per document:
 | `stripe_documentos.csv` | 217 Stripe PDFs (215 invoices of the period, 2 credit notes) and their path |
 | `drive_documentos.csv` | 89 Drive files with their kind and customer; `note` marks the restricted ones and the gaps of the indexation sheet |
 | `correos.csv` | 457 messages: thread, position, date, sender, recipients, subject, attachments, the exported mailboxes that hold each one (`mailboxes`; empty for 3 originals seen only quoted in a reply or forward), kind, customer, trap |
-| `slack_mensajes.csv` | 1,032 Slack messages (channels and DMs) with `ts`, author, thread and trap |
+| `slack_mensajes.csv` | 12,999 Slack messages (13 channels and 4 DMs) with `ts`, author, thread and trap |
 | `llamadas.csv` | 17 Zoom calls: date, customer, kind, participants, language, minutes, cues, transcript and notes paths, trap |
 
 `_CONTROL/trampas_*.md` and `_CONTROL/preguntas_y_respuestas.md` are generated from these tables by `d03/control.py`; `d03/verificar.py` runs the checks of the playbook §9.
