@@ -2,7 +2,8 @@
 
 - Own trucks: the driver hands in an envelope when the rotation ends; the office scans the whole envelope (cover sheet
   filled in by hand + every CMR) into one PDF. Scanner names differ by clerk.
-- Subcontracted trips: the carrier posts the CMR with its invoice; billing scans each one on its own.
+- Subcontracted trips: the carrier e-mails a photo of the CMR after unloading (see outlook.py) and posts the original
+  with its invoice; billing scans each envelope the day it arrives (`cmr_orig_received`).
 - Phone photos: when a client wants proof of delivery fast, the driver photographs the CMR (JPG, colour).
 Everything typed on a CMR comes from the order; plates come from the truck that really drove (GPS), not the TMS entry.
 Pages are drawn with Pillow directly (TTF fonts with Polish letters), noise from seeded Python random (no C rand)."""
@@ -499,8 +500,8 @@ def save_pdf(pages, path, when):
 
 # ------------------------------------------------------------------ envelopes and files
 def sub_when(ids):
-    """Date the subcontractor's CMR (posted with its invoice) is scanned."""
-    return max(dd(B.ORD_BY[x]["pod_received"]) for x in ids) + dt.timedelta(days=B.R("subscan", ids[0]).randint(2, 6))
+    """Date the subcontractor's original CMR (posted with its invoice) arrives and is scanned."""
+    return max(dd(B.ORD_BY[x]["cmr_orig_received"]) for x in ids)
 
 
 def plan():
@@ -518,11 +519,9 @@ def plan():
             # the driver hands in the CMRs in an envelope on the day the office receives them (pod_received),
             # so the date written on the envelope matches the ground truth for every order inside it
             env[(k["driver"], o["pod_received"])].append(o)
-        elif B.SUP[k["subcontractor"]]["invoicing"] == "order":
-            if sub_when([o["id"]]) <= B.TODAY:
-                jobs.append(("sub", [o["id"]]))
-        else:
-            subs[(k["subcontractor"], o["delivered"][:7])].append(o["id"])
+        else:   # one postal envelope: per trip (carriers invoicing per order) or per month
+            per_order = B.SUP[k["subcontractor"]]["invoicing"] == "order"
+            subs[(k["subcontractor"], k["id"] if per_order else "", o["cmr_orig_received"])].append(o["id"])
     envs = []
     for (drv, blk), lst in sorted(env.items()):
         lst.sort(key=lambda o: o["load_slot"])
@@ -552,7 +551,7 @@ def plan():
     dup = {k for k, v in seen.items() if v > 1}
     jobs = [("env", j[1], j[2], j[3], j[4][:-4] + f" ({j[3][0][-4:]}).pdf")
             if j[0] == "env" and (max(B.ORD_BY[x]["pod_received"] for x in j[3])[:7], j[4]) in dup else j for j in jobs]
-    for (sub, m), ids in sorted(subs.items()):
+    for _key, ids in sorted(subs.items()):
         ids = sorted(ids)
         if sub_when(ids) <= B.TODAY:   # the carrier's envelope has arrived by post
             jobs.append(("sub", ids))
@@ -644,6 +643,16 @@ def env_pages(drv, blk, ids):
         return pages, when, v
 
 
+def sub_cmr(o):
+    """The CMR of a subcontracted trip, as the carrier's driver had it signed (the same paper is photographed for the
+    e-mail and later scanned from the original)."""
+    k = B.KUR_BY[o["kurs"]]
+    s = B.SUP[k["subcontractor"]]
+    lines = [s["name"].upper()[:32], f"{s['street']}", f"{s['postal']} {s['city']}", f"NIP {s['nip']}"]
+    return draw_cmr(o, f"cmr|{o['id']}", k["sub_plate"], k["sub_trailer"], k["sub_driver"], lines,
+                    unsigned=o["cmr_status"] == "unsigned")
+
+
 def do_job2(job):
     kind = job[0]
     if kind == "sub":
@@ -651,20 +660,17 @@ def do_job2(job):
         pages = []
         for oid in ids:
             o = B.ORD_BY[oid]
-            k = B.KUR_BY[o["kurs"]]
-            s = B.SUP[k["subcontractor"]]
-            lines = [s["name"].upper()[:32], f"{s['street']}", f"{s['postal']} {s['city']}", f"NIP {s['nip']}"]
-            img = draw_cmr(o, f"cmr|{o['id']}", k["sub_plate"], k["sub_trailer"], k["sub_driver"], lines,
-                           unsigned=o["cmr_status"] == "unsigned")
-            pages.append(scan_page(img, f"scan|{o['id']}"))
+            pages.append(scan_page(sub_cmr(o), f"scan|{o['id']}"))
         o = B.ORD_BY[ids[-1]]
         s = B.SUP[B.KUR_BY[o["kurs"]]["subcontractor"]]
         rng = B.R("subscan", ids[0])
         when = sub_when(ids)
-        rng.randint(2, 6)
         if len(ids) == 1:
             name = rng.choice([f"CMR {o['id'].replace('/', '-')}.pdf", f"{s['name'].split()[0]} CMR {o['cmr_no']}.pdf",
                                f"podwykonawca {o['kurs']} CMR.pdf"])
+        elif s["invoicing"] == "order":   # one trip with several orders
+            name = rng.choice([f"podwykonawca {o['kurs']} CMR.pdf",
+                               f"{s['name'].split()[0]} CMR {o['kurs'].replace('KR', 'PZ')}.pdf"])
         else:
             name = rng.choice([f"{s['name'].split()[0]} CMR {o['delivered'][5:7]}-{o['delivered'][:4]}.pdf",
                                f"CMR podwykonawca {s['name'].split()[0]} {when:%d.%m.%Y}.pdf"])

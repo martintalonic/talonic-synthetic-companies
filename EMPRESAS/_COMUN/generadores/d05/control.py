@@ -386,6 +386,8 @@ def preguntas():
                   f"**Evidencia.** {evidence}", ""])
 
     allq = pb["no_cmr"] + pb["unsigned"] + pb["no_epod"]
+    late_own = [o for o in pb["cmr_late"] if B.KUR_BY[o["kurs"]]["own"] == "true"]
+    late_sub = [o for o in pb["cmr_late"] if B.KUR_BY[o["kurs"]]["own"] != "true"]
     nov = [o for o in allq + pb["not_inv"] if o["delivered"][:7] == "2026-11"]
     q("(Pregunta de ejemplo del dashboard) ¿Qué viajes del TMS no tienen CMR firmado o no se facturaron en KSeF?",
       f"{len(allq) + len(pb['not_inv'])} órdenes con problema real:\n\n"
@@ -393,14 +395,15 @@ def preguntas():
       f"- CMR sin firma del destinatario: {', '.join('`' + o['id'] + '`' for o in pb['unsigned'])}.\n"
       f"- Sin ePOD (nacional): {', '.join('`' + o['id'] + '`' for o in pb['no_epod'])}.\n"
       f"- Con prueba de entrega y nunca facturadas: {', '.join('`' + o['id'] + '`' for o in pb['not_inv'])}.\n\n"
-      f"Además, al 7/12: {len(pb['cmr_late'])} órdenes internacionales de fines de noviembre cuyo CMR todavía no "
-      f"volvió (no son error) y {len(pb['pending'])} órdenes sin facturar porque su cliente factura por orden y espera "
-      "los documentos.", "TMS (`zlecenia`, `kursy`), escaneos de `Escaneos - CMR POD` (casilla 24), XML de KSeF "
+      f"Además, al 7/12 hay pendientes que no son error: {len(late_own)} órdenes de fines de noviembre cuyo CMR todavía "
+      f"no volvió con el chofer, {len(late_sub)} viajes subcontratados cuyo CMR original todavía no llegó por correo con "
+      "la factura del transportista (Wisłotrans ya tiene la foto que el transportista mandó por mail) y "
+      f"{len(pb['pending'])} órdenes sin facturar porque su cliente factura por orden y espera los documentos.", "TMS (`zlecenia`, `kursy`), escaneos de `Escaneos - CMR POD` (casilla 24), XML de KSeF "
       "(números de orden en `P_7`). Detalle en `trampas_operaciones.md` T01–T03.", "difícil (cruce TMS–escaneos–KSeF)")
     q("Persona A: ¿qué viajes terminados el mes pasado (noviembre) no tienen CMR firmado o factura en KSeF?",
       (", ".join(f"`{o['id']}`" for o in nov) or "ninguno de los casos con error") +
-      f". Más los pendientes normales de fin de mes ({sum(1 for o in pb['cmr_late'] if o['delivered'][:7] == '2026-11')} "
-      "CMR todavía en camino).", "Igual que P01, filtrado por fecha de entrega.", "media")
+      f". Más los pendientes normales ({sum(1 for o in pb['cmr_late'] if o['delivered'][:7] == '2026-11')} CMR de "
+      "noviembre todavía en camino, con el chofer o por correo desde el subcontratista).", "Igual que P01, filtrado por fecha de entrega.", "media")
     tot_pln = sum((dec(s["due"]) for _, s in unch if s["currency"] == "PLN"), Decimal(0))
     tot_eur = sum((dec(s["due"]) for _, s in unch if s["currency"] == "EUR"), Decimal(0))
     q("Persona B: ¿qué viajes tuvieron más de dos horas de espera que no cobramos?",

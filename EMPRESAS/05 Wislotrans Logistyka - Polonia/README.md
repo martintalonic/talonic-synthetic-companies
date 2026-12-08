@@ -16,7 +16,7 @@ Poznań road haulier with its own truck fleet and a warehouse. It moves full and
 | Currency | PLN |
 | Document languages | Polish |
 | Period covered | Jun – Nov 2026 |
-| Documents in `DATOS` | 2,088 files |
+| Documents in `DATOS` | 2,308 files |
 
 ## Where the data comes from
 

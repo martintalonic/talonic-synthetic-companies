@@ -70,7 +70,7 @@
 | `TMS - KursPlan` | KursPlan TMS (SaaS) | Orders, trip planning, surcharges, ePOD | Dispatch (Tomasz, Kamil), billing | CSV exports (`;`, UTF-8): zlecenia, kursy, pojazdy, naczepy, kierowcy, dopłaty, klienci | TMS client code (`MEBWAR`, `VDM VENLO`), order `ZL/26/06/0001`, trip `KR-2606-0001`, plates |
 | `ERP - Comarch Optima` | Comarch ERP Optima | Accounting, VAT registers, receivables | Marta (chief accountant), Ewa | Excel exports: Rejestr VAT sprzedaży / zakupów per month, Kontrahenci, Dziennik księgowań, Rozrachunki at 30.11.2026 | Optima *akronim* (`MEBLE WARTA`, `ELEKTRA-DOM`), account 201-xxx, NIP |
 | `Facturacion - KSeF` | KSeF (national e-invoicing) | Every sales and purchase invoice | Ewa's team | FA(3) XML per invoice (sales, corrections, purchases) and the UPO of each sending session | NIP, name as in the client's registration, KSeF number; orders only in line texts |
-| `Escaneos - CMR POD` | Office scanner and drivers' phones | Proof of delivery for international trips | Billing, drivers | One scanned PDF per driver envelope (all CMRs handed in together), and phone photos (JPG) sent from abroad | Handwritten and stamped: CMR number, plates, consignee; sometimes the order number |
+| `Escaneos - CMR POD` | Office scanner and drivers' phones | Proof of delivery for international trips | Billing, drivers | One scanned PDF per driver envelope (all CMRs handed in together), one per subcontractor envelope (originals posted with its invoice), and phone photos (JPG) sent from abroad | Handwritten and stamped: CMR number, plates, consignee; sometimes the order number |
 | `GPS - Lokator` | Lokator GPS telematics | Positions, stops, waiting | Dispatch, fleet | Monthly CSV of stops (start, end, minutes, place, coordinates, type) and daily mileage per vehicle | Plate only: no order or trip number |
 | `Combustible y peajes` | PaliwoNet fuel cards, EuroMyto / e-TOLL | Fuel and tolls per vehicle | Fleet, accounting | Monthly CSV of card transactions; monthly toll report per vehicle, day and country | Plate and card number |
 | `Correo - Outlook` | Microsoft 365 | Orders, POD, invoices, disputes, management | `spedycja@`, `rozliczenia@`, `k.nowak@` | One `.eml` per message in each mailbox (Outlook export) | Signatures, domains, order numbers in subjects |
@@ -105,7 +105,7 @@
 
 ## 8. Volumes to generate
 
-Status at 8 Dec 2026: generated with `datos_05_wislotrans.py --clean` (≈ 4 minutes, deterministic). Files in `DATOS`: **2,088** (270 MB).
+Status at 8 Dec 2026: generated with `datos_05_wislotrans.py --clean` (≈ 4 minutes, deterministic). Files in `DATOS`: **2,308** (298 MB).
 
 | Item | Volume (truth) | Files in `DATOS` |
 |---|---|---|
@@ -115,10 +115,10 @@ Status at 8 Dec 2026: generated with `datos_05_wislotrans.py --clean` (≈ 4 min
 | Comarch Optima | VAT registers, contractors, journal, open items | 20 XLSX |
 | Sales invoices | 452 invoices + 3 credit notes, 117 KSeF sessions | 455 FA(3) XML + 117 UPO |
 | Purchase invoices | 221 | 221 FA(3) XML |
-| CMR | 2,156 international orders; 3,204 scanned pages | 468 PDF of driver envelopes (one envelope, or the day's pile), 55 subcontractor PDF, 93 phone photos |
-| Outlook | 492 messages | 494 .eml (`spedycja@` 373, `rozliczenia@` 97, `k.nowak@` 24) |
+| CMR | 2,156 international orders; 3,194 scanned pages | 468 PDF of driver envelopes (one envelope, or the day's pile), 53 subcontractor PDF (originals posted with the carrier's invoice), 93 phone photos |
+| Outlook | 714 messages (222 of them subcontractors' CMR photos and scans) | 716 .eml (`spedycja@` 595, `rozliczenia@` 97, `k.nowak@` 24) |
 | File server | 13 contracts, 24 addenda, 24 rate cards, 6 subcontractor agreements, 25 claims | 134 PDF/DOCX/XLSX |
-| **Total** | | **2,088 files** |
+| **Total** | | **2,308 files** |
 
 ## 9. What it tests in Talonic
 
@@ -131,10 +131,11 @@ Status at 8 Dec 2026: generated with `datos_05_wislotrans.py --clean` (≈ 4 min
 
 ## 10. Open points
 
-- **Volume.** 2,088 files, above the 1,200–1,800 in the brief, because every international trip has a CMR and every invoice is an XML with its UPO. Already reduced by scanning CMRs per driver envelope or per day (3,204 pages in 523 PDFs). If ingestion cost is a concern, a lighter run can keep only Sep – Nov 2026 (the period is a parameter).
+- **Volume.** 2,308 files, above the 1,200–1,800 in the brief, because every international trip has a CMR and every invoice is an XML with its UPO. Already reduced by scanning CMRs per driver envelope or per day (3,194 pages in 521 PDFs). If ingestion cost is a concern, a lighter run can keep only Sep – Nov 2026 (the period is a parameter).
 - **Optima journal.** The exported journal holds sales, purchases and bank entries only (payroll, insurance and fixed assets are not handed over).
 - **Bad payers.** Two spot clients (Papiernia Noteć, Plastimet) stop paying in August; Kartonex pays about four weeks late.
 - **Empty running.** Own trucks drive 37.5% of their km empty (positioning and returns from abroad); kept as is because it matters for the CEO's margin question.
 - **Domestic POD.** Domestic deliveries use the TMS ePOD (status and timestamp in the export), not paper, so they have no scan.
+- **Subcontracted POD.** The carrier e-mails a photo or scan of the signed CMR after unloading; dispatch marks the POD in the TMS and billing invoices on it. The original comes later by post with the carrier's invoice (monthly carriers: early the next month). Maison Delacroix and Lombarda Arredi pay only against the original CMR, so their subcontracted trips are collected later, and Wisłotrans pays carriers 45 days after receiving invoice and original.
 - **KSeF UPO.** One UPO per sending session (all invoices of the evening), as KSeF issues it.
 - **GPS time zone.** Local Polish time in all exports (stated in the header), to keep matching to the TMS fair.

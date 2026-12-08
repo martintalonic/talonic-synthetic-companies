@@ -1,7 +1,8 @@
 """Outlook (Microsoft 365): three mailboxes exported as one .eml per message.
 
 - spedycja@ (dispatch shared mailbox: Tomasz Wójcik, Kamil Lewandowski and team): spot orders and price
-  confirmations, orders to subcontractors (PZ PDF), drivers' POD photos and waiting reports, delay notices, noise.
+  confirmations, orders to subcontractors (PZ PDF), drivers' POD photos, subcontractors' CMR photos and scans (one per
+  subcontracted international order, on its `pod_received` day), waiting reports, delay notices, noise.
 - rozliczenia@ (billing shared mailbox: Ewa Szymańska's team): monthly invoices to foreign clients, payment advices,
   reminders, the client's debit note, the rename notice, the rate card addendum, a duplicate-invoice request, claims.
 - k.nowak@ (CEO): management reports, sales, fleet, insurance, newsletters and spam.
@@ -153,6 +154,8 @@ def pz_pdf(k):
              + (f", temp. {o['temp']}" if o["temp"] else "")],
             ["Pojazd", f"{k['sub_plate']} / {k['sub_trailer']}, kierowca {k['sub_driver']}"],
             ["Fracht", f"{pl(cost) if cost else '—'} {cur} netto" + (" + VAT 23%" if not B.LANES[k["lane"]]["intl"] == "true" else " (stawka 0%)")],
+            ["Dokumenty", f"skan lub zdjęcie podpisanego CMR e-mailem na {B.MAILBOX['spedycja']} po rozładunku; "
+                          "oryginał CMR wraz z fakturą pocztą na adres biura"],
             ["Płatność", "45 dni od otrzymania faktury i oryginału CMR (pocztą na adres biura)"]]
     story = [P("ZLECENIE PRZEWOZOWE", "h1", SS), P(f"nr {k['id'].replace('KR', 'PZ')} z dnia {d_pl(dd(o['received']))}", "b", SS),
              Spacer(1, 3 * mm),
@@ -267,7 +270,8 @@ def subcontractor_orders(M, sample):
         pz = k["id"].replace("KR", "PZ")
         M.send("pz_podwykonawca", t, SPED_BOX, (s["name"], s["email"]), f"Zlecenie {pz} {B.LANES[k['lane']]['origin_city']} – "
                f"{B.LANES[k['lane']]['dest_city']}", f"Dzień dobry,\n\nw załączeniu zlecenie {pz}. Proszę o potwierdzenie "
-               f"i podanie nr rej. auta.\nCMR oryginał + faktura pocztą na adres biura." + sig_sped(),
+               f"i podanie nr rej. auta.\nPo rozładunku proszę o skan/zdjęcie CMR mailem, oryginał CMR + faktura pocztą "
+               f"na adres biura." + sig_sped(),
                att=[(f"{pz}.pdf", pz_pdf(k), "application/pdf")], refs=k["id"])
 
 
@@ -293,6 +297,48 @@ def driver_photos(M, sample):
                          f"Dzien dobry, cmr z {sd['city']}. Jade na baze."]) + "\n\nWysłane z mojego telefonu"
         M.send("pod_zdjecie", t + dt.timedelta(minutes=2), (drv["name"], gmail(drv["name"], drv["id"])), SPED_BOX,
                subj or "(brak tematu)", body, att=[(name, buf.getvalue(), "image/jpeg")], refs=o["id"])
+
+
+def sub_cmr_photos(M, sample):
+    """The carrier's office e-mails the signed CMR after unloading: dispatch marks the POD in the TMS that day
+    (`pod_received`) and billing can invoice; the original comes later by post with the carrier's invoice."""
+    lst = [o for o in B.ORD if o["pod_type"] == "CMR" and o["status"] == "zrealizowane" and o["cmr_status"] != "missing"
+           and B.KUR_BY[o["kurs"]]["own"] == "false" and dd(o["pod_received"]) and dd(o["pod_received"]) <= B.TODAY]
+    if sample:
+        lst = lst[:1]
+    for o in lst:
+        k = B.KUR_BY[o["kurs"]]
+        s = B.SUP[k["subcontractor"]]
+        sd = B.SITES[o["dest"]]
+        pz = k["id"].replace("KR", "PZ")
+        r = B.R("subpod", o["id"])
+        img = CM.sub_cmr(o)
+        buf = io.BytesIO()
+        t = wd(dd(o["pod_received"]), r, 8, 16)
+        if r.random() < 0.6:   # the driver's phone photo, forwarded by the office
+            tp = dtm(o["unload_depart"]) + dt.timedelta(minutes=r.randint(3, 50))
+            CM.photo(img, f"subphoto|{o['id']}").save(buf, "JPEG", quality=72)
+            att = (r.choice([f"IMG_{tp:%Y%m%d_%H%M%S}.jpg", f"WhatsApp Image {tp:%Y-%m-%d} at {tp:%H.%M.%S}.jpeg"]),
+                   buf.getvalue(), "image/jpeg")
+        else:                  # or the office scans the paper the driver brought back
+            ts = (t - dt.timedelta(minutes=r.randint(3, 40))).timetuple()
+            CM.scan_page(img, f"subscanmail|{o['id']}").save(buf, "PDF", resolution=CM.DPI, quality=40, creationDate=ts,
+                                                             modDate=ts, producer="Scanner", creator="Scanner", title="")
+            att = (r.choice([f"CMR {o['cmr_no']}.pdf", f"CMR {pz}.pdf", f"skan_cmr_{o['cmr_no']}.pdf"]), buf.getvalue(),
+                   "application/pdf")
+        post = ("razem z fakturą" if s["invoicing"] == "order" else "z fakturą zbiorczą za " + B.MIES[dd(o["delivered"]).month - 1])
+        subj = r.choice([f"CMR {pz}", f"CMR do zlecenia {pz}", f"{pz} – CMR {sd['city']}", f"{k['sub_plate']} CMR {o['cmr_no']}",
+                         f"rozładunek {sd['city']} – CMR"])
+        sig = f"\n\nPozdrawiam\n{s['name']}\n{s['street']}, {s['postal']} {s['city']}\nNIP {s['nip']}"
+        body = r.choice([
+            f"Dzień dobry,\n\nw załączeniu CMR nr {o['cmr_no']} do zlecenia {pz}. Rozładunek {B.d_pl(dd(o['delivered']))}, "
+            f"{sd['city']}.\nOryginał prześlemy pocztą {post}.",
+            f"Dzień dobry,\nprzesyłam podpisany CMR – zlecenie {pz}, auto {k['sub_plate']}. Oryginał wyślemy {post}.",
+            f"W załączeniu CMR {pz}, towar rozładowany bez uwag." if not o["remarks_cmr"] else
+            f"W załączeniu CMR {pz}. Odbiorca wpisał uwagi w CMR – proszę sprawdzić.",
+            f"Dzień dobry,\nCMR z rozładunku w {sd['city']} ({pz}) w załączniku."]) + sig
+        M.send("pod_podwykonawca", t, (s["name"], s["email"]), SPED_BOX, subj, body,
+               att=[att], refs=o["id"])
 
 
 def waiting_reports(M, sample):
@@ -572,6 +618,7 @@ def run():
     spot_orders(M, sample)
     subcontractor_orders(M, sample)
     driver_photos(M, sample)
+    sub_cmr_photos(M, sample)
     waiting_reports(M, sample)
     delays(M, sample)
     billing(M, sample)

@@ -16,6 +16,8 @@
 - Money in the currency of the row (`currency`); `_pln` columns are converted at the NBP rate of the document. Amounts are net of VAT unless the column says `gross` or `vat`.
 - Codes: clients `K01–K12` (contract) and `S01–S12` (spot); suppliers `P01–P06` (subcontracted carriers) and `D01–D13`; tractors `C001–C104`, trailers `N001–N118`, drivers `KIE-001…`; orders `ZL/26/MM/nnnn`, trips `KR-26MM-nnnn`; people use the org-chart IDs (`wt01`…).
 - POD received (`pod_received`): ePOD on the delivery day. A CMR from an own truck comes back in the driver's envelope, together with the other CMRs of the trips he loaded in the same two weeks (up to 6 per envelope), so all of them share the day the envelope is handed in, which is the date written on its cover sheet in `Escaneos - CMR POD/Koperty kierowców`. Clients invoiced per order get their invoice 0–2 business days after `pod_received`.
+- Subcontracted trips: the carrier's office e-mails a photo or scan of the signed CMR to `spedycja@` (one message per order, category `pod_podwykonawca` in `correos.csv`); that day is `pod_received`, so billing invoices on the photo. The original comes later by post with the carrier's invoice (one envelope per trip for carriers that invoice per order, one per month for the others) and is scanned the day it arrives into `Escaneos - CMR POD/Podwykonawcy`: `cmr_orig_received`. For own trucks `cmr_orig_received` = `pod_received`. Originals not in the office by 7 Dec have no scan yet.
+- Clients that pay against the original CMR (K09 Maison Delacroix, K12 Lombarda Arredi): `docs_received` is 6–11 business days after the invoice and, when the trip was subcontracted, at least 5–8 business days after `cmr_orig_received` (the original has to reach Wisłotrans before it can be sent on); `due` = `docs_received` + payment days. Carrier invoices for trips: `due` = `cmr_orig_received` + 45 days, as the transport order (PZ) says.
 - Period: 1 Jun – 30 Nov 2026. Export (and "today"): 7 Dec 2026. Invoices issued 1–7 Dec for November services are included (they are in KSeF on the export date); Optima is booked up to November.
 
 ## Tables
@@ -32,11 +34,11 @@
 | `kursy_nbp.csv` | business day | NBP table A number and EUR rate (fictional, coherent) |
 | `pojazdy.csv`, `naczepy.csv`, `kierowcy.csv` | tractor / trailer / driver | plates, VIN, lessor, inspection; drivers' licence, card, qualification, medical (personal data) |
 | `dostawcy.csv` | supplier | NIP, IBAN, invoicing |
-| `zlecenia.csv` | order | lane, slots (`load_slot`, `unload_slot`), real times (`load_arrive`, …), minutes on site, `kurs`, `vehicle` (real) and `tms_vehicle` (as keyed), POD (`pod_type` CMR/ePOD, `cmr_status`, `epod_status`, `pod_received`), CMR pallets/weight and remarks, `freight_due` vs `freight_billed`, `fuel_pct_due` vs `fuel_pct_billed`, `invoiced`, `revenue_pln` |
+| `zlecenia.csv` | order | lane, slots (`load_slot`, `unload_slot`), real times (`load_arrive`, …), minutes on site, `kurs`, `vehicle` (real) and `tms_vehicle` (as keyed), POD (`pod_type` CMR/ePOD, `cmr_status`, `epod_status`, `pod_received`, `cmr_orig_received`), CMR pallets/weight and remarks, `freight_due` vs `freight_billed`, `fuel_pct_due` vs `fuel_pct_billed`, `invoiced`, `revenue_pln` |
 | `kursy.csv` | trip | orders, own or subcontracted, tractor/trailer/driver, km loaded and empty, `fuel_l`, `fuel_pln`, `toll_pln`, `sub_cost_pln` |
 | `postoje_gps.csv` | GPS stop | vehicle, start, end, minutes, kind (loading, unloading, pause, daily rest, fuel), place, country, `kurs` (truth only: the GPS export has no trip) |
 | `doplaty.csv` | surcharge due | waiting (`excess_min` over the 2 free hours, full `hours`) and extra stops; `charged` says whether dispatch entered it |
-| `faktury_sprzedazy.csv` / `_pozycje.csv` | sales invoice / line | number, KSeF number and session, currency, NBP table and rate, net/VAT/gross (and in PLN), due date, orders; `in_optima`, `dup_of`, `corrects` |
+| `faktury_sprzedazy.csv` / `_pozycje.csv` | sales invoice / line | number, KSeF number and session, currency, NBP table and rate, net/VAT/gross (and in PLN), due date, `docs_received`, orders; `in_optima`, `dup_of`, `corrects` |
 | `sesje_ksef.csv` | KSeF sending session | one UPO per session |
 | `wplaty.csv` | payment received | client, date, amount, invoice, note (deductions) |
 | `saldo_otwarcia_naleznosci.csv` | open receivable at 31 May 2026 | invoice, due, paid on |

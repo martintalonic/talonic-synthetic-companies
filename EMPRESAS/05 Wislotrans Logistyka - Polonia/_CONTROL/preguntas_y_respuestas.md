@@ -13,7 +13,7 @@
 - Sin ePOD (nacional): `ZL/26/10/0963`, `ZL/26/11/0108`.
 - Con prueba de entrega y nunca facturadas: `ZL/26/07/0227`, `ZL/26/07/0481`, `ZL/26/07/0552`, `ZL/26/11/0017`, `ZL/26/11/0259`.
 
-Además, al 7/12: 27 órdenes internacionales de fines de noviembre cuyo CMR todavía no volvió (no son error) y 2 órdenes sin facturar porque su cliente factura por orden y espera los documentos.
+Además, al 7/12 hay pendientes que no son error: 13 órdenes de fines de noviembre cuyo CMR todavía no volvió con el chofer, 24 viajes subcontratados cuyo CMR original todavía no llegó por correo con la factura del transportista (Wisłotrans ya tiene la foto que el transportista mandó por mail) y 2 órdenes sin facturar porque su cliente factura por orden y espera los documentos.
 
 **Evidencia.** TMS (`zlecenia`, `kursy`), escaneos de `Escaneos - CMR POD` (casilla 24), XML de KSeF (números de orden en `P_7`). Detalle en `trampas_operaciones.md` T01–T03.
 
@@ -21,7 +21,7 @@ Además, al 7/12: 27 órdenes internacionales de fines de noviembre cuyo CMR tod
 
 *Dificultad:* media
 
-**Respuesta.** `ZL/26/11/0439`, `ZL/26/11/0108`, `ZL/26/11/0017`, `ZL/26/11/0259`. Más los pendientes normales de fin de mes (27 CMR todavía en camino).
+**Respuesta.** `ZL/26/11/0439`, `ZL/26/11/0108`, `ZL/26/11/0017`, `ZL/26/11/0259`. Más los pendientes normales (37 CMR de noviembre todavía en camino, con el chofer o por correo desde el subcontratista).
 
 **Evidencia.** Igual que P01, filtrado por fecha de entrega.
 

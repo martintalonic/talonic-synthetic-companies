@@ -14,13 +14,13 @@ Each company folder has a README with a short description.
 | 02 | [Kleinert & Vogt Präzisionsteile GmbH](EMPRESAS/02%20Kleinert%20Vogt%20Praezisionsteile%20-%20Alemania) | Germany | Precision parts manufacturer, Reutlingen | 250 | 2,388 |
 | 03 | [Tulpwerk Software B.V.](EMPRESAS/03%20Tulpwerk%20Software%20-%20Paises%20Bajos) | Netherlands | B2B planning SaaS, Utrecht | 120 | 2,584 |
 | 04 | [Delorme & Vasseur Conseil](EMPRESAS/04%20Delorme%20Vasseur%20Conseil%20-%20Francia) | France | Management consultancy, Lyon | 60 | 1,063 |
-| 05 | [Wisłotrans Logistyka Sp. z o.o.](EMPRESAS/05%20Wislotrans%20Logistyka%20-%20Polonia) | Poland | Road freight & logistics, Poznań | 300 | 2,088 |
+| 05 | [Wisłotrans Logistyka Sp. z o.o.](EMPRESAS/05%20Wislotrans%20Logistyka%20-%20Polonia) | Poland | Road freight & logistics, Poznań | 300 | 2,308 |
 | 06 | [Construtora Serra do Ipê Ltda.](EMPRESAS/06%20Construtora%20Serra%20do%20Ipe%20-%20Brasil) | Brazil | Construction & installations, Belo Horizonte | 150 | 1,691 |
 | 07 | [Medivalle Forniture Medicali S.r.l.](EMPRESAS/07%20Medivalle%20Forniture%20Medicali%20-%20Italia) | Italy | Medical device distributor, Bologna | 90 | 1,839 |
 | 08 | [Calderbrook Lettings & Estates Ltd](EMPRESAS/08%20Calderbrook%20Lettings%20and%20Estates%20-%20Reino%20Unido) | United Kingdom | Lettings & property management, Leeds | 40 | 1,565 |
 | 09 | [Lindqvist Nordic Group AB](EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia) | Sweden, with subsidiaries in Germany, Spain and the UK | Industrial distribution group, Gothenburg | 600 | 1,524 |
 | 10 | [Almacenes Garbí Distribución S.L.](EMPRESAS/10%20Almacenes%20Garbi%20Distribucion%20-%20Espana) | Spain | Online homeware wholesaler, Sabadell | 50 | 2,904 |
-| | **Total** | | | | **21,840** |
+| | **Total** | | | | **22,060** |
 
 ## How to navigate it
 

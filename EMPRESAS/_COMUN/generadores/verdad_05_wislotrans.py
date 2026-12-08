@@ -1376,6 +1376,35 @@ for o in T03:
 TRAPS.append(("T03", "Viaje con CMR/ePOD firmado y nunca facturado en KSeF", [o["id"] for o in T03], ""))
 # orders whose documents are not back by the export date are not invoiced yet (legit, per-order clients)
 
+# subcontracted trips: the carrier e-mails a photo or scan of the signed CMR to dispatch (that e-mail is the POD date in
+# the TMS, `pod_received`) and posts the original later, with its invoice: one envelope per trip for carriers that
+# invoice per order, one per month for carriers that invoice monthly. `cmr_orig_received` = original CMR in the office
+# (own trucks: the driver's envelope, i.e. `pod_received`).
+def sub_issue_date(k):
+    last = max(ORD_BY[x]["depart_unload"].date() for x in k["orders"])
+    if SUPPLIERS[k["subcontractor"]]["invoicing"] == "order":
+        return add_bd(last, R("subiss", k["id"]).randint(2, 6))
+    return nbd(month_end(last.year, last.month) + TD(days=1))
+
+
+_post = defaultdict(list)
+for k in KURSY:
+    if not k["own"]:
+        k["sub_issue"] = sub_issue_date(k)
+        per_order = SUPPLIERS[k["subcontractor"]]["invoicing"] == "order"
+        _post[(k["subcontractor"], k["id"] if per_order else k["sub_issue"].isoformat())].append(k)
+for _key in sorted(_post):
+    _ks = _post[_key]
+    _pods = [ORD_BY[x]["pod_received"] for k in _ks for x in k["orders"] if ORD_BY[x]["pod_received"]]
+    _arr = add_bd(max([_ks[0]["sub_issue"]] + _pods), R("subpost", *_key).randint(2, 5))
+    for k in _ks:
+        k["cmr_orig"] = _arr
+for o in ORDERS:
+    o["cmr_orig_received"] = None
+    if o["pod_type"] == "CMR" and o["pod_received"] and o["cmr_status"] != "missing":
+        k = KURS_BY[o["kurs"]] if o.get("kurs") else None
+        o["cmr_orig_received"] = k["cmr_orig"] if k and not k["own"] else o["pod_received"]
+
 
 def vat_kind(cl, ln, cur):
     c = CUSTOMERS[cl]
@@ -1431,6 +1460,9 @@ def make_invoice(cl, issue, orders, cur, period_label, kind="FV", extra_lines=No
         vat_pln = (vat * rate).quantize(Q2, ROUND_HALF_UP)
     if c["term_basis"] == "documents":
         docs_recv = add_bd(issue, R("docs", no).randint(6, 11))
+        orig = [o["cmr_orig_received"] for o in orders if o.get("cmr_orig_received")]
+        if orig and max(orig) > issue:   # invoiced on the carrier's photo: the original CMR follows once it is here
+            docs_recv = max(docs_recv, add_bd(max(orig), R("docsorig", no).randint(5, 8)))
         due = docs_recv + TD(days=c["pay_days"])
     else:
         docs_recv = None
@@ -1748,7 +1780,7 @@ PURL = []
 pur_seq = defaultdict(int)
 
 
-def purchase(sup, issue, lines, cur="PLN", number=None, orders=None, due_days=None, note=""):
+def purchase(sup, issue, lines, cur="PLN", number=None, orders=None, due_days=None, note="", due_from=None):
     s = SUPPLIERS[sup]
     pur_seq[sup] += 1
     r = R("purno", sup, issue, pur_seq[sup])
@@ -1760,7 +1792,7 @@ def purchase(sup, issue, lines, cur="PLN", number=None, orders=None, due_days=No
     no = number or fmt
     net = sum((l["net"] for l in lines), ZERO)
     vat = sum(((l["net"] * Decimal(l["vat"]) / 100).quantize(Q2, ROUND_HALF_UP) for l in lines if l["vat"].isdigit()), ZERO)
-    due = issue + TD(days=due_days if due_days is not None else s["pay_days"])
+    due = (due_from or issue) + TD(days=due_days if due_days is not None else s["pay_days"])
     pid = f"ZAK-{len(PUR) + 1:04d}"
     PUR.append(dict(id=pid, supplier=sup, number=no, issue=issue, net=net, vat=vat, gross=net + vat, currency=cur,
                     due=due, orders=orders or [], note=note, ksef_no=ksef_no(s["nip"], issue, no),
@@ -1786,8 +1818,7 @@ for sup, lst in sub_k.items():
         SUB_COST[k["id"]] = (cost.quantize(Q2), cur)
     if SUPPLIERS[sup]["invoicing"] == "order":
         for k in lst:
-            last = max(ORD_BY[x]["depart_unload"].date() for x in k["orders"])
-            issue = add_bd(last, R("subiss", k["id"]).randint(2, 6))
+            issue = k["sub_issue"]
             if issue > EXPORT:
                 continue
             cost, cur = SUB_COST[k["id"]]
@@ -1795,7 +1826,7 @@ for sup, lst in sub_k.items():
             vk = "23" if not ln["intl"] else "0"
             purchase(sup, issue, [dict(text=f"Usługa transportowa {ln['origin_city']} – {ln['dest_city']}, zlecenie "
                                         f"{k['id'].replace('KR', 'PZ')}", net=cost, vat=vk, currency=cur,
-                                   kurs=k["id"])], cur=cur, orders=k["orders"], due_days=45)
+                                   kurs=k["id"])], cur=cur, orders=k["orders"], due_days=45, due_from=k["cmr_orig"])
     else:
         for y, m in MONTHS:
             sel = [k for k in lst if max(ORD_BY[x]["depart_unload"].date() for x in k["orders"]).month == m]
@@ -1810,7 +1841,7 @@ for sup, lst in sub_k.items():
                                            f"{k['id'].replace('KR', 'PZ')}", net=SUB_COST[k["id"]][0],
                                       vat="23" if not ln["intl"] else "0", currency=cur, kurs=k["id"]))
                 purchase(sup, nbd(month_end(y, m) + TD(days=1)), lines, cur=cur,
-                         orders=[x for k in s2 for x in k["orders"]], due_days=45)
+                         orders=[x for k in s2 for x in k["orders"]], due_days=45, due_from=s2[0]["cmr_orig"])
 # T13: a subcontractor invoices a trip our own truck made (GPS shows our tractor)
 own_intl = [k for k in KURSY if k["own"] and LANE[k["lane"]]["intl"] and D(2026, 9, 1) <= k["load_date"] <= D(2026, 10, 15)
             and k["id"] not in T17]
@@ -2079,6 +2110,7 @@ for o in ORDERS:
         subcontractor=k["subcontractor"], status="zrealizowane" if o["completed"] else "w realizacji",
         delivered=iso(o["delivered"]) if o["completed"] else "", pod_type=o["pod_type"], cmr_no=o["cmr_no"],
         cmr_status=o["cmr_status"], epod_status=o["epod_status"], pod_received=iso(o["pod_received"]),
+        cmr_orig_received=iso(o["cmr_orig_received"]),
         pallets_cmr=o["pallets_cmr"], weight_cmr=o["weight_cmr"], remarks_cmr=o["remarks_cmr"],
         photo_pod=o["photo_pod"], currency=o["currency"], freight_due=o["freight_due"],
         freight_billed=o["freight_billed"], fuel_pct_due=o["fuel_pct_due"], fuel_pct_billed=o["fuel_pct_billed"],

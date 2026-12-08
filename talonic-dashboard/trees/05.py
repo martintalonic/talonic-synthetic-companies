@@ -24,7 +24,7 @@ TREE = [
         D("Koperty kierowców",
           D("‹rrrr-mm›", F("koperta ‹kierowca› ‹nr rej.› ‹dd.mm›.pdf · SKAN_‹data›.pdf · Scan‹data›.pdf · ‹data›_KM-C3550i.pdf · "
                            "koperty ‹data›.pdf", "pdf", r"\.pdf$"), x=True, rx=YM)),
-        D("Podwykonawcy", D("‹rrrr-mm›", F("CMR ‹nr zlecenia›.pdf · ‹przewoźnik› CMR ‹mm-rrrr›.pdf", "pdf", r"\.pdf$"),
+        D("Podwykonawcy", D("‹rrrr-mm›", F("CMR ‹nr zlecenia›.pdf · podwykonawca ‹kurs› CMR.pdf · ‹przewoźnik› CMR ‹mm-rrrr›.pdf", "pdf", r"\.pdf$"),
                             x=True, rx=YM)),
         D("Zdjęcia od kierowców", D("‹rrrr-mm›", F("IMG_‹data›.jpg · WhatsApp Image ‹data›.jpeg", "jpg", r"\.jpe?g$"),
                                     x=True, rx=YM))),
@@ -65,4 +65,4 @@ TREE = [
 DRAFT = False
 FICHA = {"founded": "1998", "rev": {"es": "≈ PLN 37 M", "en": "≈ PLN 37M"},
          "cust": "24", "supp": "19", "period": {"es": "Jun – nov 2026", "en": "Jun – Nov 2026"},
-         "gen": {"es": "2.088 archivos", "en": "2,088 files"}}
+         "gen": {"es": "2.308 archivos", "en": "2,308 files"}}
