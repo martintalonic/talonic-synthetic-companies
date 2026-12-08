@@ -841,7 +841,8 @@ for o in amz_shipped:
 # ---- B2B traps
 b2b_shipped = [o for o in B2B if o.get("shipped")]
 # T-B1: order shipped but never invoiced (connector error: missing NIF after the customer edited the address)
-B_NOINV = next(o for o in b2b_shipped if o["shipped"].month == 10 and CLID[o["customer"]]["payment"] == "credito30" and o["net_products"] > 900)
+B_NOINV = next(o for o in b2b_shipped if o["shipped"].month == 10 and CLID[o["customer"]]["payment"] == "credito30"
+               and CLID[o["customer"]]["type"] == "autonomo" and o["customer"] not in (TRAP_RE_OFF,) and o["net_products"] > 900)
 # T-B2: order invoiced twice: connector + a manual invoice by Núria
 B_DOUBLE = next(o for o in b2b_shipped if o["shipped"].month == 8 and CLID[o["customer"]]["payment"] == "credito30"
                 and o["customer"] != B_NOINV["customer"] and o["net_products"] > 1200)
@@ -1638,6 +1639,7 @@ def build_bank():
         bank(month_end(y, m) if is_bd(month_end(y, m)) else add_bd(month_end(y, m), -1), Decimal("-38.50"), "17", "020",
              "COMISION MANTENIMIENTO CUENTA", link="FEE")
         bank(nbd(D(y, m, 3)), Decimal("-24.20"), "17", "021", "CUOTA TPV VIRTUAL 348921075", link="FEE-TPV")
+    BANK[:] = [b for b in BANK if b["date"] <= P1]  # e.g. the TPV settlement of 30/11 is credited on 1/12
     BANK.sort(key=lambda b: (b["date"], -b["amount"] if b["amount"] > 0 else 0, b["concept"]))
     bal = OPENING_BALANCE
     for i, b in enumerate(BANK, 1):

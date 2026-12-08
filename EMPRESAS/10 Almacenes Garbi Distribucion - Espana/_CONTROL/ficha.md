@@ -2,7 +2,7 @@
 
 > Fictional company for Talonic's synthetic test bench. Batch 5 (volume test).
 > This file lives in `_CONTROL` and is **never uploaded to Talonic**. It is the spec that the ground truth (`_CONTROL/verdad`) and everything in `DATOS` are generated from.
-> Owner: Martin · Version 1.0 · 8 Dec 2026 · figures match the generated truth in `verdad/` (`_resumen.json`)
+> Owner: Martin · Version 1.1 · 8 Dec 2026 · figures match the generated truth in `verdad/` (`_resumen.json`)
 > Org chart and onboarding personas: `_CONTROL/organigrama_y_personas.md`
 
 ## 1. At a glance
@@ -16,7 +16,7 @@
 | Founded | 2009, by Jordi Garbí Puig (sole director and majority owner) |
 | Sector | Online wholesaler of homeware: kitchen, home textiles, storage and organisation |
 | Employees | 50 (11 named in the org chart). 27 in the warehouse; seasonal staff in Oct–Nov (up to 56 on payroll) |
-| Revenue 2025 | EUR 5.48 million net (annual accounts 2025). Period Jun–Nov 2026: EUR 2,565,574 net |
+| Revenue 2025 | EUR 5.48 million net (annual accounts 2025). Period Jun–Nov 2026: EUR 2,564,767 net |
 | Currency | EUR |
 | Fiscal year | Calendar year. VAT returns quarterly (modelo 303) |
 | Languages | Spanish with customers outside Catalonia and with Spanish suppliers; Catalan inside the company, with Catalan suppliers (who invoice in Catalan) and with Catalan shops that write in Catalan |
@@ -103,7 +103,7 @@ Not handed over: payroll and HR files (Elena Font's mailbox is not exported), th
 | 3 Sep | Menaje Ibérica sends price list 2026-B: +4.5% from 1 Oct. |
 | 14 Sep | Sergi reconnects the Amazon connector in Holded; 4 orders of 10–11 Sep get a second simplified invoice. |
 | 15 Sep | Tèxtils Ribes del Ter raises its sheets and duvet covers by 8% with no new price list. |
-| 1 Oct | Plàstics Montcada raises prices 4% with no new price list. Order XQAGDOZRA ships without an invoice. |
+| 1 Oct | Plàstics Montcada raises prices 4% with no new price list. Order XRKUMCWMX (1 Oct order, shipped 2 Oct) ships without an invoice. |
 | 19 Oct – 13 Nov | Amazon refunds processed without a credit note while Txell is on leave. |
 | 27 Nov | Black Friday. The Amazon settlement 27 Nov – 11 Dec is still open on 7 Dec. |
 | 30 Nov | End of data. |
@@ -115,15 +115,15 @@ Not handed over: payroll and HR files (Elena Font's mailbox is not exported), th
 | Item | Volume (truth) | Files in `DATOS` |
 |---|---|---|
 | Web orders (PrestaShop) | 925 orders, 896 shipped, 12 cancelled | 7 CSV exports + 896 delivery slips (PDF) |
-| Amazon orders | 5,460 orders, 5,347 shipped | 6 monthly All Orders reports, 13 settlement reports, 6 returns reports, ≈ 60 invoices downloaded for buyers |
-| Issued invoices (Verifactu) | 900 F1, 5,351 F2, 26 F3, 16 R1, 144 R5 | 942 PDFs (complete invoices and credit notes; simplified ones only in the registry) + 6 monthly registry XML + 1 *Libro registro* |
-| Received invoices | 83 goods, 48 services, 15 carrier invoices | ≈ 146 PDFs |
+| Amazon orders | 5,460 orders, 5,347 shipped | 6 monthly All Orders reports, 13 settlement reports, 6 returns reports, 70 simplified invoices downloaded for buyers |
+| Issued invoices (Verifactu) | 900 F1, 5,351 F2, 26 F3, 16 R1, 144 R5 | 1,086 PDFs (F1, F3, R1, R5; simplified F2 only in the registry and Holded) + 6 monthly registry XML + 1 *Libro registro* |
+| Received invoices | 83 goods (+1 resent duplicate), 48 services and packaging, 15 carrier invoices | 132 PDFs in `Recibidas` + 15 carrier invoices with their detail (30 files) |
 | Purchase orders | 83 | in Holded export and as email attachments |
-| Shipments | 6,243 picked up (+4 voided labels) | ≈ 370 daily label PDFs, ≈ 370 manifests, 15 invoice details |
-| Bank and card terminal | 797 bank movements, 388 card operations, 125 daily settlements | 6 Norma 43 files, 6 monthly terminal statements (PDF + CSV), 1 contract |
-| Holded | — | 7 Excel exports + 2 modelo 303 |
-| Gmail | ≈ 2,000 messages | 4 `.mbox` |
-| **Total** | | **≈ 2,900 files** (exact count in the dashboard tree once generated) |
+| Shipments | 6,243 picked up (+4 voided labels) | 310 daily label PDFs (6,247 labels), 310 manifests (125 TransVallès ones scanned) |
+| Bank and card terminal | 797 bank movements, 388 card operations, 125 daily settlements | 6 Norma 43 files, 6 monthly terminal statements (PDF + CSV), 1 signed contract (scan) |
+| Holded | — | 6 Excel exports + 2 modelo 303 |
+| Gmail | 2,835 messages in 4 mailboxes (≈ 10% noise) | 4 `.mbox` (Google Takeout) |
+| **Total** | | **2,904 files** (`verdad/documentos.csv` lists each one) |
 
 ## 9. What it tests in Talonic
 
@@ -136,6 +136,8 @@ Not handed over: payroll and HR files (Elena Font's mailbox is not exported), th
 
 ## 10. Open points
 
-- Simplified invoices for Amazon (5,351) exist in the Verifactu registry and in Holded's export, but only the ones downloaded for buyers are handed over as PDF; generating all of them would add 5,000 near-identical files. Easy to switch on if the volume test needs it.
+- Approved by Martin on 8 Dec 2026: simplified invoices for Amazon (5,351) exist in the Verifactu registry and in Holded's export, but only the ones downloaded for buyers are handed over as PDF; generating all of them would add 5,000 near-identical files. Easy to switch on if the volume test needs it.
 - The modelo 303 for Q2 includes April and May, which are before the generated period: their totals are fixed aggregates in the truth (`verdad_10_garbi.py`, `PRE_Q2`).
 - Amazon's own documents (fee invoices from Amazon EU) are not imitated; Amazon appears only as a system name and as the payer in the bank.
+- The Verifactu registry needs the producer of the invoicing system (`SistemaInformatico`): it is named Holded with a fictional NIF (`B67081573`), not the real company's.
+- The bank's card-terminal settlement of 30 Nov is credited on 1 Dec and is outside the bank data (ends 30 Nov).

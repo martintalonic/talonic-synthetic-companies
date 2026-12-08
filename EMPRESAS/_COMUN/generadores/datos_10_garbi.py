@@ -23,7 +23,7 @@ def main(clean=False, sample=False, only=None):
             shutil.rmtree(Out.root)
     elif clean and os.path.isdir(OUT):
         shutil.rmtree(OUT)
-    from d10 import verifactu, prestashop, amazon, recibidas, transportistas, banco, holded, gmail
+    from d10 import verifactu, prestashop, amazon, recibidas, transportistas, banco, holded, gmail, trampas
     steps = [
         ("prestashop", "PrestaShop: exportaciones y albaranes", prestashop.run),
         ("amazon", "Amazon: informes, liquidaciones y facturas", amazon.run),
@@ -33,6 +33,7 @@ def main(clean=False, sample=False, only=None):
         ("banco", "Banco (Norma 43) y TPV", banco.run),
         ("holded", "Holded: exportaciones y modelo 303", holded.run),
         ("gmail", "Gmail: cuatro buzones", gmail.run),
+        ("trampas", "Trampas y preguntas (_CONTROL)", trampas.run),
     ]
     for key, label, fn in steps:
         if only and key not in only:
