@@ -1,0 +1,152 @@
+{
+  "period": [
+    "2026-06-01",
+    "2026-11-30"
+  ],
+  "revenue_period_nfse": "25866744.52",
+  "revenue_period_by_obra": {
+    "OB-198": "1297195.15",
+    "OB-201": "14901546.54",
+    "OB-202": "7774473.60",
+    "OB-203": "1893529.23"
+  },
+  "nfse_issued_period": 19,
+  "measured_period_by_obra": {
+    "OB-198": "1297195.15",
+    "OB-201": "12819796.89",
+    "OB-202": "10166666.82",
+    "OB-203": "2197999.98"
+  },
+  "boletins_period": 20,
+  "contract_values": {
+    "OB-198": "18940000.00",
+    "OB-201": "36526806.00",
+    "OB-202": "21547300.00",
+    "OB-203": "2198000.00"
+  },
+  "whatsapp_changes_not_measured": {
+    "ids": [
+      "ALT-02",
+      "ALT-05",
+      "ALT-06",
+      "ALT-08"
+    ],
+    "total": "295740.00"
+  },
+  "suppressed_item_measured": {
+    "bm": "BM-201-21",
+    "item": "13.2",
+    "valor_pi": "62393.57",
+    "valor_com_reajuste": "66063.62"
+  },
+  "reajuste_missing_bm_202_15": "138400.34",
+  "inss_overwithheld_nfse": {
+    "nfse": 1237,
+    "retido": "135341.14",
+    "correto": "74437.63",
+    "diferenca": "60903.51"
+  },
+  "iss_not_withheld": {
+    "nfse": 1238,
+    "valor": "6183.92",
+    "vencimento": "2026-09-10",
+    "obs": "ISS próprio devido porque a NFS-e saiu sem retenção; não há guia paga"
+  },
+  "masonry_4_1_excess": {
+    "qtd_contratada": "17460",
+    "qtd_acumulada": "18454.00",
+    "excesso": "994.00",
+    "valor_pi": "87859.66"
+  },
+  "double_measured_202_5_2": {
+    "bm": "BM-202-13",
+    "area": "547.65",
+    "valor_pi": "28696.86"
+  },
+  "glosa_201_19": "23450.00",
+  "caucao_buritis": {
+    "total": "985583.96",
+    "devolvida": "900583.96",
+    "retida": "85000.00"
+  },
+  "open_receivables_at_end": [
+    {
+      "nfse": 1242,
+      "obra": "OB-201",
+      "bm": "BM-201-19",
+      "saldo": "23450.00",
+      "status": "recebida com glosa (saldo em aberto)"
+    },
+    {
+      "nfse": 1245,
+      "obra": "OB-201",
+      "bm": "BM-201-20",
+      "saldo": "2326532.37",
+      "status": "em aberto (vencida)"
+    },
+    {
+      "nfse": 1246,
+      "obra": "OB-202",
+      "bm": "BM-202-14",
+      "saldo": "1832908.52",
+      "status": "em aberto (a vencer)"
+    },
+    {
+      "nfse": 1247,
+      "obra": "OB-201",
+      "bm": "BM-201-21",
+      "saldo": "2369660.61",
+      "status": "em aberto (a vencer)"
+    }
+  ],
+  "measured_not_invoiced_at_end": [
+    "BM-202-15",
+    "BM-203-06"
+  ],
+  "nfe_count": 160,
+  "nfe_traps": {
+    "preco_aco": 19682,
+    "preco_cimento": 16116,
+    "obra_errada": 46948,
+    "sem_pedido": 4555,
+    "preco_porcelanato": 27702,
+    "cancelada": 6500,
+    "cancelada_substituta": 6523,
+    "qtd_maior": 16250
+  },
+  "nfse_received_count": 69,
+  "inss_not_withheld_sub": [
+    {
+      "nfse": 742,
+      "fornecedor": "F15",
+      "valor": "1960.75"
+    }
+  ],
+  "purchase_orders": 126,
+  "bank_opening": "2184620.37",
+  "bank_closing": "3532377.94",
+  "bank_min": "1942067.22",
+  "bank_lines": 379,
+  "diary_days": 441,
+  "revenue_2025_est": "≈ 44 M (see ficha)",
+  "counts": {
+    "medicoes": 69,
+    "medicoes_itens": 1786,
+    "nfse_emitidas": 67,
+    "recebimentos": 20,
+    "pedidos_compra": 126,
+    "nfe_recebidas": 160,
+    "nfse_recebidas": 69,
+    "contas_pagar": 338,
+    "banco_movimentos": 379,
+    "diario_obra": 441,
+    "alteracoes": 11
+  },
+  "laje_savassi_out": {
+    "programada": "2026-10-15",
+    "real": "2026-10-21",
+    "laje": "13º pavimento",
+    "nfe": "38999",
+    "m3": "193.5"
+  }
+}
