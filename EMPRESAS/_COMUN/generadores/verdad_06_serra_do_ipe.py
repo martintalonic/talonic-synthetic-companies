@@ -422,8 +422,21 @@ def build_budget(oid):
     if oid == "OB-198":
         fixed["13.1"] = ELEV_BURITIS
     others = [r for r in rows if r[0] not in (admin_code, first_vb) and r[0] not in fixed]
-    base_sum = sum(Decimal(str(r[4])) * Decimal(str(r[5])) for r in others)
     canteiro_target = r2(V * Decimal("0.012"))
+    # Quantities in the item list are a first sketch: scale the measured quantities (areas, volumes, lengths, weights)
+    # so that realistic unit prices add up to the contract value. Counts (flats, doors, kits) and 9.3 stay as they are.
+    tgt = V - admin_price * admin_qty - canteiro_target - sum(fixed.values())
+    elig = [r for r in others if r[3] in ("m²", "m³", "m", "kg", "pto") and not (oid == "OB-201" and r[0] == "9.3")]
+    inel = sum(Decimal(str(r[4])) * Decimal(str(r[5])) for r in others if r not in elig)
+    el = sum(Decimal(str(r[4])) * Decimal(str(r[5])) for r in elig)
+    qs = (tgt - inel) / el
+    if qs < Decimal("0.97"):
+        step = {"kg": 100, "m³": 5, "m²": 10, "m": 10, "pto": 10}
+        rows = [(it, et, de, un, (int((Decimal(str(q)) * qs / step[un]).quantize(Decimal("1"), ROUND_HALF_UP)) * step[un]
+                                  if r in elig else q), pr, a, b, fl)
+                for r in rows for (it, et, de, un, q, pr, a, b, fl) in [r]]
+        others = [r for r in rows if r[0] not in (admin_code, first_vb) and r[0] not in fixed]
+    base_sum = sum(Decimal(str(r[4])) * Decimal(str(r[5])) for r in others)
     k = (V - admin_price * admin_qty - canteiro_target - sum(fixed.values())) / base_sum
     out = []
     for (it, etapa, desc, un, qty, price, a, b, floor) in rows:

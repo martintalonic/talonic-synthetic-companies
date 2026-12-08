@@ -3,18 +3,18 @@
     "2026-06-01",
     "2026-11-30"
   ],
-  "revenue_period_nfse": "25722785.59",
+  "revenue_period_nfse": "25866744.52",
   "revenue_period_by_obra": {
-    "OB-198": "1139902.87",
-    "OB-201": "14848556.11",
-    "OB-202": "7840797.38",
+    "OB-198": "1297195.15",
+    "OB-201": "14901546.54",
+    "OB-202": "7774473.60",
     "OB-203": "1893529.23"
   },
   "nfse_issued_period": 19,
   "measured_period_by_obra": {
-    "OB-198": "1139902.87",
-    "OB-201": "12735526.45",
-    "OB-202": "10233809.69",
+    "OB-198": "1297195.15",
+    "OB-201": "12819796.89",
+    "OB-202": "10166666.82",
     "OB-203": "2197999.98"
   },
   "boletins_period": 20,
@@ -36,15 +36,15 @@
   "suppressed_item_measured": {
     "bm": "BM-201-21",
     "item": "13.2",
-    "valor_pi": "51343.90",
-    "valor_com_reajuste": "54364.00"
+    "valor_pi": "62393.57",
+    "valor_com_reajuste": "66063.62"
   },
-  "reajuste_missing_bm_202_15": "138447.73",
+  "reajuste_missing_bm_202_15": "138400.34",
   "inss_overwithheld_nfse": {
     "nfse": 1237,
-    "retido": "136473.38",
-    "correto": "75060.36",
-    "diferenca": "61413.02"
+    "retido": "135341.14",
+    "correto": "74437.63",
+    "diferenca": "60903.51"
   },
   "iss_not_withheld": {
     "nfse": 1238,
@@ -53,20 +53,20 @@
     "obs": "ISS próprio devido porque a NFS-e saiu sem retenção; não há guia paga"
   },
   "masonry_4_1_excess": {
-    "qtd_contratada": "21600",
-    "qtd_acumulada": "22594.00",
+    "qtd_contratada": "17460",
+    "qtd_acumulada": "18454.00",
     "excesso": "994.00",
-    "valor_pi": "72303.56"
+    "valor_pi": "87859.66"
   },
   "double_measured_202_5_2": {
     "bm": "BM-202-13",
-    "area": "835.29",
-    "valor_pi": "29159.97"
+    "area": "547.65",
+    "valor_pi": "28696.86"
   },
   "glosa_201_19": "23450.00",
   "caucao_buritis": {
-    "total": "984242.85",
-    "devolvida": "899242.85",
+    "total": "985583.96",
+    "devolvida": "900583.96",
     "retida": "85000.00"
   },
   "open_receivables_at_end": [
@@ -81,21 +81,21 @@
       "nfse": 1245,
       "obra": "OB-201",
       "bm": "BM-201-20",
-      "saldo": "2275621.51",
+      "saldo": "2326532.37",
       "status": "em aberto (vencida)"
     },
     {
       "nfse": 1246,
       "obra": "OB-202",
       "bm": "BM-202-14",
-      "saldo": "1844757.85",
+      "saldo": "1832908.52",
       "status": "em aberto (a vencer)"
     },
     {
       "nfse": 1247,
       "obra": "OB-201",
       "bm": "BM-201-21",
-      "saldo": "2289673.96",
+      "saldo": "2369660.61",
       "status": "em aberto (a vencer)"
     }
   ],
@@ -119,13 +119,13 @@
     {
       "nfse": 742,
       "fornecedor": "F15",
-      "valor": "1992.48"
+      "valor": "1960.75"
     }
   ],
   "purchase_orders": 126,
   "bank_opening": "2184620.37",
-  "bank_closing": "1057171.81",
-  "bank_min": "974884.07",
+  "bank_closing": "3532377.94",
+  "bank_min": "1942067.22",
   "bank_lines": 379,
   "diary_days": 441,
   "revenue_2025_est": "≈ 44 M (see ficha)",
@@ -147,6 +147,6 @@
     "real": "2026-10-21",
     "laje": "13º pavimento",
     "nfe": "38999",
-    "m3": "295.2"
+    "m3": "193.5"
   }
 }
