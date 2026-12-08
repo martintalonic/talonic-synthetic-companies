@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NFSe xmlns="http://www.sped.fazenda.gov.br/nfse" versao="1.00">
+  <infNFSe Id="NFS31062001271295529000128000000000026826071770526304">
+    <xLocEmi>Contagem</xLocEmi>
+    <xLocPrestacao>Belo Horizonte</xLocPrestacao>
+    <nNFSe>268</nNFSe>
+    <cLocIncid>3106200</cLocIncid>
+    <xLocIncid>Belo Horizonte</xLocIncid>
+    <xTribNac>Execução, por administração, empreitada ou subempreitada, de obras de construção civil, hidráulica ou elétrica e de outras obras semelhantes, inclusive sondagem, perfuração de poços, escavação, drenagem e irrigação, terraplanagem, pavimentação, concretagem e a instalação e montagem de produtos, peças e equipamentos</xTribNac>
+    <verAplic>SefinNac_Pre_1.4.0</verAplic>
+    <ambGer>2</ambGer>
+    <tpEmis>1</tpEmis>
+    <procEmi>2</procEmi>
+    <cStat>100</cStat>
+    <dhProc>2026-07-27T14:30:23-03:00</dhProc>
+    <nDFSe>3100268</nDFSe>
+    <emit>
+      <CNPJ>71295529000128</CNPJ>
+      <IM>72848500021</IM>
+      <xNome>Hidrotec Instalações Hidráulicas Ltda.</xNome>
+      <enderNac>
+        <xLgr>Rua Tenente Jair</xLgr>
+        <nro>77</nro>
+        <xBairro>Eldorado</xBairro>
+        <cMun>3118601</cMun>
+        <UF>MG</UF>
+        <CEP>32041380</CEP>
+      </enderNac>
+      <email>medicoes@hidrotecinstalacoes.com.br</email>
+    </emit>
+    <valores>
+      <vCalcDR>0.00</vCalcDR>
+      <vBC>36145.32</vBC>
+      <pAliqAplic>3.00</pAliqAplic>
+      <vISSQN>1084.36</vISSQN>
+      <vTotalRet>3867.55</vTotalRet>
+      <vLiq>32277.77</vLiq>
+    </valores>
+    <DPS versao="1.00">
+      <infDPS Id="DPS310620027129552900012800001000000000000268">
+        <tpAmb>1</tpAmb>
+        <dhEmi>2026-07-27T14:29:23-03:00</dhEmi>
+        <verAplic>EmissorWeb_1.4.0</verAplic>
+        <serie>1</serie>
+        <nDPS>268</nDPS>
+        <dCompet>2026-07-01</dCompet>
+        <tpEmit>1</tpEmit>
+        <cLocEmi>3106200</cLocEmi>
+        <prest>
+          <CNPJ>71295529000128</CNPJ>
+          <IM>72848500021</IM>
+          <email>medicoes@hidrotecinstalacoes.com.br</email>
+          <regTrib>
+            <opSimpNac>1</opSimpNac>
+            <regEspTrib>0</regEspTrib>
+          </regTrib>
+        </prest>
+        <toma>
+          <CNPJ>57980831000194</CNPJ>
+          <IM>72883030036</IM>
+          <xNome>Construtora Serra do Ipê Ltda.</xNome>
+          <end>
+            <endNac>
+              <cMun>3106200</cMun>
+              <CEP>30180150</CEP>
+            </endNac>
+            <xLgr>Rua Professor Antônio Aleixo</xLgr>
+            <nro>755</nro>
+            <xCpl>sala 902</xCpl>
+            <xBairro>Lourdes</xBairro>
+          </end>
+          <email>financeiro@construtoraserradoipe.com.br</email>
+        </toma>
+        <serv>
+          <locPrest>
+            <cLocPrestacao>3106200</cLocPrestacao>
+          </locPrest>
+          <cServ>
+            <cTribNac>070201</cTribNac>
+            <cTribMun>001</cTribMun>
+            <xDescServ>Execução de instalações hidrossanitárias (mão de obra) na obra Residencial Mirante da Pampulha (Rua Ministro Guimarães, 915, São Luiz (Pampulha), Belo Horizonte/MG), conforme medição de julho/2026 e contrato de subempreitada com Construtora Serra do Ipê Ltda.</xDescServ>
+            <cNBS>114031000</cNBS>
+          </cServ>
+          <obra>
+            <cObra>902417777071</cObra>
+            <end>
+              <CEP>31270520</CEP>
+              <xLgr>Rua Ministro Guimarães</xLgr>
+              <nro>915</nro>
+              <xBairro>São Luiz (Pampulha)</xBairro>
+            </end>
+          </obra>
+        </serv>
+        <valores>
+          <vServPrest>
+            <vServ>36145.32</vServ>
+          </vServPrest>
+          <trib>
+            <tribMun>
+              <tribISSQN>1</tribISSQN>
+              <tpRetISSQN>2</tpRetISSQN>
+              <pAliq>3.00</pAliq>
+            </tribMun>
+            <tribFed><vRetCP>2783.19</vRetCP>
+            </tribFed>
+            <totTrib>
+              <indTotTrib>0</indTotTrib>
+            </totTrib>
+          </trib>
+        </valores><IBSCBS><finNFSe>0</finNFSe><indFinal>0</indFinal><cIndOp>100301</cIndOp><valores><trib><gIBSCBS><CST>000</CST><cClassTrib>000001</cClassTrib></gIBSCBS></trib></valores><totCIBS><vTotNF>36145.32</vTotNF><gIBS><vIBSTot>36.15</vIBSTot></gIBS><gCBS><vCBS>325.31</vCBS></gCBS></totCIBS></IBSCBS>
+        <infCompl>
+          <xInfComp>Retenção de 11% ao INSS sobre a mão de obra (R$ 25.301,72): R$ 2.783,19. ISSQN retido pelo tomador. Valor líquido: R$ 32.277,77. Dados para depósito: chave PIX 71.295.529/0001-28.</xInfComp>
+        </infCompl>
+      </infDPS>
+    </DPS>
+  </infNFSe>
+</NFSe>

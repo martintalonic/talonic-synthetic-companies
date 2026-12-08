@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NFSe xmlns="http://www.sped.fazenda.gov.br/nfse" versao="1.00">
+  <infNFSe Id="NFS31062001245219882000119000000000077526101252479264">
+    <xLocEmi>Belo Horizonte</xLocEmi>
+    <xLocPrestacao>Belo Horizonte</xLocPrestacao>
+    <nNFSe>775</nNFSe>
+    <cLocIncid>3106200</cLocIncid>
+    <xLocIncid>Belo Horizonte</xLocIncid>
+    <xTribNac>Execução, por administração, empreitada ou subempreitada, de obras de construção civil, hidráulica ou elétrica e de outras obras semelhantes, inclusive sondagem, perfuração de poços, escavação, drenagem e irrigação, terraplanagem, pavimentação, concretagem e a instalação e montagem de produtos, peças e equipamentos</xTribNac>
+    <verAplic>SefinNac_Pre_1.4.0</verAplic>
+    <ambGer>2</ambGer>
+    <tpEmis>1</tpEmis>
+    <procEmi>2</procEmi>
+    <cStat>100</cStat>
+    <dhProc>2026-10-28T16:30:33-03:00</dhProc>
+    <nDFSe>3100775</nDFSe>
+    <emit>
+      <CNPJ>45219882000119</CNPJ>
+      <IM>59642460024</IM>
+      <xNome>JR Instalações Elétricas Ltda.</xNome>
+      <enderNac>
+        <xLgr>Rua Jacuí</xLgr>
+        <nro>2240</nro>
+        <xBairro>Concórdia</xBairro>
+        <cMun>3106200</cMun>
+        <UF>MG</UF>
+        <CEP>31110050</CEP>
+      </enderNac>
+      <email>jrinstalacoes.adm@gmail.com</email>
+    </emit>
+    <valores>
+      <vCalcDR>0.00</vCalcDR>
+      <vBC>43398.83</vBC>
+      <pAliqAplic>3.00</pAliqAplic>
+      <vISSQN>1301.96</vISSQN>
+      <vTotalRet>4643.67</vTotalRet>
+      <vLiq>38755.16</vLiq>
+    </valores>
+    <DPS versao="1.00">
+      <infDPS Id="DPS310620024521988200011900001000000000000775">
+        <tpAmb>1</tpAmb>
+        <dhEmi>2026-10-28T16:29:33-03:00</dhEmi>
+        <verAplic>EmissorWeb_1.4.0</verAplic>
+        <serie>1</serie>
+        <nDPS>775</nDPS>
+        <dCompet>2026-10-01</dCompet>
+        <tpEmit>1</tpEmit>
+        <cLocEmi>3106200</cLocEmi>
+        <prest>
+          <CNPJ>45219882000119</CNPJ>
+          <IM>59642460024</IM>
+          <email>jrinstalacoes.adm@gmail.com</email>
+          <regTrib>
+            <opSimpNac>3</opSimpNac>
+            <regEspTrib>0</regEspTrib>
+          </regTrib>
+        </prest>
+        <toma>
+          <CNPJ>57980831000194</CNPJ>
+          <IM>72883030036</IM>
+          <xNome>Construtora Serra do Ipê Ltda.</xNome>
+          <end>
+            <endNac>
+              <cMun>3106200</cMun>
+              <CEP>30180150</CEP>
+            </endNac>
+            <xLgr>Rua Professor Antônio Aleixo</xLgr>
+            <nro>755</nro>
+            <xCpl>sala 902</xCpl>
+            <xBairro>Lourdes</xBairro>
+          </end>
+          <email>financeiro@construtoraserradoipe.com.br</email>
+        </toma>
+        <serv>
+          <locPrest>
+            <cLocPrestacao>3106200</cLocPrestacao>
+          </locPrest>
+          <cServ>
+            <cTribNac>070201</cTribNac>
+            <cTribMun>001</cTribMun>
+            <xDescServ>Execução de instalações elétricas e de lógica (mão de obra e materiais de consumo) na obra Residencial Mirante da Pampulha (Rua Ministro Guimarães, 915, São Luiz (Pampulha), Belo Horizonte/MG), conforme medição de outubro/2026 e contrato de subempreitada com Construtora Serra do Ipê Ltda.</xDescServ>
+            <cNBS>114031000</cNBS>
+          </cServ>
+          <obra>
+            <cObra>902417777071</cObra>
+            <end>
+              <CEP>31270520</CEP>
+              <xLgr>Rua Ministro Guimarães</xLgr>
+              <nro>915</nro>
+              <xBairro>São Luiz (Pampulha)</xBairro>
+            </end>
+          </obra>
+        </serv>
+        <valores>
+          <vServPrest>
+            <vServ>43398.83</vServ>
+          </vServPrest>
+          <trib>
+            <tribMun>
+              <tribISSQN>1</tribISSQN>
+              <tpRetISSQN>2</tpRetISSQN>
+              <pAliq>3.00</pAliq>
+            </tribMun>
+            <tribFed><vRetCP>3341.71</vRetCP>
+            </tribFed>
+            <totTrib>
+              <indTotTrib>0</indTotTrib>
+            </totTrib>
+          </trib>
+        </valores>
+        <infCompl>
+          <xInfComp>Retenção de 11% ao INSS sobre a mão de obra (R$ 30.379,18): R$ 3.341,71. ISSQN retido pelo tomador. Valor líquido: R$ 38.755,16. Dados para depósito: chave PIX 45.219.882/0001-19.</xInfComp>
+        </infCompl>
+      </infDPS>
+    </DPS>
+  </infNFSe>
+</NFSe>
