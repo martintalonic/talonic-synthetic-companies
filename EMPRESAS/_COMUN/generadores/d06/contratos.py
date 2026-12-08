@@ -448,51 +448,162 @@ def build_termos():
 
 
 # ------------------------------------------------------------------ subcontracts
+SUB_SCOPE = {  # same scope and shares as verdad_06 (SUB_SCOPE): share of the client's unit price paid to the subcontractor
+    "F12": [("OB-202", ["3.2", "5.3"], "0.38"), ("OB-201", ["8.2"], "0.40"), ("OB-203", ["3.1", "2.1"], "0.36")],
+    "F13": [("OB-201", ["5.1", "5.2", "5.3"], "0.30"), ("OB-203", ["2.2"], "0.34")],
+    "F14": [("OB-201", ["6.1", "6.2", "6.3"], "0.32"), ("OB-203", ["2.3", "2.4"], "0.33")],
+    "F15": [("OB-201", ["11.1", "11.2"], "0.42"), ("OB-202", ["8.1", "8.2"], "0.42"), ("OB-198", ["10.1"], "0.40"), ("OB-203", ["3.4"], "0.38")],
+    "F16": [("OB-201", ["7.1", "7.2", "EX-01"], "0.36"), ("OB-202", ["4.1", "4.2"], "0.36")],
+    "F19": [("OB-201", ["3.2", "3.3", "4.1", "4.2", "8.1", "9.1"], "0.27"), ("OB-202", ["2.2", "2.3", "3.1", "5.1"], "0.27")],
+}
+SUB_TEXT = {
+    "F12": "execução de paredes, shafts e forros em drywall e gesso acartonado, incluindo estruturação metálica, placas, isolamento acústico, tratamento de juntas e acabamento para pintura",
+    "F13": "execução de instalações elétricas, de telecomunicações e lógica, incluindo infraestrutura embutida, enfiação, montagem de quadros e testes",
+    "F14": "execução de instalações hidrossanitárias, de gás e de águas pluviais, incluindo testes de estanqueidade e pressão",
+    "F15": "execução de serviços de pintura interna e externa, incluindo preparação de superfícies, selador, massa, lixamento e acabamento",
+    "F16": "execução de serviços de impermeabilização com manta asfáltica, argamassa polimérica e cristalizante, incluindo regularização, testes de estanqueidade e proteção mecânica",
+    "F19": "fornecimento de mão de obra especializada para armação, fôrmas, alvenaria, reboco e contrapiso, sob a coordenação do mestre de obras da CONTRATANTE",
+}
+SUB_DATE = {"F12": "2025-10-01", "F13": "2025-12-03", "F14": "2025-12-03", "F15": "2026-02-16", "F16": "2026-01-12", "F19": "2025-06-02"}
+
+
 def build_sub(fcode):
     f = FORN[fcode]
-    S = D.styles(9.2, "Times")
-    obras = sorted({s["obra"] for s in NFSE_REC if s["fornecedor"] == fcode})
-    scope = {"F12": "execução de paredes, shafts e forros em drywall e gesso acartonado",
-             "F13": "execução de instalações elétricas, de telecomunicações e lógica",
-             "F14": "execução de instalações hidrossanitárias, de gás e de águas pluviais",
-             "F15": "execução de serviços de pintura interna e externa, inclusive preparação de superfícies",
-             "F16": "execução de serviços de impermeabilização com manta asfáltica, argamassa polimérica e cristalizante",
-             "F19": "fornecimento de mão de obra para armação, fôrmas, alvenaria, reboco e contrapiso"}[fcode]
-    d = {"F12": "2025-10-01", "F13": "2025-12-03", "F14": "2025-12-03", "F15": "2026-02-16", "F16": "2026-01-12", "F19": "2025-06-02"}[fcode]
-    st = [D.P("CONTRATO DE SUBEMPREITADA DE SERVIÇOS", "h1", S), Spacer(1, 3 * mm),
-          D.P(f"CONTRATANTE: {RAZAO}, CNPJ {CNPJ}, com sede na {EMP['endereco']}, Belo Horizonte/MG, representada por Eduardo "
-              f"Martins, diretor de engenharia.", "j", S),
-          D.P(f"SUBEMPREITEIRA: {f['razao_social']}, CNPJ {f['cnpj']}, Inscrição Municipal {f['im']}, com sede na {f['endereco']}, "
-              f"{f['cidade']}/MG, CEP {f['cep']}, representada por {f['contato']}.", "j", S)]
-    paras = [
-        ("1. OBJETO", f"{scope.capitalize()}, nas obras da CONTRATANTE indicadas em ordem de serviço "
-                      f"({', '.join(OBRAS[x]['nome'] for x in obras)}), por preços unitários, conforme tabela anexa."),
-        ("2. MEDIÇÃO E PAGAMENTO", "Os serviços serão medidos mensalmente pelo engenheiro da obra, até o dia 25. A "
-                                   "SUBEMPREITEIRA emitirá NFS-e no valor da medição, e o pagamento ocorrerá em até 10 (dez) dias "
-                                   "úteis da emissão, por transferência PIX para a conta de titularidade da SUBEMPREITEIRA."),
-        ("3. RETENÇÕES", "A CONTRATANTE reterá 11% (onze por cento) do valor da mão de obra, que corresponde a 70% (setenta por "
-                         "cento) do valor da nota, para a Previdência Social (Lei 8.212/91, art. 31), e o ISSQN de 3% devido ao "
-                         "Município de Belo Horizonte. A SUBEMPREITEIRA deverá destacar as retenções na NFS-e."),
-        ("4. OBRIGAÇÕES TRABALHISTAS", "A SUBEMPREITEIRA é a única responsável pelos encargos de seus empregados e entregará "
-                                       "mensalmente a folha de pagamento da obra, as guias de FGTS e INSS quitadas e os "
-                                       "comprovantes de entrega de EPI, sob pena de retenção dos pagamentos."),
-        ("5. SEGURANÇA", "Cumprir a NR-18 e as normas internas do canteiro; manter técnico de segurança quando exigido."),
-        ("6. PRAZO E RESCISÃO", "Prazo indeterminado, vinculado às ordens de serviço. Rescisão por qualquer das partes "
-                                "mediante aviso prévio de 15 dias, pagos os serviços executados."),
-        ("7. FORO", "Comarca de Belo Horizonte/MG.")]
-    for t, p in paras:
-        st.append(D.P(t, "h3", S))
-        st.append(D.P(p, "j", S))
+    S = D.styles(9.4, "Times")
+    obras = [o for o, _, _ in SUB_SCOPE[fcode]]
+    d = SUB_DATE[fcode]
+    num = f"SUB-{d[:4]}-{int(f['sienge_credor']) - 400:03d}"
+    scope = SUB_TEXT[fcode]
+    st = [D.P(f"CONTRATO DE SUBEMPREITADA DE SERVIÇOS Nº {num}", "h1", S), Spacer(1, 3 * mm),
+          D.P(f"<b>CONTRATANTE:</b> {RAZAO}, inscrita no CNPJ sob o nº {CNPJ} e na Inscrição Municipal de Belo Horizonte sob o nº {IM}, "
+              f"com sede na {EMP['endereco']}, Belo Horizonte/MG, CEP {EMP['cep']}, neste ato representada por seu diretor de "
+              f"engenharia, Eduardo Martins.", "j", S, markup=True),
+          D.P(f"<b>SUBEMPREITEIRA:</b> {f['razao_social']}, inscrita no CNPJ sob o nº {f['cnpj']} e na Inscrição Municipal sob o nº "
+              f"{f['im']}, com sede na {f['endereco']}, {f['cidade']}/MG, CEP {f['cep']}, " +
+              ("optante pelo Simples Nacional, " if f["crt"] == "1" else "") +
+              f"neste ato representada por seu sócio-administrador, {f['contato']}.", "j", S, markup=True),
+          D.P("As partes têm entre si justo e contratado o presente contrato de subempreitada, que se regerá pelas cláusulas "
+              "seguintes e pelos artigos 610 a 626 do Código Civil.", "j", S)]
+    cl = [
+        ("CLÁUSULA PRIMEIRA - DO OBJETO", [
+            f"1.1. Constitui objeto deste contrato a {scope}, nas obras da CONTRATANTE indicadas a seguir e nas que vierem a ser "
+            f"incluídas por ordem de serviço: " + "; ".join(f"{OBRAS[o]['nome']} ({OBRAS[o]['endereco']}, Belo Horizonte/MG)" for o in obras) + ".",
+            "1.2. Os serviços serão executados de acordo com os projetos executivos, o memorial descritivo, as normas técnicas da "
+            "ABNT aplicáveis e as instruções do engenheiro responsável pela obra, que prevalecerão em caso de dúvida.",
+            "1.3. A SUBEMPREITEIRA declara ter vistoriado os locais de execução e conhecer as condições de acesso, de "
+            "armazenamento e de trabalho nos canteiros, não podendo alegar desconhecimento para pleitear acréscimos."]),
+        ("CLÁUSULA SEGUNDA - DOS PREÇOS", [
+            "2.1. Os serviços serão remunerados pelos preços unitários do Anexo I, que incluem mão de obra, encargos sociais e "
+            "trabalhistas, ferramentas, equipamentos de pequeno porte, EPI, transporte do pessoal, alimentação fora do refeitório "
+            "da obra, tributos e lucro da SUBEMPREITEIRA.",
+            "2.2. Os materiais principais serão fornecidos pela CONTRATANTE, salvo indicação diferente no Anexo I. Os materiais de "
+            "consumo (discos, brocas, fitas, buchas e similares) correm por conta da SUBEMPREITEIRA.",
+            "2.3. Os preços são fixos e irreajustáveis por 12 (doze) meses. Após esse prazo, poderão ser revistos por acordo escrito, "
+            "tomando como referência o INCC-DI - mão de obra."]),
+        ("CLÁUSULA TERCEIRA - DA MEDIÇÃO", [
+            "3.1. Os serviços executados serão medidos mensalmente pelo engenheiro da obra, com a participação do encarregado da "
+            "SUBEMPREITEIRA, no período de 26 (vinte e seis) do mês anterior a 25 (vinte e cinco) do mês de referência.",
+            "3.2. Somente serão medidos serviços concluídos e aceitos pelo engenheiro, por pavimento ou trecho, conforme a memória "
+            "de cálculo. Serviços refeitos por falha da SUBEMPREITEIRA não serão medidos novamente.",
+            "3.3. Serviços não previstos no Anexo I somente serão executados e medidos mediante autorização escrita do engenheiro "
+            "da obra, com preço previamente acordado."]),
+        ("CLÁUSULA QUARTA - DO FATURAMENTO E DO PAGAMENTO", [
+            "4.1. Aprovada a medição, a SUBEMPREITEIRA emitirá a NFS-e no valor medido, indicando a obra, o período e o número do "
+            "Cadastro Nacional de Obras (CNO), e a enviará para financeiro@construtoraserradoipe.com.br.",
+            "4.2. O pagamento será feito em até 10 (dez) dias úteis da emissão da NFS-e, por transferência PIX para conta de "
+            "titularidade da SUBEMPREITEIRA, condicionado à entrega dos documentos da Cláusula Sétima.",
+            "4.3. Notas fiscais emitidas em desacordo com a medição ou sem os destaques da Cláusula Quinta serão devolvidas."]),
+        ("CLÁUSULA QUINTA - DAS RETENÇÕES", [
+            "5.1. Por se tratar de cessão de mão de obra em obra de construção civil, a CONTRATANTE reterá 11% (onze por cento) do "
+            "valor dos serviços, aplicados sobre a parcela de mão de obra, que as partes fixam em 70% (setenta por cento) do valor "
+            "da nota, nos termos do art. 31 da Lei nº 8.212/1991, recolhendo o valor em nome da SUBEMPREITEIRA.",
+            "5.2. A SUBEMPREITEIRA destacará na NFS-e a base de cálculo e o valor da retenção previdenciária. A falta do destaque "
+            "não dispensa a retenção, que será feita pela CONTRATANTE no pagamento.",
+            "5.3. A CONTRATANTE reterá também o ISSQN devido ao Município de Belo Horizonte, à alíquota de 3% (três por cento), na "
+            "condição de substituta tributária."]),
+        ("CLÁUSULA SEXTA - DOS PRAZOS", [
+            "6.1. Os serviços serão executados conforme a programação semanal definida pelo mestre de obras e o cronograma da obra, "
+            "obrigando-se a SUBEMPREITEIRA a manter efetivo suficiente para cumpri-los.",
+            "6.2. O atraso injustificado de frente de serviço sujeitará a SUBEMPREITEIRA a multa de 0,5% (meio por cento) do valor "
+            "da medição do mês por dia de atraso, limitada a 10% (dez por cento)."]),
+        ("CLÁUSULA SÉTIMA - DAS OBRIGAÇÕES TRABALHISTAS E PREVIDENCIÁRIAS", [
+            "7.1. A SUBEMPREITEIRA é a única empregadora do pessoal que utilizar, respondendo integralmente pelos salários, encargos, "
+            "benefícios da convenção coletiva da construção civil de Belo Horizonte e eventuais condenações.",
+            "7.2. Mensalmente, junto com a NFS-e, a SUBEMPREITEIRA entregará: folha de pagamento específica da obra; guias do FGTS "
+            "Digital e da DCTFWeb quitadas, com o CNO da obra; relação de empregados alocados; fichas de entrega de EPI; ASO dos "
+            "novos empregados.",
+            "7.3. A falta de qualquer documento autoriza a CONTRATANTE a reter o pagamento até a regularização, sem multa ou juros."]),
+        ("CLÁUSULA OITAVA - DA SEGURANÇA E SAÚDE NO TRABALHO (NR-18)", [
+            "8.1. A SUBEMPREITEIRA cumprirá as Normas Regulamentadoras, em especial a NR-18, a NR-35 (trabalho em altura), a NR-10 "
+            "(serviços em eletricidade, quando aplicável) e a NR-6 (EPI), e o Programa de Gerenciamento de Riscos (PGR) da obra.",
+            "8.2. Todos os empregados participarão do treinamento admissional de 6 (seis) horas e do Diálogo Diário de Segurança, "
+            "e só acessarão o canteiro com crachá, capacete, calçado de segurança e demais EPI exigidos para a atividade.",
+            "8.3. Trabalhos em altura acima de 2 (dois) metros exigem cinto tipo paraquedista ancorado em linha de vida e "
+            "permissão de trabalho emitida pelo técnico de segurança da obra.",
+            "8.4. A CONTRATANTE poderá paralisar imediatamente qualquer atividade realizada em condição de risco grave e iminente, "
+            "sem que isso gere direito a indenização, e afastar empregado que descumpra as normas de segurança.",
+            "8.5. Acidentes de trabalho serão comunicados ao engenheiro da obra no mesmo dia, cabendo à SUBEMPREITEIRA emitir a CAT."]),
+        ("CLÁUSULA NONA - DOS SEGUROS E DAS RESPONSABILIDADES", [
+            "9.1. A SUBEMPREITEIRA manterá seguro de acidentes pessoais coletivo para seus empregados e responderá por danos "
+            "causados à CONTRATANTE, aos clientes desta ou a terceiros por seus empregados ou prepostos.",
+            "9.2. A SUBEMPREITEIRA responderá pela guarda e conservação dos materiais e equipamentos que receber, indenizando "
+            "perdas acima do índice de quebra técnica de 3% (três por cento).",
+            "9.3. A SUBEMPREITEIRA garante os serviços executados por 5 (cinco) anos quanto à solidez e segurança e por 1 (um) ano "
+            "quanto a vícios aparentes, obrigando-se a corrigi-los em até 15 (quinze) dias da notificação."]),
+        ("CLÁUSULA DÉCIMA - DOS RESÍDUOS E DO MEIO AMBIENTE", [
+            "10.1. A SUBEMPREITEIRA segregará os resíduos gerados conforme o Plano de Gerenciamento de Resíduos da obra, "
+            "depositando-os nas baias e caçambas indicadas pelo mestre de obras."]),
+        ("CLÁUSULA DÉCIMA PRIMEIRA - DA VIGÊNCIA E DA RESCISÃO", [
+            "11.1. Este contrato vigora por prazo indeterminado, vinculado às ordens de serviço emitidas pela CONTRATANTE.",
+            "11.2. Qualquer das partes poderá rescindi-lo mediante aviso prévio escrito de 15 (quinze) dias, pagando-se os serviços "
+            "executados e medidos até a data da rescisão.",
+            "11.3. A rescisão será imediata, sem aviso prévio, em caso de descumprimento das Cláusulas Sétima ou Oitava, abandono "
+            "de frente de serviço por mais de 3 (três) dias úteis ou subcontratação não autorizada."]),
+        ("CLÁUSULA DÉCIMA SEGUNDA - DISPOSIÇÕES GERAIS E FORO", [
+            "12.1. Este contrato não gera vínculo empregatício entre a CONTRATANTE e os empregados da SUBEMPREITEIRA.",
+            "12.2. As partes tratarão os dados pessoais recebidos em razão deste contrato conforme a Lei nº 13.709/2018 (LGPD).",
+            "12.3. Fica eleito o foro da Comarca de Belo Horizonte/MG.",
+            "E por estarem justas e contratadas, as partes assinam o presente em 2 (duas) vias de igual teor, com 2 (duas) testemunhas."]),
+    ]
+    for title, paras in cl:
+        st.append(D.P(title, "h3", S))
+        for p_ in paras:
+            st.append(D.P(p_, "j", S))
     st.append(Spacer(1, 4 * mm))
     st.append(D.P(f"Belo Horizonte, {fecha_longa(dd(d))}.", "n", S))
     st.append(Spacer(1, 8 * mm))
-    st.append(D.table([[D.Signature(("sc", fcode, 1)), D.Signature(("sc", fcode, 2))],
-                       [f"{RAZAO}\nEduardo Martins", f"{f['razao_social']}\n{f['contato']}"]], [85 * mm, 85 * mm], header=False,
-                      font_size=8.5, S=S, grid=False))
+    st.append(KeepTogether(D.table(
+        [[D.Signature(("sc", fcode, 1)), D.Signature(("sc", fcode, 2))],
+         ["_____________________________", "_____________________________"],
+         [f"{RAZAO}\nEduardo Martins - Diretor de engenharia", f"{f['razao_social']}\n{f['contato']}"],
+         ["", ""],
+         [D.Signature(("sc", fcode, 3), w=35 * mm), D.Signature(("sc", fcode, 4), w=35 * mm)],
+         ["Testemunha: Beatriz Araújo", "Testemunha: Patrícia Lima"]],
+        [85 * mm, 85 * mm], header=False, font_size=8.5, S=S, grid=False)))
+    st.append(PageBreak())
+    st.append(D.P("ANEXO I - TABELA DE PREÇOS UNITÁRIOS", "h2", S))
+    rows_ = [["Obra", "Serviço", "Un.", "Preço unit. (R$)"]]
+    for o, its, share in SUB_SCOPE[fcode]:
+        for it in its:
+            b_ = next((x for x in BUDGET[o] if x["item"] == it), None)
+            if not b_:
+                continue
+            pu = (money(b_["preco_unitario"]) * Decimal(share)).quantize(Decimal("0.01"))
+            desc = b_["descricao"].replace("Acréscimo: ", "").replace("Serviço extra: ", "")
+            rows_.append([OBRAS[o]["nome"], desc + (" (mão de obra)" if fcode == "F19" else ""), b_["unidade"], D.num(pu)])
+    st.append(D.table(rows_, [42 * mm, 95 * mm, 12 * mm, 26 * mm], right=(3,), font_size=7.8, S=S))
+    st.append(Spacer(1, 4 * mm))
+    st.append(D.P("Itens medidos por verba (vb) ou por mês são pagos pelo percentual executado no período.", "s", S))
+    st.append(D.P("ANEXO II - DOCUMENTOS PARA ACESSO E PAGAMENTO", "h2", S))
+    for t in ["Contrato social e cartão CNPJ", "Certidões negativas de débitos federais, estaduais, municipais, FGTS e trabalhistas",
+              "PGR e PCMSO da empresa", "Relação de empregados com função, CPF e ASO", "Ficha de registro e comprovante do eSocial de cada empregado",
+              "Certificados de treinamento NR-18 e NR-35 (e NR-10 para eletricistas)", "Apólice de seguro de acidentes pessoais coletivo",
+              "Mensalmente: folha da obra, guias FGTS Digital e DCTFWeb com o CNO, fichas de EPI"]:
+        st.append(D.P("• " + t, "n", S))
     path = DRIVE("Contratos de empreitada", "Subempreiteiros", f"Contrato subempreitada - {f['nome_fantasia']}.pdf")
     with tempfile.TemporaryDirectory() as td:
         clean = os.path.join(td, "c.pdf")
-        D.build_pdf(clean, st, title="", on_page=on_page_factory("Contrato de subempreitada"), margins=(22, 20, 28, 20),
+        D.build_pdf(clean, st, title="", on_page=on_page_factory(f"Contrato de subempreitada {num}"), margins=(22, 20, 28, 20),
                     page_numbers="Página {p} de {n}")
         D.scan(clean, path, ("subct", fcode), when=dd(d))
     return path
