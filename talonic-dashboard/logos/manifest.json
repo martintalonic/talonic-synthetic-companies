@@ -1,0 +1,167 @@
+{
+  "exact-online": {
+    "ok": true,
+    "domain": "exact.com",
+    "requested_size": 256,
+    "width": 180,
+    "height": 180,
+    "sha256": "7f725aee8798ba291cc6a87a6fd7f19fa0584933ff342c9005fba83bddd76962"
+  },
+  "pennylane": {
+    "ok": true,
+    "domain": "pennylane.com",
+    "requested_size": 256,
+    "width": 102,
+    "height": 103,
+    "sha256": "13edabaca6e8709d713cfb1ba678c292f943f253ad6de569cb286a1a12f9dcc6",
+    "note": "Resolución máxima 102x103"
+  },
+  "harvest": {
+    "ok": true,
+    "domain": "getharvest.com",
+    "requested_size": 256,
+    "width": 256,
+    "height": 256,
+    "sha256": "caf24e56254adc13fabd63229e8f0a8bbfad545a5b9098a5e5aa8f620d27a5b7"
+  },
+  "payfit": {
+    "ok": true,
+    "domain": "payfit.com",
+    "requested_size": 256,
+    "width": 192,
+    "height": 192,
+    "sha256": "0efe8116f716fd2de988f6d675a90b61a94370c9d9b9fac7dbe1ed0a162ee6dc"
+  },
+  "comarch": {
+    "ok": true,
+    "domain": "comarch.pl",
+    "requested_size": 256,
+    "width": 256,
+    "height": 256,
+    "sha256": "7777f9f8cd5d2df32fc3caff0361140f0a1116c61fa8514ae225a69aa6092f7b"
+  },
+  "sienge": {
+    "ok": true,
+    "domain": "sienge.com.br",
+    "requested_size": 256,
+    "width": 170,
+    "height": 170,
+    "sha256": "340d0588ad5f8e95b33357b2c522a39ad20ee712e19f57f4ba6196c9145bff97"
+  },
+  "teamsystem": {
+    "ok": true,
+    "domain": "teamsystem.com",
+    "requested_size": 256,
+    "width": 180,
+    "height": 180,
+    "sha256": "71e142183a4bf18306b2f005a2e1b8827b7ac8d8093f2230da06c7f932bcac38"
+  },
+  "arthur-online": {
+    "ok": true,
+    "domain": "arthuronline.co.uk",
+    "requested_size": 256,
+    "width": 256,
+    "height": 256,
+    "sha256": "55bd15f0437bd261fe4a6912ccd78f357520f09ed6aac9febdd89edc70f89114"
+  },
+  "fixflo": {
+    "ok": true,
+    "domain": "fixflo.com",
+    "requested_size": 256,
+    "width": 145,
+    "height": 145,
+    "sha256": "34a070c0fa6f154fa29ab0f6a7e9286fbb7153528fe96e70d46689fe74efb28e"
+  },
+  "fortnox": {
+    "ok": true,
+    "domain": "fortnox.se",
+    "requested_size": 256,
+    "width": 180,
+    "height": 180,
+    "sha256": "aefe4aa94e5ced4ff6fd129fbda2c5ab6f26cb9376e4ba5c7c6f47112a205194"
+  },
+  "holded": {
+    "ok": true,
+    "domain": "holded.com",
+    "requested_size": 256,
+    "width": 256,
+    "height": 256,
+    "sha256": "ce9a12f7b0ea948b023261af876f62407b4f73db5cb92d48e5221d3d41a61c0a"
+  },
+  "colppy": {
+    "ok": true,
+    "domain": "colppy.com",
+    "requested_size": 256,
+    "width": 16,
+    "height": 16,
+    "sha256": "97bfb67abeb88ef489ccd729a138a2fb4f328edca2ab50a3cb8e45b0b810ff51",
+    "note": "Solo 16x16 disponible (baja resolución)"
+  },
+  "arca": {
+    "ok": true,
+    "domain": "arca.gob.ar",
+    "requested_size": 256,
+    "width": 70,
+    "height": 67,
+    "sha256": "b49e45ec28cff308c5880d279533449f154b043a172a31a5601eb64c782b2ffb",
+    "note": "Ícono de ARCA (ex AFIP)"
+  },
+  "chorus-pro": {
+    "ok": true,
+    "domain": "chorus-pro.gouv.fr",
+    "requested_size": 256,
+    "width": 150,
+    "height": 150,
+    "sha256": "c6194fa6b039f45a83ea511aacced0d1a3bd384bffc2b141ec091cc62eb3c9be"
+  },
+  "ksef": {
+    "ok": true,
+    "domain": "ksef.podatki.gov.pl",
+    "requested_size": 256,
+    "width": 256,
+    "height": 256,
+    "sha256": "579ec4df242b8c1e60245901a276b81e467b182f18d275d4fb738d09a2b304ef"
+  },
+  "nfe": {
+    "ok": false,
+    "reason": "El servicio devolvió 404 para todas las variantes (dominio, www., alternativo; size 256 y 128)",
+    "tried": [
+      "nfe.fazenda.gov.br",
+      "www.nfe.fazenda.gov.br"
+    ]
+  },
+  "fatturapa": {
+    "ok": false,
+    "reason": "El servicio devolvió 404 para todas las variantes (dominio, www., alternativo; size 256 y 128)",
+    "tried": [
+      "fatturapa.gov.it",
+      "www.fatturapa.gov.it"
+    ]
+  },
+  "verifactu": {
+    "ok": true,
+    "domain": "sede.agenciatributaria.gob.es",
+    "requested_size": 256,
+    "width": 16,
+    "height": 16,
+    "sha256": "e6dff65fc78dcfd99c30c1ea7c77418a9281b8ae29c64336b20331859d7d6e52",
+    "note": "Ícono de la Agencia Tributaria (no hay ícono propio de VeriFactu); solo 16x16"
+  },
+  "xrechnung": {
+    "ok": true,
+    "domain": "xeinkauf.de",
+    "requested_size": 256,
+    "width": 192,
+    "height": 192,
+    "sha256": "3a7a8958a46c6d790afffd20973ef4d7d03c66ed5d7f82245853bd6d6065e0a6",
+    "note": "Ícono de xeinkauf.de (KoSIT/Bund), no un logo específico de XRechnung"
+  },
+  "zugferd": {
+    "ok": false,
+    "reason": "El servicio devolvió 404 para todas las variantes (dominio, www., alternativo; size 256 y 128)",
+    "tried": [
+      "ferd-net.de",
+      "www.ferd-net.de"
+    ]
+  }
+}
