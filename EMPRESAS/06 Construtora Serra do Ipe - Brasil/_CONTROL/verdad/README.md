@@ -6,7 +6,7 @@
 ## How it is made
 
 - Truth: `_COMUN/generadores/verdad_06_serra_do_ipe.py` (standard library + `comun.py`, fixed seed, byte-identical reruns). Period = `PERIOD_START`/`PERIOD_END` (Jun–Nov 2026); the measurement model runs from the start of every contract.
-- Documents: `_COMUN/generadores/datos_06_serra_do_ipe.py --clean` (≈ 4 minutes; two runs give the same md5 on all 1,637 files). `--muestras` writes one of each type to `MUESTRAS/06`.
+- Documents: `_COMUN/generadores/datos_06_serra_do_ipe.py --clean` (≈ 4 minutes; two runs give the same md5 on all 1,691 files). `--muestras` writes one of each type to `MUESTRAS/06`.
 - The `*_documentos.csv` tables and `correos.csv` are written by the DATOS run (package `d06`, module `indices.py`).
 - Answer key: `python3 -m d06.clave` (from `_COMUN/generadores`) recomputes the traps and the questions from these tables.
 
@@ -69,7 +69,7 @@ More totals in `_resumen.json`.
 | `nfe_documentos.csv` | 160 | NF-e XML, DANFE (or none), cancellation event, scanned or not |
 | `medicoes_documentos.csv` | 117 | BM PDF, memória xlsx, signed scans, subcontractor measurements |
 | `drive_documentos.csv` | 160 | Contracts, addenda, acceptance terms, subcontracts, schedules, budgets, photos, photo reports |
-| `whatsapp_documentos.csv` | 680 | Chat exports, photos and voice notes per group, and whose phone exported them |
+| `whatsapp_documentos.csv` | 734 | Chat exports, photos and voice notes per group, and whose phone exported them |
 | `diario_documentos.csv` | 189 | Diary files and the days each one holds |
 | `banco_documentos.csv` | 12 | Statement PDF and OFX per month |
 | `correos.csv` | 677 | Every email: Message-ID, date, from, to, cc, subject, mailboxes that hold it, attachments, type, related record |
