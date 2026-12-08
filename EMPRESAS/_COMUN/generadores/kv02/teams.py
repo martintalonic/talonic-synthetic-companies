@@ -38,6 +38,8 @@ INCIDENTS = [
     ("Star SR-32J", "Messprotokolle der Erstteile mussten zweimal wiederholt werden, liegt am Messmittel, nicht an der Maschine"),
 ]
 FILL_DE = ["Ja.", "Mhm.", "Genau.", "Okay.", "Passt.", "Gut.", "Ja, genau.", "Alles klar.", "Verstanden.", "Ja, klar."]
+LOWER_OK = {"Wir", "Das", "Die", "Der", "Ich", "Und", "Dann", "Bei", "Im", "In", "Es", "Da", "Den", "Mit", "Für", "Wenn",
+            "Aber", "Ab", "Auf", "Nach", "Unser", "Unsere", "Bitte"}
 FILL_EN = ["Yes.", "Okay.", "Right.", "Sure.", "Understood.", "Great.", "Yes, exactly."]
 
 
@@ -47,11 +49,16 @@ class Tx:
         self.seed, self.lang = seed, lang
         self.r = rng("teams", seed)
         self.cues = []  # (speaker, text)
+        self.turns = []  # index of the first cue of each turn
         self.last = None
 
     def say(self, who, text):
         """who: org key / P-number / a plain name. Long turns are cut into cues of one or two sentences."""
         name = who if " " in who and not who.startswith(("kv", "P1")) else person(who)["name"]
+        self.turns.append(len(self.cues))
+        fw = text.split(" ", 1)[0]
+        if self.lang == "de" and fw in LOWER_OK and len(text) > 40 and self.r.random() < 0.16:
+            text = self.r.choice(["Ähm, ", "Also, ", "Ja, also ", "Na ja, "]) + fw.lower() + text[len(fw):]
         sents = [s.strip() for s in _split(text) if s.strip()]
         buf = []
         for s in sents:
@@ -261,6 +268,48 @@ def kw(d_):
     return d_.isocalendar()[1]
 
 
+# ---------------------------------------------------------------- more truth figures
+SHIFT_TEAMS = [("Frühschicht", "Wechselschicht Früh/Spät"), ("Spätschicht", "Wechselschicht Früh/Spät/Nacht"),
+               ("Nachtschicht", "Nachtschicht")]
+NEAR_MISS = ["Ein Kollege ist an der Säge fast über einen Stangenrest gestolpert, der lag im Gang. Bitte die Gänge frei halten.",
+             "An der Index G220 war die Schutztür offen, während jemand gemessen hat. Das geht nicht, auch nicht kurz.",
+             "Ein Stapler ist im Wareneingang zu schnell um die Ecke gefahren, da stand jemand mit dem Hubwagen. Ist nichts passiert.",
+             "Kühlschmierstoff auf dem Boden vor der Hermle, da ist einer ausgerutscht, aber nicht gefallen. Die Ölbindemittel-Station war leer.",
+             "Beim Spänecontainer-Wechsel hat jemand ohne Handschuhe angefasst. Schnittverletzung, nur ein Pflaster, ist im Verbandbuch.",
+             "Die Absaugung an der Schleiferei war über Nacht aus, morgens war Ölnebel in der Halle. Haustechnik hat den Filter getauscht."]
+MACH_STATUS = ["läuft stabil", "läuft, aber mit erhöhtem Werkzeugverschleiß", "läuft im Dreischichtbetrieb",
+               "hatte Freitag einen Alarm an der Hydraulik, seitdem ruhig", "läuft, Rüstzeiten sind das Thema",
+               "ist voll ausgelastet bis Ende nächster Woche", "hat noch Kapazität in der Nachtschicht"]
+
+
+def receipts_between(a, b):
+    """Goods receipts by supplier: {supplier code: [(text, unit, qty)]}"""
+    res = defaultdict(list)
+    for g in V.recepciones:
+        if a.isoformat() <= g["datum"] <= b.isoformat():
+            res[g["lieferant"]].append((g["text"], g["einheit"], Decimal(g["menge"])))
+    return res
+
+
+def calloff_total(code, month):
+    """Firm quantity and forecast of the call-off schedule(s) for a customer and month (YYYY-MM)."""
+    rows = [x for x in V.lieferabrufe if x["kunde"] == code and x["monat"] == month]
+    fest = sum(int(x["menge_fest"] or 0) for x in rows)
+    p1 = sum(int(x["prognose_folgemonat"] or 0) for x in rows)
+    return fest, p1, rows
+
+
+def sup_name(code):
+    from .base import supplier
+    return supplier(code)["short"]
+
+
+def say_qty(unit, q):
+    if unit == "kg":
+        return f"{de(q, 0)} Kilo"
+    return f"{de(q, 0)} {'Stück' if unit == 'Stk' else unit}"
+
+
 # ---------------------------------------------------------------- weekly production meeting
 def production(m, d_):
     T = Tx(m["id"])
@@ -275,124 +324,207 @@ def production(m, d_):
     sk = sick(d_, prod)
     rate = Decimal(len(sk)) / Decimal(hc) if hc else Decimal(0)
     after_shutdown = D(2026, 8, 15) <= d_ <= D(2026, 8, 21)
-    T.say(SB, r.choice(["Guten Morgen zusammen. Dann fangen wir an, ist ja Montag, wir haben einiges.",
-                        "Morgen. Ich glaube, wir sind vollzählig, Markus ist aus der Halle zugeschaltet. Legen wir los.",
-                        "So, guten Morgen. Kurze Runde heute, um halb neun habe ich schon den nächsten Termin."]))
-    T.say(MZ, "Morgen. Ihr hört mich? Ich steh an der Hermle, hier ist es ein bisschen laut.")
-    T.say(SB, "Geht schon. Wir machen es wie immer: Lieferungen, Maschinen, Personal, Material, Qualität. Uwe, fang du an.")
+    results, tasks = [], []
+    # --- opening
+    T.say(SB, r.choice(["Guten Morgen zusammen. Hört ihr mich? Markus, du auch?",
+                        "Morgen. Kurze Technikprobe, Markus, bist du drin?",
+                        "So, guten Morgen. Ich sehe Uwe und Petra, Markus kommt aus der Halle dazu."]))
+    T.say(MZ, r.choice(["Ja, hört man. Ich stehe an der Hermle, hier ist es ein bisschen laut, sorry.",
+                        "Moment, ich muss das Headset noch... jetzt. Jetzt höre ich euch.",
+                        "Bin da. Ich habe nur das Tablet, die Kamera bleibt aus."]))
+    T.say(UK, "Morgen.")
+    T.say(PL, "Guten Morgen.")
+    T.say(SB, "Gut. Wir machen es wie immer: Sicherheit, Lieferungen, Rückstände, Maschinen, Personal, Material, Qualität, Verschiedenes. "
+              "Ich will um acht fertig sein, ich habe danach noch einen Termin mit Thomas.")
     if after_shutdown:
-        T.say(SB, "Erste Woche nach dem Betriebsurlaub, also bitte realistisch planen. Die Maschinen müssen erst wieder warm werden.")
-        T.say(MZ, "Die Langdreher sind seit Freitag wieder an, Warmlaufprogramm ist durch. Die Index hatte nach zwei Wochen Stillstand ein Hydraulikleck, ist aber schon dicht.")
-    # deliveries of last week
+        T.say(SB, "Erste Woche nach dem Betriebsurlaub. Bitte realistisch planen, die Maschinen müssen erst wieder warm werden, und die Leute auch.")
+        T.say(MZ, "Die Langdreher sind seit Freitag wieder an, das Warmlaufprogramm ist durch. Die Index hatte nach zwei Wochen Stillstand ein kleines Hydraulikleck am Spannzylinder, ist aber schon dicht.")
+        T.say(SB, "Und die Messmaschine?")
+        T.say(PL, "Die Zeiss ist eingemessen, Klima im Messraum war auch über den Urlaub an. Da gibt es keine Einschränkung.")
+        results.append("Wiederanlauf nach Betriebsurlaub: Warmlaufprogramme durchgeführt, kleines Hydraulikleck Index G220 behoben.")
+    # --- safety
+    days_safe = 20 + hnum("safe", d_, mod=140)
+    nm = r.choice(NEAR_MISS)
+    T.say(SB, f"Sicherheit zuerst. Wir sind bei {days_safe} Tagen ohne meldepflichtigen Unfall. Markus, gab es letzte Woche was?")
+    T.say(MZ, "Einen Beinaheunfall. " + nm)
+    T.say(SB, "Danke. Schreib das bitte ins Formular, die Sicherheitsfachkraft will die Beinaheunfälle gesammelt haben. Und sprich es in der Schichtübergabe an.")
+    T.say(MZ, "Mach ich.")
+    results.append(f"Arbeitssicherheit: {days_safe} Tage ohne meldepflichtigen Unfall; Beinaheunfall Vorwoche besprochen.")
+    # --- deliveries last week
     nl = sum(v[0] for v in last.values())
     pl = sum(v[1] for v in last.values())
-    T.say(UK, f"Letzte Woche sind {nl} Lieferscheine rausgegangen, zusammen {de(pl, 0)} Teile. "
-              + ("Alles mit Ammertal, keine Sonderfahrt." if r.random() < 0.6 else
-                 "Eine Sonderfahrt hatten wir, weil der Abruf zu spät kam. Das geht auf unsere Kappe, die Kosten muss ich noch klären."))
-    T.ack(SB)
-    top = sorted(nxt.items(), key=lambda x: -x[1][1])[:6]
+    T.say(SB, "Uwe, Versand.")
+    T.say(UK, f"Letzte Woche sind {nl} Lieferscheine rausgegangen, zusammen {de(pl, 0)} Teile, alles über Ammertal.")
+    if r.random() < 0.45:
+        T.say(UK, "Eine Sonderfahrt hatten wir, weil ein Abruf zu spät reingekommen ist und der Kunde die Teile am nächsten Morgen an der Linie brauchte.")
+        T.say(SB, "Wer zahlt die?")
+        T.say(UK, "Das kläre ich mit dem Vertrieb. Der Abruf kam rechtzeitig, nur die Auftragsanlage hat gedauert.")
+        T.say(SB, "Dann geht sie auf uns. Bitte mit Katrin klären, dass die Aufträge am selben Tag angelegt werden.")
+        tasks.append(("Sonderfahrt Vorwoche: Ursache (Auftragsanlage) mit Vertrieb klären", "Uwe Krüger", d_ + TD(days=4)))
+    else:
+        T.say(UK, "Keine Sonderfahrt, keine Reklamation wegen Transportschäden. Die neuen KLT-Behälter sind da, wir haben genug.")
+    T.say(SB, "Gut. Dann die nächsten zwei Wochen.")
+    top = sorted(nxt.items(), key=lambda x: -x[1][1])[:8]
+    for i, (k, (n, p)) in enumerate(top):
+        T.say(UK, f"{short(k)}, {n} Lieferung{'en' if n > 1 else ''}, ungefähr {de(round(p, -1), 0)} Stück.")
+        x = r.random()
+        if k in ("C1", "C2", "C3"):
+            T.say(SB, f"{short(k)} hat Sammelrechnung und feste Abruftermine. Gibt es da Engpässe, Markus?")
+            T.say(MZ, r.choice(["Nein, die Teile laufen auf den festen Maschinen, das ist planbar.",
+                                "Die Ventilgehäuse sind knapp, weil die Hermle gleichzeitig das Muster für einen anderen Kunden fräst. Ich ziehe das vor.",
+                                "Bei zwei Nummern fehlt noch das Eloxieren, die kommen Mittwoch von Galvanotechnik Murrtal zurück."]))
+        elif x < 0.35:
+            T.say(SB, f"Ist bei {short(k)} das Material da?")
+            T.say(MZ, r.choice(["Liegt gesägt in der Halle.", "Ja, kam letzte Woche.", "Teilweise. Den Rest bringt Thomas bis Donnerstag."]))
+        elif x < 0.55:
+            T.say(PL, f"Bei {short(k)} bitte das Prüfprotokoll mitschicken, die verlangen das bei jeder Lieferung.")
+            T.ack(UK)
+        elif x < 0.7:
+            T.ack(SB)
     if top:
-        T.say(UK, "Für die nächsten zwei Wochen stehen fest im Plan:")
-        for k, (n, p) in top:
-            add = ""
-            if k in ("C1", "C2", "C3"):
-                add = " Das ist ein Abruf aus dem Rahmenvertrag, der Termin ist fix."
-            elif r.random() < 0.3:
-                add = " Da hat die Dispo schon zweimal nachgefragt."
-            T.say(UK, f"{short(k)}, {n} Lieferung{'en' if n > 1 else ''}, ungefähr {de(round(p, -1), 0)} Stück.{add}")
-            if r.random() < 0.35:
-                T.say(SB, r.choice([f"Schaffen wir {short(k)} mit der aktuellen Belegung, Markus?",
-                                    f"Ist bei {short(k)} das Material da?", f"Bei {short(k)} keine Teilmengen bitte, die haben sich letztes Mal beschwert."]))
-                T.say(MZ, r.choice(["Ja, wenn die Nachtschicht durchläuft, ja.", "Material ist da, liegt in der Säge.",
-                                    "Knapp. Ich würde am Mittwoch Überstunden fahren.", "Ja. Ist schon gerüstet."]))
+        results.append("Lieferplan nächste zwei Wochen: " + "; ".join(f"{short(k)} {n} LS / ca. {de(round(p, -1), 0)} Stk." for k, (n, p) in top) + ".")
+    # call-offs for next month
+    nm_y, nm_m = comun.add_months(d_.year, d_.month, 1)
+    if d_.day >= 18:
+        T.say(SB, "Die Abrufe für nächsten Monat sind teilweise schon da. Uwe, hast du die Zahlen?")
+        said = []
+        for k in ("C1", "C2", "C3", "C4", "C7"):
+            fest, p1, rows = calloff_total(k, f"{nm_y}-{nm_m:02d}")
+            pfest, _, _ = calloff_total(k, f"{d_.year}-{d_.month:02d}")
+            if not fest:
+                continue
+            ch = (Decimal(fest) - pfest) / pfest if pfest else Decimal(0)
+            T.say(UK, f"{short(k)}: fest {de(fest, 0)} Stück für {MONTHS_DE[nm_m - 1]}, das sind {'plus' if ch >= 0 else 'minus'} {pct(abs(ch), 0)} gegenüber diesem Monat.")
+            said.append(f"{short(k)} {de(fest, 0)} Stk. ({'+' if ch >= 0 else '−'}{pct(abs(ch), 0)})")
+        if said:
+            T.say(SB, "Okay. Das plane ich heute Nachmittag mit Markus in die Belegung ein.")
+            results.append(f"Abrufe {MONTHS_DE[nm_m - 1]} (fest): " + "; ".join(said) + ".")
+    # --- backlog
     if back:
-        tb = sorted(back.items(), key=lambda x: -x[1][1])[:3]
-        T.say(SB, "Dann Rückstände. Was ist älter als vier Wochen und noch nicht komplett raus?")
+        tb = sorted(back.items(), key=lambda x: -x[1][1])[:5]
+        T.say(SB, "Rückstände. Was ist älter als vier Wochen und noch nicht komplett raus?")
         for k, (n, p) in tb:
             T.say(UK, f"{short(k)}: {n} Position{'en' if n > 1 else ''}, zusammen noch {de(p, 0)} Stück offen.")
-        T.say(SB, "Das muss diese Woche runter. Markus, plan das bitte vor den neuen Abrufen ein, sonst ruft wieder der Vertrieb an.")
-        T.say(MZ, "Mach ich. Wobei ich dafür die Citizen umrüsten muss, das kostet mich einen halben Tag.")
+            if r.random() < 0.5:
+                T.say(MZ, r.choice(["Das ist die Restmenge, die wegen Werkzeugbruch liegen geblieben ist.",
+                                    "Da fehlt die Fremdbearbeitung, die Teile sind beim Härten.",
+                                    "Das sind Kleinstmengen, die lohnt sich nicht einzeln zu rüsten. Ich nehme sie mit dem nächsten Abruf mit.",
+                                    "Material war nicht da, kam erst Freitag."]))
+        T.say(SB, "Das muss diese Woche runter, vor den neuen Abrufen. Sonst ruft wieder der Vertrieb an, und dann ruft der Kunde Sabine an.")
+        T.say(MZ, "Ich plane es ein. Dafür muss ich die Citizen umrüsten, das kostet mich einen halben Tag.")
         T.ack(SB)
+        results.append("Rückstände > 4 Wochen: " + "; ".join(f"{short(k)} {n} Pos. / {de(p, 0)} Stk." for k, (n, p) in tb) + ".")
+        tasks.append(("Rückstände > 4 Wochen einplanen und Stand melden", "Markus Zimmermann", d_ + TD(days=2)))
     else:
-        T.say(UK, "Rückstände über vier Wochen haben wir aktuell keine. Das ist die erste Woche seit langem.")
-        T.say(SB, "Sehr gut. Das sag ich heute auch in der GL.")
-    # machines
-    T.say(SB, "Maschinen. Markus.")
+        T.say(UK, "Rückstände über vier Wochen haben wir aktuell keine.")
+        T.say(SB, "Sehr gut. Das sage ich auch in der GL.")
+        results.append("Keine Rückstände > 4 Wochen.")
+    # --- machines
+    T.say(SB, "Maschinen. Markus, einmal durch, bitte.")
     inc = r.sample(INCIDENTS, 2)
-    for mname, txt in inc:
-        T.say(MZ, f"Die {mname}: {txt}.")
-        T.say(SB, r.choice(["Wie lange steht sie dann?", "Was heißt das für die Termine?", "Haben wir eine Ausweichmaschine?"]))
-        T.say(MZ, r.choice(["Einen halben Tag, wenn der Techniker pünktlich kommt.",
-                            "Für die Termine erstmal nichts, ich verschiebe das auf die zweite Maschine.",
-                            "Ausweichen geht nur auf die Index, aber die ist voll. Ich würde es am Samstag nachholen."]))
-    for mname, place, what in r.sample(MACH, 4):
-        if mname in [i[0] for i in inc]:
-            continue
-        T.say(MZ, f"{mname} läuft, {r.choice(['drei Schichten', 'zwei Schichten', 'durchgehend mit Nachtschicht'])}, gerade {what}.")
+    incn = [i[0] for i in inc]
+    for mname, place, what in MACH:
+        if mname in incn:
+            txt = [i[1] for i in inc if i[0] == mname][0]
+            T.say(MZ, f"Die {mname}, {place}: {txt}.")
+            T.say(SB, r.choice(["Wie lange steht sie dann?", "Was heißt das für die Termine?", "Haben wir eine Ausweichmaschine?"]))
+            T.say(MZ, r.choice(["Einen halben Tag, wenn der Techniker pünktlich kommt.",
+                                "Für die Termine erst mal nichts, ich verschiebe das auf die zweite Maschine.",
+                                "Ausweichen geht nur auf die Index MS32, aber die ist voll. Ich würde es am Samstag nachholen, wenn ich Leute finde."]))
+            results.append(f"{mname}: {txt}.")
+        else:
+            T.say(MZ, f"{mname}, {what}, {r.choice(MACH_STATUS)}.")
+            if r.random() < 0.2:
+                T.say(SB, "Okay.")
     oee = Decimal(str(round(r.uniform(0.71, 0.82), 3)))
-    T.say(SB, f"Die OEE über alle Drehmaschinen lag letzte Woche bei {pct(oee)}. Ziel bleibt achtzig. Die Rüstzeiten sind das Thema, nicht die Störungen.")
-    T.say(MZ, "Das liegt an den vielen kleinen Abrufen. Wenn ich für hundertfünfzig Stück rüste, kriege ich keine achtzig Prozent.")
-    T.say(SB, "Ich weiß. Nimm das bitte trotzdem mit, wir reden in der Teamleiterrunde darüber.")
-    # people
+    T.say(SB, f"Die OEE über alle Drehmaschinen lag letzte Woche bei {pct(oee)}. Ziel bleibt achtzig. Die Störungen sind nicht das Problem, das sind die Rüstzeiten.")
+    T.say(MZ, "Das liegt an den kleinen Abrufen. Wenn ich für hundertfünfzig Stück rüste, komme ich nicht auf achtzig Prozent. Das geht rechnerisch nicht.")
+    T.say(SB, "Ich weiß. Nimm trotzdem mit: Rüsten vorbereiten, während die Maschine noch läuft. Werkzeuge voreingestellt, Spannmittel am Platz.")
+    T.say(MZ, "Machen wir ja schon. Aber der Voreinstellplatz ist nur in der Frühschicht besetzt.")
+    T.say(SB, "Dann reden wir in der Teamleiterrunde darüber, ob wir da jemanden für die Spätschicht anlernen.")
+    results.append(f"OEE Drehmaschinen Vorwoche {pct(oee)} (Ziel 80 %); Hauptverlust Rüstzeiten bei kleinen Abrufen.")
+    tasks.append((f"Service {inc[0][0]} begleiten", "Markus Zimmermann", d_ + TD(days=3)))
+    # --- people
     T.say(SB, "Personal.")
-    T.say(MZ, f"In der Fertigung fehlen heute {len(sk)} Leute krank, bei {hc} in der Produktion insgesamt. Das sind gut {pct(rate, 0)}."
-              + (" Zwei davon in der Nachtschicht, die ist damit nur halb besetzt." if len(sk) > 6 else ""))
+    per_shift = []
+    for label, sch in SHIFT_TEAMS:
+        ids = [e for e in headcount(d_, prod) if e["schicht"] == sch]
+        s_ = [a for a in sk if a["personalnummer"] in {e["personalnummer"] for e in ids}]
+        per_shift.append((label, len(ids), len(s_)))
+    T.say(MZ, f"In der Produktion fehlen heute {len(sk)} Leute krank, bei {hc} insgesamt. Das sind {pct(rate, 1)}.")
+    for label, n, s_ in per_shift:
+        if n:
+            T.say(MZ, f"{label}: {s_} von {n} krank.")
     if rate > Decimal("0.06"):
         T.say(SB, "Das ist viel. Können wir aus der Frühschicht jemanden in die Nacht schieben?")
-        T.say(MZ, "Freiwillig ja, angeordnet nicht, das will der Betriebsrat vorher wissen.")
-        T.say(SB, "Dann frag bitte freiwillig. Und gib Anja Bescheid, falls es länger dauert.")
+        T.say(MZ, "Freiwillig ja. Angeordnet nicht, das will der Betriebsrat vorher wissen.")
+        T.say(SB, "Dann frag freiwillig. Und gib Anja Bescheid, falls es länger dauert, dann reden wir über Leiharbeit.")
+        tasks.append(("Freiwillige für Nachtschicht abfragen", "Markus Zimmermann", d_ + TD(days=1)))
     else:
-        T.say(SB, "Geht. Urlaub ist eingeplant?")
-        T.say(MZ, "Ja, alles im Personio, ich habe nichts Offenes.")
-    # material
-    recs = [g for g in V.recepciones if d_ - TD(days=7) <= pd(g["datum"]) < d_ and g["einheit"] == "kg"]
-    kg = sum(Decimal(g["menge"]) for g in recs)
-    T.say(SB, "Material. Thomas ist heute nicht dabei, ich habe mit ihm gesprochen.")
-    T.say(SB, f"Letzte Woche kamen {de(kg, 0)} Kilo Stangenmaterial rein. "
-              + r.choice(["Edelstahl 1.4404 ist knapp, Brehm liefert erst nächste Woche nach.",
-                          "Bei Alu gibt es keine Engpässe.",
-                          "Messing ist für die nächsten vier Wochen gedeckt.",
-                          "Bei Stahlkontor kommt die Lieferung in zwei Teilen, die erste Hälfte ist da."]))
-    T.say(UK, "Die Zeugnisse liegen beim Wareneingang. Ich gebe sie wie immer an die QS.")
-    # quality
+        T.say(SB, "Geht. Urlaub ist alles eingetragen?")
+        T.say(MZ, "Ja, alles im Personio, ich habe keine offenen Anträge.")
+    T.say(SB, "Die zwei Azubis aus dem zweiten Lehrjahr sind ab heute bei dir an den Langdrehern, Markus. Bitte einen Paten zuteilen.")
+    T.say(MZ, "Ist klar, die gehen zu Dragan, der macht das gut.")
+    results.append(f"Krankmeldungen Produktion heute: {len(sk)} von {hc} ({pct(rate, 1)}); " +
+                   ", ".join(f"{l} {s_}/{n}" for l, n, s_ in per_shift if n) + ".")
+    # --- material
+    recs = receipts_between(d_ - TD(days=7), d_ - TD(days=1))
+    kg = sum(q for lst in recs.values() for (_, u, q) in lst if u == "kg")
+    T.say(SB, "Material. Thomas ist heute nicht dabei, ich habe vorher mit ihm gesprochen. Uwe, was kam rein?")
+    T.say(UK, f"Stangenmaterial insgesamt {de(kg, 0)} Kilo.")
+    for code, lst in sorted(recs.items(), key=lambda x: -sum(q for (_, u, q) in x[1]))[:5]:
+        t, u, q = lst[0]
+        T.say(UK, f"Von {sup_name(code)}: {t}, {say_qty(u, q)}" + (f", und noch {len(lst) - 1} weitere Position{'en' if len(lst) > 2 else ''}." if len(lst) > 1 else "."))
+    T.say(SB, r.choice(["Edelstahl 1.4404 ist knapp, Brehm liefert die Restmenge erst nächste Woche. Thomas hat schon nachgefragt.",
+                        "Bei Alu gibt es keine Engpässe.", "Messing ist für die nächsten vier Wochen gedeckt.",
+                        "Bei Stahlkontor kommt die nächste Lieferung in zwei Teilen."]))
+    T.say(UK, "Die Werkszeugnisse liegen beim Wareneingang, ich gebe sie wie immer an die QS zum Ablegen.")
+    T.say(PL, "Danke. Bitte bei Edelstahl immer die Schmelzennummer auf den Laufzettel, sonst finde ich das Zeugnis nachher nicht.")
+    results.append(f"Wareneingang Stangenmaterial Vorwoche: {de(kg, 0)} kg.")
+    # --- quality
     T.say(SB, "Qualität. Petra.")
     rek = [x for x in V.reclamaciones_8d if d_ - TD(days=28) <= pd(x["datum"]) <= d_]
     if rek:
-        x = rek[-1]
-        T.say(PL, f"Wir haben die Reklamation {x['nr']} von {short(x['kunde'])}: {x['fehler']}, betroffen sind {de(Decimal(x['menge_betroffen']), 0)} Teile. "
-                  "Der 8D ist in Arbeit, die Sofortmaßnahmen laufen.")
+        for x in rek[-2:]:
+            T.say(PL, f"Wir haben die Reklamation {x['nr']} von {short(x['kunde'])}: {x['fehler']}, betroffen sind {de(Decimal(x['menge_betroffen']), 0)} Teile. "
+                      "Der 8D ist in Arbeit, die Sofortmaßnahmen laufen.")
+            results.append(f"Reklamation {x['nr']} ({short(x['kunde'])}): {x['fehler']}, {x['menge_betroffen']} Teile.")
         T.say(SB, "Was brauchst du von der Fertigung?")
-        T.say(PL, "Eine hundertprozentige Prüfung bei den nächsten zwei Losen und das Messprotokoll an mich. Danach entscheiden wir, ob wir auf Stichprobe zurückgehen.")
-        T.say(MZ, "Machen wir. Das kostet aber Zeit an der Messmaschine.")
+        T.say(PL, "Eine hundertprozentige Prüfung bei den nächsten zwei Losen und die Messprotokolle an mich. Danach entscheiden wir, ob wir auf Stichprobe zurückgehen.")
+        T.say(MZ, "Machen wir. Das kostet aber Zeit an der Messmaschine, die ist jetzt schon voll.")
+        T.say(PL, "Dann messen wir die Stichproben in der Spätschicht. Lisa ist diese Woche Spätschicht.")
+        tasks.append((f"Messprotokolle 100-%-Prüfung {rek[-1]['nr']} an QS", "Markus Zimmermann", d_ + TD(days=7)))
     else:
         T.say(PL, "Keine neuen Reklamationen. Die Ausschussquote liegt bei " + pct(Decimal(str(round(r.uniform(0.006, 0.014), 4))), 2)
-                  + ". Restschmutz bei den Ventilgehäusen haben wir weiterhin im Blick, die letzten Analysen sind in Ordnung.")
+                  + ". Restschmutz bei den Ventilgehäusen haben wir weiter im Blick, die letzten Analysen waren in Ordnung.")
+    emp = [x for x in V.informes_primera_muestra if d_ - TD(days=10) <= pd(x["datum"]) <= d_ + TD(days=14)]
+    for x in emp[:2]:
+        when = "letzte Woche" if pd(x["datum"]) < d_ else f"bis {dd(x['datum'])}"
+        T.say(PL, f"Erstmuster für {short(x['kunde'])}, Teil {x['kunden_teilenr']} Index {x['revision']}: Bericht {x['nr']} {when}.")
+        T.say(MZ, "Die Muster laufen auf der Traub, das passt.")
+        results.append(f"Erstmuster {x['nr']} {short(x['kunde'])} {x['kunden_teilenr']} Index {x['revision']}.")
+    T.say(PL, f"Und Messmittel: {r.randint(3, 9)} Messschieber und zwei Gewindelehrringe sind diese Woche zur Kalibrierung fällig. Die Liste hängt am Messraum.")
+    # --- misc
     if d_ == D(2026, 10, 12):
-        T.say(PL, "Und morgen ist das IATF-Überwachungsaudit. Der Auditor will um acht Uhr in die Halle. Bitte die Arbeitsplätze aufräumen und die Prüfanweisungen müssen an den Maschinen hängen.")
-        T.say(PL, "Am 27. kommt dann noch das Rezertifizierungsaudit ISO 14001, da geht es um Kühlschmierstoffe und Abfall.")
-        T.say(UK, "Und Kornmayer: Seit Freitag haben wir eine Liefersperre. Die fertigen Teile stehen gesperrt im Versandlager, ich brauche Platz.")
-        T.say(SB, "Die bleiben stehen, bis Sabine etwas anderes sagt. Nicht ausliefern, auch nicht auf Zuruf vom Kunden.")
+        T.say(PL, "Morgen ist das IATF-Überwachungsaudit. Der Auditor will um acht in die Halle. Bitte Arbeitsplätze aufräumen, die Prüfanweisungen müssen an den Maschinen hängen, und keine abgelaufenen Prüfmittel.")
+        T.say(PL, "Am 27. kommt noch das Rezertifizierungsaudit ISO 14001, da geht es um Kühlschmierstoffe, Späne und Abfalltrennung.")
+        T.say(UK, "Und Kornmayer: Seit Freitag haben wir eine Liefersperre. Die fertigen Teile stehen gesperrt im Versandlager, ich brauche den Platz eigentlich.")
+        T.say(SB, "Die bleiben stehen, bis Sabine etwas anderes sagt. Nicht ausliefern, auch nicht, wenn der Kunde anruft.")
+        results += ["IATF-Überwachungsaudit 13.10., ISO-14001-Rezertifizierung 27.10.", "Kornmayer: Liefersperre seit 09.10., Fertigteile gesperrt im Versandlager."]
     if d_ == D(2026, 11, 23):
-        T.say(SB, "Noch was: Inventur am 31.12. Die Zählteams stehen nächste Woche fest, bitte bis Freitag die Namen an mich.")
-        T.say(UK, "Und die letzte Abholung vor Weihnachten ist am 21.12., danach ist ja Betriebsurlaub.")
-    T.say(SB, r.choice(["Gut, sonst noch was? Nein? Dann danke, bis nächste Woche.",
-                        "Okay. Wer hat noch was? ... Dann schließen wir. Danke euch.",
-                        "Dann war's das. Markus, die Rückstände bitte bis Mittwoch melden. Danke."]))
-    agenda = ["Lieferungen Vorwoche und Lieferplan der nächsten zwei Wochen", "Lieferrückstände", "Maschinenstatus und Instandhaltung",
-              "Personal und Schichtbesetzung", "Material", "Qualität", "Verschiedenes"]
-    res = [f"Vorwoche: {nl} Lieferscheine, {de(pl, 0)} Teile versendet.",
-           "Lieferplan nächste zwei Wochen: " + "; ".join(f"{short(k)} {n} LS / ca. {de(round(p, -1), 0)} Stk." for k, (n, p) in top),
-           ("Rückstände > 4 Wochen: " + "; ".join(f"{short(k)} {n} Pos. / {de(p, 0)} Stk." for k, (n, p) in sorted(back.items(), key=lambda x: -x[1][1])[:3])) if back else "Keine Rückstände > 4 Wochen.",
-           *[f"{mname}: {txt}." for mname, txt in inc],
-           f"OEE Drehmaschinen Vorwoche {pct(oee)} (Ziel 80 %).",
-           f"Krankmeldungen Produktion heute: {len(sk)} von {hc} ({pct(rate, 1)}).",
-           f"Wareneingang Stangenmaterial Vorwoche: {de(kg, 0)} kg."]
-    tasks = [("Rückstände einplanen und Stand melden", "Markus Zimmermann", d_ + TD(days=2)),
-             (f"Service {inc[0][0]} begleiten", "Markus Zimmermann", d_ + TD(days=3)),
-             ("Sonderfahrten Vorwoche: Kosten klären", "Uwe Krüger", d_ + TD(days=4))]
-    if rek:
-        tasks.append((f"Messprotokolle 100-%-Prüfung {rek[-1]['nr']} an QS", "Markus Zimmermann", d_ + TD(days=7)))
-    return dict(title=f"Produktionsbesprechung KW {w}", org="kv08", hh=(7, 30), T=T, agenda=agenda, results=res, tasks=tasks,
+        T.say(SB, "Inventur am 31.12. Die Zählteams müssen nächste Woche feststehen. Bitte bis Freitag die Namen an mich.")
+        T.say(UK, "Die letzte Abholung vor Weihnachten ist am 21.12., danach ist Betriebsurlaub.")
+        results.append("Inventur 31.12.; letzte Abholung 21.12.")
+        tasks.append(("Namen Zählteams Inventur", "Markus Zimmermann", d_ + TD(days=4)))
+    T.say(SB, "Verschiedenes? Uwe?")
+    T.say(UK, r.choice(["Nein.", "Die Rolltore im Versand werden Donnerstag gewartet, dann ist eins zwei Stunden zu.",
+                        "Ammertal hat gefragt, ob wir Freitagnachmittag früher fertig sein können. Ich habe nein gesagt."]))
+    T.say(SB, r.choice(["Gut, dann danke, bis nächste Woche.", "Okay. Dann schließen wir. Danke euch.",
+                        "Dann war's das. Markus, Rückstände bitte bis Mittwoch melden. Danke."]))
+    agenda = ["Arbeitssicherheit", "Lieferungen Vorwoche und Lieferplan der nächsten zwei Wochen", "Lieferrückstände",
+              "Maschinenstatus und Instandhaltung", "Personal und Schichtbesetzung", "Material", "Qualität", "Verschiedenes"]
+    results.insert(1, f"Vorwoche: {nl} Lieferscheine, {de(pl, 0)} Teile versendet.")
+    return dict(title=f"Produktionsbesprechung KW {w}", org="kv08", hh=(7, 30), T=T, agenda=agenda, results=results, tasks=tasks,
                 notes_name=f"Protokoll Produktion KW{w:02d}-{d_.year}.docx", place="Besprechungsraum Halle 1 / Teams")
 
 
@@ -403,126 +535,253 @@ def management(m, d_):
     AK, SV, KW_, SB, PL = "kv01", "kv02", "kv06", "kv08", "kv10"
     y, mo = comun.add_months(d_.year, d_.month, -1)
     a, b = D(y, mo, 1), comun.month_end(y, mo)
+    mname = MONTHS_DE[mo - 1]
     rev = revenue(a, b)
-    rev_py = revenue(D(y - 1, mo, 1), comun.month_end(y - 1, mo)) if y > 2025 else None
+    rev_py = revenue(D(y - 1, mo, 1), comun.month_end(y - 1, mo))
     ytd = revenue(D(y, 1, 1), b)
+    ytd_py = revenue(D(y - 1, 1, 1), comun.month_end(y - 1, mo))
     per = revenue(a, b, by_cust=True)
-    top = sorted(per.items(), key=lambda x: -x[1])[:5]
+    pm_y, pm_m = comun.add_months(y, mo, -1)
+    per_prev = revenue(D(pm_y, pm_m, 1), comun.month_end(pm_y, pm_m), by_cust=True)
+    top = sorted(per.items(), key=lambda x: -x[1])[:8]
+    by_ind = defaultdict(Decimal)
+    for k, v in per.items():
+        by_ind[cust(k)["branche"]] += v
+    ind_de = {"automotive": "Automotive", "hydraulics": "Hydraulik", "mechanical": "Maschinenbau", "medical": "Medizintechnik"}
+    gus = [f for f in V.facturas_venta if f["art"] == "GU" and a.isoformat() <= f["datum"] <= b.isoformat()]
     mg = margins(a, b)
     rv = sum(v[0] for v in mg.values())
     db = sum(v[1] for v in mg.values())
     op = open_items(b)
     op_tot = sum(v[1] for v in op.values())
-    over30 = sum(v[1] for v in op.values() if (b - v[2]).days > 30)
+    buckets = [Decimal(0)] * 4
+    for k_, rest, due in op.values():
+        o = (b - due).days
+        buckets[0 if o <= 0 else 1 if o <= 30 else 2 if o <= 60 else 3] += rest
+    over_c = defaultdict(Decimal)
+    for k_, rest, due in op.values():
+        if (b - due).days > 30:
+            over_c[k_] += rest
     korn = sum(v[1] for v in open_items(d_).values() if v[0] == "C6")
     hc = len(headcount(d_))
-    hc_prod = len(headcount(d_, ("Produktion",)))
+    deps = defaultdict(int)
+    for e in headcount(d_):
+        deps[e["abteilung"]] += 1
     leav = [e for e in V.empleados if e["austritt"] and a.isoformat() <= e["austritt"] <= b.isoformat()]
     join = [e for e in V.empleados if a.isoformat() <= e["eintritt"] <= b.isoformat()]
     sr = sick_rate_month(y, mo)
     dls = deals_open(d_)
     pipe = sum(dec(x["betrag"]) for x in dls)
-    mname = f"{MONTHS_DE[mo - 1]}"
-    T.say(AK, f"Guten Morgen. Laura hat die Unterlagen gestern rumgeschickt. Wir gehen wie immer durch: Zahlen {mname}, Vertrieb, Produktion, Qualität, Personal. "
-              "Sabine, bitte.")
-    T.say(SV, f"Danke. Umsatz {mname}: {mio(rev)} netto, Gutschriften sind schon abgezogen."
-              + (f" Vorjahresmonat waren es {mio(rev_py)}." if rev_py else "")
-              + f" Kumuliert seit Januar stehen wir bei {mio(ytd)}.")
-    if rev_py:
-        delta = (rev - rev_py) / rev_py if rev_py else 0
-        T.say(AK, f"Also {'plus' if delta >= 0 else 'minus'} {pct(abs(delta))} gegenüber Vorjahr. "
-                  + ("Liegt das am August?" if mo == 8 else "Woran liegt das?"))
-        T.say(SV, "Im Wesentlichen an den Abrufmengen der Großen. " + ("Der August ist wegen der zwei Wochen Betriebsurlaub nie vergleichbar." if mo == 8 else
-                                                                         "Preiseffekte sind klein, die Erhöhungen zum Jahresanfang sind drin."))
-    T.say(SV, "Die fünf größten Kunden im Monat:")
+    stages = defaultdict(lambda: [0, Decimal(0)])
+    for x in dls:
+        stages[x["stage"]][0] += 1
+        stages[x["stage"]][1] += dec(x["betrag"])
+    won = [x for x in V.hubspot_deals if x["stage"] == "Gewonnen" and a.isoformat() <= x["abschluss"] <= b.isoformat()]
+    lost = [x for x in V.hubspot_deals if x["stage"] == "Verloren" and a.isoformat() <= x["abschluss"] <= b.isoformat()]
+    offers = [x for x in V.ofertas if a.isoformat() <= x["datum"] <= b.isoformat()]
+    purch = sum(dec(f["netto"]) for f in V.facturas_compra if f["gebucht_am"] and a.isoformat() <= f["datum"] <= b.isoformat()
+                and not f["typ"].startswith("Gutschrift"))
+    mtz = {x["monat"]: x for x in V.mtz_tarifas}.get(f"{y}-{mo:02d}")
+    results, tasks = [], []
+    # --- opening
+    T.say(AK, "Guten Morgen. Sind alle da? Stefan, du bist aus der Halle zugeschaltet?")
+    T.say(SB, "Ja, bin da. Kamera geht hier nicht, sorry.")
+    T.say(AK, f"Macht nichts. Laura hat die Unterlagen gestern rumgeschickt. Wir gehen wie immer durch: Aufgaben aus dem letzten Protokoll, Zahlen {mname}, "
+              "Forderungen, Vertrieb, Produktion, Qualität, Personal, Verschiedenes. Ich muss um halb elf weg.")
+    T.say(AK, "Aufgaben vom letzten Mal: Die Finanzierung der neuen Index, Sabine?")
+    T.say(SV, "Habe ich durchgerechnet. Leasing über sechzig Monate oder Darlehen bei der Echaz-Alb Bank, das Darlehen ist günstiger. Ich schlage vor, wir entscheiden, wenn das finale Angebot da ist.")
+    T.say(AK, "Gut. Dann Zahlen.")
+    # --- figures
+    T.say(SV, f"Umsatz {mname}: {mio(rev)} netto, Gutschriften sind abgezogen. Vorjahresmonat {mio(rev_py)}.")
+    delta = (rev - rev_py) / rev_py if rev_py else Decimal(0)
+    T.say(SV, f"Das sind {'plus' if delta >= 0 else 'minus'} {pct(abs(delta))}. Kumuliert seit Januar {mio(ytd)}, Vorjahr {mio(ytd_py)}.")
+    T.say(AK, "Woran liegt die Abweichung?")
+    T.say(SV, "Im Wesentlichen an den Abrufmengen der Großen. " + ("Der August ist wegen der zwei Wochen Betriebsurlaub nie gut vergleichbar. " if mo == 8 else "")
+              + "Die Preiserhöhungen vom Jahresanfang sind drin, der Preiseffekt liegt bei etwa zwei Prozent.")
+    T.say(SV, "Nach Branchen: " + ", ".join(f"{ind_de[k]} {mio(v)}" for k, v in sorted(by_ind.items(), key=lambda x: -x[1])) + ".")
+    T.say(SV, "Die größten Kunden im Monat:")
     for k, v in top:
-        T.say(SV, f"{short(k)} mit {teur(v)}.")
+        pv = per_prev.get(k, Decimal(0))
+        T.say(SV, f"{short(k)} mit {teur(v)}" + (f", Vormonat {teur(pv)}." if pv else "."))
+        if r.random() < 0.3 and pv:
+            T.say(KW_ if cust(k)["key_account"] != "kv07" else KW_, r.choice([
+                f"Bei {short(k)} schwanken die Abrufe, das ist normal.",
+                f"{short(k)} baut gerade Lager ab, das sehen wir in den Abrufen.",
+                f"{short(k)} hat ein neues Projekt angekündigt, das kommt aber erst im nächsten Jahr."]))
+    results += [f"Umsatz {mname}: {mio(rev)} netto (Vorjahr {mio(rev_py)}, {'+' if delta >= 0 else '−'}{pct(abs(delta))}); kumuliert {mio(ytd)} (Vorjahr {mio(ytd_py)}).",
+                "Umsatz nach Branchen: " + "; ".join(f"{ind_de[k]} {mio(v)}" for k, v in sorted(by_ind.items(), key=lambda x: -x[1])) + ".",
+                "Top-Kunden: " + "; ".join(f"{short(k)} {teur(v)}" for k, v in top) + "."]
+    if gus:
+        T.say(SV, f"Gutschriften im {mname}: {len(gus)} Stück, zusammen {teur(sum(dec(f['netto']) for f in gus))}, " +
+                  ", ".join(f"{short(f['kunde'])} {f['grund']}" for f in gus[:4]) + ".")
+        results.append(f"Gutschriften {mname}: {len(gus)}, {teur(sum(dec(f['netto']) for f in gus))} netto.")
     T.say(SV, f"Deckungsbeitrag auf Basis Herstellkosten: {mio(db)} auf {mio(rv)} Teileumsatz, das sind {pct(db / rv if rv else 0)}.")
     mtop = sorted(((k, v) for k, v in mg.items() if v[0] > 30000), key=lambda x: x[1][1] / x[1][0])
     if mtop:
+        T.say(SV, "Je Kunde, die größten: " + ", ".join(f"{short(k)} {pct(v[1] / v[0])}" for k, v in sorted(mtop, key=lambda x: -x[1][0])[:6]) + ".")
         k, (rv_, db_) = mtop[0]
-        T.say(SV, f"Am schlechtesten ist wieder {short(k)} mit {pct(db_ / rv_)}. Am besten {short(mtop[-1][0])} mit {pct(mtop[-1][1][1] / mtop[-1][1][0])}.")
-        T.say(KW_, f"{short(k)} hat viele kleine Abrufe, da fressen uns die Rüstkosten auf. Ich spreche das beim nächsten Preisgespräch an.")
+        T.say(SV, f"Am schlechtesten ist {short(k)} mit {pct(db_ / rv_)}. Am besten {short(mtop[-1][0])} mit {pct(mtop[-1][1][1] / mtop[-1][1][0])}.")
+        T.say(AK, f"Warum ist {short(k)} so schlecht?")
+        T.say(KW_, f"{short(k)} ruft viele kleine Mengen ab, da fressen uns die Rüstkosten. Ich spreche das beim nächsten Preisgespräch an, notfalls mit Mindestmengen.")
+        T.say(SB, "Aus Fertigungssicht wäre eine Mindestmenge von fünfhundert Stück je Abrufposition sinnvoll.")
+        results.append(f"Deckungsbeitrag (Basis Herstellkosten): {mio(db)} = {pct(db / rv if rv else 0)} vom Teileumsatz; "
+                       "je Kunde: " + "; ".join(f"{short(k)} {pct(v[1] / v[0])}" for k, v in sorted(mtop, key=lambda x: -x[1][0])[:6]) + ".")
+        tasks.append((f"Preisgespräch {short(k)}: Mindestmengen/Rüstkosten", "Katrin Wagner", d_ + TD(days=21)))
+    T.say(SV, f"Einkauf: Eingangsrechnungen im {mname} {mio(purch)} netto." +
+              (f" Der Legierungszuschlag 1.4305 bei Brehm lag bei {de(dec(mtz['legierungszuschlag_14305_lieferant']))} Euro pro Kilo." if mtz else ""))
+    T.say(AK, "Material bleibt also teuer.")
+    T.say(SV, "Ja. Bei den Kunden mit MTZ-Klausel geben wir das weiter, bei den anderen nicht.")
+    # --- receivables
     T.say(AK, "Forderungen?")
-    T.say(SV, f"Offene Posten zum Monatsende {mio(op_tot)}, davon mehr als dreißig Tage überfällig {teur(over30)}.")
+    T.say(SV, f"Offene Posten zum {dd(b)}: {mio(op_tot)}. Nicht fällig {mio(buckets[0])}, bis dreißig Tage überfällig {teur(buckets[1])}, "
+              f"dreißig bis sechzig Tage {teur(buckets[2])}, über sechzig Tage {teur(buckets[3])}.")
+    oc = sorted(over_c.items(), key=lambda x: -x[1])[:3]
+    if oc:
+        T.say(SV, "Über dreißig Tage überfällig sind vor allem " + ", ".join(f"{short(k)} mit {teur(v)}" for k, v in oc) + ".")
+    results.append(f"Offene Posten {dd(b)}: {mio(op_tot)}; nicht fällig {mio(buckets[0])}, 1–30 T. {teur(buckets[1])}, 31–60 T. {teur(buckets[2])}, > 60 T. {teur(buckets[3])}.")
     if korn and d_ >= D(2026, 8, 20):
         T.say(SV, f"Und Kornmayer. Da sind heute {eur_s(korn, 2)} brutto offen.")
+        results.append(f"Kornmayer offen heute (brutto): {de(korn)} €.")
         if d_ < D(2026, 9, 15):
-            T.say(SV, "Die letzte Zahlung kam am 11. August. Seitdem nichts, auch keine Rückmeldung auf Anrufe. Jörg hat die erste Mahnung vorbereitet.")
-            T.say(AK, "Kornmayer war doch immer zuverlässig. Florian, Katrin, wisst ihr was?")
+            T.say(SV, "Die letzte Zahlung kam am 11. August. Seitdem nichts, auch keine Rückmeldung auf Anrufe. Jörg bereitet die erste Mahnung vor.")
+            T.say(AK, "Kornmayer war doch immer zuverlässig. Katrin, weißt du was?")
             T.say(KW_, "Man hört, dass ihr größter Kunde Aufträge verlagert hat. Bestätigt ist nichts.")
             T.say(AK, "Dann bitte genau beobachten. Wenn bis Ende September nichts kommt, reden wir über eine Liefersperre.")
+            tasks.append(("Kornmayer: Mahnung, Kontakt Geschäftsführung", "Sabine Vogt", d_ + TD(days=7)))
         elif d_ < D(2026, 10, 12):
             T.say(SV, "Zwei Mahnungen sind raus, das Gespräch über eine Ratenzahlung hat nichts gebracht. Ich schlage vor, ab morgen nicht mehr zu liefern.")
-            T.say(AK, "Einverstanden. Liefersperre ab morgen, ich will keinen Euro mehr ins Risiko schieben.")
+            T.say(AK, "Einverstanden. Liefersperre ab morgen. Ich will keinen Euro mehr ins Risiko schieben.")
             T.say(KW_, "Ich informiere den Einkauf bei Kornmayer. Das wird nicht schön.")
-            T.say(SB, "Die laufenden Teile fertigen wir zu Ende? Material ist ja schon gesägt.")
+            T.say(SB, "Die laufenden Teile fertigen wir zu Ende? Das Material ist ja schon gesägt.")
             T.say(AK, "Fertigen ja, ausliefern nein. Die Teile bleiben bei uns im Lager.")
+            results.append("Liefersperre Kornmayer ab 09.10.2026 beschlossen; laufende Teile werden gefertigt, nicht ausgeliefert.")
+            tasks.append(("Liefersperre Kornmayer umsetzen und Kunde informieren", "Sabine Vogt", d_ + TD(days=1)))
         else:
-            T.say(SV, "Kornmayer hat am 12. Oktober Insolvenz beantragt. Der vorläufige Insolvenzverwalter hat sich gemeldet. "
-                      "Jörg meldet die Forderung an, die Unterlagen sind in Arbeit.")
+            T.say(SV, "Kornmayer hat am 12. Oktober Insolvenz beantragt. Der vorläufige Insolvenzverwalter hat sich gemeldet. Jörg meldet die Forderung an.")
             T.say(AK, "Und bilanziell?")
-            T.say(SV, "Wir bilden eine Einzelwertberichtigung auf den Nettobetrag. Die Quote kennt noch niemand, ich rechne mit höchstens zehn Prozent.")
+            T.say(SV, "Einzelwertberichtigung auf den Nettobetrag. Die Quote kennt noch niemand, ich rechne mit höchstens zehn Prozent.")
+            tasks.append(("Forderungsanmeldung Kornmayer beim Insolvenzverwalter", "Jörg Hofmann", d_ + TD(days=14)))
+    # --- sales
     T.say(AK, "Danke. Vertrieb, Katrin.")
     T.say(KW_, f"In HubSpot haben wir {len(dls)} offene Anfragen und Angebote mit zusammen {mio(pipe)}. "
-               + r.choice(["Zwei größere Musteraufträge sind in der Kalkulation bei Michael.",
-                           "Die Medizintechnik ist gerade der aktivste Bereich, Elena hat drei neue Anfragen.",
-                           "Bei Automotive ist es ruhig, die Kunden halten sich mit neuen Projekten zurück."]))
+               + ", ".join(f"{n} in {st}" for st, (n, v) in sorted(stages.items(), key=lambda x: -x[1][0])) + ".")
+    T.say(KW_, f"Im {mname} haben wir {len(offers)} Angebote verschickt, {len(won)} Deals gewonnen und {len(lost)} verloren.")
+    if lost:
+        reasons = defaultdict(int)
+        for x in lost:
+            reasons[x["verlustgrund"] or "ohne Angabe"] += 1
+        T.say(KW_, "Verloren meistens wegen " + ", ".join(f"{k} ({v})" for k, v in sorted(reasons.items(), key=lambda x: -x[1])[:2]) + ".")
+        T.say(AK, "Beim Preis verlieren wir also immer noch am meisten?" if any("Preis" in k for k in reasons) else "Gut zu wissen.")
+        T.say(KW_, "Bei Musterteilen ja. Da sind die Osteuropäer zwanzig Prozent günstiger. Bei Serien zählt die Liefertreue.")
+    T.say(KW_, r.choice(["Zwei größere Musteraufträge sind in der Kalkulation bei Michael.",
+                         "Die Medizintechnik ist gerade der aktivste Bereich, Elena hat drei neue Anfragen.",
+                         "Bei Automotive ist es ruhig, die Kunden halten sich mit neuen Projekten zurück."]))
+    results.append(f"Pipeline HubSpot: {len(dls)} offene Deals, {mio(pipe)}; im {mname} {len(offers)} Angebote, {len(won)} gewonnen, {len(lost)} verloren.")
     if d_ == D(2026, 6, 9):
-        T.say(SV, "Ein Punkt noch dazu: Ab Juli schicken wir den zwölf größten Kunden die Rechnungen als ZUGFeRD. Jörg schreibt die Kunden nächste Woche an.")
-        T.say(AK, "Gut. Verpflichtend wird das ja erst 2027, dann sind wir vorne dran.")
+        T.say(SV, "Dazu noch: Ab Juli schicken wir den zwölf größten Kunden die Rechnungen als ZUGFeRD. Jörg schreibt die Kunden nächste Woche an.")
+        T.say(AK, "Gut. Verpflichtend ist das ja erst 2027, dann sind wir vorne dran.")
+        results.append("ZUGFeRD-Ausgangsrechnungen an die 12 größten Kunden ab Juli 2026; Ankündigung durch Rechnungswesen.")
     if d_ == D(2026, 7, 8):
-        T.say(SV, "Ich habe euch die Deckungsbeiträge je Kunde für das erste Halbjahr heute Morgen per Mail geschickt. Bitte vertraulich behandeln, das geht nicht an den Vertrieb weiter.")
+        T.say(SV, "Ich habe euch die Deckungsbeiträge je Kunde für das erste Halbjahr heute Morgen per Mail geschickt. Bitte vertraulich, das geht nicht an den Vertrieb weiter.")
         T.say(KW_, "Verstanden. Ich will die Zahlen aber für die Preisgespräche im Herbst haben, zumindest für meine Kunden.")
         T.say(SV, "Für deine Kunden bekommst du sie, aber nicht als Liste für alle.")
+        results.append("Deckungsbeiträge je Kunde H1 2026 an GL versandt (vertraulich).")
+    # --- production
     T.say(AK, "Produktion. Stefan.")
     bl = backlog_at(d_)
     T.say(SB, f"Wir haben {sum(v[0] for v in bl.values())} Positionen im Rückstand über vier Wochen. "
               + r.choice(["Die Langdreher sind am Limit.", "Die Nachtschicht ist wegen Krankheit dünn besetzt.",
-                          "Hauptthema sind die Rüstzeiten bei den kleinen Abrufen."])
-              + f" Die OEE lag im {mname} bei {pct(Decimal(str(round(r.uniform(0.72, 0.8), 3))))}.")
+                          "Hauptthema sind die Rüstzeiten bei den kleinen Abrufen."]))
+    oee = Decimal(str(round(r.uniform(0.72, 0.8), 3)))
+    T.say(SB, f"Die OEE lag im {mname} bei {pct(oee)}. Ausschuss unter einem Prozent.")
     T.say(AK, "Und die neue Index für Halle 2?")
-    T.say(SB, "Die Angebote liegen vor. Ich würde gern in der nächsten Runde eine Entscheidung haben, Lieferzeit sind acht Monate.")
-    T.say(AK, "Sabine, rechne bitte die Finanzierung durch. Wir entscheiden im nächsten Monat.")
+    T.say(SB, "Die Angebote liegen vor. Lieferzeit acht Monate. Ich hätte gern in der nächsten Runde eine Entscheidung.")
+    T.say(AK, "Sabine, bitte bis dahin das finale Angebot mit der Finanzierung zusammenbringen.")
+    tasks.append(("Investitionsantrag Index Halle 2 mit Finanzierung", "Sabine Vogt", d_ + TD(days=28)))
+    results.append(f"Produktion: {sum(v[0] for v in bl.values())} Positionen Rückstand > 4 Wochen; OEE {pct(oee)}.")
+    # --- quality
     T.say(AK, "Qualität, Petra.")
     rek = [x for x in V.reclamaciones_8d if a.isoformat() <= x["datum"] <= b.isoformat()]
     T.say(PL, f"Im {mname} hatten wir {len(rek)} neue Reklamation{'en' if len(rek) != 1 else ''}."
               + (" " + "; ".join(f"{x['nr']} {short(x['kunde'])}, {x['fehler']}" for x in rek) + "." if rek else "")
               + " Die 8D-Fristen halten wir ein.")
+    soon = [c for c in V.certificados if c["inhaber"] != "K&V" and d_.isoformat() <= c["gueltig_bis"] <= (d_ + TD(days=90)).isoformat()]
+    if soon:
+        T.say(PL, f"Bei {len(soon)} Lieferanten läuft das ISO-Zertifikat in den nächsten drei Monaten ab, Thomas fordert die neuen an.")
+    results.append(f"Qualität: {len(rek)} neue Reklamation(en) im {mname}.")
     if d_ == D(2026, 10, 8):
-        T.say(PL, "Nächste Woche, am 13., ist das IATF-Überwachungsaudit, am 27. die Rezertifizierung ISO 14001. Ich bin zuversichtlich.")
-        T.say(SV, "Und vom IT-Thema habt ihr gehört: Im September kam eine gefälschte Mail, angeblich von Stahlkontor, mit einer neuen Bankverbindung. "
-                  "Melanie hat das sofort gemeldet, wir haben zurückgerufen, nichts geändert. Daniel macht im November eine Schulung für alle in der Buchhaltung.")
-        T.say(AK, "Gut gemacht von Melanie. Bitte auch den Einkauf in die Schulung nehmen.")
+        T.say(PL, "Nächste Woche, am 13., ist das IATF-Überwachungsaudit, am 27. die Rezertifizierung ISO 14001.")
+        T.say(SV, "Noch zur IT: Im September kam eine gefälschte Mail, angeblich von Stahlkontor, mit neuer Bankverbindung. "
+                  "Melanie hat das sofort gemeldet, wir haben zurückgerufen, nichts geändert. Daniel macht im November eine Schulung für Buchhaltung und Einkauf.")
+        T.say(AK, "Gut gemacht von Melanie.")
+        results.append("Betrugsversuch Bankverbindung (Lookalike-Domain Stahlkontor) abgewehrt; Schulung im November.")
     if d_ == D(2026, 11, 9):
         T.say(PL, "Das IATF-Audit am 13.10. haben wir ohne Hauptabweichung bestanden. ISO 14001 ist durch, das neue Zertifikat gilt ab 20. November.")
+        results.append("IATF-Überwachungsaudit bestanden; ISO 14001 rezertifiziert (gültig ab 20.11.2026).")
+    # --- people
     T.say(AK, "Personal.")
-    T.say(SV, f"Wir sind heute {hc} Mitarbeiter, davon {hc_prod} in der Produktion. Im {mname} {len(join)} Eintritt{'e' if len(join) != 1 else ''}, {len(leav)} Austritt{'e' if len(leav) != 1 else ''}. "
-              f"Krankenquote im {mname} rund {pct(sr)}.")
-    if leav:
-        e = leav[0]
-        T.say(SV, f"Ausgeschieden ist unter anderem {e['name']} aus {e['abteilung']}, {e['austrittsgrund'] or 'Vertragsende'}. Die Stelle ist nachbesetzt oder in der Ausschreibung, Anja kümmert sich.")
-    T.say(AK, "Danke. Sonst noch etwas? Dann machen wir Schluss. Nächster Termin wie geplant.")
-    agenda = [f"Monatszahlen {mname} {y}", "Forderungen und Kreditrisiken", "Vertrieb und Pipeline", "Produktion und Investitionen",
-              "Qualität und Audits", "Personal", "Verschiedenes"]
-    res = [f"Umsatz {mname}: {mio(rev)} netto" + (f" (Vorjahr {mio(rev_py)})" if rev_py else "") + f"; kumuliert {mio(ytd)}.",
-           "Top 5 Kunden im Monat: " + "; ".join(f"{short(k)} {teur(v)}" for k, v in top) + ".",
-           f"Deckungsbeitrag (Basis Herstellkosten): {mio(db)} = {pct(db / rv if rv else 0)} vom Teileumsatz.",
-           *([f"DB je Kunde (Auszug): " + "; ".join(f"{short(k)} {pct(v[1] / v[0])}" for k, v in mtop[:3] + mtop[-2:])] if mtop else []),
-           f"Offene Posten Monatsende {mio(op_tot)}, davon > 30 Tage überfällig {teur(over30)}.",
-           *([f"Kornmayer offen (brutto): {de(korn)} €."] if korn and d_ >= D(2026, 8, 20) else []),
-           f"Pipeline HubSpot: {len(dls)} offene Deals, {mio(pipe)}.",
-           f"Personal: {hc} Mitarbeiter ({hc_prod} Produktion), {len(join)} Eintritte, {len(leav)} Austritte, Krankenquote {pct(sr)}."]
-    tasks = [("Finanzierung neue Index Halle 2 durchrechnen", "Sabine Vogt", d_ + TD(days=28)),
-             (f"Preisgespräch {short(mtop[0][0])} vorbereiten (Rüstkosten)" if mtop else "Preisgespräche vorbereiten", "Katrin Wagner", d_ + TD(days=21)),
-             ("Rückstände abbauen, Stand zur nächsten Runde", "Stefan Braun", d_ + TD(days=28))]
-    if korn and D(2026, 8, 20) <= d_ < D(2026, 10, 12):
-        tasks.append(("Kornmayer: Mahnwesen / Liefersperre umsetzen", "Sabine Vogt", d_ + TD(days=3)))
-    if d_ >= D(2026, 10, 12) and korn:
-        tasks.append(("Forderungsanmeldung Kornmayer beim Insolvenzverwalter", "Jörg Hofmann", d_ + TD(days=14)))
-    return dict(title=f"Geschäftsleitungsrunde {mname} {y}", org="kv01", hh=(9, 0), T=T, agenda=agenda, results=res, tasks=tasks,
+    T.say(SV, f"Wir sind heute {hc} Mitarbeiter: " + ", ".join(f"{k} {v}" for k, v in sorted(deps.items(), key=lambda x: -x[1])[:5]) + ".")
+    T.say(SV, f"Im {mname} {len(join)} Eintritt{'e' if len(join) != 1 else ''}, {len(leav)} Austritt{'e' if len(leav) != 1 else ''}. Krankenquote rund {pct(sr)}.")
+    for e in leav[:3]:
+        T.say(SV, f"Ausgeschieden ist {e['name']}, {e['abteilung']}, {e['austrittsgrund'] or 'Vertragsende'}.")
+    if join:
+        T.say(SV, "Neu angefangen haben " + ", ".join(f"{e['name']} ({e['abteilung']})" for e in join[:3]) + ".")
+    T.say(AK, "Fluktuation in der Produktion ist das Thema, oder?")
+    T.say(SB, "Ja. Gute Zerspaner werden von den Großen abgeworben. Wir halten über die Schichtzulagen und das Arbeitsklima, aber das reicht nicht immer.")
+    results.append(f"Personal: {hc} Mitarbeiter, {len(join)} Eintritte, {len(leav)} Austritte im {mname}, Krankenquote {pct(sr)}.")
+    T.say(AK, "Danke. Sonst noch etwas? Nein? Dann machen wir Schluss. Laura schickt das Protokoll.")
+    agenda = ["Aufgaben aus dem letzten Protokoll", f"Monatszahlen {mname} {y}", "Forderungen und Kreditrisiken", "Vertrieb und Pipeline",
+              "Produktion und Investitionen", "Qualität und Audits", "Personal", "Verschiedenes"]
+    return dict(title=f"Geschäftsleitungsrunde {mname} {y}", org="kv01", hh=(9, 0), T=T, agenda=agenda, results=results, tasks=tasks,
                 notes_name=f"{d_.isoformat()} GL-Runde Protokoll VERTRAULICH.docx", place="Besprechungsraum Achalm / Teams",
                 author="kv14", conf=True)
+
+
+# ---------------------------------------------------------------- reusable customer-meeting segments
+def seg_open(T, host, guests, topic):
+    r = T.r
+    T.say(host, r.choice(["Hallo zusammen. Hören Sie mich?", "Guten Tag. Können Sie mich hören? Ich habe heute ein neues Headset.",
+                          "Hallo, guten Tag. Einen Moment, ich teile gleich meinen Bildschirm."]))
+    T.say(guests[0], r.choice(["Ja, gut zu hören.", "Ja, alles gut. Wir sind zu zweit im Raum.", "Hallo. Ja, wir hören Sie."]))
+    T.say(host, r.choice(["Schön. Wie war die Anreise heute Morgen, die B 27 ist ja wieder gesperrt?",
+                          "Sehr gut. Bei Ihnen alles in Ordnung, die Messe gut überstanden?",
+                          "Prima. Danke, dass das so kurzfristig geklappt hat."]))
+    T.say(guests[0], r.choice(["Ach, wir sind ja im Homeoffice heute, zum Glück.", "Ja, danke, war anstrengend, aber gut.",
+                               "Kein Problem, das Thema ist ja auch für uns wichtig."]))
+    T.say(host, f"Dann zum Thema: {topic}. Ich würde vorher kurz auf die laufenden Lieferungen schauen, wenn das für Sie in Ordnung ist.")
+    T.say(guests[0], "Ja, gern.")
+
+
+def seg_status(T, code, d_, host, guest):
+    """Deliveries of the last three months, complaints of the last twelve, next call-off."""
+    a = d_ - TD(days=91)
+    dl = [e for e in V.entregas if e["kunde"] == code and a.isoformat() <= e["datum"] < d_.isoformat()]
+    pcs = sum(_pieces(e["lieferschein"]) for e in dl)
+    rk = [x for x in V.reclamaciones_8d if x["kunde"] == code and (d_ - TD(days=365)).isoformat() <= x["datum"] < d_.isoformat()]
+    if dl:
+        T.say(host, f"In den letzten drei Monaten haben wir Ihnen {len(dl)} Lieferungen geschickt, zusammen {de(pcs, 0)} Teile.")
+        T.say(guest, T.r.choice(["Das deckt sich mit unseren Zahlen.", "Ja. Die Liefertreue war gut, bis auf eine Teillieferung.",
+                                 "Okay. Wir hatten keine Bandstillstände, das ist die Hauptsache."]))
+    if rk:
+        T.say(host, f"Reklamationen gab es in den letzten zwölf Monaten {len(rk)}: " + ", ".join(f"{x['nr']}, {x['fehler']}" for x in rk) + ".")
+        T.say(guest, "Die sind alle abgeschlossen, soweit ich weiß.")
+    nm_y, nm_m = comun.add_months(d_.year, d_.month, 1)
+    fest, p1, rows = calloff_total(code, f"{nm_y}-{nm_m:02d}")
+    if rows:
+        big = sorted(rows, key=lambda x: -int(x["menge_fest"] or 0))[:3]
+        T.say(host, f"Im Abruf für {MONTHS_DE[nm_m - 1]} stehen fest {de(fest, 0)} Stück, Prognose für den Folgemonat {de(p1, 0)}. Die größten Positionen sind "
+                    + ", ".join(f"{x['kunden_teilenr']} mit {de(int(x['menge_fest']), 0)}" for x in big) + ".")
+        T.say(guest, "Richtig. Die Prognose ist noch unsicher, die Endkunden ändern gerade viel.")
+        return [f"Lieferungen letzte 3 Monate: {len(dl)} LS, {de(pcs, 0)} Teile; Reklamationen 12 Monate: {len(rk)}.",
+                f"Abruf {MONTHS_DE[nm_m - 1]} {nm_y}: fest {de(fest, 0)} Stk., Prognose Folgemonat {de(p1, 0)} Stk."]
+    return [f"Lieferungen letzte 3 Monate: {len(dl)} LS, {de(pcs, 0)} Teile; Reklamationen 12 Monate: {len(rk)}."]
+
+
+def seg_close(T, host, guest):
+    T.say(host, T.r.choice(["Gut. Habe ich noch etwas vergessen?", "Gibt es von Ihrer Seite noch Themen?", "Sonst noch etwas?"]))
+    T.say(guest, T.r.choice(["Nein, von meiner Seite nicht.", "Nein. Danke für die Zeit.", "Ich glaube, wir haben alles."]))
+    T.say(host, "Dann schicke ich Ihnen heute noch eine kurze Zusammenfassung. Danke und einen schönen Tag.")
+    T.say(guest, "Danke, Ihnen auch. Tschüss.")
 
 
 # ---------------------------------------------------------------- write

@@ -2,7 +2,10 @@
 from decimal import Decimal
 
 from .base import V, IDX, dec, pd, D, TD, person, contact_of, cust, de, dd, supplier
-from .teams import Tx, open_items, mio, teur, pct, short
+from .teams import Tx, open_items, mio, teur, pct, short, seg_status
+
+# customer meetings that get the routine delivery/call-off review after the greeting: id -> (customer, K&V host role)
+STATUS = {"MEET-002": "C1", "MEET-006": "C2", "MEET-016": "C3", "MEET-033": "C4", "MEET-040": "C1", "MEET-049": "C4"}
 
 
 def _c(code, role):
@@ -416,4 +419,20 @@ BUILD = {"MEET-002": m002, "MEET-006": m006, "MEET-011": m011, "MEET-016": m016,
 
 
 def build(m, d_):
-    return BUILD[m["id"]](m, d_)
+    spec = BUILD[m["id"]](m, d_)
+    code = STATUS.get(m["id"])
+    if code:
+        T = spec["T"]
+        host = [c[0] for c in T.cues if c[0].startswith(tuple(person(k)["name"] for k in ("kv06", "kv07", "kv10", "P1226")))]
+        host = host[0] if host else T.cues[0][0]
+        guest = [c[0] for c in T.cues if c[0] not in [person(k)["name"] for k in ("kv02", "kv06", "kv07", "kv10", "kv15", "P1226", "P1224")]][0]
+        S = Tx(m["id"] + "-status")
+        S.say(host, "Bevor wir einsteigen, ganz kurz zum Stand der Lieferungen, das machen wir ja immer so.")
+        S.ack(guest)
+        res = seg_status(S, code, d_, host, guest)
+        S.say(host, "Gut, danke. Dann zum eigentlichen Thema.")
+        at = T.turns[2] if len(T.turns) > 2 else len(T.cues)
+        T.cues[at:at] = S.cues
+        spec["results"] = res + spec["results"]
+        spec["agenda"] = ["Stand Lieferungen und Abrufe"] + spec["agenda"]
+    return spec

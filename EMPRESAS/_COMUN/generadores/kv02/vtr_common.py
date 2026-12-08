@@ -1,5 +1,6 @@
 """Shared layout helpers for contracts and purchasing documents (TTF fonts, so names like Hněvkovského keep their letters)."""
 import os
+import re
 import tempfile
 from functools import lru_cache
 from xml.sax.saxutils import escape
@@ -68,9 +69,20 @@ def styles(fam="LibSerif", base=9.6):
     }
 
 
+_DECL = [(r"\bdes Kundes\b", "des Kunden"), (r"\b(dem|den) Kunde\b", r"\1 Kunden"), (r"\bKundeen\b", "Kunden"),
+         (r"\bdes Lieferants\b", "des Lieferanten"), (r"\b(dem|den) Lieferant\b", r"\1 Lieferanten")]
+
+
+def de_fix(text):
+    """German declension of the role nouns that templates fill in (der Kunde / des Kunden ...)."""
+    for a, b in _DECL:
+        text = re.sub(a, b, text)
+    return text
+
+
 def para(text, st):
     """Plain text paragraph (escaped). Supports **bold** fragments."""
-    t = escape(str(text)).replace("\n", "<br/>")
+    t = escape(de_fix(str(text))).replace("\n", "<br/>")
     parts = t.split("**")
     t = "".join(f"<b>{p}</b>" if i % 2 else p for i, p in enumerate(parts))
     return Paragraph(t, st)
@@ -86,7 +98,7 @@ def tbl(rows, widths, S, header=True, right=(), fs=8, bold_rows=(), grid=True, p
         bold = (header and i == 0) or i in bold_rows
         out = []
         for j, v in enumerate(row):
-            if hasattr(v, "wrap"):
+            if hasattr(v, "wrap") or isinstance(v, list):
                 out.append(v)
             else:
                 st = (br if j in right else b) if bold else (r if j in right else n)

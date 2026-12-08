@@ -413,7 +413,8 @@ def _empb_pdf(r, sub=1, when=None, decision=None):
         rows.append([str(i + 1), m, n_, u_, l_] + vals + [ok])
     if en:
         st = [P("PART SUBMISSION WARRANT (PSW)", "h1", S), P(f"PPAP Level 3 · Submission {sub} · Ref. {nr_disp}", "n", S), Spacer(1, 2 * mm)]
-        head = [("Part name", a.get("bezeichnung", "")), ("Customer part number", r["kunden_teilenr"]),
+        from .vertrieb import _en
+        head = [("Part name", _en(a.get("bezeichnung", ""))), ("Customer part number", r["kunden_teilenr"]),
                 ("Engineering change level", f"Rev. {r['revision']}"), ("K&V item number", r["artikel"]),
                 ("Customer", c["name"]), ("Supplier", f"{KV['name']}, {KV['city']}, Germany"),
                 ("Supplier code", _kv_supplier_no(r["kunde"])), ("Reason for submission", "Initial submission" if sub == 1 else "Correction of discrepancy"),

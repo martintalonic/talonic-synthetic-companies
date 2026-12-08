@@ -466,7 +466,16 @@ def supplier(code):
         s["hrb"] = f"{'HRA' if 'Co. KG' in legal else 'HRB'} {r.randint(100000, 799999)}"
     courts = {"7": "Amtsgericht Stuttgart", "8": "Amtsgericht Ulm", "5": "Amtsgericht Koblenz",
               "6": "Amtsgericht Mannheim"}
-    s["court"] = courts.get(s["plz"][0], "Amtsgericht Stuttgart")
+    courts2 = {"58": "Amtsgericht Hagen", "57": "Amtsgericht Siegen", "59": "Amtsgericht Hamm", "50": "Amtsgericht Köln",
+               "51": "Amtsgericht Köln", "52": "Amtsgericht Aachen", "53": "Amtsgericht Bonn", "54": "Amtsgericht Wittlich",
+               "55": "Amtsgericht Mainz", "60": "Amtsgericht Frankfurt am Main", "63": "Amtsgericht Aschaffenburg",
+               "64": "Amtsgericht Darmstadt", "66": "Amtsgericht Saarbrücken", "67": "Amtsgericht Ludwigshafen",
+               "80": "Amtsgericht München", "81": "Amtsgericht München", "84": "Amtsgericht Landshut",
+               "86": "Amtsgericht Augsburg", "87": "Amtsgericht Kempten", "90": "Amtsgericht Nürnberg",
+               "91": "Amtsgericht Fürth", "93": "Amtsgericht Regensburg", "97": "Amtsgericht Würzburg",
+               "76": "Amtsgericht Mannheim", "77": "Amtsgericht Freiburg", "78": "Amtsgericht Freiburg",
+               "79": "Amtsgericht Freiburg", "88": "Amtsgericht Ulm", "89": "Amtsgericht Ulm"}
+    s["court"] = courts2.get(s["plz"][:2]) or courts.get(s["plz"][0], "Amtsgericht Stuttgart")
     if s["land"] == "AT":
         s["court"], s["hrb"] = "Landesgericht Linz", f"FN {r.randint(100000, 599999)}{r.choice('abcdhkmpsv')}"
     if s["land"] == "IT":

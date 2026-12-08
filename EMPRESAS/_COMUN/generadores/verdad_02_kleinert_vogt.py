@@ -720,6 +720,14 @@ def trend(c, y, m):
             "C10": 1.25}.get(c["code"], c.setdefault("_t26", rng.uniform(0.85, 1.15)))
 
 
+def quiet_trend(c, y, m):
+    """trend() without touching the main random sequence (trend draws from rng on every call)."""
+    st = rng.getstate()
+    t = trend(c, min(y, 2026), m)
+    rng.setstate(st)
+    return t
+
+
 def round_lot(x):
     if x < 5:
         return 0
@@ -890,7 +898,11 @@ for idx, (y, m) in enumerate(MONTHS):
         # call-off schedule as sent by email (firm month plus two forecast months)
         for sol in so["lines"]:
             it = sol["item"]
-            fc = [round_lot(it["q"] * SEASON[add[1]] * trend(c, *add) * rng.uniform(0.9, 1.1)) if add in MONTHS else None
+            # forecasts beyond the data period (Dec 2026, Jan 2027) draw from their own generator, so the main
+            # random sequence stays as it was
+            fc = [round_lot(it["q"] * SEASON[add[1]] * trend(c, *add) * rng.uniform(0.9, 1.1)) if add in MONTHS else
+                  round_lot(it["q"] * SEASON[add[1]] * quiet_trend(c, *add)
+                            * random.Random(f"kv02-fc|{c['code']}|{it['code']}|{add}").uniform(0.9, 1.1))
                   for add in [((y * 12 + m) // 12, (y * 12 + m) % 12 + 1), ((y * 12 + m + 1) // 12, (y * 12 + m + 1) % 12 + 1)]]
             ABRUFE.append(dict(kunde=c["code"], abruf=so["kunden_bestellnr"], datum=so["datum"] - TD(days=rng.randint(6, 12)),
                                monat=f"{y}-{m:02d}", artikel=it["code"], kunden_teilenr=it["kunden_nr"], revision=it["revision"],
