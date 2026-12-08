@@ -103,7 +103,7 @@ Booked in Exact (`verdad/exact_acreedores.csv`, `exact_compras.csv`):
 | `Contratos - DocuSign` | DocuSign | Signing | Milan (legal), Lotte, Sanne | One folder per completed envelope: the signed documents (Subscription Agreement, Order Form, Verwerkersovereenkomst / DPA) and the Certificate of Completion (`Summary.pdf`); one declined envelope | Legal name, KvK/VAT number, envelope ID (GUID) |
 | `Correo - Gmail` | Google Workspace | Customer mail, notices, invoices from suppliers, Stripe notifications, legal | finance@ (Ruben, Sophie), Lotte Mulder, Eva Meijer, Milan van Dijk | Four mailboxes in Google Takeout format (.mbox) plus one .eml per message | E-mail domain and signature |
 | `Archivos - Google Drive` | Google Drive | Customer folders (implementation plans, QBRs), quotes, finance sheets, board and HR (restricted) | CS, sales, finance, management | Docs (.docx), Sheets (.xlsx), Slides exported to PDF | Trade names and nicknames |
-| `Mensajería - Slack` | Slack (Business+) | Day-to-day: deals won, escalations, billing questions, renewals | Everyone | Workspace export: `channels.json`, `users.json`, `dms.json`, one folder per channel with one JSON per day (`ts`, `user`, `text`, threads, reactions, bot messages from HubSpot and Stripe) | Nicknames ("Eemhorst", "Waalhaven", "de Kroon") |
+| `Mensajería - Slack` | Slack (Business+) | Day-to-day: deals won, escalations, billing questions, renewals | Everyone | Workspace export: `channels.json`, `users.json`, `dms.json`, one folder per channel with one JSON per day (`ts`, `user`, `text`, threads, reactions, mentions, edits, shared files, bot messages from HubSpot, Stripe, DocuSign and the deploy bot) | Nicknames ("Eemhorst", "Waalhaven", "de Kroon") |
 | `Llamadas de venta - Zoom` | Zoom cloud recordings | Renewal, upsell and churn calls | AEs and CSMs | Transcripts (`.vtt`) and the call notes written afterwards (`.docx`) | Names said aloud |
 
 ## 6. Who does what
@@ -153,9 +153,9 @@ The 28 traps are in `verdad/hechos.csv` and explained in `_CONTROL/trampas_*.md`
 | DocuSign | 108 onboarding envelopes (Subscription Agreement + Order Form + DPA + certificate; Münster without DPA), 19 upsell and renewal Order Forms with their certificates, 1 declined envelope: 471 PDFs |
 | Gmail | 457 messages in 4 mailboxes: 4 .mbox and 533 .eml (79 messages are in two mailboxes); 53 noise messages (11.6%) |
 | Drive | 89 files: 9 implementation plans and 9 kick-off minutes (new customers), 22 QBR decks (11 accounts, Q2 and Q3), 34 quotes with versions, price lists 2025 and 2026, MRR sheet, budget 2026, indexation sheet, renewals tracker, board decks, minutes and cap table, salary files, contract templates |
-| Slack | 9 channels and 4 DMs, 1,032 messages, 460 day files + 4 workspace files |
+| Slack | 13 channels and 4 DMs, 12,999 messages (≈ 94 per business day, 61–149), 1,225 day files + 4 workspace files; the story's messages sit among bots, engineering, support, sales, CS and off-topic chatter |
 | Zoom | 17 calls (5–9 minutes): transcript + notes (34 files) |
-| **Total** | **1,842 files: ≈ 1,350 documents and ≈ 490 export files** |
+| **Total** | **2,607 files: ≈ 1,350 documents and ≈ 1,250 export files (mostly Slack day files)** |
 
 ## 9. What it tests in Talonic
 

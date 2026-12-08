@@ -71,5 +71,5 @@ FICHA = {
     "cust": {"es": "108 (102 activos)", "en": "108 (102 active)"},
     "supp": "16",
     "period": {"es": "Jun – nov 2026", "en": "Jun – Nov 2026"},
-    "gen": {"es": "1.842 archivos", "en": "1,842 files"},
+    "gen": {"es": "2.607 archivos", "en": "2,607 files"},
 }

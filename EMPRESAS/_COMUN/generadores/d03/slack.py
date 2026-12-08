@@ -13,7 +13,8 @@ INDEX = []          # rows for slack_mensajes.csv
 
 UID = {pid: "U0" + D.h("slackuser", pid, n=9).upper() for pid in PEOPLE}
 BOTS = {"hubspot": ("B03HUBSP0T1", "HubSpot"), "stripe": ("B03STR1PE02", "Stripe"),
-        "statuspage": ("B03STATUS03", "Statuspage")}
+        "statuspage": ("B03STATUS03", "Statuspage"), "docusign": ("B03DOCUSG04", "DocuSign"),
+        "deploybot": ("B03DEPLOY05", "Deploybot")}
 CHANNELS = [
     ("algemeen", "Algemene mededelingen voor iedereen bij Tulpwerk", True),
     ("sales-wins", "Gewonnen deals (HubSpot) 🎉", False),
@@ -24,6 +25,10 @@ CHANNELS = [
     ("product-releases", "Release notes", False),
     ("random", "Alles wat nergens anders past", False),
     ("team-dach", "Sales & CS Duitsland/Oostenrijk (English)", False),
+    ("engineering", "Engineering: PR's, deploys, on-call (NL/EN)", False),
+    ("billing-alerts", "Stripe-meldingen (automatisch)", False),
+    ("sales", "Sales team: pipeline, demo's, DocuSign", False),
+    ("customer-success", "CS team: klanten, QBR's, onboarding", False),
 ]
 CID = {name: "C0" + D.h("slackch", name, n=9).upper() for name, _, _ in CHANNELS}
 DMS = [("tw05", "tw06"), ("tw03", "tw13"), ("tw07", "tw08"), ("tw04", "tx01")]
@@ -352,7 +357,7 @@ GENERAL = [
     ("tw13", "De nieuwe laptops voor engineering zijn binnen, ophalen bij de receptie."),
     ("tw11", "Discovery-sessies voor de nieuwe budgetmodule: wie een klant heeft die wil meedenken, laat het weten."),
     ("tw03", "Reminder: declaraties van september uiterlijk 5 oktober indienen."),
-    ("tw09", "We staan op Zorg & ICT in Utrecht (10-11 november), stand 42. Wie wil een dagdeel staan?"),
+    ("tw09", "We staan op ZorgTech Utrecht (10-11 november), stand 42. Wie wil een dagdeel staan?"),
 ]
 RANDOM = ["Iemand een oplader voor een MacBook over?", "Wie heeft mijn tulpenmok meegenomen 😅",
           "Koffiemachine op de 2e doet het weer", "Lunchwandeling rondje Griftpark om 12:30?",
@@ -460,7 +465,11 @@ def write():
         {"service_id": "B03HUBSP0T1", "service_type": "HubSpot", "user_id": UID["tw05"], "user_name": "lotte.mulder",
          "date": "1641027600", "change_type": "added", "channel": "#sales-wins"},
         {"service_id": "B03STR1PE02", "service_type": "Stripe", "user_id": UID["tw04"], "user_name": "ruben.janssen",
-         "date": "1648803600", "change_type": "added", "channel": "#finance-ops"}], indent=4))
+         "date": "1648803600", "change_type": "added", "channel": "#finance-ops"},
+        {"service_id": "B03DOCUSG04", "service_type": "DocuSign", "user_id": UID["tw14"], "user_name": "milan.vandijk",
+         "date": "1677664800", "change_type": "added", "channel": "#sales"},
+        {"service_id": "B03DEPLOY05", "service_type": "Deploybot", "user_id": UID["tw15"], "user_name": "jesse.kok",
+         "date": "1672567200", "change_type": "added", "channel": "#engineering"}], indent=4))
     paths += [f"{base}/users.json", f"{base}/channels.json", f"{base}/dms.json", f"{base}/integration_logs.json"]
     folder_of = {CID[n]: n for n, _, _ in CHANNELS}
     folder_of.update({DID[p]: DID[p] for p in DMS})
@@ -497,4 +506,6 @@ def run():
     bots()
     story()
     chatter()
+    from . import slack_noise
+    slack_noise.run()
     return write()
