@@ -103,3 +103,20 @@ More totals in `_resumen.json`.
 | `reuniones.csv` | 72 | Teams meetings and what each records; management meetings are confidential |
 | `eventos.csv` | 24 | Timeline of the story |
 | `_resumen.json` | — | Totals and answers, recomputed on every run |
+
+**Files in `DATOS` ↔ records** (written by `datos_02_kleinert_vogt.py` on a full run; `ruta` is relative to the company folder)
+
+| File | Rows | What it holds |
+|---|---|---|
+| `contratos_documentos.csv` | 110 | Contracts, amendments, QSVs and yearly price sheets: contract no., document kind, pages, scanned or not |
+| `certificados_documentos.csv` | 41 | Own and supplier certificates |
+| `certificados_material_documentos.csv` | 42 | EN 10204 3.1 certificates filed in SharePoint (Jun – Nov 2026) |
+| `reclamaciones_8d_documentos.csv` | 30 | 8D reports (PDF or Word) |
+| `informes_primera_muestra_documentos.csv` | 35 | First-article reports; `vorlage` 2 = resubmission after rejection |
+| `ofertas_documentos.csv` | 72 | Quotes (PDF) and their internal calculation workbooks (`art`) |
+| `lieferabrufe_documentos.csv` | 59 | Customers' call-off schedules (Excel) for delivery months Jun – Nov 2026 |
+| `einkauf_documentos.csv` | 41 | Supplier price agreements, monthly alloy-surcharge sheets, supplier evaluation |
+| `facturas_compra_documentos.csv` | 559 | Incoming e-invoices: format as archived (XRechnung UBL/CII, ZUGFeRD, PDF, scan), mismatch, duplicate, correction |
+| `facturas_venta_documentos.csv` | 108 | Outgoing ZUGFeRD invoices and credit notes (Jul – Nov 2026) |
+| `correos_documentos.csv` | 1,156 | One row per .eml file: thread, mailbox and folder, sender, recipients, attachments, type, fact (`hecho` = K01–K30), confidential |
+| `reuniones_documentos.csv` | 28 | Teams meetings: organiser, participants, minutes, words, transcript and notes paths, confidential |

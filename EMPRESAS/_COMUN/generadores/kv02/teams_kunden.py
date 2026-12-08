@@ -819,7 +819,7 @@ def expand(m, d_, spec):
     wrap(post, roles, spec["results"] + res, lang, nxt=bool(code))
     at = T.turns[-2] if len(T.turns) > 3 else len(T.cues)
     T.cues[at:at] = mid.cues + post.cues
-    at = T.turns[2] if len(T.turns) > 3 else 0
+    at = 1 if T.cues else 0  # small talk right after the first greeting
     T.cues[at:at] = pre.cues
     spec["results"] = spec["results"] + res
     spec["agenda"] = spec["agenda"] + agenda
