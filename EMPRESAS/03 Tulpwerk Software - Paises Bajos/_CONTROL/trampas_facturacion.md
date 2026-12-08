@@ -148,7 +148,7 @@ Wachtpost Beveiliging (C091): contrato hasta el 31/12/2026, HubSpot dice 31/03/2
 
 - **Respuesta correcta:** Renueva en la ventana de 90 días.
 - **Lectura ingenua:** Renueva en abril de 2027.
-- **Dónde se ve:** DocuSign agreement (start 1 Jan 2024, 36 months), HubSpot deal; Gmail `` · 2026-11-23 · «Einddatum contract»; Gmail `eva.meijer@tulpwerk.nl` · 2026-11-24 · «Re: Einddatum contract»; Slack `#cs-escalaties` · 2026-11-12; Zoom `DATOS/Llamadas de venta - Zoom/2026-11-19 11.00.20 Wachtpost - QBR Q4/GMT20261119-100020_Recording.transcript.vtt`
+- **Dónde se ve:** DocuSign agreement (start 1 Jan 2024, 36 months), HubSpot deal; Gmail `eva.meijer@tulpwerk.nl` · 2026-11-23 · «Einddatum contract»; Gmail `eva.meijer@tulpwerk.nl` · 2026-11-24 · «Re: Einddatum contract»; Slack `#cs-escalaties` · 2026-11-12; Zoom `DATOS/Llamadas de venta - Zoom/2026-11-19 11.00.20 Wachtpost - QBR Q4/GMT20261119-100020_Recording.transcript.vtt`
 - **En la verdad:** `hechos.csv` (T15), clientes C091
 
 ## T16. Preaviso tardío: la renovación vale
@@ -157,7 +157,7 @@ Modehuis Verbeek (C043) avisó el 20/08 para el 30/09; el plazo vencía el 31/07
 
 - **Respuesta correcta:** Deuda válida: EUR 32.118,24.
 - **Lectura ingenua:** Cliente perdido.
-- **Dónde se ve:** Gmail (Milan van Dijk), DocuSign agreement, HubSpot, Stripe; Gmail `finance@tulpwerk.nl` · 2026-11-09 · «Herinnering factuur A56F1AEB-0004»; Gmail `finance@tulpwerk.nl` · 2026-11-23 · «Re: Herinnering factuur A56F1AEB-0004»; Gmail `finance@tulpwerk.nl` · 2026-11-24 · «Re: Herinnering factuur A56F1AEB-0004»; Gmail `` · 2026-08-20 · «Opzegging Tulpwerk»
+- **Dónde se ve:** Gmail (Milan van Dijk), DocuSign agreement, HubSpot, Stripe; Gmail `finance@tulpwerk.nl` · 2026-11-09 · «Herinnering factuur A56F1AEB-0004»; Gmail `finance@tulpwerk.nl` · 2026-11-23 · «Re: Herinnering factuur A56F1AEB-0004»; Gmail `finance@tulpwerk.nl` · 2026-11-24 · «Re: Herinnering factuur A56F1AEB-0004»; Gmail `eva.meijer@tulpwerk.nl` · 2026-08-20 · «Opzegging Tulpwerk»
 - **En la verdad:** `hechos.csv` (T16), clientes C043
 
 ## T20. BTW cobrado en lugar de reverse charge

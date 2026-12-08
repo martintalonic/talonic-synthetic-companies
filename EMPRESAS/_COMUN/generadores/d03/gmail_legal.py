@@ -101,7 +101,7 @@ def verbeek():
     th.add((cname(s_), s_["email"]), [P_("tx04")], lt(dt.date(2026, 8, 20), 16, 44),
            "Beste Mehmet,\n\nHierbij zeggen wij de overeenkomst met Tulpwerk op per 30 september 2026, het einde van de "
            "contractperiode van drie jaar. Wij gaan het roosteren onderbrengen bij ons kassasysteem.\n\nMet vriendelijke "
-           f"groet,\n\n{cname(s_)}\n{s_['title']}\nVerbeek Mode B.V.")
+           f"groet,\n\n{cname(s_)}\n{s_['title']}\nVerbeek Mode B.V.", cc=[P_("tw07")])
     th.add(P_("tx04"), [P_(MILAN)], lt(dt.date(2026, 8, 21), 9, 30),
            "Milan, kun jij hier even naar kijken? Ik heb de deal op closed lost gezet maar volgens mij is de opzegtermijn "
            "2 maanden.\n\nMehmet", fwd=True, subject="Fwd: Opzegging Tulpwerk")

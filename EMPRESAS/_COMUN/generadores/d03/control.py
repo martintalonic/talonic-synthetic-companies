@@ -50,7 +50,14 @@ def evidence(T, fid, code=None, n=4):
             out.append(f"Gmail `{box}` · {m['date'][:10]} · «{m['subject']}»")
     for m in T["slack_mensajes"]:
         if m["fact"] == fid and m["thread_ts"] == "":
-            out.append(f"Slack `#{m['channel']}` · {m['datetime'][:10]}")
+            ch = m["channel"]
+            if ch.startswith("dm:"):
+                from .slack import DID
+                from .base import pname
+                did = {"dm:" + "+".join(pname(p) for p in pair): i for pair, i in DID.items()}[ch]
+                out.append(f"Slack DM `{did}` ({ch[3:].replace('+', ' y ')}) · {m['datetime'][:10]}")
+            else:
+                out.append(f"Slack `#{ch}` · {m['datetime'][:10]}")
     for c in T["llamadas"]:
         if c["fact"] == fid:
             out.append(f"Zoom `{c['transcript']}`")
