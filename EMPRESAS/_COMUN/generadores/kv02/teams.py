@@ -525,6 +525,7 @@ def production(m, d_):
         T.say(SB, "Und die Messmaschine?")
         T.say(PL, "Die Zeiss ist eingemessen, Klima im Messraum war auch über den Urlaub an. Da gibt es keine Einschränkung.")
         results.append("Wiederanlauf nach Betriebsurlaub: Warmlaufprogramme durchgeführt, kleines Hydraulikleck Index G220 behoben.")
+    seg_last_tasks(T, d_)
     # --- safety
     days_safe = 20 + hnum("safe", d_, mod=140)
     nm = r.choice(NEAR_MISS)
@@ -652,6 +653,7 @@ def production(m, d_):
     T.say(MZ, "Ist klar, die gehen zu Dragan, der macht das gut.")
     results.append(f"Krankmeldungen Produktion heute: {len(sk)} von {hc} ({pct(rate, 1)}); " +
                    ", ".join(f"{l} {s_}/{n}" for l, n, s_ in per_shift if n) + ".")
+    seg_shiftplan(T, d_)
     # --- material
     recs = receipts_between(d_ - TD(days=7), d_ - TD(days=1))
     kg = sum(q for lst in recs.values() for (_, u, q) in lst if u == "kg")
@@ -791,6 +793,7 @@ def management(m, d_):
               "Forderungen, Vertrieb, Produktion, Qualität, Personal, Verschiedenes. Ich muss um halb elf weg.")
     T.say(AK, "Aufgaben vom letzten Mal: Die Finanzierung der neuen Index, Sabine?")
     T.say(SV, "Habe ich durchgerechnet. Leasing über sechzig Monate oder Darlehen bei der Echaz-Alb Bank, das Darlehen ist günstiger. Ich schlage vor, wir entscheiden, wenn das finale Angebot da ist.")
+    seg_dept_reports(T, d_)
     T.say(AK, "Gut. Dann Zahlen.")
     # --- figures
     T.say(SV, f"Umsatz {mname}: {mio(rev)} netto, Gutschriften sind abgezogen. Vorjahresmonat {mio(rev_py)}.")
@@ -810,6 +813,7 @@ def management(m, d_):
                   ", ".join(f"{short(f['kunde'])} {f['grund']}" for f in gus[:4]) + ".")
         results.append(f"Gutschriften {mname}: {len(gus)}, {de(sum(dec(f['netto']) for f in gus))} € netto.")
     T.say(SV, f"Deckungsbeitrag auf Basis Herstellkosten: {mio(db)} auf {mio(rv)} Teileumsatz, das sind {pct(db / rv if rv else 0)}.")
+    seg_db_detail(T, mg)
     mtop = sorted(((k, v) for k, v in mg.items() if v[0] > 30000), key=lambda x: x[1][1] / x[1][0])
     if mtop:
         T.say(SV, "Je Kunde, die größten: " + ", ".join(f"{short(k)} {pct(v[1] / v[0])}" for k, v in sorted(mtop, key=lambda x: -x[1][0])[:6]) + ".")
@@ -897,8 +901,8 @@ def management(m, d_):
     oee = Decimal(str(round(r.uniform(0.72, 0.8), 3)))
     T.say(SB, f"Die OEE lag im {mname} bei {pct(oee)}. Ausschuss unter einem Prozent.")
     T.say(AK, "Und die neue Index für Halle 2?")
-    T.say(SB, "Die Angebote liegen vor. Lieferzeit acht Monate. Ich hätte gern in der nächsten Runde eine Entscheidung.")
-    T.say(AK, "Sabine, bitte bis dahin das finale Angebot mit der Finanzierung zusammenbringen.")
+    for who, txt in INDEX_ARC.get(d_.month, []):
+        T.say(who, txt)
     tasks.append(("Investitionsantrag Index Halle 2 mit Finanzierung", "Sabine Vogt", d_ + TD(days=28)))
     results.append(f"Produktion: {sum(v[0] for v in bl.values())} Positionen Rückstand > 4 Wochen; OEE {pct(oee)}.")
     # --- quality
@@ -1230,6 +1234,125 @@ def seg_people_detail(T, d_, leav, join, deps):
                                                                                    "Das hat sich angekündigt."]))
     for e in join[:4]:
         T.say("kv02", f"Neu: {e['name']}, {e['abteilung']}, {e['position'].replace('/in', '')}.")
+
+
+# ---------------------------------------------------------------- GL: month-specific investment arc and department reports
+INDEX_ARC = {
+    6: [("kv08", "Zur neuen Index für Halle 2: Wir haben zwei Angebote, Index direkt und ein Händler mit einer Vorführmaschine. Die Vorführmaschine wäre zwanzig Prozent günstiger, aber mit einem Jahr Gewährleistung weniger."),
+        ("kv01", "Wie alt ist die Vorführmaschine?"), ("kv08", "Achtzehn Monate, knapp tausend Spindelstunden."),
+        ("kv02", "Bei einer Investition in der Größenordnung würde ich keine gebrauchte nehmen. Wir fahren die drei Schichten, da zählt jede Stunde Verfügbarkeit."),
+        ("kv01", "Sehe ich auch so. Stefan, hol bitte ein finales Angebot für die neue ein, mit Stangenlader und Späneförderer."),
+        ("kv08", "Mache ich. Ich frage auch nach dem Liefertermin, im Moment sind es acht Monate.")],
+    7: [("kv08", "Index: Wir waren letzte Woche in Esslingen bei der Vorführung. Die Maschine schafft das Ventilgehäuse in zweiundvierzig Sekunden statt einundsechzig auf der alten G220."),
+        ("kv01", "Das ist ein Drittel weniger. Was heißt das für die Kapazität?"),
+        ("kv08", "Rund achttausend Stunden im Jahr in drei Schichten, davon können wir die Hälfte für die Ventilgehäuse nehmen und den Rest für die Medizintechnik."),
+        ("kv06", "Dann könnte ich die drei Anfragen aus Tuttlingen annehmen."),
+        ("kv02", "Ich brauche das Angebot schriftlich mit allem Zubehör, dann rechne ich die Finanzierung.")],
+    8: [("kv02", "Zur Index: Das finale Angebot liegt bei 685.000 Euro netto inklusive Stangenlader, Späneförderer und Inbetriebnahme. Ich habe drei Finanzierungsvarianten gerechnet."),
+        ("kv02", "Eigenmittel, Darlehen über die Echaz-Alb Bank mit fünf Jahren Laufzeit, oder Leasing über sechzig Monate. Das Darlehen ist am günstigsten, auch wegen der Abschreibung."),
+        ("kv01", "Was kostet uns das Darlehen?"), ("kv02", "Die Bank hat 4,1 Prozent angeboten. Das Leasing liegt umgerechnet bei etwa 5,3."),
+        ("kv01", "Dann Darlehen. Entscheiden wir im September, wenn die Abrufe für das vierte Quartal da sind.")],
+    9: [("kv01", "Index-Entscheidung. Die Abrufe für das vierte Quartal sind da. Katrin?"),
+        ("kv06", "Brennwald und Hessler stabil, Rheintal leicht rückläufig, Medizintechnik deutlich steigend. Und Kornmayer, das wissen wir alle."),
+        ("kv02", "Kornmayer macht mich vorsichtig. Wenn wir dort ausfallen, fehlen uns rund 1,7 Millionen Umsatz im Jahr."),
+        ("kv08", "Die neue Maschine ist aber nicht für Kornmayer, sondern für Ventilgehäuse und Medizintechnik."),
+        ("kv01", "Ich würde die Entscheidung noch einen Monat schieben, bis wir bei Kornmayer klarer sehen. Einwände?"),
+        ("kv08", "Nein, aber jeder Monat Verschiebung ist ein Monat später Lieferung.")],
+    10: [("kv01", "Zur Index: Kornmayer ist jetzt klar, leider. Trotzdem bin ich dafür, die Maschine zu bestellen. Die Medizintechnik wächst, und die G220 ist zwölf Jahre alt."),
+         ("kv02", "Finanziell ist es tragbar, auch mit der Wertberichtigung. Ich würde das Darlehen bei der Echaz-Alb Bank zeichnen."),
+         ("kv06", "Ich bin dafür."), ("kv10", "Ich auch, wenn wir die Erstmusterkapazität im Messraum mitdenken."),
+         ("kv01", "Dann ist es beschlossen. Stefan, bestell bitte. Sabine, Darlehen.")],
+    11: [("kv08", "Die Index ist bestellt, Auftragsbestätigung kam letzte Woche. Liefertermin ist Ende Juli 2027, Inbetriebnahme August im Betriebsurlaub."),
+         ("kv01", "Gut. Fundament?"), ("kv08", "Das Fundament machen wir im April, der Bauantrag ist nicht nötig, das geht über die Haustechnik."),
+         ("kv02", "Das Darlehen ist unterschrieben, Auszahlung bei Lieferung.")],
+}
+
+DEPT_REPORT = {
+    "kv08": [
+        [("kv08", "Kurz aus der Produktion vorweg: Wir haben im letzten Monat die Nachtschicht in Halle 2 durchgehend besetzt bekommen, das war das erste Mal seit März."),
+         ("kv01", "Mit Leiharbeitern?"), ("kv08", "Zwei Leiharbeiter, der Rest eigene Leute. Die Leiharbeiter sind gut, einen würde ich gern übernehmen."),
+         ("kv02", "Dann bitte mit Anja klären, ob die Stelle im Budget ist.")],
+        [("kv08", "Aus der Produktion: Die OEE ist leicht besser, aber die Rüstzeiten sind weiterhin das Hauptthema. Der Rüstworkshop an der Citizen hat etwas gebracht, wir übertragen das jetzt auf die anderen Langdreher."),
+         ("kv01", "Wie viel hat es gebracht?"), ("kv08", "Rund vierzig Minuten pro Rüstvorgang. Bei zwanzig Rüstvorgängen pro Woche an der Maschine ist das ein ganzer Tag."),
+         ("kv01", "Das ist ordentlich. Weiter so.")],
+        [("kv08", "Aus der Produktion: Wir hatten zwei längere Maschinenstillstände, beide an der Index G220. Die Maschine wird alt, die Ersatzteile werden teurer und die Lieferzeiten länger."),
+         ("kv01", "Das ist ein Argument mehr für die neue."), ("kv08", "Genau deswegen sage ich es.")],
+    ],
+    "kv10": [
+        [("kv10", "Aus der Qualität vorweg: Die Reklamationsquote liegt bei unter zwanzig ppm über alle Kunden. Das ist gut. Was mich stört, ist der Restschmutz bei den Ventilgehäusen, das kommt immer wieder."),
+         ("kv08", "Wir haben die Waschanlage im Frühjahr überholt. Die Ursache ist eher die Verpackung."),
+         ("kv10", "Das sehe ich anders, aber das klären wir in der Qualitätsrunde.")],
+        [("kv10", "Qualität vorweg: Die Lieferantenbewertung für das Halbjahr ist fertig. Zwei Lieferanten sind auf C gefallen, beide wegen Liefertermintreue, nicht wegen Qualität."),
+         ("kv01", "Welche?"), ("kv10", "Eine Härterei und ein Werkzeughändler. Thomas führt Gespräche.")],
+    ],
+    "kv06": [
+        [("kv06", "Aus dem Vertrieb vorweg: Elena war zwei Tage in Tuttlingen bei Medizintechnik-Kunden. Drei konkrete Anfragen, eine davon über Langdreherteile in Titan."),
+         ("kv08", "Titan auf den Langdrehern ist schwierig, das ist eine andere Zerspanung."),
+         ("kv06", "Ich weiß. Michael rechnet es trotzdem durch, die Margen sind interessant.")],
+        [("kv06", "Vertrieb vorweg: Wir haben die Preisanfragen der Kunden für 2027 bekommen, die meisten wollen Preise einfrieren. Ich werde das nicht akzeptieren, solange die Tarifrunde offen ist."),
+         ("kv01", "Richtig. Lieber eine Gleitklausel als ein Einfrieren."),
+         ("kv02", "Eine Lohnkostengleitklausel wäre fair, die akzeptieren aber nur die wenigsten.")],
+    ],
+}
+
+
+def seg_dept_reports(T, d_):
+    r = T.r
+    T.say("kv01", "Bevor wir zu den Zahlen kommen, kurze Runde aus den Bereichen, jeder zwei Minuten.")
+    for k in ("kv08", "kv10", "kv06"):
+        TP.play(T, r.choice(DEPT_REPORT[k]), {})
+
+
+def seg_db_detail(T, mg):
+    big = sorted(((k, v) for k, v in mg.items() if v[0] > 50000), key=lambda x: -x[1][0])[:10]
+    if not big:
+        return
+    T.say("kv02", "Ich gehe die Deckungsbeiträge der größten Kunden einmal durch, die Liste habt ihr im Anhang.")
+    for k, (rv_, db_) in big:
+        p = db_ / rv_
+        T.say("kv02", f"{short(k)}: Teileumsatz {teur(rv_)}, Deckungsbeitrag {teur(db_)}, {pct(p)}.")
+        if p < Decimal("0.22"):
+            T.say("kv01", T.r.choice([f"{short(k)} ist unter zweiundzwanzig Prozent. Das ist zu wenig.", f"Bei {short(k)} müssen wir ran."]))
+            T.say("kv06", T.r.choice(["Das nehme ich in die Preisrunde mit.", "Das sind die kleinen Losgrößen, wir reden über Mindestmengen.",
+                                      "Da ist viel Edelstahl drin, und wir haben keine MTZ-Klausel."]))
+        elif p > Decimal("0.32") and T.r.random() < 0.6:
+            T.say("kv01", f"{short(k)} ist sehr gut. Bitte pflegen.")
+
+
+def seg_shiftplan(T, d_):
+    """Production: next week's shift plan and overtime."""
+    r = T.r
+    nw = d_ + TD(days=7)
+    absn = [a for a in V.abwesenheiten if a["art"] == "Urlaub" and a["von"] <= (nw + TD(days=4)).isoformat() and a["bis"] >= nw.isoformat()]
+    prod_ids = {e["personalnummer"] for e in headcount(d_, ("Produktion",))}
+    urlaub = len([a for a in absn if a["personalnummer"] in prod_ids])
+    T.say("kv08", f"Schichtplan für KW {kw(nw)}. Markus, wie sieht es aus?")
+    T.say("kv09", f"Für nächste Woche sind in der Produktion {urlaub} Leute im Urlaub eingetragen. "
+                  + r.choice(["Das ist machbar.", "Das ist viel, ich brauche Überstunden am Samstag.", "Geht, solange keiner krank wird."]))
+    T.say("kv09", "Frühschicht voll besetzt, Spätschicht fehlen mir zwei an den Langdrehern, Nachtschicht wie immer knapp.")
+    T.say("kv08", r.choice(["Samstag nur freiwillig, und nur Früh. Ich will keine Diskussion mit dem Betriebsrat.",
+                            "Dann Samstagsschicht für die Langdreher, bitte bis Mittwoch die Namen.",
+                            "Keine Samstagsschicht diese Woche, das Überstundenkonto ist zu voll."]))
+    T.say("kv09", r.choice(["Okay.", "Ich frage rum.", "Dann schiebe ich die Muster auf die Woche danach."]))
+    if r.random() < 0.5:
+        T.say("kv11", "Und im Versand habe ich nächste Woche nur drei Leute, einer ist auf Schulung für den Gefahrgutschein.")
+        T.say("kv08", "Reicht das für die Abholungen?")
+        T.say("kv11", "Wenn die Lieferscheine bis vierzehn Uhr fertig sind, ja.")
+
+
+def seg_last_tasks(T, d_):
+    r = T.r
+    T.say("kv08", "Kurz die Aufgaben von letzter Woche.")
+    T.say("kv09", r.choice(["Die Rückstände sind bis auf zwei Positionen raus. Die zwei warten auf die Härterei.",
+                            "Rückstände sind abgearbeitet, bis auf eine Kleinstmenge.",
+                            "Die Rückstände: Hälfte ist raus, der Rest kommt diese Woche."]))
+    T.say("kv11", r.choice(["Die Sonderfahrt ist geklärt, die Kosten gehen auf uns, der Vertrieb legt die Aufträge jetzt am selben Tag an.",
+                            "Die neuen Etiketten für die KLT sind da.",
+                            "Die Spedition hat die Abholzeiten bestätigt, ab nächster Woche um vierzehn und neunzehn Uhr."]))
+    T.say("kv10", r.choice(["Die Messprotokolle habe ich bekommen, alles in Ordnung, wir gehen zurück auf Stichprobe.",
+                            "Die Prüfanweisungen an den Maschinen sind aktualisiert.",
+                            "Die Kalibrierung der Messschieber ist durch."]))
+    T.say("kv08", "Gut. Danke.")
 
 
 # ---------------------------------------------------------------- write
