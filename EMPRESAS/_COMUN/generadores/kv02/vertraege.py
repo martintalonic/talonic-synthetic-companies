@@ -758,6 +758,7 @@ def build_rv_en(d):
             "(3) Place of jurisdiction is Stuttgart, Germany (Landgericht Stuttgart).",
             "(4) This Agreement is made in English. Should any provision be invalid, the remaining provisions remain valid."]),
     ]
+    secs = brno_extend(secs, c, cu, p)
     story += [para("Preamble", S["h"]), para(
         "K&V manufactures precision parts for automotive and industrial customers. The Buyer assembles sensor modules and "
         "drive components in Brno and intends to source housings and shafts from K&V from July 2025. The parties therefore "
@@ -779,6 +780,87 @@ def build_rv_en(d):
                   header_party="Kleinert & Vogt Präzisionsteile GmbH")
     return story, dict(on_page=on, page_numbers=pg, title=f"Framework Supply Agreement {c['vertrag_nr']}",
                        author=person("kv07")["name"], margins=(20, 20, 20, 22))
+
+
+def brno_extend(secs, c, cu, p):
+    """Bring the English framework agreement to the length and depth of the German ones."""
+    add_after = {
+        "Subject matter": [("Definitions", [
+            "(1) “Call-off” means the monthly schedule sent by the Buyer containing firm quantities and forecasts.",
+            "(2) “Firm period” means the period of six weeks following receipt of a call-off; quantities in this period are "
+            "binding for both parties.",
+            "(3) “Working day” means Monday to Friday except public holidays in Baden-Württemberg (for K&V) or the Czech "
+            "Republic (for the Buyer).",
+            "(4) “Special characteristics” means product characteristics marked as such on the Buyer's drawings."])],
+        "Call-offs and orders": [("Forecasts and capacity", [
+            "(1) The Buyer provides a rolling forecast for the next three months with each call-off and an annual volume "
+            "forecast by 30 September for the following calendar year.",
+            "(2) K&V reserves capacity for up to 120 % of the forecast annual volume. Quantities above this level are "
+            "accepted subject to confirmation of capacity and delivery date.",
+            "(3) Reductions of firm quantities require K&V's consent. If the forecast for any part falls by more than 30 % "
+            "within six months, the parties shall agree on the handling of raw material and finished parts in stock."]),
+            ("Delivery, packaging and transfer of risk", [
+            "(1) Deliveries are made DAP Buyer's plant, Brno (Incoterms® 2020), by the forwarder appointed by K&V. Risk passes "
+            "on delivery at the agreed place.",
+            "(2) Each delivery is accompanied by a delivery note stating the Buyer's PO number, part number, drawing "
+            "revision, quantity and batch number, and by a certificate of conformity.",
+            "(3) Parts are packed in returnable containers (KLT) according to Annex 2 or, where agreed, in one-way cardboard "
+            "boxes with corrosion protection. Parts of different part numbers shall not be mixed in one container.",
+            "(4) Partial and early deliveries require the Buyer's consent; early deliveries of up to three working days are "
+            "accepted without consent."]),
+            ("Delays", [
+            "(1) K&V shall notify the Buyer immediately of any expected delay, stating the reason and the expected new date.",
+            "(2) In the event of a delay for which K&V is responsible, K&V shall bear the additional costs of express "
+            "transport. Further claims are subject to Section “Warranty and liability”.",
+            "(3) The Buyer's goods receipt hours are Monday to Friday, 6:00 to 14:00 CET."])],
+        "Invoicing and payment": [("Incoming inspection and notice of defects", [
+            "(1) The Buyer inspects deliveries for identity, quantity and visible transport damage. Obvious defects shall be "
+            "notified within ten working days of receipt, hidden defects within ten working days of discovery.",
+            "(2) Notices of defects are sent by e-mail to K&V's quality department and the key account manager stating the "
+            "part number, delivery note, quantity and description of the defect.",
+            "(3) Shortages are confirmed by the Buyer's goods receipt record; K&V issues a credit note or delivers the "
+            "missing quantity at the Buyer's choice."])],
+        "Quality": [("Changes", [
+            "(1) Changes to materials, processes, production site or sub-suppliers for special processes require six "
+            "months' written notice and the Buyer's prior written approval.",
+            "(2) Drawing changes requested by the Buyer become effective once K&V has confirmed the delivery date and any "
+            "price adjustment in writing."]),
+            ("Tools and gauges", [
+            "(1) Part-specific tools, fixtures and gauges paid for by the Buyer are the Buyer's property. K&V marks them "
+            "accordingly, keeps them with due care and uses them only for the Buyer's parts.",
+            "(2) Maintenance and replacement due to normal wear are at K&V's expense; replacement due to drawing changes "
+            "is at the Buyer's expense."]),
+            ("Spare parts", [
+            "K&V shall supply spare parts for ten years after the end of series production at prices to be agreed. Six "
+            "months before discontinuing a part, K&V offers the Buyer a last-time buy."])],
+        "Confidentiality": [("Compliance", [
+            "(1) K&V confirms compliance with Regulation (EC) No 1907/2006 (REACH) and Directive 2011/65/EU (RoHS) for the "
+            "Parts and informs the Buyer if a part contains a substance of very high concern above 0.1 % by weight.",
+            "(2) Both parties comply with applicable export control and sanctions regulations and with the laws against "
+            "corruption. K&V provides a conflict minerals report (CMRT) once a year on request.",
+            "(3) Personal data exchanged under this Agreement (contact data of employees) is processed in accordance with "
+            "the GDPR and only for the performance of this Agreement."]),
+            ("Force majeure", [
+            "Neither party is liable for failure to perform caused by events beyond its reasonable control (natural "
+            "disasters, war, epidemics, strikes not limited to the affected party, official orders, interruption of energy "
+            "supply). The affected party shall notify the other party without delay and use reasonable efforts to "
+            "minimise the effects. If the impediment lasts more than three months, either party may terminate the "
+            "affected call-offs."]),
+            ("Assignment and subcontracting", [
+            "(1) Neither party may assign rights or obligations under this Agreement without the other party's written "
+            "consent, which shall not be unreasonably withheld.",
+            "(2) K&V may subcontract heat treatment, surface treatment and similar special processes to the "
+            "sub-suppliers approved by the Buyer."]),
+            ("Notices", [
+            f"Notices under this Agreement shall be given in writing to the addresses stated above; operational "
+            f"communication (call-offs, order confirmations, complaints) may be by e-mail. Contact persons are listed in "
+            f"Annex 2."])],
+    }
+    out = []
+    for t, ps in secs:
+        out.append((t, ps))
+        out += add_after.get(t, [])
+    return out
 
 
 # ---------------------------------------------------------------- amendment (Nachtrag)
@@ -902,72 +984,11 @@ def build_qsv(d):
     S = styles("LibSans" if not auto else "LibSerif", 9.3 if not auto else 9.8)
     K = "Kunde"
     signed = pd(c["unterzeichnet"])
-    eightd = "D1–D3 (Sofortmaßnahmen) innerhalb von 24 Stunden, vollständiger 8D-Report innerhalb von 10 Arbeitstagen" if code == "C1" else \
-        ("Sofortmaßnahmen innerhalb von 24 Stunden, Ursachenanalyse (D4) innerhalb von 5 Arbeitstagen, vollständiger 8D-Report "
-         "innerhalb von 20 Arbeitstagen" if code == "C2" else
-         "Sofortmaßnahmen innerhalb von 48 Stunden, vollständiger 8D-Report innerhalb von 15 Arbeitstagen")
-    norm = "IATF 16949:2016 und DIN EN ISO 9001:2015" if auto else "DIN EN ISO 13485:2016 und DIN EN ISO 9001:2015"
-    secs = [
-        ("Geltungsbereich und Zweck", [
-            f"(1) Diese Vereinbarung legt die Anforderungen an die Qualität der vom Lieferanten ({KV['name']}) an den {K}en gelieferten "
-            f"Produkte fest. Sie gilt für alle Lieferungen von Serien-, Muster- und Ersatzteilen.",
-            "(2) Sie ergänzt die zwischen den Parteien geschlossenen Liefer- und Rahmenverträge; bei Widersprüchen zu "
-            "Qualitätsthemen geht diese Vereinbarung vor."]),
-        ("Normative Grundlagen", [
-            f"(1) Grundlage sind {norm}" + (", die kundenspezifischen Anforderungen (CSR) des Kunden sowie VDA Band 2 und VDA 6.3." if auto else
-                                          ", die Verordnung (EU) 2017/745 (MDR) in den für Zulieferer relevanten Teilen sowie VDA Band 2."),
-            "(2) Es gelten jeweils die zum Zeitpunkt der Bestellung gültigen Ausgaben."]),
-        ("Qualitätsmanagementsystem und Zertifizierung", [
-            f"(1) Der Lieferant unterhält ein nach {norm.split(' und ')[0]} zertifiziertes Qualitätsmanagementsystem und weist dies "
-            f"durch ein gültiges Zertifikat einer akkreditierten Zertifizierungsstelle nach.",
-            "(2) Der Lieferant übermittelt dem Kunden unaufgefordert jedes neue Zertifikat sowie die Ergebnisse der Rezertifizierungs"
-            "audits.",
-            "(3) Ablauf, Aussetzung oder Entzug eines Zertifikats sind dem Kunden unverzüglich, spätestens innerhalb von fünf "
-            "Arbeitstagen, schriftlich anzuzeigen. Der Kunde ist in diesem Fall berechtigt, weitere Lieferungen bis zur Vorlage eines "
-            "gültigen Zertifikats zurückzuweisen." if not auto else
-            "(3) Eine Aussetzung oder ein Entzug des Zertifikats ist dem Kunden unverzüglich mitzuteilen."]),
-        ("Produkt- und Prozessfreigabe", [
-            "(1) Vor Serienlieferung neuer oder geänderter Teile führt der Lieferant eine Erstbemusterung nach VDA Band 2 "
-            "(Vorlagestufe 2, soweit nicht anders vereinbart) durch und übermittelt den Erstmusterprüfbericht mit Maßprotokoll, "
-            "Werkstoffnachweis und Prozessfähigkeitsnachweis (cpk ≥ 1,67 für besondere Merkmale).",
-            "(2) Serienlieferungen sind erst nach schriftlicher Freigabe durch den Kunden zulässig."]),
-        ("Änderungsmanagement", [
-            "(1) Änderungen an Produkt, Werkstoff, Fertigungsverfahren, Unterlieferanten oder Fertigungsstandort sind dem Kunden "
-            "mindestens drei Monate vorher anzuzeigen und bedürfen seiner Zustimmung.",
-            "(2) Der Lieferant führt eine Änderungshistorie je Teilenummer und Zeichnungsindex."]),
-        ("Rückverfolgbarkeit und Kennzeichnung", [
-            "(1) Jede Lieferung muss über Charge und Lieferschein bis zur Schmelze des Vormaterials (Abnahmeprüfzeugnis 3.1 nach "
-            "DIN EN 10204) rückverfolgbar sein.",
-            "(2) " + ("Die Kennzeichnung erfolgt mit Warenanhänger nach VDA 4902." if auto else
-                      "Die Kennzeichnung erfolgt mit Teilenummer, Index, Charge und Herstelldatum; UDI-relevante Angaben stellt der "
-                      "Lieferant dem Kunden auf Anforderung bereit.")]),
-        ("Prüfungen und Technische Sauberkeit", [
-            "(1) Der Lieferant führt Prüfungen nach Prüfplan durch; besondere Merkmale werden zu 100 % oder mit statistischer "
-            "Prozessregelung überwacht.",
-            "(2) Die Restschmutzgrenzwerte nach Zeichnung bzw. VDA 19.1 sind einzuhalten und mindestens quartalsweise nachzuweisen."]),
-        ("Reklamationen", [
-            f"(1) Bei Reklamationen gilt: {eightd}.",
-            "(2) Der Lieferant trägt die Kosten für Sortierung, Nacharbeit und Ersatzlieferung, soweit er den Fehler zu vertreten hat.",
-            "(3) Ausschussteile werden nach Absprache verschrottet oder zurückgesandt; die verschrottete Menge ist zu dokumentieren."]),
-        ("Audits", [
-            "(1) Der Kunde ist berechtigt, nach Ankündigung mit angemessener Frist Prozess- und Produktaudits beim Lieferanten "
-            "durchzuführen.",
-            "(2) Der Lieferant gewährt Behörden und Benannten Stellen des Kunden im erforderlichen Umfang Zugang." if not auto else
-            "(2) Die Bewertung erfolgt nach VDA 6.3; Maßnahmenpläne sind innerhalb von 30 Tagen vorzulegen."]),
-        ("Unterlieferanten", [
-            "(1) Der Lieferant überträgt die Anforderungen dieser Vereinbarung auf seine Unterlieferanten (z. B. Wärmebehandlung, "
-            "Oberflächenbeschichtung, Passivierung) und überwacht deren Qualität.",
-            "(2) Der Wechsel eines Unterlieferanten für Spezialprozesse ist anzeigepflichtig."]),
-        ("Aufbewahrung von Aufzeichnungen", [
-            "Qualitätsaufzeichnungen sind mindestens 15 Jahre nach der letzten Lieferung aufzubewahren und dem Kunden auf "
-            "Anforderung innerhalb von fünf Arbeitstagen vorzulegen."]),
-        ("Laufzeit", [
-            f"(1) Diese Vereinbarung tritt mit Wirkung zum {dd(c['gueltig_ab'])} in Kraft und gilt bis zum {dd(c['gueltig_bis'])}. "
-            "Sie verlängert sich jeweils um ein Jahr, wenn sie nicht mit einer Frist von sechs Monaten gekündigt wird.",
-            "(2) Die Pflichten aus §§ 6 und 11 bestehen über das Vertragsende hinaus fort."]),
-    ]
+    from . import vtr_qsv
+    secs = vtr_qsv.sections(c, auto)
     story = [sp(12), para("Qualitätssicherungsvereinbarung", S["title"]), para(f"QSV-Nr. {c['vertrag_nr']}", S["sub"]), sp(4)]
     story += head_parties(code, S, "de", False)
+    story += vtr_qsv.toc(secs, para, S, sp)
     story += [para("Präambel", S["h"]), para(
         "Ziel der Parteien ist die Null-Fehler-Strategie. Diese Vereinbarung beschreibt die technischen und organisatorischen "
         "Rahmenbedingungen, die dafür erforderlich sind.", S["j"])]
@@ -976,7 +997,16 @@ def build_qsv(d):
         story += [para(x, S["ind"]) for x in ps]
     left = (KV["name"], "Reutlingen", signed, kv_people("QSV", signed))
     right = (p["name"], p["city"], signed, cust_people(code, "QSV"))
+    story.append(para(f"§ {len(secs) + 1} Anlagen", S["h"]))
+    story.append(para("Anlage 1 – Ansprechpartner und Eskalationsmatrix\nAnlage 2 – Fristen im Reklamationsfall\n"
+                      "Anlage 3 – Vorlagestufen und Vorlageumfang\nAnlage 4 – Teileumfang und besondere Merkmale\n"
+                      "Anlage 5 – Pauschalen bei Qualitätsmängeln\nAnlage 6 – Kennzeichnung der Ladeeinheiten\n"
+                      "Anlage 7 – Zugelassene Unterlieferanten für Spezialprozesse\nAnlage 8 – Mindestinhalt des Produktionslenkungsplans\n"
+                      + ("Anlage 9 – Übersicht kundenspezifischer Anforderungen (CSR)" if auto else
+                         "Anlage 9 – Anforderungen an Zulieferer nach MDR und ISO 13485"), S["n"]))
     story.append(sig_block(d, left, right, "de", S))
+    story += vtr_qsv.annexes(c, auto, items_of(code), para, lambda rows, w, S_: tbl(rows, [x * mm for x in w], S_, fs=7.8),
+                             sp, S, PageBreak)
     on, pg = deco(f"Qualitätssicherungsvereinbarung {c['vertrag_nr']} · {p['short']}", c["vertrag_nr"], "de",
                   paraph=None if d["esign"] else [(f"{d['id']}kv", "#1F2F6B"), (f"{d['id']}cu", "#202020")],
                   header_party="Kleinert & Vogt Präzisionsteile GmbH")
