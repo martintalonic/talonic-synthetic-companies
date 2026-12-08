@@ -538,7 +538,7 @@ NL_LAST = ["de Jong", "Jansen", "van den Berg", "de Groot", "van Leeuwen", "Brou
            "van den Broek", "de Bruijn", "van der Heijden", "Schouten", "van Beek", "Willems", "van Vliet",
            "van de Ven", "Maas", "Verhoeven", "Koster", "van der Wal", "Prins", "Blom", "Huisman", "Kramer",
            "Postma", "Timmermans", "Kuijpers", "Wijnands", "Bosch", "Molenaar", "Veenstra", "Wolters", "Hermans",
-           "van Rijn", "Aydın", "El Amrani", "Kaya", "Bouzid", "Nijland", "Terpstra"]
+           "van Rijn", "Aydin", "El Amrani", "Kaya", "Bouzid", "Nijland", "Terpstra"]
 BE_LAST = ["Peeters", "Janssens", "Maes", "Claes", "Wouters", "Goossens", "De Smet", "Willems", "Mertens",
            "Vermeiren", "Lambert", "Dubois", "Lemaire", "Dupont"]
 BE_F = ["An", "Els", "Katrien", "Sofie", "Lien", "Nathalie", "Isabelle", "Marie"]
@@ -548,13 +548,17 @@ ROLE_NL = {"sig": ["Bestuurder", "Directeur", "Algemeen directeur", "Raad van Be
            "fin": ["Manager Financiën", "Hoofd Financiële Administratie", "Controller", "Crediteurenadministratie"],
            "adm": ["Teamleider Planning", "Applicatiebeheerder", "Manager Bedrijfsvoering", "Coördinator Roosterzaken",
                    "HR-manager"]}
-ROLE_EN = {"sig": ["Managing Director", "CEO", "Geschäftsführer", "Directeur général"],
+ROLE_EN = {"sig": ["Managing Director", "CEO", "Directeur général", "Administrateur délégué"],
            "fin": ["Finance Manager", "Head of Accounting", "Controller", "Accounts Payable"],
            "adm": ["Workforce Planning Lead", "HR Manager", "Operations Manager", "Application Manager"]}
+ROLE_DE = {"sig": ["Geschäftsführer", "Geschäftsführerin", "Managing Director"],
+           "fin": ["Leitung Finanzen", "Buchhaltung", "Head of Finance", "Controlling"],
+           "adm": ["Leitung Personaleinsatzplanung", "HR Manager", "Pflegedienstleitung", "IT-Administration"]}
 
 
 def slug(s):
-    s = s.lower().replace("&", "en").replace("'", "")
+    s = s.lower().replace("&", "en").replace("'", "").replace("ü", "ue").replace("ö", "oe").replace("ä", "ae")
+    s = s.replace("ß", "ss")
     tr = str.maketrans("äöüßéèêëïîôûçàáó", "aouseeeeiioucaao")
     s = s.translate(tr)
     return "".join(ch for ch in s if ch.isalnum())
@@ -639,7 +643,9 @@ for code, trade, legal, ind, cc, city in CUST:
         if role == "fin" and rr.random() < 0.45:
             local = rr.choice(["facturen", "crediteuren", "finance", "administratie", "invoices"] if lang == "nl" else
                               ["invoices", "accounting", "finance", "ap"])
-        title = rr.choice((ROLE_NL if lang == "nl" else ROLE_EN)[role])
+        title = rr.choice((ROLE_NL if lang == "nl" else ROLE_DE if cc in ("DE", "AT") else ROLE_EN)[role])
+        if cc in ("DE", "AT") and role == "sig" and title.startswith("Geschäftsführer"):
+            title = "Geschäftsführerin" if first in DE_FIRST_F else "Geschäftsführer"
         CONTACTS.append(dict(id=f"{code}-P{j + 1}", customer=code, first_name=first, last_name=last, role=role,
                              title=title, email=f"{local}@{domain}", phone=None, language=lang))
 
@@ -744,6 +750,10 @@ def items_at_start(c):
 
 def monthly(items):
     return sum((v["qty"] * v["unit"] for v in items.values()), ZERO)
+
+
+def items_txt(it):
+    return "|".join(f"{k}:{v['qty']}:{v['unit']}" for k, v in it.items())
 
 
 def copy_items(it):
@@ -907,14 +917,16 @@ for code, c in sorted(CUSTOMERS.items()):
                           msa=c["msa"], plan=c["plan"], users=c["users"], unit_price=con[c["plan"]]["unit"],
                           list_price=con[c["plan"]]["list"], discount_pct=c["disc"],
                           addons="|".join(c["addons"]), monthly=monthly(con), interval=c["interval"], pay=c["pay"],
-                          implementation=impl_fee(c["users"]) if c["since"] >= D(2020, 1, 1) else ZERO,
+                          implementation=(Decimal(12000) if code == "C062" else impl_fee(c["users"]))
+                          if c["since"] >= D(2020, 1, 1) else ZERO,
                           index=MSA[c["msa"]]["index"], cap=c["cap"] or MSA[c["msa"]]["cap"],
                           notice_m=MSA[c["msa"]]["notice_m"], fixed_until=fixed_until,
-                          special=None, dpa=(code != "C131"), language=c["language"]))
+                          special=None, dpa=(code != "C131"), language=c["language"], items=items_txt(con)))
     if code == "C042":
         CONTRACTS[-1]["special"] = "ramp: year 1 EUR 5.80, year 2 EUR 6.40 per user per month; no indexation during the initial term"
         con[c["plan"]]["unit"] = stp[c["plan"]]["unit"] = Decimal("5.80")
         CONTRACTS[-1]["unit_price"] = Decimal("5.80")
+        CONTRACTS[-1]["items"] = items_txt(con)
     if code == "C100":
         CONTRACTS[-1]["special"] = "price fixed for the initial term of 36 months (no indexation until 1 Oct 2027)"
     if code == "C040":
@@ -922,7 +934,7 @@ for code, c in sorted(CUSTOMERS.items()):
     if code == "C140":
         CONTRACTS[-1]["special"] = "indexation capped at 3.0% a year"
     if code == "C030":
-        CONTRACTS[-1]["special"] = "12% discount for the 36-month commitment (unit price 5.38 instead of list 6.12)"
+        CONTRACTS[-1]["special"] = "12% discount for the 36-month commitment (unit price 5.39 instead of list 6.12)"
     if code == "C062":
         CONTRACTS[-1]["special"] = "8% discount; one-off implementation EUR 12,000.00"
     initial_of = CONTRACTS[-1]
@@ -1001,7 +1013,7 @@ for code, c in sorted(CUSTOMERS.items()):
                                       index=initial_of["index"], cap=c["cap"] or MSA[c["msa"]]["cap"],
                                       notice_m=MSA[c["msa"]]["notice_m"], fixed_until=fixed_until,
                                       special=("price fixed for %d months" % p["fixed_months"]) if p.get("fixed_months")
-                                      else None, dpa=False, language=c["language"]))
+                                      else None, dpa=False, language=c["language"], items=items_txt(con)))
                 if p.get("dup"):
                     # Waalhaven: the renewal was set up on a NEW Stripe customer and subscription; the old one kept running
                     sub2 = sid("sub", D(2026, 3, 24), code, "dup")
@@ -1047,7 +1059,8 @@ for code, c in sorted(CUSTOMERS.items()):
                                   addons="|".join(p.get("add", [])), monthly=monthly(con) - monthly(old_con),
                                   interval=c["interval"], pay=c["pay"], implementation=ZERO, index=initial_of["index"],
                                   cap=None, notice_m=None, fixed_until=None,
-                                  special="co-terminous with the current term", dpa=False, language=c["language"]))
+                                  special="co-terminous with the current term", dpa=False, language=c["language"],
+                                  items=items_txt(con)))
             if d0 > pstart:
                 frac = Decimal((pend - d0).days) / Decimal((pend - pstart).days)
                 exp_l, st_l = [], []
