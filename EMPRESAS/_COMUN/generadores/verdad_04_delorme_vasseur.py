@@ -1420,7 +1420,7 @@ for eid, scode in (("ext1", "F12"), ("ext2", "F13"), ("ext3", "F14")):
         hrs = sum((e["hours"] for e in ENTRIES if e["pid"] == eid and e["date"].year == y and e["date"].month == mth), ZERO)
         if not hrs:
             continue
-        days = (hrs / HOURS_PER_DAY).quantize(Decimal("0.5"), ROUND_HALF_UP)
+        days = (hrs / HOURS_PER_DAY * 2).quantize(Decimal("1"), ROUND_HALF_UP) / 2
         trap = ""
         if eid == "ext1" and (y, mth) == (2026, 10):
             days += 2
@@ -1428,7 +1428,7 @@ for eid, scode in (("ext1", "F12"), ("ext2", "F13"), ("ext3", "F14")):
         missions = sorted({MISSIONS[e["project"]]["client"] for e in ENTRIES if e["pid"] == eid and e["date"].month == mth and e["project"] in MISSIONS})
         desc = f"Prestations de conseil - {MOIS[mth - 1]} {y} - missions {', '.join(CLIENTS[c]['short'] for c in missions)}"
         num = {"ext1": f"FA-{y}-{mth:02d}", "ext2": f"RPC{y}-{40 + mth}", "ext3": f"DD-{y}{mth:02d}"}[eid]
-        lines = [(desc + f" ({str(days).replace('.', ',')} j x {price} €)", str(q2(days * price)))]
+        lines = [(desc + f" ({days:.1f} j x {price} €)".replace(".", ","), str(q2(days * price)))]
         sup_inv(scode, month_end(y, mth) if eid != "ext1" else nth_bd(*add_months(y, mth, 1), 1), lines, num, trap=trap,
                 vat_rate="0.20")
         SUP_INV[-1]["days"] = days
@@ -1834,6 +1834,46 @@ for code, m in MISSIONS.items():
         ENGAGEMENTS.append(dict(ref=m["engagement"], client=m["client"], mission=code, date=m["signed"], amount_ht=m["amount"],
                                 invoiced_ht=used))
 
+# ---------------------------------------------------------------- commercial proposals (SharePoint)
+PROPOSALS = []
+TWO_VERSIONS = {"STR-2603": Decimal("1.08"), "STR-2605": Decimal("1.07"), "TRF-2605": None, "STR-2609": Decimal("1.05"),
+                "TRF-2604": Decimal("1.06"), "STR-2613": Decimal("1.04"), "TRF-2611": Decimal("1.05")}
+for code, m in MISSIONS.items():
+    c = CLIENTS[m["client"]]
+    pub = c["kind"] == "public"
+    rr = R("prop", code)
+    d_final = m["signed"] - TD(days=rr.randint(6, 12) if not pub else rr.randint(28, 45))
+    author = m["dm"]
+    if code in TWO_VERSIONS:
+        d1 = d_final - TD(days=rr.randint(12, 21))
+        f = TWO_VERSIONS[code]
+        amt1 = (m["amount"] * f / 1000).quantize(Decimal("1"), ROUND_HALF_UP) * 1000 if m["amount"] else None
+        PROPOSALS.append(dict(id=f"PR-{code}-v1", mission=code, client=m["client"], prospect="", title=m["title"], version="v1",
+                              date=next_bd(d1), author=author, amount_ht=amt1, budget_days=m["budget_days"], status="remplacée",
+                              note="Grille tarifaire standard" if code == "TRF-2605" else "Première version avant négociation"))
+    PROPOSALS.append(dict(id=f"PR-{code}-{'v2' if code in TWO_VERSIONS else 'v1'}", mission=code, client=m["client"], prospect="",
+                          title=m["title"], version="v2" if code in TWO_VERSIONS else "v1", date=next_bd(d_final), author=author,
+                          amount_ht=m["amount"], budget_days=m["budget_days"], status="gagnée",
+                          note="Offre remise dans le cadre d'une consultation (MAPA)" if pub else
+                          ("Tarifs négociés" if code in ("TRF-2605", "TRF-2603", "TRF-2613") else "")))
+LOST = [
+    ("PR-L1", "C11", "", "Schéma directeur des systèmes d'information magasins", D(2026, 9, 8), "dv06", 186000, 124, "perdue",
+     "Le client retient un cabinet spécialisé SI"),
+    ("PR-L2", "", "Syndicat intercommunal des eaux des Monts du Lyonnais", "Assistance à maîtrise d'ouvrage - schéma de mutualisation",
+     D(2026, 7, 2), "dv33", 64500, 46, "perdue", "Appel d'offres MAPA, classés 2e sur 4"),
+    ("PR-L3", "C09", "", "Stratégie RH et attractivité des métiers soignants", D(2026, 10, 12), "dv34", 58000, 42, "sans suite",
+     "Pas de réponse malgré deux relances"),
+    ("PR-L4", "C07", "", "Organisation commerciale et go-to-market Europe", D(2026, 8, 25), "dv04", 72000, 50, "reportée",
+     "Reporté après la levée de fonds (T1 2027)"),
+    ("PR-L5", "", "Brasseries du Mont-Pilat", "Plan stratégique et business plan 2027-2030", D(2026, 10, 27), "dv13", 68000, 48,
+     "en attente", "Soutenance le 19/11, décision attendue en décembre"),
+    ("PR-L6", "C01", "", "Revue des achats indirects", D(2026, 6, 16), "dv06", 49000, 36, "perdue", "Le client internalise le sujet"),
+]
+for (pid_, cli, prospect, title, d, author, amt, days, status, note) in LOST:
+    PROPOSALS.append(dict(id=pid_, mission="", client=cli, prospect=prospect, title=title, version="v1", date=d, author=author,
+                          amount_ht=Decimal(amt), budget_days=days, status=status, note=note))
+PROPOSALS.sort(key=lambda x: (x["date"], x["id"]))
+
 # ---------------------------------------------------------------- facts, meetings, events
 LDM_DOCS = []  # filled by the DATOS generator
 REV_DAYS_1410 = int(sum((e["hours"] for e in ENTRIES if e["project"] == "STR-2605" and e["date"] <= D(2026, 10, 14)), ZERO) / HOURS_PER_DAY)
@@ -1971,6 +2011,7 @@ write_csv(OUT, "chorus_depots.csv", [dict(invoice=r_["invoice"], chorus_id=r_["c
                                           last_status=r_["status"], reject_reason=r_["rejected"]) for r_ in CHORUS_DOCS])
 write_csv(OUT, "chorus_statuts.csv", CHORUS)
 write_csv(OUT, "engagements.csv", ENGAGEMENTS)
+write_csv(OUT, "propositions.csv", PROPOSALS)
 write_csv(OUT, "fournisseurs.csv", [dict(code=s["code"], name=s["name"], form=s["form"], address=s["address"], cp=s["cp"],
                                          city=s["city"], category=s["category"], account=s["account"], terms_days=s["terms"],
                                          einvoice_from=s["einvoice_from"], siren=s["siren"], siret=s["siret"], tva=s["tva"],
@@ -2044,7 +2085,7 @@ summary = {
                "encaissements": len(PAYMENTS), "chorus_depots": len(CHORUS_DOCS), "chorus_statuts": len(CHORUS),
                "fournisseurs": len(SUPPLIERS), "factures_fournisseurs": len(SUP_INV), "paie": len(PAYSLIPS),
                "ecritures": len(GL), "balance": len(BAL), "hechos_correo": len(HECHOS), "reuniones": len(REUNIONS),
-               "engagements": len(ENGAGEMENTS),
+               "engagements": len(ENGAGEMENTS), "propositions": len(PROPOSALS),
                "eventos": len(EVENTS)},
 }
 write_json(OUT, "_resumen.json", summary)
