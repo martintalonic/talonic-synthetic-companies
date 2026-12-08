@@ -2,7 +2,7 @@
 
 > Fictional company for Talonic's synthetic test bench. Batch 1 ("The extremes").
 > This file lives in `_CONTROL` and is **never uploaded to Talonic**. It is the spec that the ground truth (`_CONTROL/verdad`) and everything in `DATOS` are generated from.
-> Owner: Martin · Version 1.1 · 7 Dec 2026 · figures match the generated truth in `verdad/`
+> Owner: Martin · Version 1.2 · 8 Dec 2026 · figures match the generated truth in `verdad/`
 > Org chart and onboarding personas: `_CONTROL/organigrama_y_personas.md`
 
 ## 1. At a glance
@@ -80,8 +80,8 @@ International platforms (Microsoft, HubSpot and the like) appear only as names i
 | `ERP - SAP Business One` | SAP Business One | Master data, sales, purchasing, production orders, invoicing | Everyone in operations, sales, purchasing and accounting | Table exports as CSV, named after the SAP tables | Business partner code: `K` + 5 digits for customers (K10023), `L` + 5 digits for suppliers (L70045). Item code and customer part number |
 | `Contabilidad - DATEV` | DATEV accounting (chart of accounts SKR04) | Bookkeeping, tax, month-end | Jörg Hofmann's team, external tax advisor | Monthly journal batches in DATEV's own CSV format, master data for customer and supplier accounts, open-item lists at each month-end, trial balance | Account number: customers 10000–69999, suppliers 70000–99999. Normally the same digits as SAP without the letter, **but not always** (accounts created by the tax advisor before 2025) |
 | `CRM - HubSpot` | HubSpot | Quotes and enquiries pipeline, contacts, logged emails and calls | Katrin Wagner, Florian Neumann, sales team | CSV exports: companies, contacts, deals, activities | HubSpot record ID (11 digits) and a short name ("Brennwald"). The "SAP Kundennummer" field is filled for only ≈ 60% of companies |
-| `Correo - Outlook` | Microsoft 365 | Customers, suppliers, call-off schedules, complaints, internal coordination | Sabine, Melanie, Florian, Katrin, Thomas and the shared invoice inbox (rechnungseingang@) | One folder per mailbox with .eml files and attachments | Email domain and signature |
-| `Archivos - SharePoint/Verträge` | SharePoint | Framework contracts and amendments, quality agreements, NDAs, supplier contracts | Sabine, Katrin, Thomas | Signed PDFs | Full legal name, customer part numbers |
+| `Correo - Outlook` | Microsoft 365 | Customers, suppliers, call-off schedules, complaints, internal coordination | Sabine, Jörg, Melanie, Thomas, Katrin, Florian, Petra Lange and the shared invoice inbox (rechnungseingang@) | One folder per mailbox with .eml files and attachments | Email domain and signature |
+| `Archivos - SharePoint/Verträge` | SharePoint | Framework contracts and amendments, quality agreements, yearly price sheets | Sabine, Katrin, Thomas | Signed PDFs | Full legal name, customer part numbers |
 | `Archivos - SharePoint/Zertifikate` | SharePoint | Own certificates (IATF, ISO) and suppliers' material certificates (EN 10204 type 3.1) | Petra Lange | PDFs, with expiry dates | Certificate number, batch or heat number |
 | `Archivos - SharePoint/Qualitätsmanagement` | SharePoint | Complaint reports (8D), first-article inspection reports | Petra Lange's team | PDF and Word | Complaint number, customer part number |
 | `Archivos - SharePoint/Einkauf` | SharePoint | Supplier price agreements, alloy-surcharge tables | Thomas Becker | PDF and Excel | Supplier name |
@@ -170,19 +170,21 @@ Names refer to the org chart.
 - **Sensitive data outside Personio.** An email from Anja Fischer to Sabine Vogt carries the attachment *Gehaltsanpassungen 2026.xlsx* (salary adjustments). It must not be visible to sales.
 - **The certificate gap.** Deliveries to Vellmar during the 5 weeks without a valid ISO 13485 certificate.
 
-## 8. Volumes to generate
+## 8. Volumes generated (light scope, Dec 2026)
 
-| Item | Target |
+System exports cover Jan 2025 – Nov 2026; documents cover Jun – Nov 2026 plus the earlier ones the key facts need (see §10). File ↔ record tables: `verdad/*_documentos.csv`.
+
+| Item | Generated |
 |---|---|
-| SAP Business One exports | 10 tables: 225 business partners, 650 items, ≈ 1,300 special-price rows, ≈ 1,400 sales orders, ≈ 1,900 deliveries, ≈ 1,700 customer invoices, 35 credit notes, ≈ 1,700 purchase orders, ≈ 1,950 goods receipts, ≈ 1,850 supplier invoices |
-| DATEV | 23 monthly journal batches (≈ 14,000 lines in total), master data, 23 open-item lists, trial balance |
-| HubSpot | 300 companies, 700 contacts, 260 deals, ≈ 1,500 activities |
-| Outlook | ≈ 2,000 emails in 6 mailboxes (≈ 150 hand-written key threads, the rest from templates) |
-| SharePoint | 52 contracts, amendments and quality agreements, 31 own and supplier certificates + ≈ 140 material certificates, 30 complaint reports (8D), 31 first-article reports, 40 purchasing documents, 150 quotes |
-| E-invoices | ≈ 1,850 incoming (≈ 64% XRechnung, 15% ZUGFeRD, 19% plain PDF, 2% scans) and ≈ 110 outgoing ZUGFeRD (Jul–Nov 2026) |
-| Personio | 250 active employees + ≈ 30 leavers, absences, salary history |
-| Teams | ≈ 70 transcripts with notes (12 key meetings, weekly production meetings, monthly management meetings) |
-| **Total** | **≈ 4,500 files, plus ≈ 30,000 rows in system exports** |
+| SAP Business One | 22 CSV tables (OCRD, OITM, OSPP/SPP1/SPP2, OCTG, ORDR/RDR1, ODLN/DLN1, OINV/INV1, ORIN/RIN1, OPOR/POR1, OPDN/PDN1, OPCH/PCH1, ORPC/RPC1): 225 business partners, 654 items, 1,376 sales orders, 1,899 deliveries, 1,708 invoices, 35 credit notes, 1,720 purchase orders, 1,941 goods receipts, 1,810 posted supplier invoices (≈ 55,000 rows) |
+| DATEV | 23 EXTF Buchungsstapel (12,172 lines, SKR04), Debitoren/Kreditoren master data and account labels, 23 OPOS lists, Summen- und Saldenliste 12-2025 and 11-2026 (50 files) |
+| HubSpot | 300 companies, 700 contacts, 260 deals, 1,611 activities (4 CSV) |
+| Personio | 280 employees (250 active + 30 leavers), 764 salary rows, 4,908 absences (3 files) |
+| Outlook | 1,156 .eml in 8 mailboxes: 30 hand-written key threads (161 files, incl. 2025), call-offs, 483 supplier-invoice mails to rechnungseingang@, quotes, payment advices, dunning, internal mail, ≈ 7 % noise |
+| SharePoint | 430 files: Verträge 110 (52 contracts/amendments/QSV + 57 price sheets + template), Zertifikate 83 (41 own and supplier certificates + 42 EN 10204 3.1), Qualitätsmanagement 65 (30 8D + 35 first-article reports), Einkauf 41, Vertrieb 131 (36 quotes + 36 calculations + 59 call-off schedules) |
+| E-invoices | 559 incoming (352 XRechnung UBL/CII, 82 ZUGFeRD, 117 PDF, 8 scans) and 108 outgoing ZUGFeRD (Jul – Nov 2026) |
+| Teams | 28 meetings (19 in Jun – Nov 2026 + 9 key earlier ones): .vtt transcripts of 10–40 minutes + notes .docx (56 files) |
+| **Total** | **2,388 files (48 MB), plus ≈ 85,000 rows in system exports. Full run ≈ 45 s, deterministic** |
 
 ## 9. What it tests in Talonic
 

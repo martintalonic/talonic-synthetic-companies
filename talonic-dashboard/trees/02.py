@@ -91,5 +91,5 @@ FICHA = {
     "cust": "85",
     "supp": "140",
     "period": {"es": "Ene 2025 – nov 2026 (documentos jun – nov 2026)", "en": "Jan 2025 – Nov 2026 (documents Jun – Nov 2026)"},
-    "gen": {"es": "‹N› archivos", "en": "‹N› files"},
+    "gen": {"es": "2.388 archivos", "en": "2,388 files"},
 }
