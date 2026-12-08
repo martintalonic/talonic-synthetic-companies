@@ -20,7 +20,7 @@
 | Question | Answer |
 |---|---|
 | Portfolio | 524 properties, 566 units, 314 landlords; 557 units occupied at 30/11/2026 |
-| Revenue | Jun–Nov 2026 £663,768.70 net (landlord fees £548,681.45, sales £119,096.50); FY 2025/26 £1,267,798 |
+| Revenue | Jun–Nov 2026 £663,768.70 net (landlord fees £544,672.20, sales £119,096.50); FY 2025/26 £1,267,798 |
 | Gas expired at 07/12/2026 (sample question) | 151 Spenser Road, LS2 6SR (2026-09-16): vacant; 81 Harland Avenue, LS8 3BH (2026-10-11): Jacob Allen; Oksana Martin; Jade Stewart; 70 Ashgrove Gardens, LS8 1LU (2026-10-16): Connor Turner; Ruby Mitchell; 132 Cliffe Road, LS6 5GT (2026-11-18): Nathan Atkinson, Stacey Cooper, Joshua Gill, Harry Ali, Aleksandra Adeyemi, Susan Martin |
 | Gas expiring in 30 days | 12 properties (see `_resumen.json`) |
 | Client account | Opening 31/05 £621,242.40; closing 30/11 £575,969.28; reconciles to zero with statements, floats, deposits pending, unidentified receipts and traps S1, S2, C1 |

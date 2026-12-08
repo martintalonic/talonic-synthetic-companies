@@ -17,7 +17,7 @@
 | Sector | Residential lettings and property management; estate agency (sales) |
 | Employees | 40 (11 named in the org chart, 29 in their teams) |
 | Managed portfolio | 566 lettable units in 524 properties for 314 landlords, in two portfolios: North Leeds and City Centre. 557 units let at 30/11/2026 |
-| Revenue | FY 2025/26 (year to 31 Mar 2026): £1,267,798 net of VAT. Jun–Nov 2026: £663,768.70 (landlord fees £548,681.45, sales fees £119,096.50) |
+| Revenue | FY 2025/26 (year to 31 Mar 2026): £1,267,798 net of VAT. Jun–Nov 2026: £663,768.70 (landlord fees £544,672.20, sales fees £119,096.50) |
 | Currency | GBP |
 | Financial year | 1 April – 31 March. VAT quarters end in February, May, August and November |
 | Language | British English |

@@ -1995,7 +1995,7 @@ resumen = {
     "client_bank_closing_2026_11_30": str(bank_c[-1]["balance"]),
     "office_bank_closing_2026_11_30": str(bank_o[-1]["balance"]),
     "statements_in_period": len([s for s in statements if s["in_period"]]),
-    "fees_invoiced_in_period_net": str(sum(x["net"] for x in xinv if x["type"] == "Landlord fees" and x["month"] in [f"{y}-{m:02d}" for y, m in PMONTHS])),
+    "fees_invoiced_in_period_net": str(sum(x["net"] for x in xinv if x["type"] == "Landlord fees" and P_START <= x["date"] <= P_END)),
     "sales_completed_in_period": len([s for s in sales if s["status"] == "Completed" and s["completion"] >= P_START]),
     "sales_fees_invoiced_in_period_net": str(sum(x["net"] for x in xinv if x["type"] == "Sales fee" and x["date"] >= P_START)),
     "unidentified_receipts": [{k: (iso(v) if isinstance(v, D) else str(v)) for k, v in u.items()} for u in UNIDENT],
