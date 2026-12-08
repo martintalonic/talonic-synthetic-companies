@@ -58,7 +58,7 @@ Laetitia Fabre|C'est celui-là. Le PV est signé.
 Sophie Fournier|Et la suite sur TRF-2611 ?
 Karim Benhamou|Le solde, à la remise du plan de déploiement, fin octobre si le planning tient.
 Sophie Fournier|Bon. MPP ?
-Karim Benhamou| TRF-2604. 31,9 jours. C'est la fin de la mission.
+Karim Benhamou|TRF-2604, 31,9 jours. C'est la fin de la mission.
 Laetitia Fabre|La 0214 du 30 septembre, le solde, 87 689,79 euros hors taxes, 105 227,75 TTC.
 Marc Vasseur|Les jalons précédents de MPP sont tous réglés ?
 Laetitia Fabre|Oui, la 0169 et la 0181. Le solde est à trente jours, comme les autres.
@@ -111,7 +111,8 @@ Laetitia Fabre|C'est noté.
 Sophie Fournier|Les retards, maintenant.
 Laetitia Fabre|Trois factures échues samedi 3 octobre, toutes les trois des régies d'août. Brouilly, la 0203, 41 056,39 euros TTC. Clinique des Tilleuls, la 0207, 28 711,68 euros TTC. Alpes Ingénierie, la 0208, 43 508,05 euros TTC.
 Sophie Fournier|Échues un samedi, on est lundi. Je ne vais pas en faire un drame.
-Laetitia Fabre|Non, mais je préfère envoyer un rappel courtois demain s'il n'y a rien dans le relevé du jour. Brouilly et Alpes avaient payé juillet avec trois jours de décalage, ça devrait suivre le même chemin.
+Karim Benhamou|Les trois le même jour, c'est juste l'effet de la date d'émission commune ?
+Laetitia Fabre|Oui, elles sont toutes parties le 3 septembre, donc elles tombent toutes le 3 octobre. Et non, Sophie, ce n'est pas un drame, mais je préfère envoyer un rappel courtois demain s'il n'y a rien dans le relevé du jour. Brouilly et Alpes avaient payé juillet avec trois jours de décalage, ça devrait suivre le même chemin.
 Sophie Fournier|D'accord. Pas de coup de fil, un mail suffit.
 Karim Benhamou|Une question : les Tilleuls, ils ont réglé la régie de juillet finalement ?
 Laetitia Fabre|Le 21 septembre, 74 974,80 euros, après une relance. Marc avait aussi parlé à leur directeur administratif.
@@ -123,12 +124,16 @@ Karim Benhamou|Et Ferroux ?
 Laetitia Fabre|Ferroux le 28 septembre, la 0186, la régie de juin, 154 608,82 euros. Pile dans les soixante jours fin de mois.
 Sophie Fournier|Ils sont réguliers, il faut le leur reconnaître.
 Laetitia Fabre|Et ce matin, trois virements : Berthier, la 0205, 47 670,12 euros ; AML, l'acompte 0202, 100 080 euros ; et le CHI, la 0196, 69 043,56 euros.
+Karim Benhamou|AML, c'était l'acompte de la nouvelle mission, celle qui a démarré le 7 septembre ?
+Laetitia Fabre|Celle-là, émise le 2 septembre. Payée en un mois.
 Sophie Fournier|Bien. TVA de septembre maintenant. Elle porte sur les treize factures émises en septembre, de la 0202 à la 0214. Collectée : 138 589,25 euros. Déductible : 13 502,53 euros. Due : 125 086,72 euros.
 Karim Benhamou|C'est la plus grosse déclaration de l'année.
 Sophie Fournier|Logique, avec les soldes Velcor et MPP. Paiement le 19 octobre.
 Karim Benhamou|Et la trésorerie suit ?
 Sophie Fournier|Oui, largement. On a encaissé plus de 840 000 euros sur le mois. Mais attention pour la suite. Les gros soldes de septembre seront payés fin octobre, début novembre, et derrière, il n'y aura pas d'autres soldes de cette taille avant un moment.
 Laetitia Fabre|Velcor, c'est 154 560 euros TTC à trente jours. Échéance le 30 octobre.
+Karim Benhamou|Ils ont toujours payé dans les délais jusqu'ici ?
+Laetitia Fabre|Le jalon de mai a été payé le 15 juin, quatre jours après l'échéance. Rien d'inquiétant.
 Sophie Fournier|Je veux que tu la suives de près, celle-là. Un retard de deux semaines sur 150 000 euros, ça se voit tout de suite dans le plan de trésorerie.
 Laetitia Fabre|Je mets une alerte une semaine avant l'échéance et je préviens leur comptabilité.
 Karim Benhamou|Je peux ajouter un point avant qu'on termine ?
@@ -139,7 +144,8 @@ Karim Benhamou|Une première version, oui. Je la ferai tourner en parallèle de 
 Sophie Fournier|Dans quel outil ?
 Karim Benhamou|Un classeur partagé alimenté par l'export Harvest. Pennylane ne connaît pas les jours, seulement les montants.
 Laetitia Fabre|Si tu peux ajouter une colonne avec le numéro de la dernière facture émise par mission, ça m'aiderait beaucoup.
-Karim Benhamou|Je l'ajoute.
+Sophie Fournier|Et une colonne pour le statut Chorus des clients publics, tant que tu y es.
+Karim Benhamou|Pour le numéro de facture, je l'ajoute sans problème. Pour Chorus, je regarde si l'export se laisse importer proprement.
 Sophie Fournier|Parfait. Bon, je récapitule pour le compte rendu. Quinze nouvelles factures pour un peu plus d'un million hors taxes, toutes rapprochées de Harvest, aucun jalon atteint non facturé. Velcor, MPP et Confluent soldés.
 Laetitia Fabre|Confluent : solde parti le 25, en attente de paiement.
 Sophie Fournier|Oui. Chorus : SMEGG en attente de validation du service fait, à suivre. Trois retards de deux jours, rappel par mail demain. Onze encaissements, 842 367,40 euros. TVA due 125 086,72 euros, payée le 19.
