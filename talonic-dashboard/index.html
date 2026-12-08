@@ -253,6 +253,7 @@ details.p>summary .fd,details.l>summary .fd{color:var(--ink-2);font-weight:500}
 .inv-t .id{font:500 11px/1 var(--mono);color:var(--accent);letter-spacing:.1em}
 .inv-t .nm{font-weight:600}
 .inv-t .sub{display:block;font-size:12.5px;color:var(--ink-2);font-weight:400}
+.inv-t td.per{white-space:nowrap}
 .inv-t tbody tr{transition:background .12s}
 .inv-t tbody tr.hl{background:var(--accent-tint)}
 .inv-t tbody tr[data-co]{cursor:default}
@@ -445,8 +446,8 @@ const T={
   kInvF:L('Archivos creados','Files created'),kInvFS:L('lo que se sube a Talonic','what gets loaded into Talonic'),
   kInvS:L('Sistemas reales','Real systems'),kInvSS:L('más bancos y proveedores ficticios','plus fictional banks and vendors'),
   invTblTitle:L('Las 10 empresas','The 10 companies'),
-  invTblNote:L('Archivos creados: solo los datos que se cargan en Talonic (sin la verdad ni las trampas). Pasá el mouse por una fila para ver sus fuentes en la nube.','Files created: only the data loaded into Talonic (no ground truth or traps). Hover a row to see its sources in the cloud.'),
-  thCo:L('Empresa','Company'),thCountry:L('País','Country'),thSector:L('Rubro','Sector'),thEmp:L('Empleados','Employees'),thRev:L('Facturación','Revenue'),thSrc:L('Fuentes','Sources'),thFiles:L('Archivos creados','Files created'),
+  invTblNote:L('Archivos creados: solo los datos que se cargan en Talonic (sin la verdad ni las trampas). Brote Sur cubre 23 meses porque fue la empresa piloto; las demás, 6. Por eso conviene comparar los archivos por mes. Pasá el mouse por una fila para ver sus fuentes en la nube.','Files created: only the data loaded into Talonic (no ground truth or traps). Brote Sur covers 23 months because it was the pilot; the others cover 6, so compare files per month. Hover a row to see its sources in the cloud.'),
+  thCo:L('Empresa','Company'),thCountry:L('País','Country'),thSector:L('Rubro','Sector'),thEmp:L('Empleados','Employees'),thRev:L('Facturación','Revenue'),thSrc:L('Fuentes','Sources'),thFiles:L('Archivos creados','Files created'),thPer:L('Período','Period'),perMo:L('{n} meses','{n} months'),perMonth:L('≈ {n} por mes','≈ {n} per month'),
   totRow:L('Total','Total'),
   clTitle:L('{s} sistemas de los que salen los datos','{s} systems the data comes from'),
   clNote:L('Cada logo es un sistema real que exportó datos en al menos una empresa. El tamaño indica en cuántas empresas aparece; pasá el mouse para ver cuáles.','Each logo is a real system that exported data in at least one company. Size shows how many companies use it; hover to see which.'),
@@ -785,6 +786,7 @@ const SYS=[
 const LOGO_PNG=new Set(['exact-online','pennylane','payfit','harvest','comarch','sienge','teamsystem','arthur-online','fixflo','fortnox','holded','colppy','arca','xrechnung','chorus-pro','ksef','verifactu','docusign']);
 const NO_LOGO=new Set(['zugferd','nfe','fatturapa']); /* no usable original logo: shown as a monogram */
 const logoSrc=k=>'logos/'+k+(LOGO_PNG.has(k)?'.png':'.svg');
+const PER=id=>id==='01'?{m:23,l:L('ene 2025 – nov 2026','Jan 2025 – Nov 2026')}:{m:6,l:L('jun – nov 2026','Jun – Nov 2026')};
 const filesOf=id=>{const a=ARCHD()[id];if(!a)return 0;const d=a.tree.find(n=>n.d==='DATOS');return d?agg(d).dn:0};
 const fmt=n=>n.toLocaleString(loc());
 let tab='plan';
@@ -798,11 +800,12 @@ function renderInv(){
   $('invTitle').textContent=t('invTitle').replace('{c}',C.length).replace('{f}',fmt(totF)).replace('{s}',SYS.length);
   $('invK').innerHTML=[[t('kInvCo'),C.length,t('kInvCoS')],[t('kInvEmp'),fmt(totE),t('kInvEmpS')],[t('kInvF'),fmt(totF),t('kInvFS')],[t('kInvS'),SYS.length,t('kInvSS')]]
     .map(([l,v,su])=>`<div class="tile"><div class="lbl">${esc(l)}</div><div class="val">${esc(v)}</div><div class="sub">${esc(su)}</div></div>`).join('');
-  const head=`<thead><tr><th>${esc(t('thCo'))}</th><th>${esc(t('thSector'))}</th><th class="r">${esc(t('thEmp'))}</th><th class="r">${esc(t('thRev'))}</th><th class="r">${esc(t('thSrc'))}</th><th>${esc(t('thFiles'))}</th></tr></thead>`;
+  const head=`<thead><tr><th>${esc(t('thCo'))}</th><th>${esc(t('thSector'))}</th><th class="r">${esc(t('thEmp'))}</th><th class="r">${esc(t('thRev'))}</th><th class="r">${esc(t('thSrc'))}</th><th>${esc(t('thPer'))}</th><th>${esc(t('thFiles'))}</th></tr></thead>`;
   const body=rows.map(({c,f,n})=>`<tr data-co="${c.id}" tabindex="0"><td class="c-name"><span class="id">${c.id}</span> <span class="nm">${esc(c.name)}</span><span class="sub">${esc(c.city)}, ${esc(tr(c.country))}</span></td>
     <td data-l="">${esc(tr(c.sector))}</td><td class="r" data-l="${esc(t('thEmp'))}">${fmt(c.emp)}</td><td class="r" data-l="${esc(t('thRev'))}">${esc(c.ficha?tr(c.ficha.rev):'')}</td><td class="r" data-l="${esc(t('thSrc'))}">${n}</td>
-    <td class="c-files"><div class="fbar"><i style="width:calc((100% - 62px) * ${(f/maxF).toFixed(4)})"></i><b>${fmt(f)}</b></div></td></tr>`).join('');
-  const foot=`<tfoot><tr><td>${esc(t('totRow'))}: ${C.length}</td><td></td><td class="r">${fmt(totE)}</td><td></td><td class="r">${SYS.length}</td><td>${fmt(totF)}</td></tr></tfoot>`;
+    <td class="per" data-l="${esc(t('thPer'))}">${esc(tr(PER(c.id).l))}<span class="sub">${esc(t('perMo').replace('{n}',PER(c.id).m))}</span></td>
+    <td class="c-files"><div class="fbar"><i style="width:calc((100% - 62px) * ${(f/maxF).toFixed(4)})"></i><b>${fmt(f)}</b></div><span class="sub">${esc(t('perMonth').replace('{n}',fmt(Math.round(f/PER(c.id).m))))}</span></td></tr>`).join('');
+  const foot=`<tfoot><tr><td>${esc(t('totRow'))}: ${C.length}</td><td></td><td class="r">${fmt(totE)}</td><td></td><td class="r">${SYS.length}</td><td></td><td>${fmt(totF)}</td></tr></tfoot>`;
   $('invTbl').innerHTML=head+`<tbody>${body}</tbody>`+foot;
   renderCloud();
 }
