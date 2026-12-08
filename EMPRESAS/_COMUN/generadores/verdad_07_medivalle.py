@@ -1943,7 +1943,9 @@ write_csv(OUT, "clienti.csv", [dict(code=c["code"], ts_code=c["ts"], ragione_soc
                                     codice_destinatario=c["cod_dest"], codice_ipa=c["ipa"], pec=c["pec"], email=c["email"],
                                     contatto=c["contact"][0], ruolo_contatto=c["contact"][1], split_payment=c["split"],
                                     pagamento=PAY_TXT[c["pay"]][0], agente=c["agent"], sconto_listino_pct=DISCOUNT.get(c["code"], ""),
-                                    luogo_consegna=c.get("deliver", ""), nota=("SdI code 0000000 and no PEC: every invoice ends in 'mancata consegna'" if c.get("no_sdi") else ""))
+                                    luogo_consegna=c.get("deliver", ""),
+                                    banca_appoggio=(f"{['Banca Popolare Emiliana', 'Cassa di Risparmio del Panaro', 'Banca del Navile', 'Credito Romagnolo Cooperativo'][R('bk', c['code']).randint(0, 3)]} - ABI {R('bk', c['code']).choice(['05387', '06230', '08883', '03069'])} CAB {R('bk2', c['code']).randint(10000, 99999)}" if c["pay"] == "riba60" else ""),
+                                    nota=("SdI code 0000000 and no PEC: every invoice ends in 'mancata consegna'" if c.get("no_sdi") else ""))
                                for c in CUSTOMERS])
 write_csv(OUT, "fornitori.csv", [dict(code=s["code"], ts_code=s["ts"], ragione_sociale=s["name"], nickname=s["nick"], tipo=s["kind"],
                                       paese=s["country"], lingua=s["lang"], partita_iva=s["vat"], indirizzo=s["addr"], cap=s["cap"],
@@ -1992,8 +1994,13 @@ write_csv(OUT, "ordini_clienti.csv", ORDERS)
 write_csv(OUT, "ordini_righe.csv", OLINES)
 write_csv(OUT, "ddt.csv", DDTS)
 write_csv(OUT, "ddt_righe.csv", DLINES)
+_inv_fields = []
+for i in INVOICES:
+    for k in i:
+        if not k.startswith("_") and k not in _inv_fields:
+            _inv_fields.append(k)
 write_csv(OUT, "fatture_attive.csv", [{k: v for k, v in i.items() if not k.startswith("_")} for i in
-                                      sorted(INVOICES, key=lambda i: (i["data_invio"], i["nome_file"]))])
+                                      sorted(INVOICES, key=lambda i: (i["data_invio"], i["nome_file"]))], fields=_inv_fields)
 write_csv(OUT, "fatture_attive_righe.csv", ILINES, fields=["fattura", "riga", "articolo", "descrizione", "lotto", "lotto_ddt",
                                                            "scadenza_lotto", "ddt", "qta", "um", "prezzo", "totale", "aliquota"])
 write_csv(OUT, "sdi_notifiche.csv", SDI, fields=["fattura", "nome_file", "tipo", "data_ora", "identificativo_sdi", "esito",
