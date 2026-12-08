@@ -2,7 +2,7 @@
 
 > Fictional company for Talonic's synthetic test bench. Batch 1, light scope (Jun – Nov 2026).
 > This file lives in `_CONTROL` and is **never uploaded to Talonic**. It is the spec that the ground truth (`_CONTROL/verdad`) and everything in `DATOS` are generated from.
-> Owner: Martin · Version 1.0 · 8 Dec 2026 · figures match the generated truth in `verdad/` (`_resumen.json`)
+> Owner: Martin · Version 1.1 · 8 Dec 2026 · figures match the generated truth in `verdad/` (`_resumen.json`)
 > Org chart and onboarding personas: `_CONTROL/organigrama_y_personas.md`
 
 ## 1. At a glance
@@ -105,21 +105,20 @@
 
 ## 8. Volumes to generate
 
-| Item | Volume (truth) | Files in `DATOS` (target) |
+Status at 8 Dec 2026: generated with `datos_05_wislotrans.py --clean` (≈ 4 minutes, deterministic). Files in `DATOS`: **2,093** (270 MB).
+
+| Item | Volume (truth) | Files in `DATOS` |
 |---|---|---|
-| Orders (*zlecenia*) | 5,416 (2,156 international) | TMS CSV |
-| Trips (*kursy*) | 5,185 (4,857 own trucks, 328 subcontracted) | TMS CSV |
-| GPS stops | 20,744 | 6 monthly CSV + 6 daily-mileage CSV |
-| Fuel card transactions | 1,717 | 6 monthly CSV |
-| Toll rows | 15,442 | 6 monthly CSV |
-| Sales invoices | 452 invoices + 3 credit notes, 121 KSeF sessions | ≈ 455 FA(3) XML + 121 UPO |
-| Purchase invoices | 289 | ≈ 289 FA(3) XML |
-| CMR scans | 2,156 international orders (minus the missing ones) | ≈ 900 PDF envelopes + ≈ 100 phone photos |
-| Outlook | 3 mailboxes | ≈ 400 .eml |
-| Contracts, addenda, rate cards | 13 contracts, 24 addenda, 24 rate cards | ≈ 60 PDF/DOCX/XLSX |
-| Claims | 25 | ≈ 70 files + register |
-| Optima | — | ≈ 16 XLSX |
-| **Total** | | **≈ 2,400 files** (above the brief's 1,200–1,800: see Open points) |
+| Orders (*zlecenia*), trips (*kursy*), surcharges, fleet, drivers, clients | 5,416 orders (2,156 international), 5,185 trips (328 subcontracted) | 7 TMS CSV |
+| GPS stops and daily mileage | 20,744 stops | 12 CSV (Windows-1250) |
+| Fuel card transactions, tolls | 1,717 transactions, 15,442 toll rows | 12 CSV |
+| Comarch Optima | VAT registers, contractors, journal, open items | 20 XLSX |
+| Sales invoices | 452 invoices + 3 credit notes, 121 KSeF sessions | 455 FA(3) XML + 121 UPO |
+| Purchase invoices | 221 | 221 FA(3) XML |
+| CMR | 2,156 international orders; 3,321 scanned pages | 469 PDF of driver envelopes (one envelope, or the day's pile), 55 subcontractor PDF, 93 phone photos |
+| Outlook | 492 messages | 494 .eml (`spedycja@` 373, `rozliczenia@` 97, `k.nowak@` 24) |
+| File server | 13 contracts, 24 addenda, 24 rate cards, 6 subcontractor agreements, 25 claims | 134 PDF/DOCX/XLSX |
+| **Total** | | **2,093 files** |
 
 ## 9. What it tests in Talonic
 
@@ -132,7 +131,9 @@
 
 ## 10. Open points
 
-- **Volume.** About 2,400 files, above the 1,200–1,800 in the brief, because every international trip has a CMR and every invoice is an XML with its UPO. Already reduced by scanning CMRs per driver envelope (2–3 CMRs per PDF). If ingestion cost is a concern, a lighter run can keep only Sep – Nov 2026 (the period is a parameter).
+- **Volume.** 2,093 files, above the 1,200–1,800 in the brief, because every international trip has a CMR and every invoice is an XML with its UPO. Already reduced by scanning CMRs per driver envelope or per day (3,321 pages in 524 PDFs). If ingestion cost is a concern, a lighter run can keep only Sep – Nov 2026 (the period is a parameter).
+- **Optima journal.** The exported journal holds sales, purchases and bank entries only (payroll, insurance and fixed assets are not handed over).
+- **Bad payers.** Two spot clients (Papiernia Noteć, Plastimet) stop paying in August; Kartonex pays about four weeks late.
 - **Empty running.** Own trucks drive 37.5% of their km empty (positioning and returns from abroad); kept as is because it matters for the CEO's margin question.
 - **Domestic POD.** Domestic deliveries use the TMS ePOD (status and timestamp in the export), not paper, so they have no scan.
 - **KSeF UPO.** One UPO per sending session (all invoices of the evening), as KSeF issues it.

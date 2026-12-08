@@ -122,7 +122,9 @@ def gmail(name, key):
     r = B.R("gm", key)
     base = B.D.fname(name).lower()
     tr = str.maketrans("ąćęłńóśźżäöüé", "acelnoszzaoue")
-    base = base.translate(tr).replace(" ", r.choice([".", "", "_"]))
+    import unicodedata
+    base = unicodedata.normalize("NFKD", base.translate(tr)).encode("ascii", "ignore").decode()
+    base = base.replace(" ", r.choice([".", "", "_"]))
     return f"{base}{r.choice(['', str(r.randint(70, 99)), str(r.randint(1, 9))])}@gmail.com"
 
 
@@ -256,7 +258,7 @@ def spot_orders(M, sample):
 
 def subcontractor_orders(M, sample):
     ks = [k for k in B.KUR if k["own"] == "false"]
-    ks = ks[::6] if not sample else ks[:1]
+    ks = ks[::10] if not sample else ks[:1]
     for k in ks:
         s = B.SUP[k["subcontractor"]]
         o = B.ORD_BY[k["orders"].split("|")[0]]
@@ -270,7 +272,7 @@ def subcontractor_orders(M, sample):
 
 
 def driver_photos(M, sample):
-    lst = [o for o in B.ORD if o["photo_pod"] == "true" and o["cmr_status"] == "signed"]
+    lst = [o for o in B.ORD if o["photo_pod"] == "true" and o["cmr_status"] == "signed" and B.KUR_BY[o["kurs"]]["own"] == "true"]
     if sample:
         lst = lst[:1]
     for o in lst:
@@ -298,7 +300,12 @@ def waiting_reports(M, sample):
     big.sort(key=lambda s: (s["order"], s["stop"]))
     t04 = set(B.TRAPS["T04"]["refs"].split("|"))
     sel = [s for s in big if B.KUR_BY[B.ORD_BY[s["order"]]["kurs"]]["own"] == "true"]
-    sel = sel[::2] if not sample else [s for s in sel if f"{s['order']} ({s['stop']})" in t04][:1]
+    if sample:
+        sel = [s for s in sel if f"{s['order']} ({s['stop']})" in t04][:1]
+    else:
+        trap = [s for s in sel if f"{s['order']} ({s['stop']})" in t04][::2]
+        rest = [s for s in sel if f"{s['order']} ({s['stop']})" not in t04]
+        sel = sorted(trap + B.R("waitsel").sample(rest, min(26, len(rest))), key=lambda s: (s["order"], s["stop"]))
     for s in sel:
         o = B.ORD_BY[s["order"]]
         k = B.KUR_BY[o["kurs"]]
@@ -453,7 +460,7 @@ def billing(M, sample):
                f"Dzień dobry,\n\nprzepraszamy za pomyłkę – w załączeniu faktura korygująca {fkb['id']}." + sig_rozl(),
                att=[(KS.pdf_name(fkb), KS.invoice_pdf_bytes(fkb), "application/pdf")], reply=m1, refs=fkb["id"])
     # reminders for overdue invoices (Kartonex, Ceramika, spot)
-    for code in ("K11", "K08", "K04"):
+    for code in ("K11", "K08", "K04", "S06", "S04"):
         for m in ("2026-08", "2026-10", "2026-11"):
             d0 = dt.date(int(m[:4]), int(m[5:]), 10)
             over = [i for i in B.INV if i["client"] == code and i["kind"] == "FV" and dd(i["due"]) < d0 and
@@ -468,6 +475,8 @@ def billing(M, sample):
     # supplier notices: fuel card and tolls (with the toll CSV of the month)
     for p in B.PUR:
         if p["supplier"] not in ("D01", "D02", "P02"):
+            continue
+        if p["supplier"] == "P02" and p["id"] not in B.TRAPS["T13"]["refs"] and B.R("p02", p["id"]).random() < 0.75:
             continue
         s = B.SUP[p["supplier"]]
         r = B.R("supn", p["id"])
@@ -545,7 +554,7 @@ NOISE = [("Trans-Info Newsletter", "newsletter@trans-info-news.example", "Ceny p
 
 def noise(M, sample):
     r = B.R("noise")
-    n = {"spedycja": 34, "rozliczenia": 16, "zarzad": 18}
+    n = {"spedycja": 30, "rozliczenia": 13, "zarzad": 14}
     if sample:
         n = {"spedycja": 1, "rozliczenia": 0, "zarzad": 1}
     for box, cnt in n.items():

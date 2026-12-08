@@ -494,10 +494,16 @@ def save_pdf(pages, path, when):
 
 
 # ------------------------------------------------------------------ envelopes and files
+def sub_when(ids):
+    """Date the subcontractor's CMR (posted with its invoice) is scanned."""
+    return max(dd(B.ORD_BY[x]["pod_received"]) for x in ids) + dt.timedelta(days=B.R("subscan", ids[0]).randint(2, 6))
+
+
 def plan():
     """Envelopes (own trucks), single subcontractor scans and phone photos. Returns a list of jobs."""
     jobs = []
     env = defaultdict(list)
+    subs = defaultdict(list)
     for o in B.ORD:
         if o["pod_type"] != "CMR" or o["status"] != "zrealizowane" or o["cmr_status"] == "missing":
             continue
@@ -508,15 +514,46 @@ def plan():
             drv = k["driver"]
             blk = dd(o["load_slot"][:10]).isocalendar()[1] // 2
             env[(drv, blk)].append(o)
+        elif B.SUP[k["subcontractor"]]["invoicing"] == "order":
+            if sub_when([o["id"]]) <= B.TODAY:
+                jobs.append(("sub", [o["id"]]))
         else:
-            jobs.append(("sub", o["id"]))
+            subs[(k["subcontractor"], o["delivered"][:7])].append(o["id"])
+    envs = []
     for (drv, blk), lst in sorted(env.items()):
         lst.sort(key=lambda o: o["load_slot"])
-        # an envelope is handed in when the driver returns: split long lists into returns of up to 4 CMRs
-        for i in range(0, len(lst), 4):
-            jobs.append(("env", drv, blk, [o["id"] for o in lst[i:i + 4]]))
+        # an envelope is handed in when the driver returns: split long lists into returns of up to 6 CMRs
+        for i in range(0, len(lst), 6):
+            ids = [o["id"] for o in lst[i:i + 6]]
+            envs.append((max(B.ORD_BY[x]["pod_received"] for x in ids), drv, blk, ids))
+    # the billing office scans either each envelope on its own or the whole day's pile in one go
+    by_day = defaultdict(list)
+    for e in envs:
+        by_day[e[0]].append(e)
+    for day in sorted(by_day):
+        lst = by_day[day]
+        if len(lst) > 1 and B.R("batch", day).random() < 0.5:
+            jobs.append(("batch", day, [(e[1], e[2], e[3]) for e in lst]))
+        else:
+            for e in lst:
+                drv, blk, ids = e[1], e[2], e[3]
+                v = B.VEH[B.KUR_BY[B.ORD_BY[ids[0]]["kurs"]]["vehicle"]]
+                name, _ = job_name(("env",), B.R("env", drv, blk, ids[0]), dd(e[0]), drv=drv, plate=v["plate"])
+                jobs.append(("env", drv, blk, ids, name))
+    seen = defaultdict(int)
+    for j in jobs:   # unique names per month folder, decided here (not by the order the workers finish)
+        if j[0] == "env":
+            key = (max(B.ORD_BY[x]["pod_received"] for x in j[3])[:7], j[4])
+            seen[key] += 1
+    dup = {k for k, v in seen.items() if v > 1}
+    jobs = [("env", j[1], j[2], j[3], j[4][:-4] + f" ({j[3][0][-4:]}).pdf")
+            if j[0] == "env" and (max(B.ORD_BY[x]["pod_received"] for x in j[3])[:7], j[4]) in dup else j for j in jobs]
+    for (sub, m), ids in sorted(subs.items()):
+        ids = sorted(ids)
+        if sub_when(ids) <= B.TODAY:   # the carrier's envelope has arrived by post
+            jobs.append(("sub", ids))
     for o in B.ORD:
-        if o["photo_pod"] == "true" and o["cmr_status"] == "signed":
+        if o["photo_pod"] == "true" and o["cmr_status"] == "signed" and B.KUR_BY[o["kurs"]]["own"] == "true":
             jobs.append(("photo", o["id"]))
     return jobs
 
@@ -535,8 +572,33 @@ def job_name(job, rng, when, drv=None, plate=None):
 
 def do_job(job):
     kind = job[0]
+    if kind == "batch":
+        _, day, envs = job
+        pages, ids_all = [], []
+        for drv, blk, ids in envs:
+            pg, _, _ = env_pages(drv, blk, ids)
+            pages += pg
+            ids_all += ids
+        when = dd(day)
+        rng = B.R("batchname", day)
+        t = dt.datetime.combine(when, dt.time(rng.randint(14, 17), rng.randint(0, 59), rng.randint(0, 59)))
+        name = rng.choice([f"SKAN_{when:%Y%m%d}_{t:%H%M%S}.pdf", f"{when:%Y%m%d}{t:%H%M%S}_KM-C3550i.pdf",
+                           f"koperty {when:%d.%m.%Y}.pdf", f"Scan{when:%Y-%m-%d}_{t:%H%M%S}.pdf"])
+        path = B.out(FOLDER, "Koperty kierowców", f"{when:%Y-%m}", name)
+        save_pdf(pages, path, t)
+        return [(os.path.relpath(path, B.OUT), "batch", "|".join(ids_all), when.isoformat(), len(pages))]
     if kind == "env":
-        _, drv, blk, ids = job
+        _, drv, blk, ids, name = job
+        pages, when, v = env_pages(drv, blk, ids)
+        _, t = job_name(job, B.R("env", drv, blk, ids[0]), when, drv=drv, plate=v["plate"])
+        path = B.out(FOLDER, "Koperty kierowców", f"{when:%Y-%m}", name)
+        save_pdf(pages, path, t)
+        return [(os.path.relpath(path, B.OUT), "envelope", "|".join(ids), when.isoformat(), len(pages))]
+    return do_job2(job)
+
+
+def env_pages(drv, blk, ids):
+    if True:
         ords = [B.ORD_BY[x] for x in ids]
         d = B.DRV[drv]
         k = B.KUR_BY[ords[0]["kurs"]]
@@ -570,26 +632,36 @@ def do_job(job):
             pages.append(scan_page(img, f"scan|{o['id']}"))
             if rng.random() < 0.12:   # a delivery note (WZ) stapled behind the CMR
                 pages.append(scan_page(wz_page(o), f"wz|{o['id']}"))
-        name, t = job_name(job, rng, when, drv=drv, plate=v["plate"])
-        path = B.out(FOLDER, "Koperty kierowców", f"{when:%Y-%m}", name)
-        if os.path.exists(path):
-            path = path[:-4] + f" ({ids[0][-4:]}).pdf"
-        save_pdf(pages, path, t)
-        return [(os.path.relpath(path, B.OUT), "envelope", "|".join(ids), when.isoformat(), len(pages))]
+        return pages, when, v
+
+
+def do_job2(job):
+    kind = job[0]
     if kind == "sub":
-        o = B.ORD_BY[job[1]]
-        k = B.KUR_BY[o["kurs"]]
-        s = B.SUP[k["subcontractor"]]
-        lines = [s["name"].upper()[:32], f"{s['street']}", f"{s['postal']} {s['city']}", f"NIP {s['nip']}"]
-        img = draw_cmr(o, f"cmr|{o['id']}", k["sub_plate"], k["sub_trailer"], k["sub_driver"], lines,
-                       unsigned=o["cmr_status"] == "unsigned")
-        rng = B.R("subscan", o["id"])
-        when = dd(o["pod_received"]) + dt.timedelta(days=rng.randint(2, 6))
-        name = rng.choice([f"CMR {o['id'].replace('/', '-')}.pdf", f"{s['name'].split()[0]} CMR {o['cmr_no']}.pdf",
-                           f"podwykonawca {o['kurs']} CMR.pdf"])
+        ids = job[1]
+        pages = []
+        for oid in ids:
+            o = B.ORD_BY[oid]
+            k = B.KUR_BY[o["kurs"]]
+            s = B.SUP[k["subcontractor"]]
+            lines = [s["name"].upper()[:32], f"{s['street']}", f"{s['postal']} {s['city']}", f"NIP {s['nip']}"]
+            img = draw_cmr(o, f"cmr|{o['id']}", k["sub_plate"], k["sub_trailer"], k["sub_driver"], lines,
+                           unsigned=o["cmr_status"] == "unsigned")
+            pages.append(scan_page(img, f"scan|{o['id']}"))
+        o = B.ORD_BY[ids[-1]]
+        s = B.SUP[B.KUR_BY[o["kurs"]]["subcontractor"]]
+        rng = B.R("subscan", ids[0])
+        when = sub_when(ids)
+        rng.randint(2, 6)
+        if len(ids) == 1:
+            name = rng.choice([f"CMR {o['id'].replace('/', '-')}.pdf", f"{s['name'].split()[0]} CMR {o['cmr_no']}.pdf",
+                               f"podwykonawca {o['kurs']} CMR.pdf"])
+        else:
+            name = rng.choice([f"{s['name'].split()[0]} CMR {o['delivered'][5:7]}-{o['delivered'][:4]}.pdf",
+                               f"CMR podwykonawca {s['name'].split()[0]} {when:%d.%m.%Y}.pdf"])
         path = B.out(FOLDER, "Podwykonawcy", f"{when:%Y-%m}", name)
-        save_pdf([scan_page(img, f"scan|{o['id']}")], path, when)
-        return [(os.path.relpath(path, B.OUT), "subcontractor", o["id"], when.isoformat(), 1)]
+        save_pdf(pages, path, when)
+        return [(os.path.relpath(path, B.OUT), "subcontractor", "|".join(ids), when.isoformat(), len(pages))]
     if kind == "photo":
         o = B.ORD_BY[job[1]]
         k = B.KUR_BY[o["kurs"]]

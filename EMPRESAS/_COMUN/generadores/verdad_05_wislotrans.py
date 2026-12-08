@@ -764,11 +764,11 @@ def driver_for(v, d):
 
 # ---------------------------------------------------------------- subcontractors and suppliers
 SUBS = [  # code, name, city, street, postal, invoicing, discount vs freight
-    ("P01", "Trans-Kos Jan Kos", "Konin", "ul. Spółdzielców 14", "62-510", "order"),
+    ("P01", "Trans-Kos Jan Kos", "Konin", "ul. Spółdzielców 14", "62-510", "month"),
     ("P02", "Usługi Transportowe Marek Lis", "Gniezno", "ul. Pałucka 4", "62-200", "order"),
     ("P03", "KRAM-TRANS Sp. z o.o.", "Kalisz", "ul. Częstochowska 140", "62-800", "month"),
     ("P04", "Fenix Logistic Sp. z o.o.", "Łódź", "ul. Rokicińska 156", "92-412", "month"),
-    ("P05", "Al-Trans Adam Lewicki", "Leszno", "ul. Poznańska 70", "64-100", "order"),
+    ("P05", "Al-Trans Adam Lewicki", "Leszno", "ul. Poznańska 70", "64-100", "month"),
     ("P06", "Euro-Kurs Sp. z o.o.", "Ostrów Wielkopolski", "ul. Kaliska 99", "63-400", "month"),
 ]
 SUPPLIERS = {}
@@ -1708,6 +1708,8 @@ for i in INV:
         d += TD(days=1)
     if i["dup_of"]:
         continue  # the client pays the collective invoice only
+    if cl in ("S06", "S04") and i["issue"] >= D(2026, 8, 1):
+        continue  # Papiernia Noteć and Plastimet stop paying from August (payment problems, reminders only)
     amount = i["gross"]
     note = ""
     for fk in fk_by_src.get(i["id"], []):
@@ -2122,6 +2124,7 @@ ev(D(2026, 2, 1), "KSeF mandatory for large taxpayers (Wisłotrans issues all in
 ev(D(2026, 6, 10), "Napoje Jantar signs aneks nr 2: 2026 rate card from 1 Jul 2026 (TMS not updated until 1 Sep)")
 ev(D(2026, 7, 1), "Netherlands starts its truck toll (vrachtwagenheffing); Van der Meulen lanes get NL toll costs")
 ev(D(2026, 8, 14), f"Medical certificate of driver {MEDICAL_TRAP} ({DRV_BY[MEDICAL_TRAP]['name']}) expires; he keeps driving")
+ev(D(2026, 8, 1), "Spot clients Papiernia Noteć (S06) and Plastimet (S04) stop paying their invoices")
 ev(D(2026, 9, 1), "Detalix Automotive renamed Detalix Automotive Poland Sp. z o.o. (same NIP); TMS keeps the old name")
 ev(D(2026, 9, 1), "TMS updated with Napoje Jantar 2026 prices (July-August invoices remain at 2025 prices)")
 ev(D(2026, 9, 10), f"Duplicate invoice {DUP_INV['id']} for order {dup_order['id']} (already in {DUP_SRC['id']})")

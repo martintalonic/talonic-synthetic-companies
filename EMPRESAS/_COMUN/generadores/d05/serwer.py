@@ -554,10 +554,10 @@ def claims(sample=False):
         folder = B.out(FOLDER, "Reklamacje", "2026", f"{cr['id'].replace('/', '-')} {c['optima_akronim']}")
         r = B.R("claimf", cr["id"])
         opened = dd(cr["opened"])
-        p1 = os.path.join(folder, r.choice({"pl": [f"reklamacja {o['client_ref']}.pdf", f"Pismo klienta {d_pl(opened)}.pdf",
+        p1 = os.path.join(folder, D.fname(r.choice({"pl": [f"reklamacja {o['client_ref']}.pdf", f"Pismo klienta {d_pl(opened)}.pdf",
                                                    "REKLAMACJA.pdf"],
                                             "en": ["claim letter.pdf", f"Claim {o['client_ref']}.pdf"],
-                                            "de": ["Reklamation.pdf", f"Reklamation {o['client_ref']}.pdf"]}[c["lang"]]))
+                                            "de": ["Reklamation.pdf", f"Reklamation {o['client_ref']}.pdf"]}[c["lang"]])))
         D.build_pdf(p1, claim_letter(cr), title="", author=c["legal_name"], margins=(22, 22, 22, 22))
         out.append((p1, "pismo_klienta", cr["id"]))
         if "uszkodzenie" in cr["kind"] or "brak" in cr["kind"]:
