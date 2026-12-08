@@ -39,7 +39,8 @@ SACHKONTEN = {
     "6837": "Aufwendungen für die zeitlich befristete Überlassung von Rechten (Lizenzen)",
     "6845": "Werkzeuge und Kleingeräte", "6850": "Sonstiger Betriebsbedarf",
     "6859": "Aufwand für Abraum- und Abfallbeseitigung", "6855": "Nebenkosten des Geldverkehrs",
-    "7310": "Zinsaufwendungen für kurzfristige Verbindlichkeiten",
+    "7310": "Zinsaufwendungen für kurzfristige Verbindlichkeiten", "7600": "Körperschaftsteuer",
+    "7610": "Gewerbesteuer",
 }
 AUTOMATIK = {"4400", "4736", "4720", "4769", "5400", "5425", "5736"}
 KOST_FAM = {"SG": "410", "VG": "420", "WB": "430", "MT": "440", "MS": "450"}
@@ -104,7 +105,7 @@ class Book:
         self.rows = []
 
     def add(self, d_, umsatz, konto, gegen, text, beleg1="", beleg2="", bu="", sh="S", kost1="", kost2="",
-            eu="", skonto="", info=(), leistung=None, faellig=None):
+            eu="", skonto="", info=(), leistung=None, faellig=None, vat=None):
         umsatz = q2(umsatz)
         if umsatz == 0:
             return
@@ -112,7 +113,7 @@ class Book:
             umsatz, sh = -umsatz, ("H" if sh == "S" else "S")
         self.rows.append({"d": d_, "u": umsatz, "sh": sh, "k": str(konto), "g": str(gegen), "bu": bu, "b1": beleg1,
                           "b2": beleg2, "t": text[:60], "k1": kost1, "k2": kost2, "eu": eu, "sk": skonto,
-                          "info": info, "ld": leistung, "fd": faellig})
+                          "info": info, "ld": leistung, "fd": faellig, "v": vat})
 
 
 def deb_konto(code):
@@ -168,7 +169,7 @@ def build_bookings():
             for k, net, vat in alloc:
                 B.add(d_, net + vat, deb, acct, f"RE {f['beleg']} {short}", f["beleg"], due.strftime("%d%m%y"),
                       kost1=k, eu=eu, info=(("SAP-Beleg", f["beleg"]), ("Kunden-Bestellnr.", f["kunden_bestellnr"])),
-                      leistung=d_, faellig=due)
+                      leistung=d_, faellig=due, vat=vat)
         else:
             if f["grund"].startswith("Jahresbonus"):
                 acct = "4766" if ig else "4769"
@@ -179,7 +180,7 @@ def build_bookings():
             for k, net, vat in alloc:
                 B.add(d_, net + vat, deb, acct, f"GU {f['beleg']} {f['grund'][:24]} {short}"[:60], f["beleg"],
                       f["bezug"], sh="H", kost1=k, eu=eu, info=(("SAP-Beleg", f["beleg"]), ("Bezug", f["bezug"])),
-                      leistung=d_)
+                      leistung=d_, vat=vat)
     # ---------------- customer payments and discounts
     for z in V.cobros:
         d_ = pd(z["datum"])
@@ -229,7 +230,7 @@ def build_bookings():
             B.add(d_, net + vat, a, kred, f"{s['short'][:24]} {text[:28]}", f["lieferant_re_nr"],
                   pd(f["faellig"]).strftime("%d%m%y"), bu=bu, kost1=k,
                   info=(("SAP-Beleg", f["sap_beleg"]), ("Eingang", f["format"])), leistung=d_, faellig=pd(f["faellig"]),
-                  eu=s["ust_id"] if bu == "19" or a == "5425" else "")
+                  eu=s["ust_id"] if bu == "19" or a == "5425" else "", vat=vat)
     # ---------------- supplier payments
     for z in V.pagos:
         d_ = pd(z["datum"])
@@ -289,6 +290,10 @@ def build_bookings():
                 gehaelter += v
         if m == 11:  # Weihnachtsgeld (tariff: 55 % of a monthly wage in November)
             loehne, gehaelter = loehne * Decimal("1.55"), gehaelter * Decimal("1.55")
+        elif m == 6:  # tarifliches Urlaubsgeld (Metall BW, paid with the June payroll)
+            loehne, gehaelter = loehne * Decimal("1.69"), gehaelter * Decimal("1.69")
+        elif m == 7:  # T-ZUG A (27.5 %) and T-ZUG B with the July payroll
+            loehne, gehaelter = loehne * Decimal("1.40"), gehaelter * Decimal("1.40")
         gross = q2(loehne + gehaelter)
         lst = q2(gross * Decimal("0.172"))
         sv_an = q2(gross * Decimal("0.2105"))
@@ -322,6 +327,19 @@ def build_bookings():
         B.add(me, Decimal("75000.00"), "3150", "1800", f"Tilgung Investitionsdarlehen {t}", f"T{t}")
         B.add(me, Decimal("312.40") + Decimal(hnum("bank", y, m, mod=180)), "6855", "1800",
               f"Kontoführung/Zahlungsverkehr {t}", f"BK{t}")
+    # ---------------- corporate and trade tax prepayments (quarterly, FA Reutlingen / Stadt Reutlingen)
+    for y in (2025, 2026):
+        for m in (3, 6, 9, 12):
+            d_ = D(y, m, 10)
+            while d_.weekday() > 4:
+                d_ += TD(days=1)
+            if d_ > END:
+                continue
+            kst = Decimal("1185000.00") if y == 2025 else Decimal("1240000.00")
+            gew = Decimal("1052000.00") if y == 2025 else Decimal("1101000.00")
+            B.add(d_, kst, "7600", "1800", f"KSt/SolZ-Vorauszahlung {m // 3}. Quartal {y}", f"KSt{y}Q{m // 3}")
+            B.add(D(y, m, 15) if D(y, m, 15).weekday() < 5 else d_ + TD(days=5), gew, "7610", "1800",
+                  f"GewSt-Vorauszahlung {m // 3}. Quartal {y} Stadt Reutlingen", f"GewSt{y}Q{m // 3}")
     # ---------------- monthly VAT payment (UStVA, without permanent extension)
     vat = defaultdict(Decimal)
     for f in V.facturas_venta:
@@ -534,6 +552,40 @@ def write_opos():
     return n
 
 
+R19 = Decimal("0.19")
+
+
+def tax_split(r):
+    """What DATEV makes of a booking line: automatic accounts and BU keys split off the VAT / input tax.
+    Returns (soll, haben, amount) postings."""
+    s_, h_ = (r["k"], r["g"]) if r["sh"] == "S" else (r["g"], r["k"])
+    u = r["u"]
+    pers = lambda k: len(k) == 5
+    # the account that carries the tax: the non-personal, non-bank side
+    side = None
+    for k, which in ((s_, "S"), (h_, "H")):
+        if not pers(k) and k not in ("1800", "1810"):
+            side = (k, which)
+    if not side:
+        return [(s_, h_, u)]
+    k, which = side
+    if r["bu"] in ("94",) or k == "5425" or r["bu"] == "19":  # reverse charge / intra-EU acquisition: both sides
+        t = q2(u * R19)
+        vs, us = ("1404", "3802") if (k == "5425" or r["bu"] == "19") else ("1407", "3837")
+        return [(s_, h_, u), (vs, us, t)]
+    if not (k in AUTOMATIK or r["bu"] == "9"):
+        return [(s_, h_, u)]
+    if k == "5425":
+        return [(s_, h_, u)]
+    t = r["v"] if r.get("v") is not None else q2(u * R19 / (1 + R19))
+    if not t:
+        return [(s_, h_, u)]
+    tax = "3806" if k[0] == "4" else "1406"
+    if which == "S":
+        return [(k, h_, u - t), (tax, h_, t)]
+    return [(s_, k, u - t), (s_, tax, t)]
+
+
 def write_susa(rows):
     names = dict(SACHKONTEN)
     for c in V.clientes:
@@ -552,12 +604,12 @@ def write_susa(rows):
         for r in rows:
             if not (a <= r["d"] <= b):
                 continue
-            s_, h_ = (r["k"], r["g"]) if r["sh"] == "S" else (r["g"], r["k"])
-            mov[s_][0] += r["u"]
-            mov[h_][1] += r["u"]
-            if r["d"].month == m2:
-                last[s_][0] += r["u"]
-                last[h_][1] += r["u"]
+            for s_, h_, u in tax_split(r):
+                mov[s_][0] += u
+                mov[h_][1] += u
+                if r["d"].month == m2:
+                    last[s_][0] += u
+                    last[h_][1] += u
         if year == 2025:
             eb = dict(eb25)
         else:

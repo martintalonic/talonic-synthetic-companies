@@ -43,8 +43,54 @@ F = {
 }
 
 
+# Output root: DATOS for the full run, MUESTRAS/02 for the samples (the runner switches it with set_sample_mode).
+OUT_ROOT = DATOS
+SAMPLE = False
+MUESTRAS = os.path.join(os.path.dirname(ROOT), "MUESTRAS", "02")
+
+
+def set_sample_mode(on=True):
+    global OUT_ROOT, SAMPLE
+    SAMPLE = on
+    OUT_ROOT = MUESTRAS if on else DATOS
+
+
 def out(key, *parts):
-    return os.path.join(DATOS, F[key], *parts)
+    return os.path.join(OUT_ROOT, F[key], *parts)
+
+
+def rel(path):
+    """Path as stored in the *_documentos.csv tables: 'DATOS/<system>/...'."""
+    return "DATOS/" + os.path.relpath(path, OUT_ROOT).replace(os.sep, "/")
+
+
+# file <-> record registry, written to _CONTROL/verdad/<table>_documentos.csv at the end of a full run
+_REG = defaultdict(list)
+
+
+def register(table, **row):
+    """Record which file shows which ground-truth record. `ruta` should be rel(path)."""
+    if not SAMPLE:
+        _REG[table].append(row)
+
+
+def write_registries():
+    if SAMPLE:
+        return {}
+    res = {}
+    for table, rows in sorted(_REG.items()):
+        fields = []
+        for r in rows:
+            for k in r:
+                if k not in fields:
+                    fields.append(k)
+        if "ruta" in fields:
+            fields.remove("ruta")
+            fields.append("ruta")
+        rows = sorted(rows, key=lambda r: (str(r.get("ruta", "")), str(list(r.values())[0])))
+        comun.write_csv(VERDAD, f"{table}_documentos.csv", rows, fields)
+        res[table] = len(rows)
+    return res
 
 
 D = dt.date
@@ -53,6 +99,17 @@ Q2 = Decimal("0.01")
 Q4 = Decimal("0.0001")
 TODAY = D(2026, 12, 7)
 END = D(2026, 11, 30)
+# Documents (mail, SharePoint, e-invoices, Teams) concentrate on this window; system exports cover the whole period.
+# Key documents from earlier (framework contracts in force, the Hessler case, the Rheintal surcharge...) are added by
+# each module explicitly. Change DOC_FROM to extend the light scope.
+DOC_FROM = D(2026, 6, 1)
+DOC_TO = END
+
+
+def in_docs(d_):
+    if isinstance(d_, str):
+        d_ = pd(d_)
+    return d_ is not None and DOC_FROM <= d_ <= DOC_TO
 
 
 def q2(x):
@@ -409,7 +466,16 @@ def supplier(code):
         s["hrb"] = f"{'HRA' if 'Co. KG' in legal else 'HRB'} {r.randint(100000, 799999)}"
     courts = {"7": "Amtsgericht Stuttgart", "8": "Amtsgericht Ulm", "5": "Amtsgericht Koblenz",
               "6": "Amtsgericht Mannheim"}
-    s["court"] = courts.get(s["plz"][0], "Amtsgericht Stuttgart")
+    courts2 = {"58": "Amtsgericht Hagen", "57": "Amtsgericht Siegen", "59": "Amtsgericht Hamm", "50": "Amtsgericht Köln",
+               "51": "Amtsgericht Köln", "52": "Amtsgericht Aachen", "53": "Amtsgericht Bonn", "54": "Amtsgericht Wittlich",
+               "55": "Amtsgericht Mainz", "60": "Amtsgericht Frankfurt am Main", "63": "Amtsgericht Aschaffenburg",
+               "64": "Amtsgericht Darmstadt", "66": "Amtsgericht Saarbrücken", "67": "Amtsgericht Ludwigshafen",
+               "80": "Amtsgericht München", "81": "Amtsgericht München", "84": "Amtsgericht Landshut",
+               "86": "Amtsgericht Augsburg", "87": "Amtsgericht Kempten", "90": "Amtsgericht Nürnberg",
+               "91": "Amtsgericht Fürth", "93": "Amtsgericht Regensburg", "97": "Amtsgericht Würzburg",
+               "76": "Amtsgericht Mannheim", "77": "Amtsgericht Freiburg", "78": "Amtsgericht Freiburg",
+               "79": "Amtsgericht Freiburg", "88": "Amtsgericht Ulm", "89": "Amtsgericht Ulm"}
+    s["court"] = courts2.get(s["plz"][:2]) or courts.get(s["plz"][0], "Amtsgericht Stuttgart")
     if s["land"] == "AT":
         s["court"], s["hrb"] = "Landesgericht Linz", f"FN {r.randint(100000, 599999)}{r.choice('abcdhkmpsv')}"
     if s["land"] == "IT":

@@ -720,6 +720,14 @@ def trend(c, y, m):
             "C10": 1.25}.get(c["code"], c.setdefault("_t26", rng.uniform(0.85, 1.15)))
 
 
+def quiet_trend(c, y, m):
+    """trend() without touching the main random sequence (trend draws from rng on every call)."""
+    st = rng.getstate()
+    t = trend(c, min(y, 2026), m)
+    rng.setstate(st)
+    return t
+
+
 def round_lot(x):
     if x < 5:
         return 0
@@ -890,7 +898,11 @@ for idx, (y, m) in enumerate(MONTHS):
         # call-off schedule as sent by email (firm month plus two forecast months)
         for sol in so["lines"]:
             it = sol["item"]
-            fc = [round_lot(it["q"] * SEASON[add[1]] * trend(c, *add) * rng.uniform(0.9, 1.1)) if add in MONTHS else None
+            # forecasts beyond the data period (Dec 2026, Jan 2027) draw from their own generator, so the main
+            # random sequence stays as it was
+            fc = [round_lot(it["q"] * SEASON[add[1]] * trend(c, *add) * rng.uniform(0.9, 1.1)) if add in MONTHS else
+                  round_lot(it["q"] * SEASON[add[1]] * quiet_trend(c, *add)
+                            * random.Random(f"kv02-fc|{c['code']}|{it['code']}|{add}").uniform(0.9, 1.1))
                   for add in [((y * 12 + m) // 12, (y * 12 + m) % 12 + 1), ((y * 12 + m + 1) // 12, (y * 12 + m + 1) % 12 + 1)]]
             ABRUFE.append(dict(kunde=c["code"], abruf=so["kunden_bestellnr"], datum=so["datum"] - TD(days=rng.randint(6, 12)),
                                monat=f"{y}-{m:02d}", artikel=it["code"], kunden_teilenr=it["kunden_nr"], revision=it["revision"],
@@ -1053,7 +1065,7 @@ for _ in range(15):
     l = rng.choice([x for x in inv["lines"] if x["art"] == "teil"])
     miss = max(10, int(l["menge"] * rng.uniform(0.01, 0.03)) // 10 * 10)
     dl = l["_dl"]["_del"]
-    mk_gu(CUST[inv["kunde"]], next_bd(dl["datum"] + TD(days=rng.randint(6, 20)), H), inv, "Fehlmenge",
+    mk_gu(CUST[inv["kunde"]], max(next_bd(dl["datum"] + TD(days=rng.randint(6, 20)), H), next_bd(inv["datum"] + TD(days=3), H)), inv, "Fehlmenge",
           [dict(item=l["item"], menge=miss, preis=l["preis"], text="Gutschrift Fehlmenge lt. Wareneingangsprotokoll des Kunden")])
 
 
@@ -1750,6 +1762,18 @@ for s in [x for x in SUP if x["gruppe"] in ("rohmaterial", "prozesse")][:18] + [
     CERT.append(dict(inhaber=s["code"], norm=norm, nr=f"{norm.split()[0].replace(':2015', '')}-{rng.randint(10000, 99999)}",
                      aussteller=rng.choice(["Zertifizierungsstelle Süd (fiktiv)", "QualiCert Rhein (fiktiv)", "CertAlb Zertifizierung GmbH"]),
                      gueltig_ab=a, gueltig_bis=bis, notiz=note))
+# fictional bodies get real-sounding names on the documents; suppliers renew on time (only Härterei Kocher does not).
+# A separate generator keeps the main random sequence (and every table after this point) unchanged.
+_rc = random.Random("kv02-cert-renewals")
+for c in list(CERT):
+    c["aussteller"] = c["aussteller"].replace("Zertifizierungsstelle Süd (fiktiv)", "Zertifizierungsstelle Süd GmbH") \
+        .replace("QualiCert Rhein (fiktiv)", "QualiCert Rhein GmbH")
+    if c["inhaber"] != "K&V" and not c["notiz"] and c["gueltig_bis"] < END:
+        a2 = c["gueltig_bis"] - TD(days=_rc.randint(3, 40))
+        nr2 = f"{c['nr'].split('-')[0]}-{_rc.randint(10000, 99999)}"
+        c["notiz"] = f"abgelöst durch {nr2}"
+        CERT.append(dict(inhaber=c["inhaber"], norm=c["norm"], nr=nr2, aussteller=c["aussteller"], gueltig_ab=a2,
+                         gueltig_bis=a2 + TD(days=3 * 365 - 1), notiz=f"Rezertifizierung; Nachfolger von {c['nr']}"))
 MATCERT = []
 for g in sorted(GRS, key=lambda g: g["datum"]):
     s = g["_po"]["sup"]
@@ -1817,6 +1841,25 @@ for co in HS_CO:
                           rolle=ROLES[j] if j < len(ROLES) else rng.choice(ROLES), owner=co["owner"],
                           erstellt=max(co["erstellt"], D(2021, 1, 1))))
 HS_CT = HS_CT[:700]
+# contacts of Czech companies get Czech names (own generator: the main random sequence stays unchanged)
+_rcz = random.Random("kv02-cz-names")
+CZ_F = ["Jana", "Petra", "Lucie", "Kateřina", "Tereza", "Veronika", "Markéta", "Hana"]
+CZ_M = ["Jan", "Tomáš", "Martin", "Petr", "Jiří", "Lukáš", "Ondřej", "Pavel", "Radek"]
+CZ_L_M = ["Novák", "Dvořák", "Černý", "Procházka", "Kučera", "Veselý", "Horák", "Němec", "Marek", "Pokorný"]
+_czf = {co["hubspot_id"] for co in HS_CO if co.get("land") == "CZ"}
+_czl = _rcz.sample(CZ_L_M, len(CZ_L_M))
+for ct in HS_CT:
+    if ct["firma"] in _czf:
+        last = _czl.pop() if _czl else _rcz.choice(CZ_L_M)
+        if _rcz.random() < 0.5:
+            nm = f"{_rcz.choice(CZ_M)} {last}"
+        else:
+            last = (last[:-1] + "á") if last.endswith("ý") else (last[:-2] + "ková" if last.endswith("ek") else
+                    last[:-1] + "ová" if last.endswith("a") else last + "ová")
+            nm = f"{_rcz.choice(CZ_F)} {last}"
+        import unicodedata as _ud
+        _a = _ud.normalize("NFKD", email(nm, [co for co in HS_CO if co["hubspot_id"] == ct["firma"]][0]["domain"]))
+        ct["name"], ct["email"] = nm, _a.encode("ascii", "ignore").decode()
 STAGES = ["Anfrage eingegangen", "Machbarkeit/Kalkulation", "Angebot versendet", "Verhandlung", "Gewonnen", "Verloren"]
 
 
