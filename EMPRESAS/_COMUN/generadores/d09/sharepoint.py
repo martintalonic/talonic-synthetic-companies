@@ -6,7 +6,7 @@ from decimal import Decimal
 
 from .base import (D, V, CO, CUST, Out, F_SE, n_sv, d_sv, q, Z, START, END, PERIOD, MAN_SV, reg, ic_name, R,
                    JOHAN, KARIN, ERIK, MARIA, PER, ANDERS, SOFIA, EXTRA)
-from . import contract
+from . import contract, avtal_long, sp_long
 from .contract import SC
 
 BOARD = [("Johan Lindqvist", "VD, ledamot"), ("Gunnar Lindqvist", "ordförande"), ("Eva Lindqvist Berg", "ledamot"),
@@ -29,15 +29,22 @@ def _cons_pl(months):
 
 
 # ------------------------------------------------------------------ board minutes
-def minutes(path, co, date, nr, items, attendees, extra_present, confidential=False, scan=None):
+def minutes(path, co, date, nr, items, attendees, extra_present, confidential=False, scan=None, kind=None):
+    if kind:
+        agenda, items, app = sp_long.minutes_items(kind)
+    else:
+        agenda, app = [h for h, _ in items], []
     head = [f"Protokoll fört vid styrelsemöte i {ic_name(co)}, org.nr {CO[co]['orgnr']}",
             f"Datum: {d_sv(date)} · Plats: Exportgatan 46, Hisings Backa · Protokoll nr {nr}"]
     pres = [f"Närvarande ledamöter: {', '.join(a for a, _ in attendees)}.", f"Övriga närvarande: {', '.join(extra_present)}."]
     cl = [(f"§ {i}  {h}", ps) for i, (h, ps) in enumerate(items, 1)]
+    intro = ["Dagordning:"] + [f"- {i}. {h}" for i, (h, _) in enumerate(items, 1)]
+    annex = ([D.P("Bilagor", "cl", SC)] + [D.P(a, "j", SC) for a in app]) if app else None
     signers = [("Vid protokollet", KARIN["name"], "Sekreterare", True), ("Justeras", attendees[1][0], "Ordförande", True),
                ("Justeras", attendees[0][0], "Ledamot", True)]
     title = "STYRELSEPROTOKOLL" + (" – KONFIDENTIELLT" if confidential else "")
-    contract.render(path, title, head[1], [head[0]] + pres, cl, signers, place_date="", author=ic_name(co), scan=scan,
+    contract.render(path, title, head[1], [head[0]] + pres, cl, signers, place_date="", author=ic_name(co), scan=scan, intro=intro,
+                    annex=annex,
                     when=dt.datetime(date.year, date.month, date.day, 17, 0) + dt.timedelta(days=3), page_fmt="Sida {p} av {n}")
     return path
 
@@ -102,7 +109,9 @@ def board_minutes(sample=False):
             extra.append(ANDERS["name"] + " (§ 4)")
         nrs = f"{d.year}:{nr}"
         p = folder("Styrelseprotokoll", ic_name(co).replace(".", ""), f"Styrelseprotokoll {d_sv(d)}{' KONFIDENTIELLT' if conf else ''}.pdf")
-        minutes(p, co, d, nrs, items, att, extra or ["-"], confidential=conf, scan=f"min{co}{d}")
+        kind = {dt.date(2026, 6, 18): "jun", dt.date(2026, 8, 27): "aug", dt.date(2026, 9, 24): "sep", dt.date(2026, 11, 26): "nov",
+                dt.date(2026, 9, 23): "se_sep"}[d]
+        minutes(p, co, d, nrs, items, att, extra or ["-"], confidential=conf, scan=f"min{co}{d}", kind=kind)
         docs.append(reg(p, "board_minutes", co, date=d, trap="T17" if conf else ""))
     # annual general meeting of the parent
     p = folder("Styrelseprotokoll", "Lindqvist Nordic Group AB", "Protokoll årsstämma 2026-10-22.pdf")
@@ -113,8 +122,17 @@ def board_minutes(sample=False):
              ("Disposition av resultat", ["Stämman beslutade att ingen utdelning lämnas och att till förfogande stående vinstmedel balanseras i ny räkning."]),
              ("Ansvarsfrihet", ["Stämman beviljade styrelsens ledamöter och verkställande direktören ansvarsfrihet för räkenskapsåret."]),
              ("Val av styrelse och revisor", ["Styrelsen omvaldes. Revisionsbyrån Kvarnström & Åberg KB omvaldes med Helena Kvarnström som huvudansvarig revisor."]),
-             ("Stämmans avslutande", ["Ordföranden förklarade stämman avslutad."])]
-    contract.render(p, "PROTOKOLL FÖRT VID ÅRSSTÄMMA", "Lindqvist Nordic Group AB, org.nr 556352-1508 · 22 oktober 2026, Göteborg", [],
+             ("Arvoden", ["Stämman beslutade att arvode till styrelsens ordförande ska utgå med 420 000 kr och till var och en av de externa "
+                          "ledamöterna med 210 000 kr för tiden intill nästa årsstämma. Arvode till revisorn ska utgå enligt godkänd räkning."]),
+             ("Riktlinjer för ersättning till ledande befattningshavare", ["Stämman godkände styrelsens förslag till riktlinjer: fast lön, "
+                                                                           "rörlig ersättning om högst 30 % av fast lön kopplad till koncernens rörelseresultat, "
+                                                                           "premiebestämd pension och sex månaders uppsägningstid."]),
+             ("Stämmans avslutande", ["Ordföranden förklarade stämman avslutad. Protokollet hålls tillgängligt hos bolaget."])]
+    contract.render(p, "PROTOKOLL FÖRT VID ÅRSSTÄMMA", "Lindqvist Nordic Group AB, org.nr 556352-1508 · 22 oktober 2026, Göteborg",
+                    ["Närvarande aktieägare: Lindqvist Familjeholding AB (82 000 aktier) genom Johan Lindqvist; Gunnar Lindqvist (18 000 aktier). "
+                     "Övriga närvarande: Karin Andersson (CFO), Helena Kvarnström (revisor).", "Dagordning: 1. Stämmans öppnande · 2. Röstlängd · "
+                     "3. Framläggande av årsredovisning · 4. Fastställelse · 5. Disposition · 6. Ansvarsfrihet · 7. Val av styrelse och revisor · "
+                     "8. Arvoden · 9. Riktlinjer · 10. Avslutande"],
                     [(f"§ {i}  {h}", ps) for i, (h, ps) in enumerate(items, 1)],
                     [("Ordförande", "Gunnar Lindqvist", "", True), ("Protokollförare", KARIN["name"], "", True), ("Justerare", "Eva Lindqvist Berg", "", True)],
                     place_date="", author="Lindqvist Nordic Group AB", page_fmt="Sida {p} av {n}")
@@ -124,41 +142,10 @@ def board_minutes(sample=False):
 
 # ------------------------------------------------------------------ group reporting
 def monthly_report(y, m):
-    """Karin's monthly report to the board (PDF)."""
-    c = V.consolidate(y, m)
-    pm = _cons_pl([(y, m)])
-    ytd = c["cons"]
-    rows = [["MSEK", f"{MAN_SV[m].capitalize()} {y}", "Ack. 2026/27"]]
-    for g, lab in (("3010", "Nettoomsättning"), ("4010", "Handelsvaror"), ("5010", "Lokalkostnader"), ("5020", "Frakt och logistik"),
-                   ("5030", "Övriga externa kostnader"), ("7010", "Personalkostnader"), ("7810", "Avskrivningar"),
-                   ("7960", "Valutakursdifferenser m.m."), ("8420", "Räntekostnader"), ("8430", "Finansiella kursdifferenser")):
-        rows.append([lab, n_sv(-pm.get(g, Z) / 1000000, 1), n_sv(-ytd.get(g, Z) / 1000000, 1)])
-    res_m = -sum((x for g, x in pm.items()), Z)
-    rows.append(["Resultat före skatt", n_sv(res_m / 1000000, 1), n_sv(c["result"] / 1000000, 1)])
-    per = [["Bolag", "Valuta", "Extern omsättning (månad)", "Bruttomarginal (månad)"]]
-    for co in ("SE", "DE", "ES", "UK"):
-        rev = goods = Z
-        for v in V.VOUCHERS:
-            if v["company"] == co and V.ym(v["date"]) == (y, m) and not v["pre"]:
-                for l in v["lines"]:
-                    g = V.group_of(co, l["account"], l["partner"])
-                    if g in ("3010", "3020"):
-                        rev -= l["amount"]
-                    elif g in ("4010", "4020"):
-                        goods += l["amount"]
-        per.append([ic_name(co), CO[co]["ccy"], n_sv(rev / 1000, 0) + " t", n_sv((rev - goods) / rev * 100, 1) + " %"])
-    st = [D.P("Lindqvist Nordic Group", "b", SC), D.P(f"Månadsrapport {MAN_SV[m]} {y}", "h1", SC),
-          D.P(f"Till styrelsen · Från: {KARIN['name']}, CFO · Konsolidering: {ERIK['name']}", "s", SC), D.Spacer(1, 6),
-          D.P("Koncernens resultat", "h2", SC), D.table(rows, [80 * D.mm, 40 * D.mm, 40 * D.mm], right=(1, 2), font_size=9, S=SC), D.Spacer(1, 6),
-          D.P("Rörelsegrenar", "h2", SC), D.table(per, [60 * D.mm, 20 * D.mm, 45 * D.mm, 45 * D.mm], right=(2, 3), font_size=9, S=SC), D.Spacer(1, 6),
-          D.P("Kommentarer", "h2", SC)]
-    com = {7: "Industrisemester i Sverige; normal säsongsvariation.", 8: "Spanien semesterstängt i augusti. Internfakturering till Spanien med svensk moms har krediterats.",
-           9: "Leverantörernas prishöjning från 1 september är införd i internpriserna. Storbritanniens marginal sjönk i september.",
-           10: "Utdelning från Tyskland beslutad 15 oktober. Avstämning av koncernmellanhavanden pågår (Tyskland).",
-           6: "Första månaden på det nya räkenskapsåret, ny fördelningsnyckel för management fees."}.get(m, "")
-    st.append(D.P(com, "j", SC))
+    """Karin's monthly report to the board (PDF, 5-8 pages)."""
+    st = sp_long.monthly_report(y, m)
     p = folder("Koncernredovisning", "Månadsrapporter", f"Månadsrapport {y}-{m:02d}.pdf")
-    D.build_pdf(p, st, title="Månadsrapport", author=KARIN["name"], creator="Microsoft Word", page_numbers="{p}")
+    D.build_pdf(p, st, title="Månadsrapport", author=KARIN["name"], creator="Microsoft Word", page_numbers="{p} ({n})")
     return reg(p, "monthly_board_report", "NG", date=V.month_end(y, m))
 
 
@@ -179,34 +166,7 @@ def annual_report():
     bs = [(V.GROUP_NAME[g][1], cons.get(g, Z)) for g in ("1070", "1210", "1410", "1510", "1690", "1930")]
     eq = [("Aktiekapital", -cons["2081"]), ("Omräkningsreserv", -cons["2095"]), ("Balanserade vinstmedel", -cons["2090"] - net), ("Årets resultat", net)]
     li = [(V.GROUP_NAME[g][1], -cons.get(g, Z)) for g in ("2350", "2440", "2610", "2710", "2990")]
-    st = [D.P("Årsredovisning och koncernredovisning", "h1", SC), D.P("för Lindqvist Nordic Group AB, org.nr 556352-1508", "h2", SC),
-          D.P("Räkenskapsåret 2025-06-01 – 2026-05-31", "n", SC), D.Spacer(1, 10),
-          D.P("Förvaltningsberättelse", "h2", SC),
-          D.P("Styrelsen och verkställande direktören för Lindqvist Nordic Group AB får härmed avge årsredovisning och koncernredovisning för "
-              "räkenskapsåret 2025-06-01 – 2026-05-31. Koncernen bedriver partihandel med industrikomponenter och reservdelar (lager, "
-              "kraftöverföring, pneumatik, hydraulik, tätningar och förbrukningsmaterial) i Sverige, Tyskland, Spanien och Storbritannien "
-              "genom de helägda dotterbolagen Lindqvist Sverige AB, Lindqvist Deutschland GmbH, Lindqvist Ibérica S.L. och Lindqvist UK Ltd. "
-              "Moderbolaget utför koncerngemensamma tjänster som debiteras dotterbolagen enligt ett management services agreement.", "j", SC),
-          D.P(f"Koncernens nettoomsättning uppgick till {n_sv(rev / 1000000, 1)} MSEK och resultatet efter finansiella poster till "
-              f"{n_sv(pre / 1000000, 1)} MSEK. Antalet anställda vid räkenskapsårets slut var 600.", "j", SC),
-          D.P("Koncernens resultaträkning (KSEK)", "h2", SC),
-          D.table([["", "2025/26"]] + [[a, n_sv(b / 1000, 0)] for a, b in pl], [110 * D.mm, 40 * D.mm], right=(1,), font_size=9, S=SC),
-          D.Spacer(1, 6), D.P("Koncernens balansräkning per 2026-05-31 (KSEK)", "h2", SC),
-          D.table([["Tillgångar", ""]] + [[a, n_sv(b / 1000, 0)] for a, b in bs] + [["Summa tillgångar", n_sv(sum(b for _, b in bs) / 1000, 0)],
-                                                                                  ["Eget kapital och skulder", ""]] +
-                  [[a, n_sv(b / 1000, 0)] for a, b in eq + li] + [["Summa eget kapital och skulder", n_sv(sum(b for _, b in eq + li) / 1000, 0)]],
-                  [110 * D.mm, 40 * D.mm], right=(1,), font_size=9, S=SC, header=True),
-          D.Spacer(1, 6), D.P("Noter i urval", "h2", SC),
-          D.P("Not 1 Redovisningsprinciper. Årsredovisningen är upprättad enligt årsredovisningslagen och BFNAR 2012:1 (K3). Utländska "
-              "dotterbolag omräknas enligt dagskursmetoden: balansposter till balansdagens kurs, resultatposter till periodens genomsnittskurs. "
-              "Omräkningsdifferenser redovisas i omräkningsreserven.", "j", SC),
-          D.P("Not 2 Koncerninterna transaktioner. Varuförsäljning mellan koncernbolag sker till internpris (kostnad plus 6 %). Moderbolaget "
-              "har lånat ut EUR 4,0 miljoner till Lindqvist Deutschland GmbH, GBP 1,5 miljoner till Lindqvist UK Ltd och EUR 1,2 miljoner "
-              "till Lindqvist Ibérica S.L. Mellanhavanden elimineras i koncernredovisningen.", "j", SC),
-          D.Spacer(1, 10), D.P("Göteborg den 24 september 2026", "n", SC)]
-    for a, b in BOARD:
-        st.append(D.P(f"{a}, {b}", "s", SC))
-    st.append(D.P("Vår revisionsberättelse har lämnats den 24 september 2026. Revisionsbyrån Kvarnström & Åberg KB, Helena Kvarnström, auktoriserad revisor.", "s", SC))
+    st = sp_long.annual_report()
     p = folder("Koncernredovisning", "Årsredovisning 2025-26 Lindqvist Nordic Group AB (koncern).pdf")
     D.build_pdf(p, st, title="Årsredovisning 2025/26", author="Lindqvist Nordic Group AB", creator="Microsoft Word", page_numbers="{p} ({n})")
     reg(p, "annual_report", "NG", date=dt.date(2026, 5, 31))
@@ -242,45 +202,28 @@ def agreements(sample=False):
         r = R("ramavtal", c["id"])
         start = dt.date(r.choice([2024, 2025]), r.choice([1, 4, 9]), 1)
         disc = r.choice([8, 10, 12, 15])
-        cl = [("Avtalets omfattning", [f"Avtalet avser Lindqvist Sverige AB:s leveranser av lager, kraftöverföring, pneumatik, hydraulik, tätningar och "
-                                       f"underhållsartiklar till {c['name']}:s anläggning i {c['city']}."]),
-              ("Priser", [f"Kunden erhåller {disc} % rabatt på Lindqvists vid varje tid gällande bruttoprislista. Priserna kan justeras med 30 dagars "
-                          "varsel vid ändrade inköpspriser från tillverkarna."]),
-              ("Leverans", ["Lagerartiklar levereras inom 24 timmar från order mottagen före kl. 15.00, fritt kundens lager (DAP, Incoterms 2020) vid ordervärde över 3 000 kr."]),
-              ("Fakturering och betalning", ["Leveranser faktureras med samlingsfaktura per vecka. Betalningsvillkor 30 dagar netto. Dröjsmålsränta enligt räntelagen."]),
-              ("Konsignationslager", ["Lindqvist kan efter överenskommelse placera ett konsignationslager hos kunden för kritiska reservdelar."]),
-              ("Avtalstid", [f"Avtalet gäller från {d_sv(start)} i två år och förlängs därefter med ett år i taget om det inte sägs upp tre månader före avtalstidens utgång."]),
-              ("Allmänna villkor", ["I övrigt gäller NL 17 i tillämpliga delar."])]
+        cl, annex = avtal_long.ramavtal(c, start, disc)
         p = folder("Avtal", "Kunder", f"Ramavtal {c['name']} {start.year}.pdf")
         contract.render(p, "RAMAVTAL", f"mellan Lindqvist Sverige AB och {c['name']}", [f"Lindqvist Sverige AB, org.nr 559892-3323 (\"Lindqvist\") och {c['name']}, "
                                                                                         f"org.nr {c['vat'][2:8]}-{c['vat'][8:12]} (\"Kunden\") har träffat följande avtal."],
-                        cl, [("Lindqvist Sverige AB", PER["name"], "VD", True), (c["name"], c["contact"], "Inköpschef", True)],
+                        cl, [("Lindqvist Sverige AB", PER["name"], "VD", True), (c["name"], c["contact"], "Inköpschef", True)], annex=annex,
                         place_date=f"Göteborg den {d_sv(start - dt.timedelta(days=12))}", author="Lindqvist Sverige AB", scan=f"ram{c['id']}",
                         when=dt.datetime(start.year, start.month, 2, 10, 0), page_fmt="Sida {p} av {n}")
         docs.append(reg(p, "customer_framework_agreement", "SE", ref=c["id"], date=start))
     # warehouse lease and bank facility
-    cl = [("Lokalen", ["Lager- och kontorsbyggnad om 24 600 kvm på fastigheten Göteborg Ringön 9:4, Exportgatan 46, med 40 lastportar."]),
-          ("Hyra", ["Årshyran uppgår till 25 800 000 kr exklusive moms och indexeras årligen med KPI (oktober 2022 som bas). Hyresvärden är "
-                    "frivilligt skattskyldig för moms. Hyran betalas månadsvis i förskott."]),
-          ("Hyrestid", ["Hyrestiden löper från 2023-01-01 till 2032-12-31 med nio månaders uppsägningstid."]),
-          ("Drift", ["Hyresgästen svarar för el, uppvärmning och snöröjning enligt bilaga 2 (gränsdragningslista)."])]
+    cl, annex_l = avtal_long.hyresavtal()
     if not sample:
         p = folder("Avtal", "Lokaler", "Hyresavtal Exportgatan 46 - Fastighets AB Ringön.pdf")
         contract.render(p, "HYRESAVTAL FÖR LOKAL", "Fastighets AB Ringön – Lindqvist Sverige AB", [], cl,
                         [("Fastighets AB Ringön", "Mats Fredholm", "Förvaltningschef", True), ("Lindqvist Sverige AB", PER["name"], "VD", True)],
-                        place_date="Göteborg den 2022-10-14", author="Fastighets AB Ringön", scan="lease", when=dt.datetime(2022, 10, 20, 9, 0), page_fmt="Sida {p} av {n}")
+                        place_date="Göteborg den 2022-10-14", author="Fastighets AB Ringön", scan="lease", when=dt.datetime(2022, 10, 20, 9, 0), page_fmt="Sida {p} av {n}", annex=annex_l)
         docs.append(reg(p, "lease", "SE", date=dt.date(2022, 10, 14)))
-    cl = [("Kredit", ["Banken beviljar Lindqvist Nordic Group AB ett lån om 177 500 000 kr (låne-nr 4471-20) samt en checkräkningskredit om 40 000 000 kr."]),
-          ("Ränta", ["Lånet löper med fast ränta 4,20 % per år (räntebas faktiskt antal dagar/360) till och med 2027-05-31. Ränta erläggs kvartalsvis i efterskott "
-                     "den sista bankdagen i augusti, november, februari och maj."]),
-          ("Amortering", ["Lånet amorteras med 2 500 000 kr per kvartal på räntedagarna."]),
-          ("Kovenanter", ["Nettoskuld/EBITDA för koncernen ska understiga 3,0 och soliditeten överstiga 30 % vid varje kvartalsskifte."]),
-          ("Säkerheter", ["Pantsättning av aktierna i Lindqvist Sverige AB samt företagsinteckningar om 60 000 000 kr i Lindqvist Sverige AB."])]
+    cl, annex_k = avtal_long.kreditavtal()
     p = folder("Avtal", "Bank", "Kreditavtal Kattegatt Bank 2024.pdf")
     contract.render(p, "KREDITAVTAL", "Kattegatt Bank AB – Lindqvist Nordic Group AB", [], cl,
                     [("Kattegatt Bank AB", "Per-Olof Dahl", "Företagsrådgivare", True), ("Lindqvist Nordic Group AB", JOHAN["name"], "VD", True),
                      ("Lindqvist Nordic Group AB", KARIN["name"], "CFO", True)],
-                    place_date="Göteborg den 2024-05-28", author="Kattegatt Bank AB", page_fmt="Sida {p} av {n}")
+                    place_date="Göteborg den 2024-05-28", author="Kattegatt Bank AB", page_fmt="Sida {p} av {n}", annex=annex_k)
     docs.append(reg(p, "bank_facility", "NG", date=dt.date(2024, 5, 28)))
     return docs
 

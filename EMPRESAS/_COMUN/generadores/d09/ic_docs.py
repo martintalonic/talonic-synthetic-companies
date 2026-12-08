@@ -7,6 +7,7 @@ from decimal import Decimal
 from .base import (D, V, CO, IC, IC_LINES, Out, F_IC, n_sv, n_en, n_de, d_sv, d_de, d_es, d_uk, q, Z, START, END, PERIOD,
                    MAN_SV, MONTHS_EN, reg, ic_name, R, JOHAN, KARIN, MARIA, ERIK, PER, JENS, CLAUDIA, JAVIER, CARMEN, SIMON, AMY)
 from . import fakturor, contract
+from .avtal_long import table_annex, TP_ANNEX_MORE, MSA_ANNEX_MORE, loan_schedules, TP_EXTRA, MSA_EXTRA, LOAN_EXTRA, LOAN_MORE, tp_ranges_table, msa_cost_table
 from .contract import SC
 
 PAIR_SV = {"DE": "Tyskland", "ES": "Spanien", "UK": "Storbritannien", "SE": "Sverige", "NG": "Moderbolaget"}
@@ -117,9 +118,10 @@ def tp_agreement():
                         "and the OECD Transfer Pricing Guidelines (2022)."]),
         ("Definitions", ["- \"Cost\" means the Distributor's landed purchase cost of a product (supplier price net of discounts, inbound "
                          "freight, duties and handling), as recorded in the Distributor's item register.",
-                         "- \"Internal Price List\" means the list of transfer prices per article and currency issued under clause 4.",
+                         "- \"Internal Price List\" means the list of transfer prices per article and currency issued under the Transfer price clause.",
                          "- \"Price List Rate\" means the budget exchange rate of the Group for the fiscal year (EUR and GBP against SEK) "
                          "published by Group Finance before 1 June each year."]),
+    ] + [(h, ps + ([tp_ranges_table()] if h == "Benchmark results" else [])) for h, ps in TP_EXTRA] + [
         ("Supply", ["The Buyers place orders through the Group's order desk. The Distributor ships weekly (Germany: Thursday, "
                     "Spain: Tuesday, United Kingdom: Wednesday) FCA Gothenburg (Incoterms 2020). Risk passes on hand-over to the carrier."]),
         ("Transfer price", ["The transfer price of each article is the Cost plus a mark-up of six per cent (6 %). The mark-up reflects "
@@ -147,7 +149,7 @@ def tp_agreement():
     ]
     p = folder("Avtal", "Transfer Pricing Agreement 2023 - Lindqvist Sverige - signed.pdf")
     contract.render(p, "TRANSFER PRICING AGREEMENT", "for the supply of goods within the Lindqvist Group", parties, cl, _signers_all(),
-                    place_date="Gothenburg / Hamburg / Paterna / Manchester, 28 March 2023", author="Lindqvist Nordic Group AB", annex=_annex_tp(),
+                    place_date="Gothenburg / Hamburg / Paterna / Manchester, 28 March 2023", author="Lindqvist Nordic Group AB", annex=_annex_tp() + table_annex(TP_ANNEX_MORE, {3: [70, 45, 45]}),
                     scan="tp2023", when=dt.datetime(2023, 3, 30, 14, 5))
     return reg(p, "ic_agreement_tp", "SE", date=dt.date(2023, 3, 28))
 
@@ -163,7 +165,7 @@ def msa():
                         "group finance, consolidation and treasury; IT infrastructure, ERP support and licences; HR policies and "
                         "management development; insurance and legal coordination (the \"Services\"). Shareholder activities of the "
                         "Service Provider are not Services and are not charged."]),
-          ("Cost pool", ["The charge is based on the budgeted cost of the functions rendering the Services (personnel, IT licences "
+          ] + MSA_EXTRA[:1] + [("Cost pool", ["The charge is based on the budgeted cost of the functions rendering the Services (personnel, IT licences "
                          "and hosting, external advisers, office and travel), excluding shareholder costs, for each fiscal year (1 June – 31 May) "
                          "(the \"Cost Pool\")."]),
           ("Mark-up and allocation", ["The Cost Pool is charged with a mark-up of five per cent (5 %), in line with the simplified "
@@ -177,11 +179,13 @@ def msa():
           ("True-up", ["Within three months after the fiscal year, the fees invoiced are compared with the actual Cost Pool plus 5 % "
                        "and the difference is invoiced or credited using the same allocation key."]),
           ("Term", ["This Agreement applies from 1 June 2023 and continues until terminated with six (6) months' notice to the end of a fiscal year."]),
-          ] + BOILER + [("Governing law", ["Swedish law. Courts of Gothenburg (Göteborgs tingsrätt) as first instance."])]
+          ] + MSA_EXTRA[1:3] + [("Budgeted Cost Pool FY 2026/27", [msa_cost_table()])] + MSA_EXTRA[3:] + BOILER + [
+          ("Governing law", ["Swedish law. Courts of Gothenburg (Göteborgs tingsrätt) as first instance."])]
     signers = [("Lindqvist Nordic Group AB", JOHAN["name"], "Verkställande direktör", True), ("Lindqvist Nordic Group AB", KARIN["name"], "Ekonomidirektör", True)] + _signers_all()
     p = folder("Avtal", "Management Services Agreement 2023 signed.pdf")
     contract.render(p, "MANAGEMENT SERVICES AGREEMENT", "between Lindqvist Nordic Group AB and its subsidiaries", parties, cl, signers,
-                    place_date="Gothenburg, 1 June 2023", author="Lindqvist Nordic Group AB", scan="msa2023", when=dt.datetime(2023, 6, 12, 11, 0))
+                    place_date="Gothenburg, 1 June 2023", author="Lindqvist Nordic Group AB", scan="msa2023",
+                    annex=table_annex(MSA_ANNEX_MORE, {4: [20, 40, 72, 28], 5: [48, 30, 18, 32, 32]}), when=dt.datetime(2023, 6, 12, 11, 0))
     reg(p, "ic_agreement_msa", "NG", date=dt.date(2023, 6, 1))
     out = [p]
     for ver, fees, pool, date, rev in (("2025", FEES_OLD, "36 100 000", dt.date(2025, 6, 2), "SEK 2 236 million (FY 2024/25)"),
@@ -215,7 +219,7 @@ def loans():
               dt.date(2022, 6, 1), "31 May 2027", "Lindqvist Ibérica S.L.", JAVIER, "Administrador único", "")]
     out = []
     for co, amt, rate_, basis, sched, date, mat, name, who, tit, extra in specs:
-        cl = [("The Loan", [f"The Lender makes available to the Borrower a term loan of {amt} (the \"Loan\"), disbursed on {date.day} {MONTHS_EN[date.month]} {date.year}, "
+        cl = LOAN_EXTRA[:1] + [("The Loan", [f"The Lender makes available to the Borrower a term loan of {amt} (the \"Loan\"), disbursed on {date.day} {MONTHS_EN[date.month]} {date.year}, "
                             "to finance working capital and stock in the Borrower's market."] + ([extra] if extra else [])),
               ("Interest", [f"The Loan bears interest at a fixed rate of {rate_} per cent per annum, calculated on an {basis} basis.",
                             f"Interest is payable {sched}. The Lender issues an interest note for each interest period; payment is due thirty (30) days after the note."]),
@@ -225,7 +229,7 @@ def loans():
                              "with thirty (30) days' notice."]),
               ("Subordination and events of default", ["The Loan ranks pari passu with the Borrower's other unsecured debt. Events of default "
                                                        "are non-payment for more than thirty days and insolvency of the Borrower."]),
-              ("Representations", ["The Borrower represents that it is duly incorporated, that this Agreement has been duly authorised by its "
+              ] + LOAN_EXTRA[1:] + LOAN_MORE + [("Representations", ["The Borrower represents that it is duly incorporated, that this Agreement has been duly authorised by its "
                                    "management and, where required, its shareholders' resolution, and that the Loan does not breach any other agreement."]),
               ("Information undertakings", ["The Borrower delivers its monthly trial balance to Group Finance within five business days after each month "
                                             "end and its audited annual accounts within six months after each fiscal year end."]),
@@ -236,7 +240,7 @@ def loans():
                         [f"Lindqvist Nordic Group AB, reg. no. 556352-1508 (the \"Lender\"), and {name} (the \"Borrower\") agree as follows:"],
                         cl, [("Lindqvist Nordic Group AB", KARIN["name"], "Group CFO", True), (name, who["name"], tit, True)],
                         place_date=f"Gothenburg, {date.day} {MONTHS_EN[date.month]} {date.year}", author="Lindqvist Nordic Group AB",
-                        annex=_annex_loan(co, amt, rate_, basis, date), scan=f"loan{co}", when=dt.datetime(date.year, date.month, date.day, 15, 0))
+                        annex=_annex_loan(co, amt, rate_, basis, date) + [D.PageBreak()] + loan_schedules(co, amt, rate_), scan=f"loan{co}", when=dt.datetime(date.year, date.month, date.day, 15, 0))
         out.append(reg(p, "ic_loan_agreement", "NG", ref=f"LOAN-{co}", date=date))
     return out
 
