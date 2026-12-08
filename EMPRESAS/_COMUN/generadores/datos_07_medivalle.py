@@ -34,6 +34,9 @@ def main(clean=False, sample=False):
         t0 = time.time()
         print(f"{label}: {fn()}  ({time.time() - t0:.1f} s)", flush=True)
     base.REG.write()
+    if not sample:
+        from d07 import trampas
+        print(f"Trampas y preguntas: {trampas.run()}")
     print(f"total {time.time() - t:.1f} s")
 
 

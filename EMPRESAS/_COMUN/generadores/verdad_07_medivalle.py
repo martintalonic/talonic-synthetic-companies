@@ -1503,6 +1503,8 @@ for cust in sorted(by_cust):
                 ny, nm = (pd.year, pd.month + 1) if pd.month < 12 else (pd.year + 1, 1)
                 run = [x for x in [D(ny, nm, k) for k in range(1, 29)] if x.weekday() == 3][1]
             run = bd(run)
+            if run < PERIOD_START:  # open at 31/05: paid at the first June payment run
+                run = bd([x for x in [D(2026, 6, k) for k in range(1, 29)] if x.weekday() == 3][1])
             if run <= PERIOD_END:
                 batches[run].append((iid, amt))
         for run in sorted(batches):
@@ -1546,7 +1548,8 @@ PURCHASE_MISMATCH = []
 def add_pinv(sup, day, received, lines, ddts, kind, note="", tipo="TD01"):
     _pinv[sup] += 1
     s = SUP[sup]
-    n = SUP_INV_START[sup] + _pinv[sup] * (1 if sup[0] == "S" else R("pinvstep", sup, _pinv[sup]).randint(3, 17))
+    SUP_INV_START[sup] += 1 if sup[0] == "S" else R("pinvstep", sup, _pinv[sup]).randint(3, 17)
+    n = SUP_INV_START[sup]  # each supplier numbers its invoices in order
     num = {"M01": f"{n}/E", "M02": f"FT{n}", "M03": f"{n}", "M04": f"RE-{n}", "M05": f"{n}", "M06": f"R{n}",
            "M07": f"INV-{n}", "M08": f"{n}", "S01": f"{n}/2026", "S02": f"{n}/26", "S03": f"FPR {n}/26", "S04": f"{n}/A",
            "S05": f"FV/{n}", "S06": f"{n}/26", "S07": f"{n}", "S08": f"{n}", "S09": f"{n}/S"}[sup]
@@ -1739,6 +1742,10 @@ FSCA = [dict(id="FSCA-VT-2026-07", fabbricante="M01", tipo="FSCA - Field Safety 
              articoli=["MV-MED-SC10"], lotti=[RECALL_LOT],
              motivo="Difetto di saldatura di una parte delle buste: sterilità non garantita",
              azione="Interrompere l'uso, mettere in quarantena e restituire le unità del lotto", data_comunicazione_clienti="2026-11-10")]
+FSCA_INFO = dict(id="FSCA-NR-2026-01", fabbricante="M08", tipo="FSN informativo - aggiornamento istruzioni per l'uso",
+                 data="2026-03-18", articoli=["MV-FIL-HME"], lotti=[],
+                 motivo="Aggiornamento istruzioni per l'uso: durata massima di utilizzo 24 h (nessun lotto da ritirare)",
+                 azione="Nessuna azione sui lotti; informativa interna", data_comunicazione_clienti="")
 FSCA_CUST = []
 for f in FSCA:
     got = defaultdict(lambda: [0, set(), []])
@@ -2023,7 +2030,7 @@ write_csv(OUT, "differenze_fatture_passive.csv", PURCHASE_MISMATCH)
 write_csv(OUT, "pagamenti_fornitori.csv", PAYMENTS)
 write_csv(OUT, "movimenti_magazzino.csv", MOVES)
 write_csv(OUT, "resi_clienti.csv", RETURNS)
-write_csv(OUT, "fsca.csv", FSCA)
+write_csv(OUT, "fsca.csv", FSCA + [FSCA_INFO])
 write_csv(OUT, "fsca_clienti.csv", FSCA_CUST)
 write_csv(OUT, "lotti_certificato_critico.csv", CERT_ANSWER)
 write_csv(OUT, "differenze_lotto_fattura_ddt.csv", LOT_MISMATCH)

@@ -839,6 +839,8 @@ def write_fsca_register(base):
     av = [["Riferimento", "Fabbricante", "Tipo", "Data avviso", "Ricevuto via", "Codici", "Lotti", "Motivo", "Comunicazione clienti entro",
            "Stato"]]
     for f in FSCA.values():
+        if f["id"] == "FSCA-NR-2026-01":
+            continue  # informative notice, written below as Elena typed it
         av.append([f["id"], SUP[f["fabbricante"]]["nickname"], f["tipo"], dd(f["data"]), "PEC + e-mail qualita@",
                    f["articoli"].replace("|", ", "), f["lotti"].replace("|", ", "), f["motivo"], dd(f["data_comunicazione_clienti"]),
                    "Chiuso lato clienti" if f["id"].startswith("FSCA") else "Resi in corso"])

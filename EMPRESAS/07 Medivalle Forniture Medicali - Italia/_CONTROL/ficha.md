@@ -2,7 +2,7 @@
 
 > Fictional company for Talonic's synthetic test bench. Batch 1, light scope (see `PLAYBOOK.md` §3).
 > This file lives in `_CONTROL` and is **never uploaded to Talonic**. It is the spec that the ground truth (`_CONTROL/verdad`) and everything in `DATOS` are generated from.
-> Owner: Martin · Version 1.0 · 8 Dec 2026 · figures marked ≈ are targets until the truth is generated
+> Owner: Martin · Version 1.1 · 8 Dec 2026 · figures match the generated truth in `verdad/`
 > Org chart and onboarding personas: `_CONTROL/organigrama_y_personas.md`
 
 ## 1. At a glance
@@ -18,7 +18,7 @@
 | Sector | Distribution of medical devices (wholesale), mainly to public hospitals (tenders) and private clinics in Emilia-Romagna |
 | Quality system | ISO 9001:2015 and ISO 13485:2016 (distribution and storage), certified by CertiMed Europa S.r.l. (fictional) |
 | Employees | 90 (12 named in the org chart, the rest in teams; 31 in the warehouse) |
-| Revenue 2025 | ≈ EUR 31.8 million net of VAT |
+| Revenue 2025 | ≈ EUR 16.4 million net of VAT (stated in `empresa.json`; only Jun–Nov 2026 is generated: EUR 8,456,833.40) |
 | Currency | EUR |
 | Fiscal year | Calendar year |
 | Language | Italian. Foreign manufacturers write in English (UK, Ireland, Denmark) or German (Germany) |
@@ -28,14 +28,14 @@
 ## 2. What the company does
 
 - **Distributor, not manufacturer.** Medivalle buys finished medical devices from eight manufacturers (Italian, German, British, Irish and Danish) under distribution agreements, stores them in its warehouse and resells them. Under the MDR (Reg. EU 2017/745, art. 14) it must check, before making a device available, that it carries the CE mark, that the manufacturer has a valid certificate from a notified body (for classes Is, IIa, IIb and III) and a declaration of conformity, and it must keep **lot traceability** to the customer.
-- **About 48 active items** in seven families: central and peripheral venous catheters, infusion sets, syringes and needles, mechanical staplers and clips, osteosynthesis screws and plates, advanced wound dressings, surgical drapes and gowns, anaesthesia circuits and HME filters, examination gloves. Each item has a Medivalle code (`MV-…`), the manufacturer's REF, risk class (I, IIa, IIb, III), CND code, Italian medical-device register number (*numero di repertorio*, RDM) and UDI-DI (GTIN-14).
+- **50 active items** in eleven families: central and peripheral venous catheters, infusion sets, syringes and needles, mechanical staplers and clips, osteosynthesis screws and plates, advanced wound dressings, surgical drapes and gowns, anaesthesia circuits and HME filters, examination gloves. Each item has a Medivalle code (`MV-…`), the manufacturer's REF, risk class (I, IIa, IIb, III), CND code, Italian medical-device register number (*numero di repertorio*, RDM) and UDI-DI (GTIN-14).
 - **Two kinds of customers.**
   - **Public health bodies** (ASL/AUSL, hospital trusts, one IRCCS). They buy through **public tenders** (*gare d'appalto*, D.Lgs. 36/2023): a contract per tender lot with a CIG, a fixed adjudicated price and a duration. Orders come through the regional order system (NSO), one invoice per order, FatturaPA `FPA12` to a 6-character office code, **split payment** (*scissione dei pagamenti*: the hospital pays VAT to the State, Medivalle collects only the taxable amount), payment at 60 days that in practice is 75–120.
   - **Private clinics** (*case di cura*, outpatient centres, nursing homes). They order by email from Medivalle's price list with a negotiated discount. Deferred monthly invoice (`TD24`, one invoice per month listing every DDT), FatturaPA `FPR12` to a 7-character recipient code, paid by bank transfer or Ri.Ba. at 60 days end of month.
 - **Every delivery has a DDT** (*documento di trasporto*) with lot and expiry per line. The invoice repeats the lot (in `AltriDatiGestionali`) and the register number (`CodiceArticolo` type `DM1`).
 - **Safety notices.** When a manufacturer issues a Field Safety Notice (FSCA) or a recall, the PRRC (Elena Marino) must find every customer that received the affected lots and notify it, by PEC for hospitals.
 
-## 3. Customers (≈ 26 active)
+## 3. Customers (26 active: 9 public, 17 private)
 
 | Code | Customer (fictional) | Type | Notes for the story |
 |---|---|---|---|
@@ -50,13 +50,13 @@
 | P09 | Azienda Ospedaliera di Rilievo Regionale "Ospedale dei Colli Bolognesi" | Public | Small, direct awards with CIG. |
 | C01–C17 | Private clinics, outpatient centres and nursing homes (Bologna, Modena, Imola, Ferrara, Ravenna, Reggio Emilia) | Private | One of them pays late; one is not told about the FSCA; one receives a lot that differs from its invoice. |
 
-## 4. Suppliers (≈ 18)
+## 4. Suppliers (17: 8 manufacturers, 9 services)
 
 | Group | Suppliers (fictional) | Notes |
 |---|---|---|
 | Manufacturers (8) | Valtrebbia Biomedica S.p.A. (IT, catheters and infusion), Orthelia Implants S.r.l. (IT, Mirandola, osteosynthesis), Arnoldi Dispositivi S.r.l. (IT, Mirandola, syringes and needles), Steriltex Medical GmbH (DE, drapes and gowns), Kessler Wundversorgung GmbH (DE, dressings), Lindauer Handschuhwerk GmbH (DE, gloves, class I), Haverford Surgical Ltd (UK, staplers, EU representative in Ireland), Nordhavn Respiratory ApS (DK, anaesthesia circuits) | Distribution agreements on the server. Italian manufacturers invoice through the SdI; foreign ones send a PDF invoice and Medivalle self-bills a `TD18` integration document for intra-EU purchases. |
 | Notified bodies (3) | CertiMed Europa S.r.l. (NB 2981, Milan), Prüfstelle Medizinprodukte Nord GmbH (NB 2874, Hamburg), Shannon Notified Body Ltd (NB 2917, Limerick) | Only as issuers of certificates. |
-| Services (≈ 10) | Courier for hospitals, waste disposal, warehouse lease, insurance, the payroll consultant, the TeamSystem reseller, cleaning, utilities, forklift rental | Invoices through the SdI. |
+| Services (9) | Courier for hospitals, waste disposal, warehouse lease, insurance, the payroll consultant, the TeamSystem reseller, cleaning, utilities, forklift rental | Invoices through the SdI. |
 
 ## 5. Systems and what each one hands over
 
@@ -94,21 +94,23 @@ There is **no CRM**: customer knowledge lives in Outlook, PEC and the server. Tw
 
 **Seeds for traps** (detailed in `trampas_*.md`): lots sold after the certificate expired and lots whose certificate expires within 60 / 90 days; a legacy MDD certificate that looks expired but is extended by Reg. (EU) 2023/607; the same message received by PEC and Outlook with a different attachment; an SdI rejection and re-issue; an invoiced price above the adjudicated one; an FSCA not passed to one customer; a DDT whose lot differs from the invoice; supplier invoices that don't match the goods received; open tenders with missing documents.
 
-## 8. Volumes to generate
+## 8. Volumes generated
 
-| Item | Target |
+Status at 8 Dec 2026: everything below is **done** (`datos_07_medivalle.py --clean`, about 30 s, byte-identical on reruns).
+
+| Item | Generated |
 |---|---|
-| TeamSystem exports | 6 workbooks |
-| Issued e-invoices (FPA12, FPR12, credit notes) | ≈ 250 XML + their SdI receipts (≈ 400) |
-| Received e-invoices | ≈ 150 `.xml.p7m` / `.xml` + ≈ 50 courtesy PDFs |
-| PEC | ≈ 120 `.eml` |
-| Outlook | ≈ 300 `.eml` in four mailboxes |
-| Server: DDT issued | ≈ 300 PDF |
-| Server: supplier DDT scans | 6 monthly scans |
-| Server: certificates, declarations of conformity, FSCA | ≈ 45 |
-| Server: tenders | 8 folders, ≈ 50 files |
-| Server: agreements, data sheets, price lists, payroll summaries | ≈ 60 |
-| **Total** | **≈ 1,500 files** |
+| TeamSystem exports | 7 workbooks (customers, suppliers, items and lots, 2,499 stock movements, 1,929 order lines, receivables and payables open items) |
+| Issued e-invoices | 266 XML (150 `TD01` to public bodies, 102 `TD24` deferred to clinics, 14 `TD04` credit notes) + 405 SdI notifications (258 RC, 1 NS, 7 MC, 25 NE, 114 DT) |
+| Received e-invoices | 88 through the SdI (34 signed `.xml.p7m`, 54 `.xml`) with their 88 metadata files and 32 courtesy PDFs; 25 PDF invoices of EU manufacturers with 25 `TD18` integrations and their RC |
+| PEC | 79 `.eml`: 23 sent, 56 in the inbox (envelopes and acceptance/delivery receipts) |
+| Outlook | 334 `.eml` in four shared mailboxes (a message to two mailboxes is in both) |
+| Server: DDT issued | 314 PDF (31 of them scans of the signed copy) |
+| Server: supplier DDT scans | 6 monthly scans, one page per goods receipt |
+| Server: quality and regulatory | 10 certificates, 16 declarations of conformity, 1 extension letter (Reg. 2023/607), FSCA and recall files with 17 letters to customers, 2 registers |
+| Server: tenders | 8 folders, 62 files (tender rules, specifications, signed offers `.p7m`, awards, contracts, clarifications, DGUE, checklists, price revision) |
+| Server: purchasing, sales, administration, data sheets | 8 distribution agreements, purchase and sales price lists, private-customer conditions, 6 payroll cost summaries, 16 data sheets |
+| **Total** | **1,839 files** (≈ 580 of them are SdI notifications and metadata) |
 
 ## 9. What it tests in Talonic
 
@@ -123,4 +125,7 @@ There is **no CRM**: customer knowledge lives in Outlook, PEC and the server. Tw
 
 - **Notified-body numbers** are fictional four-digit numbers; they may coincide with real ones by chance.
 - **NSO orders** are represented by their ID in TeamSystem and in the invoices; the order XML files are not handed over.
-- **Signed files** (`.p7m`, PEC `smime.p7s`) are real CMS structures signed with a fictional certificate generated for this test (`d07/pki/`); they will not validate against a trusted list.
+- **Signed files** (`.p7m`, PEC `smime.p7s`, SdI receipts) are real CMS/XML-DSig structures signed with fictional certificates generated for this test (`d07/pki/`, keys included on purpose); they will not validate against a trusted list.
+- **Volume** is above the 800–1,500 guideline (1,839) because every e-invoice comes with its SdI notifications and metadata files, as the e-invoicing hub stores them. They can be left out of ingestion if cost matters.
+- **Mail after 30 Nov.** The mailboxes are exported on 7 Dec 2026, so a few messages of 1–7 Dec are included (tender G8 clarifications of 2 Dec).
+- **SDI rejection re-issue.** The rejected invoice keeps its number in the register (269/PA) and the re-issue takes the next free number at its date (272/PA), as the brief asks; Italian practice also allows re-sending with the same number.

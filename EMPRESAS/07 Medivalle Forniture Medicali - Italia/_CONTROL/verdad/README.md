@@ -28,6 +28,7 @@
 | SdI rejection and re-issue | 269/PA to Policlinico Felsineo sent 07/07/2026 with office code GWMW08 (right one GWMWM8): NS 00311; re-issued as 272/PA on 10/07/2026 |
 | Invoiced price above the adjudicated price | G4 lot 1 (AUSL Pianura Estense, staplers and reloads): +3% from 01/09/2026, revision requested 18/06 and rejected by PEC 22/09. Over-billed EUR 11,430.00 (`differenze_prezzo_gara.csv`) |
 | Supplier invoices that don't match the DDT / goods receipt | 5 lines in 4 invoices (`differenze_fatture_passive.csv`): Valtrebbia +500 cannulas, Arnoldi price +9% on 10 ml syringes, Orthelia two lines with a DDT never received, Steriltex 30 kits back-ordered and invoiced twice |
+| Open receivables at 30/11/2026 | EUR 4,762,406.34 in `scadenzario_clienti_30_11.csv` (public bodies net of VAT); the recall credit notes (EUR 58,363.23) are still open as credits in TeamSystem and not yet offset |
 | Recall | Kessler RICH-KW-2026-03 (09/11/2026) on MV-MED-SC10 lot KW2658453: 13 customers returned part of the stock, 13 credit notes (`resi_clienti.csv`) |
 
 More totals in `_resumen.json`. Traps: `../trampas_*.md`. Questions: `../preguntas_y_respuestas.md`.
