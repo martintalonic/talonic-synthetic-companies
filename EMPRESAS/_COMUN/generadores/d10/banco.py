@@ -128,46 +128,12 @@ def tpv_month(y, m, sample=False):
     return [p, p2]
 
 
-def contract():
-    S = D.styles(9, "Times")
-    d = dt.date(2024, 3, 11)
-    cl = [
-        ("PRIMERA. Objeto.", "El Banco presta al Comercio el servicio de pago con tarjeta en comercio electrónico (TPV virtual) para las "
-         "ventas realizadas en el establecimiento online b2b.almacenesgarbi.com, mediante la pasarela de pago homologada por el Banco."),
-        ("SEGUNDA. Abono de las operaciones.", "El importe de las operaciones aceptadas se abonará en la cuenta del Comercio "
-         f"{fmt_iban(IBAN)} el día hábil siguiente a la fecha de la operación (D+1), deducidas las comisiones pactadas. Las devoluciones se "
-         "adeudarán en la misma liquidación."),
-        ("TERCERA. Comisiones.", "Tasa de descuento: 0,40% sobre el importe de cada operación de venta, con un mínimo de 0,05 euros por "
-         "operación, aplicable a tarjetas de débito, crédito y prepago de particulares y de empresa emitidas en el Espacio Económico Europeo. "
-         "Cuota de mantenimiento del terminal virtual: 24,20 euros mensuales. Las devoluciones no devengan comisión."),
-        ("CUARTA. Modificación de condiciones.", "Cualquier modificación de las comisiones deberá ser comunicada por escrito al Comercio con una "
-         "antelación mínima de dos meses y aceptada expresamente por éste; a falta de aceptación expresa se mantendrán las condiciones "
-         "aquí pactadas, sin perjuicio del derecho de cualquiera de las partes a resolver el contrato."),
-        ("QUINTA. Seguridad.", "El Comercio se obliga a operar con autenticación reforzada (EMV 3-D Secure) y a custodiar las claves de acceso."),
-        ("SEXTA. Duración.", "El contrato tiene duración indefinida. Cualquiera de las partes podrá resolverlo con un preaviso de un mes."),
-        ("SÉPTIMA. Protección de datos.", "Las partes tratarán los datos personales conforme al Reglamento (UE) 2016/679."),
-        ("OCTAVA. Jurisdicción.", "Las partes se someten a los juzgados y tribunales de Sabadell."),
-    ]
-    story = [D.P(BANKNAME, "h1", S), D.P("CONTRATO DE ADHESIÓN AL SERVICIO DE TPV VIRTUAL (COMERCIO ELECTRÓNICO)", "h2", S),
-             D.P(f"Contrato nº TPV-{EMP['tpv_merchant_code']} · Oficina {OFI} Sabadell - Rambla", "n", S), Spacer(1, 4 * mm),
-             D.P(f"En Sabadell, a {d.day} de {MESES[d.month - 1]} de {d.year}.", "j", S),
-             D.P(f"De una parte, {BANKNAME} (en adelante, el Banco), representado por D.ª Marta Grau Esteve, directora de la oficina {OFI}. "
-                 f"De otra parte, {RAZON}, con NIF {NIF} y domicilio en {DIR1}, {DIR2} (en adelante, el Comercio), representada por D. Jordi "
-                 "Garbí Puig, administrador único. Ambas partes acuerdan las siguientes", "j", S), D.P("CLÁUSULAS", "h3", S)]
-    for t, x in cl:
-        story += [D.P(t, "b", S), D.P(x, "j", S)]
-    story += [Spacer(1, 6 * mm), D.P("Por el Banco                                                                        Por el Comercio", "n", S),
-              D.Signature("bank-sig"), D.Signature("jordi-sig")]
-    p = path("Banco y TPV", "TPV", "Contrato TPV virtual firmado 2024.pdf")
-    D.scan_story(p, story, seed="tpv-contract", when=dt.datetime(2024, 3, 12, 10, 0), title="", margins=(22, 22, 20, 20))
-    return p
-
-
 def run(sample=False):
     out = norma43(sample)
     for m in range(6, 12):
         out += tpv_month(2026, m, sample)
         if sample:
             break
+    from .contrato_tpv import contract
     out.append(contract())
     return len(out)
