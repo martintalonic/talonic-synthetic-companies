@@ -1036,7 +1036,9 @@ for key, lst in by_key.items():
         if R("grp", a["id"]).random() < 0.5:
             pa = max(10, R("grpp", a["id"]).randint(10, 16))
             pb = 33 - pa - R("grpp", b["id"]).randint(0, 6)
-            a["pallets"], b["pallets"] = pa, pb
+            for x_, pn in ((a, pa), (b, pb)):
+                x_["weight_kg"] = int(round(x_["weight_kg"] * pn / x_["pallets"] / 10) * 10)
+                x_["pallets"] = pn
             b["load_slot"] = a["load_slot"]
             pair_of[a["id"]] = b["id"]
             merged.add(b["id"])
@@ -1934,7 +1936,7 @@ for cl in CONTRACT_CLIENTS + [s[0] for s in SPOT[:4]]:
         amt = Decimal(str(round(RATE.get(cl, 0.4) * r.uniform(9, 13) * (1700 if cur == "EUR" else 6200) / (2 if c["invoicing"] == "half_month" else 1), -1))).quantize(Q2)
         if cur == "PLN" and c["country"] == "PL":
             amt = (amt * Decimal("1.23")).quantize(Q2)
-        no = f"{'FVE' if cur == 'EUR' else 'FV'}/{r.randint(300, 900) if cur == 'PLN' else r.randint(40, 160):0{3 if cur == 'EUR' else 4}d}/{issue.month:02d}/{issue.year}"
+        no = f"{'FVE' if cur == 'EUR' else 'FV'}/{r.randint(12, 78) if cur == 'PLN' else r.randint(12, 70):0{3 if cur == 'EUR' else 4}d}/{issue.month:02d}/{issue.year}"
         due = issue + TD(days=c["pay_days"] + (9 if c["term_basis"] == "documents" else 0))
         rr = R("openpay", no)
         mu, sd = BEHAV.get(cl, (3, 4))
@@ -1944,10 +1946,16 @@ for cl in CONTRACT_CLIENTS + [s[0] for s in SPOT[:4]]:
         if pd_ < P_START:
             pd_ = nbd(P_START + TD(days=rr.randint(0, 6)))
         OPEN_AR.append(dict(invoice=no, client=cl, issue=issue, due=due, currency=cur, gross=amt, paid_on=pd_))
-        if pd_ <= P_END:
-            title = {"pl": f"Faktura {no}", "de": f"RE {no}", "en": f"INV {no}"}[c["lang"]]
-            pay(cl, pd_, amt, cur, [no], title, "saldo otwarcia")
-OPEN_AR.sort(key=lambda x: (x["issue"], x["invoice"]))
+OPEN_AR.sort(key=lambda x: (x["issue"], x["client"]))
+_oseq = {}
+for x in OPEN_AR:
+    k_ = (x["currency"], x["issue"].month)
+    _oseq[k_] = _oseq.get(k_, R("oseq", *k_).randint(5, 30)) + R("ostep", x["client"], x["issue"]).randint(1, 4)
+    x["invoice"] = (f"FVE/{_oseq[k_]:03d}" if x["currency"] == "EUR" else f"FV/{_oseq[k_]:04d}") + f"/{x['issue'].month:02d}/{x['issue'].year}"
+    if x["paid_on"] <= P_END:
+        lang = CUSTOMERS[x["client"]]["lang"]
+        title = {"pl": f"Faktura {x['invoice']}", "de": f"RE {x['invoice']}", "en": f"INV {x['invoice']}"}[lang]
+        pay(x["client"], x["paid_on"], x["gross"], x["currency"], [x["invoice"]], title, "saldo otwarcia")
 PAY.sort(key=lambda p: (p["date"], p["id"]))
 # renumber payments chronologically
 seq = defaultdict(int)
