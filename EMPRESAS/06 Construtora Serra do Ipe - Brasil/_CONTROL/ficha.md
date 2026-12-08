@@ -17,7 +17,7 @@
 | Founded | 2004, by Ricardo Almeida (70%). His wife Helena Almeida holds 30% with no executive role |
 | Sector | Building construction (CNAE 4120-4/00): residential and commercial buildings under construction contracts (*empreitada*), plus refurbishments |
 | Employees | 150 (13 named in the org chart, 9 more named team members in `verdad/pessoas_extra.csv`) |
-| Revenue | ≈ R$ 50 million a year. Invoiced in the data period (Jun – Nov 2026, NFS-e issued): R$ 25,722,785.59 |
+| Revenue | ≈ R$ 50 million a year. Invoiced in the data period (Jun – Nov 2026, NFS-e issued): R$ 25,866,744.52 |
 | Currency | BRL (R$) |
 | Language | Brazilian Portuguese everywhere: documents, email, WhatsApp, the site diary |
 | Formats | Dates dd/mm/aaaa · numbers 1.234.567,89 · "R$ 1.234,56" · CEP 00000-000 · CNPJ 00.000.000/0000-00 |
@@ -46,7 +46,7 @@
 
 | Site (`obras.csv`) | Client | Contract | Value | Term | Type | Notes for the story |
 |---|---|---|---|---|---|---|
-| OB-198 Residencial Alto Buritis (Buritis) | Alto Buritis Empreendimentos SPE Ltda. (C4), Ventura Incorporadora's SPE | CT-2024-007, signed 15/04/2024 | R$ 18,940,000.00 | May 2024 – Jul 2026 (27 months, addendum 1) | Turnkey, caução 5%, INCC from Apr 2024 | Last two BMs (26 and 27) in Jun–Jul 2026; provisional acceptance 31/07, final acceptance 30/09; caução of R$ 984,242.85 returned on 20/10 **minus R$ 85,000.00** kept for snag-list items (only in email) |
+| OB-198 Residencial Alto Buritis (Buritis) | Alto Buritis Empreendimentos SPE Ltda. (C4), Ventura Incorporadora's SPE | CT-2024-007, signed 15/04/2024 | R$ 18,940,000.00 | May 2024 – Jul 2026 (27 months, addendum 1) | Turnkey, caução 5%, INCC from Apr 2024 | Last two BMs (26 and 27) in Jun–Jul 2026; provisional acceptance 31/07, final acceptance 30/09; caução of R$ 985,583.96 returned on 20/10 **minus R$ 85,000.00** kept for snag-list items (only in email) |
 | OB-201 Residencial Mirante da Pampulha (São Luiz) | Lagoa Serena Empreendimentos Imobiliários SPE Ltda. (C1), Grupo Orvalho's SPE | CT-2025-002, signed 20/02/2025 | R$ 36,480,000.00 + addendum 3 (R$ 46,806.00) | Mar 2025 – Feb 2027 (24 months) | Turnkey, caução 5%, INCC from Feb 2025 (factor 1.058821 from Mar 2026) | The big site, most WhatsApp-agreed changes. Payments come from the group's holding (Orvalho Incorporações), not from the SPE. Pays 25 days after the NFS-e; October not paid at 30/11 |
 | OB-202 Edifício Savassi Corporate (Savassi) | Mantiqueira Office Empreendimentos Ltda. (C2) | CT-2025-011, signed 18/08/2025 | R$ 21,360,000.00 + addendum 1 (R$ 187,300.00) | Sep 2025 – Feb 2027 (18 months) | Partial contract, INSS 11% on 55%, caução 5%, INCC from Aug 2025 (factor 1.057855 from Sep 2026) | Structure running late (slabs into Nov 2026); the November BM forgets the INCC adjustment |
 | OB-203 Reforma Clínica Vita Mater (Santa Efigênia) | Clínica Vita Mater Ltda. (C3) | CT-2026-004, signed 12/05/2026 | R$ 2,140,000.00 + addendum 1 (R$ 58,000.00) | Jun – Nov 2026 (6 months) | Turnkey refurbishment of a clinic that stays open, no caução, no indexation | Suspended 08–17/09 by the clinic (health inspection); final BM of November waits for approval |
@@ -120,17 +120,17 @@ Each client goes by several names: the legal name on the NFS-e, a Sienge client 
 
 | Item | Target |
 |---|---|
-| Measurements | 20 BMs in the period (4 sites), each as PDF + *memória de cálculo* xlsx; 69 BMs in the truth since the start of each contract |
+| Measurements | 20 BMs in the period (4 sites), each as PDF + *memória de cálculo* xlsx (+ signed scans for Pampulha and Buritis); 69 BMs in the truth since the start of each contract |
 | NFS-e issued | 19 in the period (XML + DANFSe), 67 in the truth since the start |
-| NF-e received | 160 (XML), ≈ 85% with DANFE PDF, against 126 purchase orders in Sienge |
+| NF-e received | 160 XML (plus 1 cancellation event); 132 with DANFE PDF, 22 of them scanned paper copies stamped on site; against 126 purchase orders in Sienge |
 | NFS-e received | 69 subcontractor NFS-e (XML + DANFSe) and their internal measurements |
 | Sienge | 6 Excel reports |
-| WhatsApp | 6 groups, ≈ 2,500 messages, ≈ 150 photos |
-| Site diary | 441 diary days: weekly scanned PDFs for Pampulha, Savassi and Buritis; phone photos for Vita Mater |
-| Google Drive | ≈ 200 files: schedules, photo reports, photos, contracts, addenda, subcontracts, budgets, BMs |
-| Gmail | 4 mailboxes as Takeout `.mbox`, ≈ 900 messages, ≈ 10% noise |
+| WhatsApp | 7 groups exported from 3 phones, ≈ 1,000 lines, 120 photos |
+| Site diary | 441 diary days in 189 files: 63 weekly scanned PDFs (Pampulha, Savassi, Buritis) and 126 phone photos (Vita Mater) |
+| Google Drive | 277 files: 117 measurement files (BM PDF, memória xlsx, signed scans, 69 subcontractor measurements), 20 schedule revisions, 11 budget revisions, 90 photos, 20 photo reports, 5 contracts + 1 draft, 6 addenda, 2 acceptance terms, 6 subcontracts |
+| Gmail | 4 mailboxes as Takeout `.mbox`, 677 messages (`correos.csv`), ≈ 10% noise |
 | Bank | 6 monthly statements, PDF + OFX (379 lines) |
-| **Total** | **≈ 1,200 files** |
+| **Total** | **1,084 files** (done; two runs give the same md5) |
 
 ## 9. What it tests in Talonic
 
