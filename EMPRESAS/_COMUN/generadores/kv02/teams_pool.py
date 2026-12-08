@@ -153,6 +153,12 @@ def play(T, frag, roles, summary=""):
         if x.startswith(("kv", "P1")):
             return person(x)["first"]
         return x.split(" ")[0]
+    from . import teams_vary
+    key = tuple(t for _, t in frag)
+    if len(frag) > 1 or len(frag[0][1].split()) > 4:  # a whole exchange is reused at most three times in all meetings
+        if teams_vary.FRAG_SEEN[key] >= teams_vary.LIMIT:
+            return
+        teams_vary.FRAG_SEEN[key] += 1
     for role, text in frag:
         who = roles.get(role, role)
         txt = text.replace("{SUMMARY}", summary)

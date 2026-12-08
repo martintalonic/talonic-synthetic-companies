@@ -65,11 +65,17 @@ class Tx:
         for s in sents:
             buf.append(s)
             if len(" ".join(buf)) > 70 or self.r.random() < 0.45:
-                self.cues.append((name, " ".join(buf)))
+                self._cue(name, " ".join(buf))
                 buf = []
         if buf:
-            self.cues.append((name, " ".join(buf)))
+            self._cue(name, " ".join(buf))
         self.last = name
+
+    def _cue(self, name, text):
+        from . import teams_vary
+        t = teams_vary.govern(self, name, text)
+        if t:
+            self.cues.append((name, t))
 
     def ack(self, who):
         self.say(who, self.r.choice(FILL_DE if self.lang == "de" else FILL_EN))
@@ -317,6 +323,22 @@ def say_qty(unit, q):
     if unit == "kg":
         return f"{de(q, 0)} Kilo"
     return f"{de(q, 0)} {'Stück' if unit == 'Stk' else unit}"
+
+
+def say_block(T, lines, cap=1, ack=None):
+    """Speak a block of (who, text) lines unless the same block has already been spoken `cap` times in any meeting."""
+    from . import teams_vary
+    if not lines:
+        return False
+    key = tuple(t for _, t in lines)
+    if teams_vary.FRAG_SEEN[key] >= cap:
+        return False
+    teams_vary.FRAG_SEEN[key] += 1
+    for who, txt in lines:
+        T.say(who, txt)
+        if ack and ack[0].random() < ack[2]:
+            T.ack(ack[0].choice(ack[1]))
+    return True
 
 
 # ---------------------------------------------------------------- rotating topics (production) and strategy items (GL)
@@ -693,11 +715,11 @@ def production(m, d_):
     T.say(PL, f"Und Messmittel: {r.randint(3, 9)} Messschieber und zwei Gewindelehrringe sind diese Woche zur Kalibrierung fällig. Die Liste hängt am Messraum.")
     # --- outside processing, tools, maintenance; topic of the week
     results += seg_fremd(T, d_)
-    for tname, lines in [PROD_TOPICS[(w + i * 3) % len(PROD_TOPICS)] for i in range(4)]:
-        for who, txt in lines:
-            T.say(who, txt)
-            if r.random() < 0.15:
-                T.ack(r.choice(["kv08", "kv09", "kv11"]))
+    from . import teams_vary
+    order = [PROD_TOPICS[(w + i * 3) % len(PROD_TOPICS)] for i in range(len(PROD_TOPICS))]
+    picked = [t for t in order if teams_vary.FRAG_SEEN[tuple(x for _, x in t[1])] < 2][:2]
+    for tname, lines in picked:
+        say_block(T, lines, cap=2, ack=(r, ["kv08", "kv09", "kv11"], 0.15))
         results.append(f"Thema: {tname} (siehe Aufzeichnung).")
     for frag in r.sample(TP.SIDE_PROD, 3):
         TP.play(T, frag, {})
@@ -951,13 +973,9 @@ def management(m, d_):
     for frag in r.sample(TP.SIDE_GL, 3):
         TP.play(T, frag, {})
     T.say(AK, "Danke. Bevor wir schließen, noch ein Punkt von mir.")
-    for who, txt in GL_TOPICS.get(d_.month, []):
-        T.say(who, txt)
-        if r.random() < 0.2:
-            T.ack(r.choice([SV, KW_, SB]))
+    say_block(T, GL_TOPICS.get(d_.month, []), ack=(r, [SV, KW_, SB], 0.2))
     for i in range(2 if d_.month <= 7 else 1):
-        for who, txt in GL_TOPICS_2[(d_.month + i) % len(GL_TOPICS_2)]:
-            T.say(who, txt)
+        say_block(T, GL_TOPICS_2[(d_.month + i) % len(GL_TOPICS_2)])
     if d_.month in GL_TOPICS:
         results.append("Strategiethema: " + GL_TOPICS[d_.month][0][1][:90].rstrip() + " …")
     for off in (2, 4):
@@ -966,8 +984,8 @@ def management(m, d_):
             T.say(AK, r.choice(["Und weil wir noch Zeit haben, ein Thema, das wir schon mal hatten und wo ich den Stand wissen will.",
                                 "Noch ein Punkt, der immer wieder hochkommt, kurz zum Stand.",
                                 "Lasst uns noch kurz auf ein älteres Thema schauen."]))
-            for who, txt in GL_TOPICS[mm]:
-                T.say(who, txt)
+            if not say_block(T, GL_TOPICS[mm]):
+                T.say(AK, "Ach, das hatten wir ja schon. Dann lassen wir das.")
     seg_outlook_gl(T, d_)
     seg_gl_more(T, d_, a, b, per, per_prev)
     seg_dates(T, d_)
@@ -1575,6 +1593,8 @@ def selected():
 
 
 def run():
+    from . import teams_vary
+    teams_vary.reset()
     n = 0
     meetings = selected()
     for m in meetings:
