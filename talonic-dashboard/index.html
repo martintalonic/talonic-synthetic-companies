@@ -315,6 +315,20 @@ dialog.wide .db{max-height:none;display:block;padding:0}
 .exlink:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
 .fbar .exlink{font:600 14px/1 var(--sans);color:var(--ink);font-variant-numeric:tabular-nums}
 @media (max-width:600px){.exg{padding:16px;grid-template-columns:1fr 1fr;gap:10px}.exp{height:170px}.exv,.exnav{padding-left:16px;padding-right:16px}}
+.dtg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.dtc{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:18px 20px 16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.dtc h3{font:600 19px/1.2 var(--display);letter-spacing:-.015em;margin:0}
+.dtc .fm{display:flex;flex-wrap:wrap;gap:5px}
+.dtc .sl{display:flex;flex-wrap:wrap;gap:6px}
+.dtc .sl span{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;overflow:hidden}
+.dtc .sl img{width:72%;height:72%;object-fit:contain}
+.dtc .sl b{font:700 10px/1 var(--display);color:var(--ink-2)}
+.dtc ul{margin:0;padding-left:18px;font-size:14px;line-height:1.5;color:var(--ink-2)}
+.dtc ul li::marker{color:var(--accent)}
+.dtc .exs{margin-top:auto;padding-top:12px;border-top:1px solid var(--divider);display:grid;gap:6px}
+.dtc .exs button{all:unset;cursor:pointer;font-size:13.5px;color:var(--accent);line-height:1.35}
+.dtc .exs button:hover{text-decoration:underline}
+.dtc .exs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
 .systip{position:absolute;z-index:6;pointer-events:none;min-width:210px;max-width:280px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px -18px #14141e55;padding:12px 14px;font-size:13px;line-height:1.35;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
 .systip.on{opacity:1;transform:none}
 .systip .tt{display:block;font-weight:600;color:var(--ink)}
@@ -418,6 +432,10 @@ dialog.wide .db{max-height:none;display:block;padding:0}
     <div class="cloud" id="cloud" role="list"></div>
     <div class="cl-foot"><span class="key" id="clKey"></span><span data-t="clFict"></span></div>
   </section>
+  <section class="sec wrap" style="padding-top:48px;padding-bottom:24px">
+    <div class="sec-head"><div><h2 data-t="dtTitle"></h2><p class="sec-note" data-t="dtNote"></p></div></div>
+    <div class="dtg" id="dtGrid"></div>
+  </section>
 </div>
 </main>
 
@@ -496,6 +514,9 @@ const T={
   exBack:L('← Todos los ejemplos','← All examples'),exOf:L('{i} de {k}','{i} of {k}'),exPrev:L('← Anterior','← Previous'),exNext:L('Siguiente →','Next →'),
   exMsgs:L('{n} correos en este archivo; se muestra uno','{n} emails in this file; one is shown'),exRows:L('{n} filas en total','{n} rows in total'),
   exAudio:L('Nota de voz de WhatsApp','WhatsApp voice note'),exFrom:L('De','From'),exTo:L('Para','To'),exCc:L('CC','CC'),exDate:L('Fecha','Date'),exSubj:L('Asunto','Subject'),
+  dtTitle:L('Qué documentos hay y qué información traen','What documents there are and what they hold'),
+  dtNote:L('Unos ejemplos de lo que se carga en Talonic, agrupados por tipo. Cada ejemplo abre un documento real de las empresas.','A few examples of what gets loaded into Talonic, grouped by kind. Each example opens a real document from the companies.'),
+  dtFind:L('Qué se encuentra','What you find'),dtEx:L('Ejemplos','Examples'),
   exNone:L('Todavía no hay ejemplos para esta empresa.','No examples for this company yet.'),
   noFi:L('No se pudo cargar archivos.js.','Could not load archivos.js.'),
   tabPlan:L('Plan y avance','Plan & progress'),tabInv:L('Empresas y fuentes','Companies & sources'),
@@ -900,6 +921,44 @@ function renderTab(){
   document.querySelectorAll('.tabbtn').forEach(b=>{const on=b.dataset.tab===tab;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
   $('pane-plan').hidden=tab!=='plan';$('pane-inv').hidden=tab!=='inv';
 }
+/* document kinds for the sources tab: [title, formats, systems, what they hold, examples as [company, file name, label]] */
+const DT=[
+ [L('Facturas y comprobantes fiscales','Invoices and tax documents'),['PDF','XML'],['arca','ksef','fatturapa','nfe','xrechnung','zugferd','verifactu','chorus-pro'],
+  [L('Emisor y receptor con su número fiscal (CUIT, NIP, P. IVA, CNPJ, NIF)','Issuer and buyer with their tax IDs (CUIT, NIP, P. IVA, CNPJ, NIF)'),L('Número, fecha y vencimiento','Number, date and due date'),L('Líneas, base imponible, impuestos y total','Lines, net amount, taxes and total'),L('Datos del fisco: CAE, QR, número KSeF, clave de acceso','Tax authority data: CAE, QR, KSeF number, access key')],
+  [['01','30715842366_001_00003_00001405.pdf',L('Factura A emitida · Brote Sur','Type A invoice issued · Brote Sur')],['05','7798067992-20260915-1F59D5458F50-75.xml',L('Factura de venta en KSeF, en XML · Wisłotrans','KSeF sales invoice, in XML · Wisłotrans')],['10','RS2026-175.pdf',L('Factura rectificativa con QR de Verifactu · Garbí','Corrective invoice with Verifactu QR · Garbí')]]],
+ [L('Correos','Email'),['EML','MBOX'],['gmail','outlook'],
+  [L('Quién le escribe a quién y cuándo','Who writes to whom, and when'),L('Pedidos, reclamos, aprobaciones y acuerdos que no quedan en ningún sistema','Orders, complaints, approvals and deals no system records'),L('Adjuntos: facturas, contratos, planillas','Attachments: invoices, contracts, spreadsheets')],
+  [['01','2026-06-03 1313 - Re Sarmiento & Galván - Factura A 0002-00000056 - Honorarios junio 2026.eml',L('Respuesta al estudio contable por una factura · Brote Sur','Reply to the accountants about an invoice · Brote Sur')],['08','2026-11-11 0950 - Your new home at 99 Hollin Way - signed tenancy agreement and move-in.eml',L('Contrato firmado y mudanza de un inquilino · Calderbrook','Signed tenancy and move-in · Calderbrook')],['07','2026-11-10 0911 - ACCETTAZIONE RICHIAMO DI LOTTO - Medicazione in schiuma con bordo 10x1.eml',L('Correo certificado (PEC) por el retiro de un lote · Medivalle','Certified mail (PEC) about a batch recall · Medivalle')]]],
+ [L('Contratos y documentos firmados','Contracts and signed documents'),['PDF'],['docusign','sharepoint','onedrive','google-drive'],
+  [L('Partes, precios y condiciones','Parties, prices and terms'),L('Plazos, renovaciones, ajustes y adendas','Durations, renewals, price reviews and addenda'),L('Firmas y fechas de firma','Signatures and signing dates')],
+  [['03','Summary.pdf',L('Certificado de firma de DocuSign · Tulpwerk','DocuSign signing certificate · Tulpwerk')],['02','RV-2023-021-N1.pdf',L('Adenda a un contrato marco con un cliente · Kleinert & Vogt','Addendum to a customer framework contract · Kleinert & Vogt')],['08','114 Moorfield View - Taylor - Written Statement SIGNED.pdf',L('Contrato de alquiler firmado · Calderbrook','Signed tenancy agreement · Calderbrook')]]],
+ [L('Bancos, cobros y gastos','Bank, payments and expenses'),['CSV','OFX','N43','PDF','JPG'],['mercado-pago','stripe'],
+  [L('Movimientos con fecha, importe y referencia','Transactions with date, amount and reference'),L('Saldos y comisiones','Balances and fees'),L('Qué factura paga cada movimiento, o cuál quedó sin pagar','Which invoice each payment settles, or which is still unpaid'),L('Tickets de gastos chicos','Small expense receipts')],
+  [['01','Mercado Pago - resumen de cuenta 2025-12.csv',L('Resumen de cuenta de Mercado Pago · Brote Sur','Mercado Pago account statement · Brote Sur')],['10','149702317508359604_202609.n43',L('Extracto bancario en Norma 43 · Garbí','Bank statement in Norma 43 · Garbí')],['01','ticket pizzería el fortín de gorriti 08-12.jpg',L('Foto de un ticket de caja chica · Brote Sur','Photo of a petty-cash receipt · Brote Sur')]]],
+ [L('Contabilidad y ERP','Accounting and ERP'),['XLSX','CSV'],['sap','datev','fortnox','xero','colppy','holded','teamsystem','comarch','sienge','exact-online','sage','pennylane','excel'],
+  [L('Libros diarios, mayores y saldos por cuenta','Journals, ledgers and account balances'),L('Clientes, proveedores y lo que se debe de cada lado','Customers, suppliers and what is owed either way'),L('Stock, pedidos y consolidación del grupo','Stock, orders and group consolidation')],
+  [['01','Colppy - Libro Diario 2025-2026.xlsx',L('Libro diario de Colppy · Brote Sur','Colppy journal · Brote Sur')],['02','EXTF_Buchungsstapel_2025-12_731.csv',L('Lote de asientos de DATEV · Kleinert & Vogt','DATEV posting batch · Kleinert & Vogt')],['09','Koncernkonsolidering 2026-09 v1.xlsx',L('Consolidación del grupo en Excel · Lindqvist','Group consolidation in Excel · Lindqvist')]]],
+ [L('Sueldos y RRHH','Payroll and HR'),['PDF','XLSX'],['payfit','personio'],
+  [L('Recibos de sueldo con bruto, aportes y neto','Payslips with gross, contributions and net'),L('Libro de sueldos y costo laboral del mes','Monthly payroll journal and labour cost'),L('Historial de sueldos del personal','Staff salary history')],
+  [['04','2026-09 - Bulletin de paie - Benali Sarah.pdf',L('Recibo de sueldo de PayFit · Delorme & Vasseur','PayFit payslip · Delorme & Vasseur')],['04','Journal de paie novembre 2026.xlsx',L('Libro de sueldos del mes · Delorme & Vasseur','Monthly payroll journal · Delorme & Vasseur')],['02','Personio_Verguetungshistorie_2026-12-07.xlsx',L('Historial de sueldos de Personio · Kleinert & Vogt','Personio salary history · Kleinert & Vogt')]]],
+ [L('Logística y operaciones','Logistics and operations'),['PDF','JPG'],['prestashop','amazon'],
+  [L('Qué se entregó, cuándo y a quién','What was delivered, when and to whom'),L('Remitos, albaranes y cartas de porte con firmas','Delivery notes and consignment notes with signatures'),L('Etiquetas de envío y partes diarios de obra','Shipping labels and daily site reports')],
+  [['05','SKAN_20260918_172609.pdf',L('Carta de porte (CMR) escaneada · Wisłotrans','Scanned consignment note (CMR) · Wisłotrans')],['10','Etiquetes 2026-08-31.pdf',L('Etiquetas de envío del transportista · Garbí','Carrier shipping labels · Garbí')],['06','Diario de obra Pampulha semana 02-11.pdf',L('Parte diario de obra · Serra do Ipê','Daily site report · Serra do Ipê')]]],
+ [L('Reuniones y mensajes','Meetings and messages'),['VTT','DOCX','JSON','TXT'],['teams','google-meet','zoom','slack','whatsapp'],
+  [L('Transcripciones y actas de reuniones','Meeting transcripts and minutes'),L('Decisiones y compromisos que solo se dijeron de palabra','Decisions and promises only said out loud'),L('Mensajes del equipo y con clientes','Team and customer messages')],
+  [['03','GMT20260908-090034_Recording.transcript.vtt',L('Transcripción de una llamada de ventas en Zoom · Tulpwerk','Zoom sales call transcript · Tulpwerk')],['01','Seguimiento Vendimia 2025 - Cuesta Alta x Brote Sur - 2025_03_05 10_00 GMT-03_00 - Notas de Gemini.docx',L('Notas automáticas de una reunión en Meet · Brote Sur','Automatic notes from a Meet call · Brote Sur')],['06','Conversa do WhatsApp com Pampulha Lagoa Serena x Serra do Ipê.txt',L('Chat de WhatsApp de una obra · Serra do Ipê','WhatsApp chat about a building site · Serra do Ipê')]]]
+];
+function renderDT(){
+  const name=k=>(SYS.find(x=>x[0]===k)||[k,k])[1];
+  $('dtGrid').innerHTML=DT.map(([ti,fm,sy,info,ex])=>{
+    const exs=ex.map(([id,file,lb])=>{const k=((EJD()[id]||{}).items||[]).findIndex(i=>i.file===file);return k<0?'':`<button type="button" data-exid="${id}" data-exk="${k}">${esc(tr(lb))} →</button>`}).join('');
+    return `<article class="dtc"><h3>${esc(tr(ti))}</h3>
+      <div class="fm">${fm.map(f=>`<span class="fmt">${esc(f)}</span>`).join('')}</div>
+      <div class="sl">${sy.map(k=>`<span title="${esc(name(k))}">${NO_LOGO.has(k)?`<b>${esc(mono(name(k)))}</b>`:`<img src="${logoSrc(k)}" alt="${esc(name(k))}" loading="lazy">`}</span>`).join('')}</div>
+      <div><div class="h">${esc(t('dtFind'))}</div><ul>${info.map(x=>`<li>${esc(tr(x))}</li>`).join('')}</ul></div>
+      ${exs?`<div class="exs"><div class="h" style="margin:0">${esc(t('dtEx'))}</div>${exs}</div>`:''}</article>`;
+  }).join('');
+}
 function renderInv(){
   const rows=C.map(c=>({c,f:filesOf(c.id),n:SYS.filter(x=>x[2].includes(c.id)).length}));
   const totF=rows.reduce((a,r)=>a+r.f,0), totE=C.reduce((a,c)=>a+c.emp,0), maxF=Math.max(...rows.map(r=>r.f),1);
@@ -914,6 +973,7 @@ function renderInv(){
   const foot=`<tfoot><tr><td>${esc(t('totRow'))}: ${C.length}</td><td></td><td class="r">${fmt(totE)}</td><td></td><td class="r">${SYS.length}</td><td></td><td>${fmt(totF)}</td></tr></tfoot>`;
   $('invTbl').innerHTML=head+`<tbody>${body}</tbody>`+foot;
   renderCloud();
+  renderDT();
 }
 const sysBy=k=>((window.ARCH&&window.ARCH.systems)||{})[k]||{};
 const sysTotal=k=>Object.values(sysBy(k)).reduce((a,b)=>a+b,0);
