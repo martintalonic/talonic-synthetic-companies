@@ -22,8 +22,8 @@ La base de Ingresos Brutos, en cambio, se tomó de *Mis Comprobantes* (ARCA): en
 
 ## 3. Saldo a favor de Ganancias 2025 sin usar
 
-- La DDJJ 2025 (F.713, presentada 13/05/2026) da un **saldo a favor de $ 4.266.102,03**: los anticipos se calcularon sobre el impuesto 2024 (escala 2024, tramo del 30 %) y el de 2025 quedó en el primer tramo.
-- Igual se pagaron en efectivo los anticipos 2026 de junio a noviembre ($ 4.882.274,75); el saldo a favor podía compensarse o pedirse la reducción de anticipos.
+- La DDJJ 2025 (F.713, presentada 13/05/2026) da un **saldo a favor de $ 6.019.684,89**: los anticipos se calcularon sobre el impuesto 2024 (escala 2024, tramo del 30 %) y el de 2025 quedó en el primer tramo.
+- Igual se pagaron en efectivo los anticipos 2026 de junio a noviembre ($ 3.713.511,74); el saldo a favor podía compensarse o pedirse la reducción de anticipos.
 
 ## 4. Pasante con la pasantía vencida
 

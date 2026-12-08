@@ -779,6 +779,10 @@ for (y, m) in MONTHS:
         ars = money(a * fx(d, "USD") * Decimal("1.30")) if cur == "USD" else money(a * cpi_scale(d))
         gastos.append(dict(fecha=d, descripcion=desc, moneda=cur, importe_moneda=a if cur == "USD" else ars,
                            importe_ars=ars, categoria="software", client=None, media_id=None))
+# Trap (extended plan): Figma billed twice in September 2026 (same amount, next day); nobody claimed it back
+_dup = next(g for g in gastos if g["descripcion"] == "Figma Professional" and g["fecha"] == D(2026, 9, 8))
+gastos.append(dict(_dup, fecha=D(2026, 9, 9), nota="duplicate charge: the subscription was billed twice and never "
+                                                   "claimed back (resumen de septiembre 2026)"))
 for (mid, cl, pid, mths, meta, goog, rebilled, d) in MEDIA:
     for (y, m) in mths:
         k = len(mths)
@@ -1037,6 +1041,8 @@ n["retenciones"] = write_csv(OUT, "retenciones.csv", retenciones)
 n["proveedores"] = write_csv(OUT, "proveedores.csv", list(SUPPLIERS.values()))
 n["comprobantes_recibidos"] = write_csv(OUT, "comprobantes_recibidos.csv", strip(rec))
 n["pagos"] = write_csv(OUT, "pagos.csv", pagos)
+for _g in gastos:
+    _g.setdefault("nota", None)
 n["gastos_tarjeta"] = write_csv(OUT, "gastos_tarjeta.csv", gastos)
 n["pauta"] = write_csv(OUT, "pauta.csv", media_rows)
 n["mercado_pago_movimientos"] = write_csv(OUT, "mercado_pago_movimientos.csv", mp)

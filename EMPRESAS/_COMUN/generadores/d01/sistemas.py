@@ -107,7 +107,8 @@ ACC = OrderedDict([
     ("5.1.2.05", "Software y suscripciones"), ("5.1.2.06", "Comisiones Mercado Pago"), ("5.1.2.07", "Seguros"),
     ("5.1.2.08", "Gastos de oficina"), ("5.1.2.09", "Mensajería"), ("5.1.2.10", "Ingresos Brutos"),
     ("5.1.2.11", "Amortizaciones bienes de uso"), ("5.1.2.12", "Impuesto Ley 25.413"), ("5.1.2.13", "Comisiones y gastos bancarios"),
-    ("5.1.2.14", "Intereses y gastos financieros"),
+    ("5.1.2.14", "Intereses y gastos financieros"), ("5.1.2.15", "Expensas oficina"), ("5.1.2.16", "Energía eléctrica"),
+    ("5.1.2.17", "Movilidad y viáticos"),
     ("5.1.3.01", "Sueldos y jornales"), ("5.1.3.02", "Cargas sociales"), ("5.1.4.01", "Impuesto a las Ganancias"),
 ])
 VENTA_ACC = {"abono": "4.1.1.01", "proyecto": "4.1.1.02", "pauta": "4.1.1.04", "correccion": None}
@@ -244,6 +245,7 @@ def journal():
         add(month_end(y, m), f"Resumen tarjeta corporativa {MESES[m - 1]} {y}", lines)
         pay = month_end(y, m) + dt.timedelta(days=10)
         add(pay, f"Pago resumen tarjeta {MESES[m - 1]} {y}", [("2.1.1.02", tot, 0), ("1.1.1.02", 0, tot)])
+    office_entries(add)
     for mv in MP:
         if mv["tipo"] == "Transferencia a cuenta bancaria propia":
             v = -money(mv["importe_neto"])
@@ -269,6 +271,32 @@ def journal():
 
 
 GAN_2025_CALC = None
+
+
+def office_entries(add):
+    """Building fees paid by transfer, electricity paid by direct debit and the petty-cash fund (ext_data)."""
+    from . import ext_data as XD
+    for e in XD.EXPENSAS:
+        y, m = map(int, e["periodo"].split("-"))
+        add(e["pago_fecha"], f"Expensas Gorriti 4870 UF 6 {MESES[m - 1]} {y} - {XD.CONSORCIO['name']} (transferencia)",
+            [("5.1.2.15", e["pago_importe"], 0), ("1.1.1.02", 0, e["pago_importe"])])
+    for x in XD.LUZ:
+        add(x["debito"], f"Energía eléctrica Gorriti 4870 - {XD.DISTRIB['short']} factura {x['factura']} (débito automático)",
+            [("5.1.2.16", x["total"], 0), ("1.1.1.02", 0, x["total"])])
+    add(XD.FONDO_UP, "Ampliación fondo fijo caja chica a $ 300.000 (extracción)",
+        [("1.1.1.01", XD.FONDO[2026] - XD.FONDO[2025], 0), ("1.1.1.02", 0, XD.FONDO[2026] - XD.FONDO[2025])])
+    for y, m in months(2025, 1, 2026, 11):
+        cc = XD.caja_month(y, m)
+        if not cc:
+            continue
+        by = defaultdict(Decimal)
+        for c in cc:
+            by[c["cuenta"]] += c["importe"]
+        tot = sum(by.values())
+        d = XD.rendicion_date(y, m)
+        add(d, f"Rendición caja chica {MESES[m - 1]} {y} ({len(cc)} comprobantes)",
+            [(a, v, 0) for a, v in sorted(by.items())] + [("1.1.1.01", 0, tot)])
+        add(d, f"Reposición fondo fijo caja chica {MESES[m - 1]} {y} (extracción)", [("1.1.1.01", tot, 0), ("1.1.1.02", 0, tot)])
 
 
 def _tax_months():
@@ -722,6 +750,13 @@ def pauta():
 
 
 def presupuesto_2026():
+    rows = presupuesto_2026_rows()
+    D.xlsx(os.path.join(PLAN, "Presupuesto 2026.xlsx"), [{"name": "Presupuesto", "rows": rows, "bold_rows": [0, 2, 3, 8, 10, len(rows) - 3, len(rows) - 1],
+                                                           "freeze": "B4", "formats": {i: "#,##0" for i in range(1, 15)}}],
+           creator=PEOPLE["bs01"]["name"], when=dt.datetime(2025, 12, 16, 20, 12))
+
+
+def presupuesto_2026_rows():
     # 2025 actuals by line, then the 2026 plan agreed in December 2025
     act = defaultdict(Decimal)
     for i in INV:
@@ -764,9 +799,7 @@ def presupuesto_2026():
     rows.append([])
     res = [a - b for a, b in zip(tot_in, tot_out)]
     rows.append(["RESULTADO"] + res + [sum(res), None])
-    D.xlsx(os.path.join(PLAN, "Presupuesto 2026.xlsx"), [{"name": "Presupuesto", "rows": rows, "bold_rows": [0, 2, 3, 8, 10, len(rows) - 3, len(rows) - 1],
-                                                           "freeze": "B4", "formats": {i: "#,##0" for i in range(1, 15)}}],
-           creator=PEOPLE["bs01"]["name"], when=dt.datetime(2025, 12, 16, 20, 12))
+    return rows
 
 
 def planillas():
