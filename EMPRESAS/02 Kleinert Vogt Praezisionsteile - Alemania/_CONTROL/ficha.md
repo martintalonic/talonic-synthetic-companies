@@ -202,4 +202,6 @@ Names refer to the org chart.
 
 - **Ingestion formats, to confirm with Saurabh and Nastassia.** SAP and DATEV exports as CSV, emails as .eml, Teams transcripts as .vtt.
 - **One Talonic workspace per company,** to confirm.
-- **Volume.** If ingestion cost is a concern, generate a light version first (Jul–Nov 2026 only) and then the full period.
+- **Light scope (Dec 2026 batch).** System exports (SAP, DATEV, HubSpot, Personio) cover the whole period, Jan 2025 – Nov 2026. Documents (Outlook, SharePoint, e-invoices, Teams) cover Jun – Nov 2026, plus the earlier documents the key facts need (framework contracts in force, the Hessler case, the Rheintal surcharge, the supplier invoices with mismatches, the double-paid CNC invoice…). The document window is one parameter (`kv02/base.py`, `DOC_FROM`), so the full period can be generated later.
+- **Profit margin.** Raw material is cheap for small turned parts (≈ 13 % of revenue in the truth) and the truth has no other large cost blocks, so DATEV shows a high result: ≈ 16 % after tax in 2025 even with the tariff payments (Urlaubsgeld, T-ZUG, Weihnachtsgeld) and quarterly tax prepayments. Realistic would be 4–8 %. Fixing it means more purchasing volume in the truth, which would move trap amounts already in this ficha; left as is unless Martin wants it.
+- **Supplier certificates.** The first truth version had 11 supplier ISO certificates expiring without renewal; only Härterei Kocher's is meant to (trap). Renewals were added (`certificados.csv`, 41 rows).
