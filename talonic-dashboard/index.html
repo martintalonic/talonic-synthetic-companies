@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="claude:search" content="Synthetic companies dashboard: 10 test companies for Talonic, their files, sectors, sizes and the real systems their data comes from.">
 <title>Synthetic Companies · Talonic</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -233,6 +234,50 @@ details.p>summary .fd,details.l>summary .fd{color:var(--ink-2);font-weight:500}
 @media (max-width:720px){.tree summary,.fl{grid-template-columns:1fr;gap:4px}.fmeta{justify-content:flex-start;padding-left:18px}.cnt{text-align:left;min-width:0}.tree details{margin-left:10px}.fl{margin-left:10px;padding-left:14px}}
 @media (max-width:1100px){.org-cols{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.org-cols::before,.org-col::before,.org-root::after{display:none}.org-root{padding-bottom:12px}.org-cols{padding-top:0}.acc-def{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:repeat(3,1fr)}.flow,.metrics{grid-template-columns:repeat(2,1fr)}.lrow{grid-template-columns:1fr 1fr}.lote{grid-column:1/-1}}
 @media (max-width:720px){.kpis,.why{grid-template-columns:1fr 1fr}.why{grid-template-columns:1fr}.lrow{grid-template-columns:1fr}.nav-tag,.pill-int{display:none}.pair,.twocol{grid-template-columns:1fr}.facts,.facts.f3{grid-template-columns:1fr 1fr}.src{grid-template-columns:1fr;gap:4px}.streaks{opacity:.35}.personas,.acc-def{grid-template-columns:1fr}.org{padding:16px 12px}}
+/* tabs */
+.tabs{display:flex;gap:2px;border:1px solid var(--line);border-radius:10px;padding:3px;background:var(--surface)}
+.tabbtn{all:unset;cursor:pointer;font:500 13px/1 var(--sans);padding:8px 12px;border-radius:7px;color:var(--ink-2);white-space:nowrap}
+.tabbtn:hover{color:var(--ink)}
+.tabbtn[aria-selected=true]{background:var(--ink);color:#fff}
+.tabbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+/* inventory */
+.inv-top{padding-top:56px}
+.inv-top h1{font-size:clamp(34px,4vw,52px);max-width:22ch}
+.inv-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.inv-k .tile{box-shadow:none}
+.inv-t{min-width:640px;table-layout:auto;font-size:14px}
+.inv-t th,.inv-t td{padding:12px 14px;vertical-align:middle}
+.inv-t thead th,.inv-t thead th:first-child{font:500 12.5px/1.3 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink-2);background:var(--bg);width:auto;border-right:0}
+.inv-t td.r,.inv-t th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.inv-t .id{font:500 11px/1 var(--mono);color:var(--accent);letter-spacing:.1em}
+.inv-t .nm{font-weight:600}
+.inv-t .sub{display:block;font-size:12.5px;color:var(--ink-2);font-weight:400}
+.inv-t tbody tr{transition:background .12s}
+.inv-t tbody tr.hl{background:var(--accent-tint)}
+.inv-t tbody tr[data-co]{cursor:default}
+.fbar{display:flex;align-items:center;gap:10px;min-width:180px}
+.fbar i{display:block;flex:none;height:8px;border-radius:0 4px 4px 0;background:var(--accent)}
+.fbar b{font:600 14px/1 var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap}
+.inv-t tfoot td{font:600 15px/1.2 var(--display);background:var(--bg);border-top:1px solid var(--line);border-bottom:0}
+.cloud{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:20px 22px;padding:44px clamp(14px,3vw,44px) 40px;background:radial-gradient(700px 300px at 50% 45%,#6b43c90d,transparent 70%),var(--surface);border:1px solid var(--line);border-radius:16px}
+.sys{display:flex;flex-direction:column;align-items:center;gap:7px;transform:translateY(var(--dy,0));transition:opacity .15s;outline:none}
+.sys .tl{width:var(--s);height:var(--s);border-radius:calc(var(--s) * .24);background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px -16px #14141e40;transition:transform .15s,border-color .15s}
+.sys img{width:66%;height:66%;object-fit:contain;display:block}
+.sys .mono{font:700 calc(var(--s) * .3)/1 var(--display);color:var(--ink-2);letter-spacing:-.02em}
+.sys .nm{font-size:12.5px;color:var(--ink-2);white-space:nowrap;line-height:1.2;text-align:center}
+.sys .nm b{color:var(--ink);font-weight:600}
+.sys:hover .tl,.sys:focus-visible .tl{transform:translateY(-2px);border-color:var(--accent)}
+.sys:focus-visible .tl{outline:2px solid var(--accent);outline-offset:2px}
+.cloud.dim .sys:not(.on){opacity:.16}
+.cl-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin-top:14px;font-size:13.5px;color:var(--ink-2)}
+.cl-foot .key{display:inline-flex;align-items:center;gap:8px}
+.cl-foot .key i{display:inline-block;border:1px solid var(--line-2);border-radius:5px;background:#fff}
+@media (max-width:900px){.inv-k{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.nav-in{flex-wrap:wrap;height:auto;padding:10px 0;row-gap:10px}.tabs{order:3;flex:1 1 100%}.tabbtn{flex:1;text-align:center}}
+@media (max-width:720px){.nav-in{gap:10px}.tabbtn{padding:8px 9px;font-size:12.5px}.cloud{gap:14px 12px;padding:28px 10px}}
+@media (max-width:600px){.inv-t{min-width:0}.inv-t,.inv-t tbody,.inv-t tfoot{display:block;width:100%}.inv-t thead{display:none}.inv-t tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 14px;border-bottom:1px solid var(--divider)}.inv-t td{border:0;padding:0}.inv-t td.r{text-align:left;white-space:normal}.inv-t td[data-l]::before{content:attr(data-l) " ";color:var(--ink-3);font-size:12px}.inv-t td.c-name{grid-column:1/-1}.inv-t td.c-files{grid-column:1/-1}.fbar{min-width:0}.inv-t tfoot tr{display:flex;flex-wrap:wrap;gap:4px 14px}}
+@media (prefers-reduced-motion:reduce){.sys,.sys .tl,.inv-t tbody tr{transition:none}}
 @media (prefers-reduced-motion:reduce){.co{transition:none}}
 @media print{.nav{position:static}.seg,.filters{display:none}.co{break-inside:avoid}}
 </style>
@@ -242,6 +287,7 @@ details.p>summary .fd,details.l>summary .fd{color:var(--ink-2);font-weight:500}
   <div class="wrap nav-in">
     <a class="brand" href="https://talonic.com" target="_blank" rel="noopener"><img src="talonic-logo-nav.png" alt="Talonic" id="logo"></a>
     <span class="nav-tag" data-t="navTag"></span>
+    <div class="tabs" role="tablist" id="tabs"><button type="button" class="tabbtn" role="tab" id="tab-plan" data-tab="plan" aria-controls="pane-plan" data-t="tabPlan"></button><button type="button" class="tabbtn" role="tab" id="tab-inv" data-tab="inv" aria-controls="pane-inv" data-t="tabInv"></button></div>
     <div class="nav-r">
       <span class="pill-int" data-t="internal"></span>
       <div class="seg" role="group" aria-label="Idioma / Language">
@@ -252,6 +298,7 @@ details.p>summary .fd,details.l>summary .fd{color:var(--ink-2);font-weight:500}
 </header>
 
 <main>
+<div id="pane-plan" role="tabpanel" aria-labelledby="tab-plan">
   <section class="hero">
     <svg class="streaks" viewBox="0 0 1200 640" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"></svg>
     <div class="wrap">
@@ -301,6 +348,24 @@ details.p>summary .fd,details.l>summary .fd{color:var(--ink-2);font-weight:500}
     <div class="callout" id="callout"></div>
     <div class="metrics" id="metrics"></div>
   </section>
+</div>
+<div id="pane-inv" role="tabpanel" aria-labelledby="tab-inv" hidden>
+  <section class="wrap inv-top">
+    <p class="eyebrow" data-t="invEyebrow"></p>
+    <h1 id="invTitle"></h1>
+    <p class="lede" data-t="invLede"></p>
+    <div class="inv-k" id="invK"></div>
+  </section>
+  <section class="sec wrap" style="padding-top:56px">
+    <div class="sec-head"><div><h2 data-t="invTblTitle"></h2><p class="sec-note" data-t="invTblNote"></p></div></div>
+    <div class="tbl-wrap"><table class="inv-t" id="invTbl"></table></div>
+  </section>
+  <section class="sec wrap" style="padding-bottom:24px">
+    <div class="sec-head"><div><h2 id="clTitle"></h2><p class="sec-note" data-t="clNote"></p></div></div>
+    <div class="cloud" id="cloud" role="list"></div>
+    <div class="cl-foot"><span class="key" id="clKey"></span><span data-t="clFict"></span></div>
+  </section>
+</div>
 </main>
 
 <footer><div class="wrap"><span data-t="foot"></span><span data-t="footR"></span></div></footer>
@@ -370,7 +435,24 @@ const T={
   fiOpen:L('Abrir todo','Expand all'),fiClose:L('Cerrar todo','Collapse all'),
   fiCtl:L('No se sube a Talonic','Not uploaded to Talonic'),fiRep:L('{n} carpetas','{n} folders'),
   fiBtn:L('Ver carpetas y archivos','View folders & files'),
-  noFi:L('No se pudo cargar archivos.js.','Could not load archivos.js.')
+  noFi:L('No se pudo cargar archivos.js.','Could not load archivos.js.'),
+  tabPlan:L('Plan y avance','Plan & progress'),tabInv:L('Empresas y fuentes','Companies & sources'),
+  invEyebrow:L('Inventario','Inventory'),
+  invTitle:L('{c} empresas, {f} archivos y {s} sistemas reales','{c} companies, {f} files and {s} real systems'),
+  invLede:L('Lo que ya está generado: quiénes son las empresas, cuánto pesa cada una y de qué sistemas salen sus datos.','What is already generated: who the companies are, how big each one is and which systems their data comes from.'),
+  kInvCo:L('Empresas','Companies'),kInvCoS:L('10 países, 10 idiomas','10 countries, 10 languages'),
+  kInvEmp:L('Empleados ficticios','Fictional employees'),kInvEmpS:L('de 15 a 600 por empresa','15 to 600 per company'),
+  kInvF:L('Archivos creados','Files created'),kInvFS:L('lo que se sube a Talonic','what gets loaded into Talonic'),
+  kInvS:L('Sistemas reales','Real systems'),kInvSS:L('más bancos y proveedores ficticios','plus fictional banks and vendors'),
+  invTblTitle:L('Las 10 empresas','The 10 companies'),
+  invTblNote:L('Archivos creados: solo los datos que se cargan en Talonic (sin la verdad ni las trampas). Pasá el mouse por una fila para ver sus fuentes en la nube.','Files created: only the data loaded into Talonic (no ground truth or traps). Hover a row to see its sources in the cloud.'),
+  thCo:L('Empresa','Company'),thCountry:L('País','Country'),thSector:L('Rubro','Sector'),thEmp:L('Empleados','Employees'),thRev:L('Facturación','Revenue'),thSrc:L('Fuentes','Sources'),thFiles:L('Archivos creados','Files created'),
+  totRow:L('Total','Total'),
+  clTitle:L('{s} sistemas de los que salen los datos','{s} systems the data comes from'),
+  clNote:L('Cada logo es un sistema real que exportó datos en al menos una empresa. El tamaño indica en cuántas empresas aparece; pasá el mouse para ver cuáles.','Each logo is a real system that exported data in at least one company. Size shows how many companies use it; hover to see which.'),
+  clKey:L('Tamaño = cantidad de empresas (1 a 6)','Size = number of companies (1 to 6)'),
+  clFict:L('Sin logo, porque son ficticios: 8 bancos, 3 transportistas, el TMS KursPlan, el GPS Lokator y las tarjetas PaliwoNet. NF-e, FatturaPA y ZUGFeRD son estándares sin logo oficial: van con sus iniciales.','No logo because they are fictional: 8 banks, 3 carriers, the KursPlan TMS, the Lokator GPS and PaliwoNet fuel cards. NF-e, FatturaPA and ZUGFeRD are standards with no official logo, so they show their initials.'),
+  usedBy:L('Lo usan','Used by'),coN:L('{n} empresa','{n} company'),coNs:L('{n} empresas','{n} companies')
 };
 const CATS=[
   ['mail',L('Correo','Email')],['files',L('Archivos','Files')],['erp',L('ERP / gestión','ERP / ops')],['acct',L('Contabilidad','Accounting')],
@@ -684,7 +766,69 @@ function renderFiles(){
     <div class="ft-leg"><span><i class="sd d"></i>${esc(t('fiExists'))}</span><span><i class="sd m"></i>${esc(t('fiMixed'))}</span><span><i class="sd p"></i>${esc(t('fiPlan'))}</span><span><i class="sd l"></i>${esc(t('fiLater'))}</span></div>
     <div class="tree">${o.tree.map(n=>dirNode(n,0,false)).join('')}</div>`;
 }
-function renderAll(){renderStatic();renderKpis();renderWhy();renderFilters();renderRows();renderMatrix();renderFiles();renderOrg()}
+/* real systems behind each company's DATOS folders: [logo file, name, companies]. Fictional banks, carriers and vendors are left out. */
+const SYS=[
+ ['outlook','Outlook',['02','04','05','07','08','09']],['gmail','Gmail',['01','03','06','10']],
+ ['google-drive','Google Drive',['01','03','06']],['sharepoint','SharePoint',['02','04','09']],['onedrive','OneDrive',['08','09']],
+ ['teams','Microsoft Teams',['02','04']],['google-meet','Google Meet',['01']],['zoom','Zoom',['03']],['slack','Slack',['03']],['whatsapp','WhatsApp',['06']],
+ ['sap','SAP',['02','09']],['hubspot','HubSpot',['02','03']],['datev','DATEV',['02']],['personio','Personio',['02']],
+ ['exact-online','Exact Online',['03']],['stripe','Stripe',['03']],['docusign','DocuSign',['03']],
+ ['pennylane','Pennylane',['04']],['payfit','PayFit',['04']],['harvest','Harvest',['04']],
+ ['comarch','Comarch Optima',['05']],['sienge','Sienge',['06']],['teamsystem','TeamSystem',['07']],
+ ['xero','Xero',['08']],['arthur-online','Arthur Online',['08']],['fixflo','Fixflo',['08']],
+ ['fortnox','Fortnox',['09']],['sage','Sage',['09']],['excel','Excel',['09']],
+ ['prestashop','PrestaShop',['10']],['amazon','Amazon Seller Central',['10']],['holded','Holded',['10']],
+ ['colppy','Colppy',['01']],['mercado-pago','Mercado Pago',['01']],
+ ['arca','ARCA',['01']],['xrechnung','XRechnung',['02']],['zugferd','ZUGFeRD',['02']],['chorus-pro','Chorus Pro',['04']],
+ ['ksef','KSeF',['05']],['nfe','NF-e / NFS-e',['06']],['fatturapa','FatturaPA · SdI',['07']],['verifactu','Verifactu',['10']]
+];
+const LOGO_PNG=new Set(['exact-online','pennylane','payfit','harvest','comarch','sienge','teamsystem','arthur-online','fixflo','fortnox','holded','colppy','arca','xrechnung','chorus-pro','ksef','verifactu','docusign']);
+const NO_LOGO=new Set(['zugferd','nfe','fatturapa']); /* no usable original logo: shown as a monogram */
+const logoSrc=k=>'logos/'+k+(LOGO_PNG.has(k)?'.png':'.svg');
+const filesOf=id=>{const a=ARCHD()[id];if(!a)return 0;const d=a.tree.find(n=>n.d==='DATOS');return d?agg(d).dn:0};
+const fmt=n=>n.toLocaleString(loc());
+let tab='plan';
+function renderTab(){
+  document.querySelectorAll('.tabbtn').forEach(b=>{const on=b.dataset.tab===tab;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
+  $('pane-plan').hidden=tab!=='plan';$('pane-inv').hidden=tab!=='inv';
+}
+function renderInv(){
+  const rows=C.map(c=>({c,f:filesOf(c.id),n:SYS.filter(x=>x[2].includes(c.id)).length}));
+  const totF=rows.reduce((a,r)=>a+r.f,0), totE=C.reduce((a,c)=>a+c.emp,0), maxF=Math.max(...rows.map(r=>r.f),1);
+  $('invTitle').textContent=t('invTitle').replace('{c}',C.length).replace('{f}',fmt(totF)).replace('{s}',SYS.length);
+  $('invK').innerHTML=[[t('kInvCo'),C.length,t('kInvCoS')],[t('kInvEmp'),fmt(totE),t('kInvEmpS')],[t('kInvF'),fmt(totF),t('kInvFS')],[t('kInvS'),SYS.length,t('kInvSS')]]
+    .map(([l,v,su])=>`<div class="tile"><div class="lbl">${esc(l)}</div><div class="val">${esc(v)}</div><div class="sub">${esc(su)}</div></div>`).join('');
+  const head=`<thead><tr><th>${esc(t('thCo'))}</th><th>${esc(t('thSector'))}</th><th class="r">${esc(t('thEmp'))}</th><th class="r">${esc(t('thRev'))}</th><th class="r">${esc(t('thSrc'))}</th><th>${esc(t('thFiles'))}</th></tr></thead>`;
+  const body=rows.map(({c,f,n})=>`<tr data-co="${c.id}" tabindex="0"><td class="c-name"><span class="id">${c.id}</span> <span class="nm">${esc(c.name)}</span><span class="sub">${esc(c.city)}, ${esc(tr(c.country))}</span></td>
+    <td data-l="">${esc(tr(c.sector))}</td><td class="r" data-l="${esc(t('thEmp'))}">${fmt(c.emp)}</td><td class="r" data-l="${esc(t('thRev'))}">${esc(c.ficha?tr(c.ficha.rev):'')}</td><td class="r" data-l="${esc(t('thSrc'))}">${n}</td>
+    <td class="c-files"><div class="fbar"><i style="width:calc((100% - 62px) * ${(f/maxF).toFixed(4)})"></i><b>${fmt(f)}</b></div></td></tr>`).join('');
+  const foot=`<tfoot><tr><td>${esc(t('totRow'))}: ${C.length}</td><td></td><td class="r">${fmt(totE)}</td><td></td><td class="r">${SYS.length}</td><td>${fmt(totF)}</td></tr></tfoot>`;
+  $('invTbl').innerHTML=head+`<tbody>${body}</tbody>`+foot;
+  renderCloud();
+}
+const mono=n=>n.replace(/[^A-Za-z0-9]/g,'').slice(0,2).toUpperCase();
+function renderCloud(){
+  const cl=$('cloud'), k=cl.clientWidth&&cl.clientWidth<640?.7:1;
+  const sorted=[...SYS].sort((a,b)=>b[2].length-a[2].length||a[1].localeCompare(b[1]));
+  const order=[];sorted.forEach((x,i)=>i%2?order.push(x):order.unshift(x));
+  let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  const short=id=>(C.find(c=>c.id===id)||{}).short||id;
+  $('clTitle').textContent=t('clTitle').replace('{s}',SYS.length);
+  cl.innerHTML=order.map(([key,name,cos])=>{
+    const n=cos.length, size=Math.round((54+17*(n-1))*k), dy=Math.round((rnd()-.5)*18*k);
+    const cnt=t(n===1?'coN':'coNs').replace('{n}',n), tip=`${name} · ${cnt}: ${cos.map(short).join(', ')}`;
+    return `<div class="sys" role="listitem" tabindex="0" data-sys="${key}" data-cos="${cos.join(' ')}" title="${esc(tip)}" aria-label="${esc(tip)}" style="--s:${size}px;--dy:${dy}px">
+      <span class="tl">${NO_LOGO.has(key)?`<span class="mono">${esc(mono(name))}</span>`:`<img src="${logoSrc(key)}" alt="" loading="lazy" data-mono="${esc(mono(name))}">`}</span><span class="nm"><b>${esc(name)}</b>${n>1?' · '+n:''}</span></div>`;
+  }).join('');
+  cl.querySelectorAll('img').forEach(im=>im.addEventListener('error',()=>{const m=document.createElement('span');m.className='mono';m.textContent=im.dataset.mono;im.replaceWith(m)}));
+  $('clKey').innerHTML=[1,3,6].map(n=>{const z=Math.round((54+17*(n-1))*.32);return `<i style="width:${z}px;height:${z}px"></i>`}).join('')+esc(t('clKey'));
+}
+function hiCo(id){const cl=$('cloud');cl.classList.toggle('dim',!!id);cl.querySelectorAll('.sys').forEach(l=>l.classList.toggle('on',!!id&&l.dataset.cos.split(' ').includes(id)))}
+function hiSys(el){document.querySelectorAll('#invTbl tr[data-co]').forEach(r=>r.classList.toggle('hl',!!el&&el.dataset.cos.split(' ').includes(r.dataset.co)))}
+document.addEventListener('mouseover',e=>{const r=e.target.closest&&e.target.closest('#invTbl tr[data-co]');const l=e.target.closest&&e.target.closest('.sys');hiCo(r?r.dataset.co:null);hiSys(l)});
+document.addEventListener('focusin',e=>{const r=e.target.closest('#invTbl tr[data-co]');const l=e.target.closest('.sys');hiCo(r?r.dataset.co:null);hiSys(l)});
+const clRO=new ResizeObserver(()=>{if(tab==='inv')renderCloud()});clRO.observe($('cloud'));
+function renderAll(){renderStatic();renderKpis();renderWhy();renderFilters();renderRows();renderMatrix();renderFiles();renderOrg();renderTab();renderInv()}
 
 function streaks(){
   let p='';
@@ -698,6 +842,8 @@ function streaks(){
 }
 
 document.addEventListener('click',e=>{
+  const tb=e.target.closest('.tabbtn');
+  if(tb){tab=tb.dataset.tab;history.replaceState(null,'',tab==='inv'?'#fuentes':location.pathname+location.search);renderTab();if(tab==='inv')renderCloud();window.scrollTo({top:0});return}
   const lb=e.target.closest('.seg button');
   if(lb){lang=lb.dataset.lang;try{localStorage.setItem('tl-synth-lang',lang)}catch(_){};renderAll();return}
   const fi=e.target.closest('[data-fi]');
@@ -716,11 +862,14 @@ document.addEventListener('click',e=>{
   if(co){openCo(co.dataset.id)}
 });
 document.addEventListener('keydown',e=>{
+  const tb=e.target.closest&&e.target.closest('.tabbtn');
+  if(tb&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){const o=tb.dataset.tab==='plan'?'inv':'plan';document.querySelector(`.tabbtn[data-tab="${o}"]`).click();document.querySelector(`.tabbtn[data-tab="${o}"]`).focus();return}
   const co=e.target.closest&&e.target.closest('.co');
   if(co&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openCo(co.dataset.id)}
 });
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 $('logo').addEventListener('error',function(){const s=document.createElement('span');s.className='wordmark';s.textContent='Talonic';this.replaceWith(s)});
+if(/^#(fuentes|inventario|sources)$/.test(location.hash))tab='inv';
 streaks();renderAll();
 </script>
 </body>
