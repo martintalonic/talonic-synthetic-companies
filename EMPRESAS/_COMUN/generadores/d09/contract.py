@@ -9,9 +9,9 @@ from reportlab.platypus import Spacer, Table, TableStyle, KeepTogether, PageBrea
 
 from .base import D, R
 
-SC = D.styles(9.6, "Times")
-SC["j"] = ParagraphStyle("cj9", parent=SC["j"], alignment=TA_JUSTIFY, leading=13, spaceAfter=4)
-SC["cl"] = ParagraphStyle("cl9", parent=SC["j"], fontName="Times-Bold", spaceBefore=6, spaceAfter=2, keepWithNext=1)
+SC = D.styles(10.8, "Times")
+SC["j"] = ParagraphStyle("cj9", parent=SC["j"], alignment=TA_JUSTIFY, leading=15.2, spaceAfter=5.5)
+SC["cl"] = ParagraphStyle("cl9", parent=SC["j"], fontName="Times-Bold", spaceBefore=9, spaceAfter=3, keepWithNext=1)
 SC["tit"] = ParagraphStyle("tit9", parent=SC["j"], fontName="Times-Bold", fontSize=14, leading=18, alignment=TA_CENTER)
 SC["sub"] = ParagraphStyle("sub9", parent=SC["j"], alignment=TA_CENTER, spaceAfter=10)
 SC["li"] = ParagraphStyle("li9", parent=SC["j"], leftIndent=8 * D.mm, firstLineIndent=-5 * D.mm, spaceAfter=2)
@@ -59,8 +59,8 @@ def render(path, title, subtitle, parties, clauses, signers, *, place_date, auth
     if scan:
         with tempfile.TemporaryDirectory() as td:
             clean = os.path.join(td, "c.pdf")
-            D.build_pdf(clean, st, title=title, author=author, page_numbers=page_fmt, margins=(22, 22, 20, 20))
+            D.build_pdf(clean, st, title=title, author=author, page_numbers=page_fmt, margins=(25, 25, 25, 25))
             D.scan(clean, path, seed=scan, when=when)
     else:
-        D.build_pdf(path, st, title=title, author=author, page_numbers=page_fmt, margins=(22, 22, 20, 20), creator="Microsoft Word")
+        D.build_pdf(path, st, title=title, author=author, page_numbers=page_fmt, margins=(25, 25, 25, 25), creator="Microsoft Word")
     return path
