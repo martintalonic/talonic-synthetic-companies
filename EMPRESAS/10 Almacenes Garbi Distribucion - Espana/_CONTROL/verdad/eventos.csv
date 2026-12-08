@@ -1,0 +1,48 @@
+﻿fecha,tipo,descripcion,referencia,trampa
+2026-06-01,contexto,Inicio del período generado (junio-noviembre 2026). Verifactu activo desde el 2/1/2026 por Holded.,,
+2026-06-01,trampa,Drogueria Planas S.L. (C012) es sociedad y se le cobra recargo de equivalencia en todas sus facturas.,C012,RE-1
+2026-07-01,trampa,Factura F2026-0954 aceptada con errores por la AEAT (NIF no identificado).,F2026-0954,VF-NIF
+2026-07-03,trampa,"Factura 20260081 de Cistelleria i Ordre Empordà, S.L.: S-PRECIO-PEDIDO.",20260081,S-PRECIO-PEDIDO
+2026-07-13,trampa,"Desde esta fecha las facturas de Drogueria Casas (C007, autónomo en recargo de equivalencia) salen sin recargo.",C007,RE-2
+2026-07-13,trampa,Pedido Amazon 402-9178618-2562195 enviado (MSP260797936684) sin confirmar en Seller Central; Amazon lo cancela y nunca lo paga. Tiene factura simplificada FS2026-06404 sin rectificar.,402-9178618-2562195,A-SINCOBRO
+2026-08-01,contexto,Parament de la Llar Camps (C063) deja de comprar en verano.,C063,
+2026-08-01,contexto,Parament de la Llar Planas (C098) deja de comprar en verano.,C098,
+2026-08-01,contexto,Llar i Cuina Pons (C121) deja de comprar en verano.,C121,
+2026-08-03,trampa,Pedido web YGBONSSZT facturado dos veces: F2026-1152 y F2026-1241.,YGBONSSZT,B-DOBLE
+2026-08-10,trampa,Llar i Cuina Fàbregas (C029) deja de pagar sus facturas desde el 10/8.,C029,COB-IMPAGO
+2026-08-10,trampa,Ferreteria Vic Ramos (C039) deja de pagar sus facturas desde el 10/8.,C039,COB-IMPAGO
+2026-08-10,trampa,Parament de la Llar Manresa Rovira (C040) deja de pagar sus facturas desde el 10/8.,C040,COB-IMPAGO
+2026-08-12,trampa,"Factura 26.1446 de Plàstics Montcada, S.A. registrada y pagada dos veces.",26.1446,S-DUPLICADA
+2026-08-27,trampa,Pedido Amazon 407-6312219-6715011 enviado (MSP260858246468) sin confirmar en Seller Central; Amazon lo cancela y nunca lo paga. Tiene factura simplificada FS2026-07581 sin rectificar.,407-6312219-6715011,A-SINCOBRO
+2026-09-01,trampa,"Factura MP20260061291 de MesetaPack Envíos Urgentes, S.A.: C-ANULADA.",MP20260061291,C-ANULADA
+2026-09-01,trampa,"El TPV liquida al 0,60% en lugar del 0,40% del contrato.",TPV,TPV-COMISION
+2026-09-01,contexto,Los pedidos de Amazon pasan de MesetaPack a Xpress Llevant (tarifa más barata).,,
+2026-09-03,trampa,Pedido Amazon 407-1209722-4131310 enviado (XLL2200671976) sin confirmar en Seller Central; Amazon lo cancela y nunca lo paga. Tiene factura simplificada FS2026-07761 sin rectificar.,407-1209722-4131310,A-SINCOBRO
+2026-09-14,trampa,Pedido Amazon 406-3018489-7993106 enviado (XLL2523026645) sin confirmar en Seller Central; Amazon lo cancela y nunca lo paga. Tiene factura simplificada FS2026-07976 sin rectificar.,406-3018489-7993106,A-SINCOBRO
+2026-09-14,trampa,Pedido Amazon 406-6072890-6620839 facturado dos veces: FS2026-07929 y FS2026-07943.,406-6072890-6620839,A-DOBLE
+2026-09-14,trampa,Pedido Amazon 404-6760184-2656669 facturado dos veces: FS2026-07933 y FS2026-07942.,404-6760184-2656669,A-DOBLE
+2026-09-14,trampa,Pedido Amazon 406-6088287-3368500 facturado dos veces: FS2026-07939 y FS2026-07944.,406-6088287-3368500,A-DOBLE
+2026-09-14,trampa,Pedido Amazon 402-2490358-8164909 facturado dos veces: FS2026-07938 y FS2026-07941.,402-2490358-8164909,A-DOBLE
+2026-09-15,trampa,"Factura 2026/0338 de Tèxtils Ribes del Ter, S.L.: S-SUBIDA-SIN-AVISO.",2026/0338,S-SUBIDA-SIN-AVISO
+2026-09-17,trampa,Pedido Amazon 402-2150792-7289039 enviado (XLL9459485116) sin confirmar en Seller Central; Amazon lo cancela y nunca lo paga. Tiene factura simplificada FS2026-08092 sin rectificar.,402-2150792-7289039,A-SINCOBRO
+2026-09-28,trampa,"Factura V-6188 de Vidres del Maresme, S.L.: S-IVA10.",V-6188,S-IVA10
+2026-10-01,trampa,Pedido Amazon 407-4819915-1673380 enviado (XLL5085522764) sin confirmar en Seller Central; Amazon lo cancela y nunca lo paga. Tiene factura simplificada FS2026-08470 sin rectificar.,407-4819915-1673380,A-SINCOBRO
+2026-10-01,trampa,Pedido web XQAGDOZRA enviado y entregado sin factura.,XQAGDOZRA,B-SINFACTURA
+2026-10-05,trampa,Pedido Amazon 402-8775978-8479826 enviado (XLL2007674284) sin confirmar en Seller Central; Amazon lo cancela y nunca lo paga. Tiene factura simplificada FS2026-08576 sin rectificar.,402-8775978-8479826,A-SINCOBRO
+2026-10-13,trampa,"Factura 2026/0345 de Tèxtils Ribes del Ter, S.L.: S-SUBIDA-SIN-AVISO.",2026/0345,S-SUBIDA-SIN-AVISO
+2026-10-20,trampa,"Factura T2026-0200 de Teixits de Cuina Bages, S.L.: S-CANTIDAD.",T2026-0200,S-CANTIDAD
+2026-10-21,trampa,Reembolso Amazon de 77.90 EUR en el pedido 407-5232239-1554567 sin factura rectificativa.,407-5232239-1554567,A-REEMBOLSO
+2026-10-21,trampa,Reembolso Amazon de 17.95 EUR en el pedido 406-4194480-6860970 sin factura rectificativa.,406-4194480-6860970,A-REEMBOLSO
+2026-10-21,trampa,Reembolso Amazon de 38.95 EUR en el pedido 402-3774793-7649873 sin factura rectificativa.,402-3774793-7649873,A-REEMBOLSO
+2026-10-21,trampa,Reembolso Amazon de 7.95 EUR en el pedido 403-7759726-6896191 sin factura rectificativa.,403-7759726-6896191,A-REEMBOLSO
+2026-10-21,trampa,"Factura 26.1492 de Plàstics Montcada, S.A.: S-SUBIDA-SIN-AVISO.",26.1492,S-SUBIDA-SIN-AVISO
+2026-10-23,trampa,Reembolso Amazon de 2.48 EUR en el pedido 403-3431940-2600358 sin factura rectificativa.,403-3431940-2600358,A-REEMBOLSO
+2026-10-26,trampa,Reembolso Amazon de 9.95 EUR en el pedido 403-1330183-2591996 sin factura rectificativa.,403-1330183-2591996,A-REEMBOLSO
+2026-10-27,trampa,Reembolso Amazon de 103.90 EUR en el pedido 406-6482820-7452779 sin factura rectificativa.,406-6482820-7452779,A-REEMBOLSO
+2026-11-03,trampa,Reembolso Amazon de 9.95 EUR en el pedido 403-3049188-2473263 sin factura rectificativa.,403-3049188-2473263,A-REEMBOLSO
+2026-11-03,trampa,"Factura FV-26/01877 de TransVallès Express, S.L.: C-DUPLICADO.",FV-26/01877,C-DUPLICADO
+2026-11-04,trampa,Reembolso Amazon de 79.95 EUR en el pedido 407-9572035-2669327 sin factura rectificativa.,407-9572035-2669327,A-REEMBOLSO
+2026-11-09,trampa,"Factura 2026/0352 de Tèxtils Ribes del Ter, S.L.: S-SUBIDA-SIN-AVISO.",2026/0352,S-SUBIDA-SIN-AVISO
+2026-11-27,trampa,"Factura 26.1515 de Plàstics Montcada, S.A.: S-SUBIDA-SIN-AVISO.",26.1515,S-SUBIDA-SIN-AVISO
+2026-11-27,contexto,Black Friday: pico de pedidos de Amazon. Liquidación 27/11-11/12 abierta a la fecha de exportación.,,
+2026-12-03,trampa,"Factura XL-2026-09915 de Xpress Llevant Paqueteria, S.L.: C-AJENO.",XL-2026-09915,C-AJENO

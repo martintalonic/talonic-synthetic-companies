@@ -1,0 +1,171 @@
+{
+  "ventas_netas_por_mes": {
+    "2026-06": {
+      "amazon": "18783.46",
+      "b2b": "319462.81"
+    },
+    "2026-07": {
+      "amazon": "20417.11",
+      "b2b": "453594.74"
+    },
+    "2026-08": {
+      "amazon": "15933.44",
+      "b2b": "315395.58"
+    },
+    "2026-09": {
+      "amazon": "17466.91",
+      "b2b": "381751.23"
+    },
+    "2026-10": {
+      "amazon": "18173.28",
+      "b2b": "487493.04"
+    },
+    "2026-11": {
+      "amazon": "32600.82",
+      "b2b": "484502.06"
+    }
+  },
+  "ventas_netas_periodo": "2565574.48",
+  "ventas_netas_b2b": "2442199.46",
+  "ventas_netas_amazon": "123375.02",
+  "facturas_emitidas": {
+    "F1": 900,
+    "F2": 5351,
+    "F3": 26,
+    "R1": 16,
+    "R5": 144
+  },
+  "pedidos_b2b": 925,
+  "pedidos_b2b_cancelados": 12,
+  "pedidos_b2b_enviados": 896,
+  "pedidos_amazon": 5460,
+  "pedidos_amazon_enviados": 5347,
+  "amazon_pendientes_liquidacion_abierta": 302,
+  "amazon_enviados_sin_cobro": [
+    "402-9178618-2562195",
+    "407-6312219-6715011",
+    "407-1209722-4131310",
+    "406-3018489-7993106",
+    "402-2150792-7289039",
+    "407-4819915-1673380",
+    "402-8775978-8479826"
+  ],
+  "amazon_enviados_sin_cobro_importe": "261.44",
+  "amazon_facturados_dos_veces": {
+    "406-6072890-6620839": [
+      "FS2026-07929",
+      "FS2026-07943"
+    ],
+    "404-6760184-2656669": [
+      "FS2026-07933",
+      "FS2026-07942"
+    ],
+    "406-6088287-3368500": [
+      "FS2026-07939",
+      "FS2026-07944"
+    ],
+    "402-2490358-8164909": [
+      "FS2026-07938",
+      "FS2026-07941"
+    ]
+  },
+  "amazon_reembolsos_sin_rectificativa": {
+    "407-5232239-1554567": "77.90",
+    "403-1330183-2591996": "9.95",
+    "403-3431940-2600358": "2.48",
+    "406-4194480-6860970": "17.95",
+    "402-3774793-7649873": "38.95",
+    "403-7759726-6896191": "7.95",
+    "407-9572035-2669327": "79.95",
+    "403-3049188-2473263": "9.95",
+    "406-6482820-7452779": "103.90"
+  },
+  "amazon_reembolsos_sin_rectificativa_total": "348.98",
+  "amazon_liquidaciones": 13,
+  "amazon_depositado_total": "110889.39",
+  "clientes_b2b_con_pedidos": 153,
+  "proveedores": 23,
+  "envios": 6243,
+  "envios_por_transportista": {
+    "T01": 589,
+    "T02": 2685,
+    "T03": 2969
+  },
+  "etiquetas_anuladas": [
+    "MSP260891501944",
+    "MSP260847548022",
+    "MSP260852227922",
+    "MSP260816476032"
+  ],
+  "transportistas_cobros_indebidos": {
+    "FV-26/01877": {
+      "trap": "C-DUPLICADO",
+      "importe_base": "39.52"
+    },
+    "MP20260061291": {
+      "trap": "C-ANULADA",
+      "importe_base": "22.18"
+    },
+    "XL-2026-09915": {
+      "trap": "C-AJENO",
+      "importe_base": "13.56"
+    }
+  },
+  "tpv_comision_cobrada_de_mas": "1209.53",
+  "compras_netas_mercaderia": "1525588.10",
+  "iva": {
+    "2026-2T": {
+      "amount": "123159.26",
+      "base_21": "1240166.27",
+      "vat_21": "260434.95",
+      "base_re": "397011.82",
+      "re_52": "20644.65",
+      "total_devengado": "281079.60",
+      "base_deducible": "752001.73",
+      "vat_deducible": "157920.34"
+    },
+    "2026-3T": {
+      "amount": "84629.30",
+      "base_21": "1204774.97",
+      "vat_21": "253002.85",
+      "base_re": "538528.95",
+      "re_52": "28003.61",
+      "total_devengado": "281006.46",
+      "base_deducible": "940495.12",
+      "vat_deducible": "196377.16"
+    }
+  },
+  "banco_saldo_inicial": "212486.31",
+  "banco_saldo_final": "226305.84",
+  "banco_movimientos": 797,
+  "facturas_b2b_pendientes_cobro_30_11": 91,
+  "facturas_b2b_vencidas_mas_60_dias": [
+    [
+      "F2026-1241",
+      "C123",
+      "2091.51",
+      "2026-09-23",
+      68
+    ],
+    [
+      "F2026-1256",
+      "C029",
+      "1365.85",
+      "2026-09-24",
+      67
+    ],
+    [
+      "F2026-1264",
+      "C039",
+      "1829.16",
+      "2026-09-25",
+      66
+    ]
+  ],
+  "impagos_desde_septiembre": [
+    "C029",
+    "C039",
+    "C040"
+  ],
+  "archivos_previstos_nota": "see ficha §8"
+}
