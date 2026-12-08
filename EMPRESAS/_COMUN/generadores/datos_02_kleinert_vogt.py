@@ -54,6 +54,12 @@ def main(clean=False, sample=False, only=None):
         m = importlib.import_module(f"kv02.{mod}")
         res = getattr(m, fn)()
         print(f"{label}: {_short(res)}  ({time.time() - t0:.1f} s)", flush=True)
+    if sample:  # one month of each monthly DATEV file is enough to show the format
+        import glob
+        for sub in ("Buchungsstapel", "OPOS"):
+            for p in glob.glob(os.path.join(root, base.F["datev"], sub, "*")):
+                if "2026-07" not in os.path.basename(p):
+                    os.remove(p)
     if not only:
         print("Dokumententabellen:", base.write_registries())
     n, size = base.count_files(root)

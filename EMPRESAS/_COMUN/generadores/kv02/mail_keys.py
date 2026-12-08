@@ -41,6 +41,12 @@ def C(code, role):
     return A(c["name"], c["email"])
 
 
+def dear_en(code, role):
+    """English salutation for a customer contact (Czech female surnames end in -á)."""
+    last = contact_of(code, role)["name"].split()[-1]
+    return f"Dear {'Ms' if last.endswith(('á', 'ová')) else 'Mr'} {last}"
+
+
 def sig(key, **kw):
     return kv_signature(key, **kw)
 
@@ -232,7 +238,7 @@ def k07(S):
               "Please make sure every delivery note shows our PO number and part numbers.\n\n"
               + ext_sig(mw[0], "Purchasing", "C10", lang="en"), lang="en", atts=a, cc=[C("C10", "logistik")])
     m2 = reply(m1, kv("kv07"), at("2025-06-25", 16, 12),
-               "Dear Mr Weiß,\n\nthank you for the call-off. I confirm delivery of all positions in week 28 (on or before "
+               dear_en("C10", "einkauf") + ",\n\nthank you for the call-off. I confirm delivery of all positions in week 28 (on or before "
                "10 July 2025) by our forwarder Spedition Ammertal; the first-article inspection reports will travel with the "
                "shipment. You will receive an order confirmation from SAP tomorrow.\n\nLooking forward to working with you!\n\n"
                + sig("kv07", lang="en", mobile=True), lang="en")
@@ -255,7 +261,7 @@ def k09(S):
               "We will not process the payment before we receive the corrected invoice.\n\n"
               + ext_sig(tanja[0], "Accounts Payable", "C10", lang="en"), lang="en", cc=[mw])
     m2 = reply(m1, kv("kv03"), at("2025-07-11", 14, 31),
-               "Dear Ms Schulze,\n\nthank you for pointing this out, and please excuse the mistake. Your VAT ID was not yet "
+               dear_en("C10", "kreditoren") + ",\n\nthank you for pointing this out, and please excuse the mistake. Your VAT ID was not yet "
                "stored in our ERP when the first invoice was created, so the system applied German VAT.\n\nWe will cancel "
                "invoice 2530445 with a credit note and issue a new invoice without VAT early next week. The payment term of "
                "30 days will start with the date of the new invoice.\n\n" + sig("kv03", lang="en"), lang="en",
@@ -267,7 +273,7 @@ def k09(S):
     m4 = reply(m3, huber, at("2025-07-11", 15, 22), "Erledigt, ist gepflegt.\n\nThomas", lang="de")
     pdfs = [MD.sap_beleg_pdf("2540012"), MD.sap_beleg_pdf("2530462")]
     m5 = send(kv("kv03"), [tanja], "Credit note 2540012 and new invoice 2530462 (replaces 2530445)", at("2025-07-16", 11, 3),
-              f"Dear Ms Schulze,\n\nas announced, please find attached:\n\n- credit note 2540012 cancelling invoice 2530445 "
+              dear_en("C10", "kreditoren") + f",\n\nas announced, please find attached:\n\n- credit note 2540012 cancelling invoice 2530445 "
               f"({eur_en(gu['brutto'])}),\n- new invoice 2530462 dated 16.07.2025 without VAT (intra-community supply): "
               f"net amount {eur_en(f2['netto'])}, due {dd(f2['faellig'])}.\n\nSorry again for the inconvenience.\n\n"
               + sig("kv03", lang="en"), lang="en", cc=[mw, kv("kv07")], atts=pdfs)
