@@ -92,7 +92,7 @@ More totals in `_resumen.json`.
 
 | File | Rows | What it holds |
 |---|---|---|
-| `certificados.csv` | 31 | K&V's own certificates (incl. the ISO 13485 gap) and suppliers' certificates (Härterei Kocher's expired one) |
+| `certificados.csv` | 41 | K&V's own certificates (incl. the ISO 13485 gap) and suppliers' certificates with their renewals; only Härterei Kocher's (S009) expires on 31.07.2026 without a successor |
 | `certificados_material.csv` | 291 | EN 10204 3.1 certificates per raw-material receipt; `abgelegt` says whether the PDF is filed |
 | `datev_konten.csv` | 225 | SAP code ↔ DATEV account for every customer and supplier |
 | `hubspot_empresas.csv` | 300 | HubSpot companies: 85 customers, 3 duplicates, 212 prospects |

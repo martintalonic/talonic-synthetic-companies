@@ -1750,6 +1750,18 @@ for s in [x for x in SUP if x["gruppe"] in ("rohmaterial", "prozesse")][:18] + [
     CERT.append(dict(inhaber=s["code"], norm=norm, nr=f"{norm.split()[0].replace(':2015', '')}-{rng.randint(10000, 99999)}",
                      aussteller=rng.choice(["Zertifizierungsstelle Süd (fiktiv)", "QualiCert Rhein (fiktiv)", "CertAlb Zertifizierung GmbH"]),
                      gueltig_ab=a, gueltig_bis=bis, notiz=note))
+# fictional bodies get real-sounding names on the documents; suppliers renew on time (only Härterei Kocher does not).
+# A separate generator keeps the main random sequence (and every table after this point) unchanged.
+_rc = random.Random("kv02-cert-renewals")
+for c in list(CERT):
+    c["aussteller"] = c["aussteller"].replace("Zertifizierungsstelle Süd (fiktiv)", "Zertifizierungsstelle Süd GmbH") \
+        .replace("QualiCert Rhein (fiktiv)", "QualiCert Rhein GmbH")
+    if c["inhaber"] != "K&V" and not c["notiz"] and c["gueltig_bis"] < END:
+        a2 = c["gueltig_bis"] - TD(days=_rc.randint(3, 40))
+        nr2 = f"{c['nr'].split('-')[0]}-{_rc.randint(10000, 99999)}"
+        c["notiz"] = f"abgelöst durch {nr2}"
+        CERT.append(dict(inhaber=c["inhaber"], norm=c["norm"], nr=nr2, aussteller=c["aussteller"], gueltig_ab=a2,
+                         gueltig_bis=a2 + TD(days=3 * 365 - 1), notiz=f"Rezertifizierung; Nachfolger von {c['nr']}"))
 MATCERT = []
 for g in sorted(GRS, key=lambda g: g["datum"]):
     s = g["_po"]["sup"]
