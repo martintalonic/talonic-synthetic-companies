@@ -580,6 +580,8 @@ def main():
             ficha[cid] = fi
     for cid, tree in TREES.items():
         base = os.path.join(ROOT, FOLDERS[cid])
+        if os.path.exists(os.path.join(base, "README.md")):   # the English description shown on GitHub
+            tree = [F("README.md", "md", r"^README\.md$")] + list(tree)
         claimed = {}
         nodes = [resolve(n, [base], None, claimed) for n in tree]
         real = set()
