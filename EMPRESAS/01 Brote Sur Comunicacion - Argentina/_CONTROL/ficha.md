@@ -2,7 +2,7 @@
 
 > Fictional company for Talonic's synthetic test bench. Batch 1 ("The extremes").
 > This file lives in `_CONTROL` and is **never uploaded to Talonic**. It is the spec that the ground truth (`_CONTROL/verdad`) and everything in `DATOS` are generated from.
-> Owner: Martin · Version 1.1 · 7 Dec 2026 · figures match the generated truth in `verdad/`
+> Owner: Martin · Version 1.2 · 8 Dec 2026 (extended plan §11 generated) · figures match the generated truth in `verdad/`
 > Org chart and onboarding personas: `_CONTROL/organigrama_y_personas.md`
 
 ## 1. At a glance
@@ -76,14 +76,15 @@ The company hands over only what is listed here, in `DATOS`. It has a bank accou
 | Folder in `DATOS` | System | Used for | Main users | What is handed over | How clients are identified |
 |---|---|---|---|---|---|
 | `Facturacion - ARCA/Emitidas` and `Recibidas` | ARCA, the tax agency's online invoicing service (*Comprobantes en línea*) | Issuing and receiving e-invoices | Carolina, Luciano | One PDF per invoice (CAE number and QR code): issued ones from ARCA, freelancers' from ARCA, companies' from their own systems; ≈ 28% of received invoices have no PDF. Plus the *Mis Comprobantes* export (Excel) for issued and received invoices | CUIT and the full legal name as registered, in capitals (e.g. "LACTEOS DEL PLATA SOCIEDAD ANONIMA") |
-| `Contabilidad - Colppy` | Colppy | Bookkeeping; invoices are **re-typed by hand** from ARCA | Carolina, external accountant | Excel exports: clients, suppliers, sales, purchases, collections, payments, journal | Colppy client code (CLI-001…) and a short trade name ("Lácteos del Plata") |
+| `Contabilidad - Colppy` | Colppy | Bookkeeping; invoices are **re-typed by hand** from ARCA | Carolina, external accountant | Excel exports: clients, suppliers, sales, purchases, collections, payments, journal, and the trial balances at 31 Dec 2025 and 30 Nov 2026 | Colppy client code (CLI-001…) and a short trade name ("Lácteos del Plata") |
 | `Pagos - Mercado Pago` | Mercado Pago | Collecting (transfers to the company's CVU, payment links) and paying freelancers | Carolina, Luciano | Monthly account statements (CSV): date, operation ID, type, counterparty, gross amount, fee, net amount | Payer name as the payer's account shows it: sometimes the company, sometimes a person. CUIT only on some transfers |
 | `Correo - Gmail` | Google Workspace mail | Everything: proposals, approvals, invoices from freelancers, withholding certificates, disputes | Valeria, Carolina (administracion@), Julieta | Three mailboxes in Google Takeout format (.mbox), plus individual .eml files if ingestion prefers | Email domain and signature (e.g. @lacteosdelplata.com.ar) |
 | `Archivos - Google Drive/Clientes` | Drive | One folder per client: briefs, deliverables, reports | Account team | Docs, Slides and PDFs | Nicknames ("Lácteos", "Ribera", "Maleva") |
 | `Archivos - Google Drive/Propuestas y presupuestos` | Drive | Proposals and quotes | Julieta, Agustina, Facundo | Google Docs exported to PDF, some with v2 and v3 versions | Client name as written by the salesperson |
 | `Archivos - Google Drive/Contratos` | Drive | Company records, client contracts and purchase orders, supplier and freelance agreements, office lease, insurance | Valeria, Carolina | Signed scans, digitally signed PDFs, drafts in .docx, unsigned versions next to signed ones | Full legal name and CUIT; folder names use nicknames |
-| `Archivos - Google Drive/Administración` | Drive | Payroll (payslips, F.931 and its VEP), tax returns and payment slips (VAT, gross income, SICORE, income tax), signed 2025 financial statements with the auditor's report, HR files, withholding certificates | Carolina, the external accountant (Sarmiento & Galván) | PDFs: digital from the payroll software and the tax portal, scans for anything signed | CUIT, CUIL and payroll number (*legajo*) |
+| `Archivos - Google Drive/Administración` | Drive | Payroll (payslips, F.931 and its VEP), tax returns and payment slips (VAT, gross income, SICORE, income tax), signed 2024 and 2025 financial statements with the auditor's report, fixed-asset register, HR files (ART, group life, income tax on wages F.572/F.1357, holidays, medical certificates), withholding certificates, card statements, bank documents, office services, petty cash, registrations and internal policies | Carolina, Luciano, the external accountant (Sarmiento & Galván) | PDFs: digital from the payroll software, the tax portal and the providers, scans for anything signed, phone photos of receipts | CUIT, CUIL and payroll number (*legajo*) |
 | `Archivos - Google Drive/Planillas` | Google Sheets | The real control panel of the business | Carolina, Luciano, Valeria | Excel exports (see below) | Nicknames that differ from sheet to sheet |
+| `Archivos - Google Drive/Comercial` | Drive | Agency credentials and case studies | Julieta | PDFs (deck and documents) | Trade names |
 | `Reuniones - Google Meet` | Google Meet | Weekly status calls with retainer clients, internal meetings | Account team, partners | Automatic meeting notes and transcripts (Docs exported to .docx) | Names said aloud and the attendee list |
 
 **Spreadsheets (`Planillas`):**
@@ -94,6 +95,8 @@ The company hands over only what is listed here, in `DATOS`. It has a bank accou
 - **Tarifario 2025 and 2026.** Rate cards.
 - **Media pass-through.** Ad spend to re-bill.
 - **Presupuesto 2026.** The 2026 budget.
+- **Aportes sindicales.** Union dues (FAECYS and union fee) per month and employee.
+- **Gestión.** Valeria's monthly management report (budget vs actual, collections, cash, overdue invoices); partners only.
 
 ## 6. Who does what
 
@@ -145,6 +148,7 @@ Names refer to the org chart.
 - **An invoice issued by mistake.** Ombú is billed for August 2026, then a credit note is issued.
 - **Ad spend not re-billed.** Ribera Sur's media plan was ARS 18 million in two waves (April–May 2026). Only the first ARS 14 million is re-billed; the second wave (late May, ARS 4 million) never is.
 - **Different nicknames.** The same client goes by different names in *Cobranzas 2025*, *Cobranzas 2026*, Colppy and ARCA.
+- **Extended plan (`trampas_extendido.md`).** A card charge billed twice (Figma, September 2026); the office electricity still in the landlord's name (no VAT credit, not in *Mis Comprobantes*); the 2025 holiday schedule with 14 days for Ignacio Vera where the law and his signed notice say 21; and Norte Grande's supplier form with the office address Brote Sur left in 2024.
 
 ## 8. Volumes to generate
 
@@ -154,7 +158,7 @@ Status at 7 Dec 2026: **done** = generated in `DATOS` and checked against the bo
 |---|---|---|
 | Issued documents in ARCA (invoices A, B and E, plus 4 credit notes) | 237 PDFs (original, duplicate and triplicate in one file) + *Mis Comprobantes Emitidos* 2025 and 2026 | done |
 | Received invoices | 382 in *Mis Comprobantes Recibidos* 2025 and 2026; 274 PDFs (72%): freelancers from ARCA, companies in their own invoice design | done |
-| Colppy exports | 7 files (journal ≈ 3,000 lines) | done |
+| Colppy exports | 9 files: 7 exports (journal ≈ 4,400 lines) and 2 trial balances | done |
 | Mercado Pago | 23 monthly statements, ≈ 600 transactions | done |
 | Spreadsheets (`Planillas`) | 8 workbooks | done |
 | Contractual documents (`Contratos` + HR files) | 238 documents: company records, 10 retainers with addenda, POs and indexation notes, 27 suppliers, lease, insurance, HR | done |
@@ -167,8 +171,8 @@ Status at 7 Dec 2026: **done** = generated in `DATOS` and checked against the bo
 | Drive: proposals | 70 PDFs, every version: 39 decks (Google Slides) and 31 documents (Google Docs), 682 pages; net totals equal `propuestas.csv` | done |
 | Drive: client folders | 301 files: 169 content calendars (8 retainers, Jan 2025 – Nov 2026), 70 reports (63 monthly + 7 quarterly), 6 media plans, 31 briefs, 15 project trackers and 10 signed delivery notes; 958 PDF pages | done |
 | Google Meet | 45 meetings, 90 .docx (Gemini notes + transcript) in each organizer's `Meet Recordings`: 12 key meetings (9–26 min) and 33 weekly status calls built from the content calendars (8–13 min) | done |
-| Extended plan (§11) | ≈ 420 files (row 15 is done, with the client folders) | pending |
-| **Total** | **≈ 4,190 files** (3,767 done) | |
+| Extended plan (§11) | 427 files (row 15 was done with the client folders) | done |
+| **Total** | **4,194 files** | done |
 
 ## 9. What it tests in Talonic
 
@@ -182,32 +186,34 @@ Status at 7 Dec 2026: **done** = generated in `DATOS` and checked against the bo
 
 ## 10. Open points
 
+- **Extended plan, deviations from the first draft.** The ART premium is paid inside the F.931, so the monthly ART documents are premium statements, not invoices. Fibra Urbana and the cleaning company never send their invoice PDFs (ARCA trap §4), so `Servicios` holds their usage summaries and signed service sheets instead.
+
 - **Ingestion formats, to confirm with Saurabh and Nastassia.** Takeout .mbox or individual .eml for Gmail, and Excel or CSV for the system exports.
 - **One Talonic workspace per company,** to confirm.
 - **Volume.** If ingestion cost is a concern, generate a light version first (Jul–Nov 2026 only) and then the full period.
 
 ## 11. Extended plan: what a real agency would also have
 
-Added on 7 Dec 2026, after the contract samples were approved. Rule for every row: amounts come from `fin.py` (the same books as Colppy, payroll and the statements), every third party is fictional, and real platforms, unions and agencies appear only as names in lines and sheets, never as a copy of their documents.
+Added on 7 Dec 2026, after the contract samples were approved; **generated on 8 Dec 2026 (427 files)**. Rule for every row: amounts come from `fin.py` (the same books as Colppy, payroll and the statements), every third party is fictional, and real platforms, unions and agencies appear only as names in lines and sheets, never as a copy of their documents.
 
 | # | Item | Where in `DATOS` | Volume | Ties to | What it adds for Talonic |
 |---|---|---|---|---|---|
-| 1 | Company card statements, monthly (fictional bank) | `Administración/Tarjeta` + Gmail | 23 PDFs | `gastos_tarjeta.csv`, the card payments in the journal | USD software and ad spend at the card's exchange rate; the media spend to re-bill |
-| 2 | Overdraft agreement and the bank's balance confirmation for the auditor | `Administración/Banco` | 3 PDFs | overdraft limit, cash at 31 Dec 2024 and 2025 | Proves the balance-sheet cash without handing over statements (statements stay out, by design) |
-| 3 | Workers' compensation (ART) policy, monthly invoices, and coverage certificates with a waiver clause for clients' shoots; mandatory group life insurance | `Contratos/Seguros`, `Administración/RRHH/ART` | ≈ 40 | the employer contributions in the F.931 | Certificates asked for by Grupo Ribera and Lácteos before shoots |
-| 4 | Annual income-tax forms per employee: F.572 (deductions) and F.1357 (annual settlement) | `Administración/RRHH/Ganancias 4ta` | ≈ 20 | the SICORE withholdings and the payslips | Explains why some months withhold income tax and others refund it |
-| 5 | Leave: holiday schedule 2025 and 2026, signed holiday notices, medical certificates | `Administración/RRHH/Vacaciones`, `Legajos` | ≈ 40 | the holiday pay lines on the payslips | Days on payslips vs days on the schedule (one mismatch as a trap) |
-| 6 | Union contributions, monthly summary sheet only | `Planillas` | 1 workbook | the union payments in the journal | Real unions appear only as names |
-| 7 | Rent invoices, building fees and utilities (fictional providers) | `Administración/Servicios` | ≈ 90 | received invoices and payments | The CPI rent update of Jan 2026 seen in the invoices |
-| 8 | Petty cash: monthly expense reports with scanned receipts (taxis, couriers, catering) | `Administración/Caja chica` | 23 workbooks + ≈ 120 receipts | cash and card lines | Small, messy, handwritten amounts |
-| 9 | Fixed-asset register and the 2023–2024 equipment invoices | `Administración/Contabilidad` | 1 workbook + 12 PDFs | fixed assets 7.27M → 3.48M in the statements | Depreciation that ties to the balance sheet |
-| 10 | Signed 2024 financial statements and Colppy trial balances (2025 and Oct 2026) | `Administración/Contabilidad`, `Contabilidad - Colppy` | 3 files | `balance.csv`, Acta 22 | Comparatives that tie year on year |
-| 11 | Brote Sur's own registrations: ARCA registration certificate, MiPyME certificate, CABA gross-income registration, bank account certificate (CBU) | `Administración/Inscripciones` | 6 PDFs | `empresa.json` | Attached to every supplier onboarding at clients |
-| 12 | Supplier onboarding at large clients (forms that Brote Sur filled in) | `Contratos/Clientes/<client>/Alta proveedor` | 5 | Lácteos, Ribera, Norte Grande, Kunan, Northfield | The same data typed by others, with one outdated bank account |
-| 13 | Internal policies: expenses and travel, use of equipment, remote work, approval limits (the ARS 10M rule) | `Administración/Políticas` | 5 docs | §6 who does what | A written rule that some emails break |
-| 14 | Agency credentials deck and two case studies | `Comercial` | 3 PDFs | real projects in `proyectos.csv` | Claims (results, clients) that can be checked |
+| 1 | Company card statements, monthly (fictional bank) | `Administración/Tarjeta` + Gmail | 23 PDFs | `gastos_tarjeta.csv`, the card payments in the journal | USD software at the card's rate plus the 30 % perception; the media spend to re-bill; a charge billed twice (trap) |
+| 2 | Overdraft agreement and the bank's balance confirmation for the auditor | `Administración/Banco` | 3 PDFs | overdraft limit, current account at 31 Dec 2024 and 2025 | Proves the balance-sheet cash without handing over statements (statements stay out, by design) |
+| 3 | Workers' compensation (ART): policy renewals, monthly premium statements (the premium is paid inside the F.931, code 312), coverage certificates with a waiver for clients' shoots; mandatory group life insurance | `Administración/RRHH/ART y seguro de vida` | 39 PDFs | `art_cuotas.csv`, the F.931 | Certificates asked for by clients before shoots and site visits |
+| 4 | Income tax on wages: F.572 web (SiRADIG) and the 2025 annual settlement (F.1357) | `Administración/RRHH/Ganancias 4ta` | 18 F.572 + 11 F.1357 | `ganancias_4ta.csv`, the payslips | The annual tax equals what was withheld; the deductions explain why most staff pay nothing |
+| 5 | Leave: holiday schedules 2025 and 2026, signed holiday notices (45 days, LCT), medical certificates | `Administración/RRHH/Vacaciones` | 2 + 18 + 12 | `vacaciones.csv`, `licencias_medicas.csv` | Days on the schedule vs the law and the signed notice (one mismatch as a trap) |
+| 6 | Union dues, monthly summary sheet only | `Planillas` | 1 workbook | the union payments in the journal | Real unions appear only as names |
+| 7 | Office services: rent (copies of the landlord's Factura C), building fees, electricity (still in the landlord's name: trap), internet usage summaries and cleaning service sheets | `Administración/Servicios` | 90 PDFs | received invoices, `expensas.csv`, `luz.csv`, payments | The internet and cleaning invoices themselves stay only in *Mis Comprobantes* (ARCA trap §4 unchanged) |
+| 8 | Petty cash: monthly reports with phone photos of the receipts (taxis, couriers, catering) | `Administración/Caja chica` | 23 workbooks + 128 receipts | `caja_chica.csv`, the cash entries in the journal | Small, messy, handwritten amounts; two vouchers without receipt |
+| 9 | Fixed-asset register and the 2019–2023 equipment invoices (no purchases in 2024–2026: the cash-flow statements show none) | `Administración/Contabilidad/Bienes de uso` | 1 workbook + 13 PDFs | `bienes_de_uso.csv`, Anexo I: 7.27M → 3.48M | Depreciation that ties to the balance sheet |
+| 10 | Signed 2024 financial statements and Colppy trial balances (31 Dec 2025 and 30 Nov 2026) | `Administración/Contabilidad`, `Contabilidad - Colppy` | 3 files | `balance.csv`, Acta 22 | Comparatives that tie year on year |
+| 11 | Brote Sur's own registrations: ARCA registration, MiPyME certificate, CABA gross-income registration, bank account certificate (CBU), CUIT with fiscal address, supplier form template | `Administración/Inscripciones` | 6 PDFs | `empresa.json` | Attached to every supplier onboarding at clients |
+| 12 | Supplier onboarding at large clients (forms that Brote Sur filled in) | `Contratos/Clientes/<client>/Alta proveedor` | 5 | Lácteos, Ribera, Norte Grande, Kunan, Northfield | The same data typed by others; Norte Grande's has the old office address (trap) |
+| 13 | Internal policies: expenses and petty cash, use of equipment, remote work, approval limits (the ARS 10M rule), purchasing | `Administración/Políticas` | 5 docs (3–4 pages) | §6 who does what | A written rule that some emails break |
+| 14 | Agency credentials deck and two case studies | `Comercial` | 3 PDFs | real projects in `proyectos.csv`, client reports | Claims (results, clients) that can be checked |
 | 15 | Monthly content calendars per retainer client (**done** with the client folders, §8) | `Clientes/<client>/Grillas` | 169 workbooks | the scope of each retainer | Deliverables promised vs produced vs billed |
 | 16 | Monthly management report (budget vs actual), by Valeria for the partners | `Planillas/Gestión` | 23 workbooks | `Presupuesto 2026`, the journal | A partners-only document (permissions test) |
 | 17 | Bank statements | — | — | — | **Still not handed over**: this is part of the test design (§9) |
 
-**Order of work:** everything in §8 is done (Gmail and Meet were the last); next rows 1–4 and 9–11, because they tie to the statements and to payroll; then the rest. Each new type gets one sample for approval before the full run, as with the contracts.
+**What changed in the books:** the building fees (paid by transfer), the electricity (direct debit) and the petty cash (imprest fund of ARS 185,000, raised to 300,000 in January 2026) are now posted in the Colppy journal, so the 2025 statements changed: pre-tax profit 53.4M, income tax 13.4M, net profit 40.1M, and the unused income-tax credit is now 6.02M. The 2024 comparative did not change. One card charge (Figma, September 2026) was added to `gastos_tarjeta.csv` as a trap.

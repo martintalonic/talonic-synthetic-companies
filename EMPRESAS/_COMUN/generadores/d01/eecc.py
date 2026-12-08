@@ -45,13 +45,23 @@ ACC_FN = {"5.1.1.01": {"costo": 1}, "5.1.1.02": {"costo": 1}, "5.1.1.03": {"cost
           "5.1.2.05": {"costo": Decimal("0.70"), "adm": Decimal("0.30")}, "5.1.2.06": {"com": 1}, "5.1.2.07": {"adm": 1},
           "5.1.2.08": {"adm": 1}, "5.1.2.09": {"com": 1}, "5.1.2.10": {"com": 1},
           "5.1.2.11": {"costo": Decimal("0.60"), "adm": Decimal("0.40")},
-          "5.1.2.12": {"fin": 1}, "5.1.2.13": {"fin": 1}, "5.1.2.14": {"fin": 1}}
+          "5.1.2.12": {"fin": 1}, "5.1.2.13": {"fin": 1}, "5.1.2.14": {"fin": 1},
+          "5.1.2.15": {"costo": Decimal("0.55"), "com": Decimal("0.15"), "adm": Decimal("0.30")},
+          "5.1.2.16": {"costo": Decimal("0.55"), "com": Decimal("0.15"), "adm": Decimal("0.30")},
+          "5.1.2.17": {"costo": Decimal("0.60"), "com": Decimal("0.25"), "adm": Decimal("0.15")}}
+# Accounts opened in 2025 for building fees, electricity and travel (until 2024 the firm booked them together with the
+# rent and office expenses): the 2024 comparative keeps the captions it was approved with (Acta 22).
+NEW_ACCS = {"5.1.2.15", "5.1.2.16", "5.1.2.17"}
+OLD_RUBRO = {"Alquileres y expensas": "Alquileres",
+             "Servicios (energía, internet, telefonía, limpieza)": "Servicios (internet, telefonía, limpieza)",
+             "Gastos de oficina, movilidad y mensajería": "Gastos de oficina y mensajería"}
 RUBRO = [("Sueldos y jornales", ("5.1.3.01",)), ("Contribuciones sociales", ("5.1.3.02",)),
          ("Honorarios de colaboradores independientes", ("5.1.1.01",)),
          ("Producción y servicios de terceros", ("5.1.1.02",)), ("Pauta publicitaria refacturada", ("5.1.1.03",)),
-         ("Alquileres", ("5.1.2.01",)), ("Honorarios profesionales", ("5.1.2.04",)),
-         ("Software y suscripciones", ("5.1.2.05",)), ("Servicios (internet, telefonía, limpieza)", ("5.1.2.02", "5.1.2.03")),
-         ("Seguros", ("5.1.2.07",)), ("Gastos de oficina y mensajería", ("5.1.2.08", "5.1.2.09")),
+         ("Alquileres y expensas", ("5.1.2.01", "5.1.2.15")), ("Honorarios profesionales", ("5.1.2.04",)),
+         ("Software y suscripciones", ("5.1.2.05",)),
+         ("Servicios (energía, internet, telefonía, limpieza)", ("5.1.2.16", "5.1.2.02", "5.1.2.03")),
+         ("Seguros", ("5.1.2.07",)), ("Gastos de oficina, movilidad y mensajería", ("5.1.2.08", "5.1.2.17", "5.1.2.09")),
          ("Impuesto sobre los ingresos brutos", ("5.1.2.10",)), ("Comisiones de cobranza", ("5.1.2.06",)),
          ("Amortizaciones de bienes de uso", ("5.1.2.11",)),
          ("Impuesto sobre créditos y débitos bancarios", ("5.1.2.12",)),
@@ -67,9 +77,10 @@ def payroll_by_fn(year):
     return out
 
 
-def expenses_2025():
-    """{rubro: {fn: amount}} from the books."""
+def expenses_2025(exclude=()):
+    """{rubro: {fn: amount}} from the books. exclude: accounts left out (the 2024 working paper predates them)."""
     b = F.balances(CUT25)
+    b = {a: (ZERO if a in exclude else v) for a, v in b.items()}
     pay = payroll_by_fn(2025)
     assert sum(v[0] for v in pay.values()) == b["5.1.3.01"], (sum(v[0] for v in pay.values()), b["5.1.3.01"])
     out = {}
@@ -100,23 +111,33 @@ VENTAS_2024 = dict(abonos=Decimal("329640000.00"), proyectos=Decimal("141850000.
 assert sum(VENTAS_2024.values()) == F.PL_2024["ventas"]
 
 
+# The firm's 2024 working paper (Acta 22), by caption and function. Kept as approved: since 2025 the building fees,
+# electricity and travel have their own accounts, but the 2024 comparative is not restated.
+EXP_2024 = {
+    "Sueldos y jornales": {"adm": "24650953.12", "com": "64471723.54", "costo": "130314353.80"},
+    "Contribuciones sociales": {"adm": "6427663.68", "com": "16810812.70", "costo": "32949918.21"},
+    "Honorarios de colaboradores independientes": {"costo": "78050834.95"},
+    "Producción y servicios de terceros": {"costo": "10292084.21"},
+    "Pauta publicitaria refacturada": {"costo": "10754845.31"},
+    "Alquileres y expensas": {"costo": "9899541.76", "com": "2699875.03", "adm": "5399750.05"},
+    "Honorarios profesionales": {"adm": "9738854.65"},
+    "Software y suscripciones": {"costo": "9850498.28", "adm": "4221642.12"},
+    "Servicios (energía, internet, telefonía, limpieza)": {"adm": "5472298.98"},
+    "Seguros": {"adm": "1303045.55"},
+    "Gastos de oficina, movilidad y mensajería": {"adm": "2443650.57", "com": "958017.75"},
+    "Impuesto sobre los ingresos brutos": {"com": "24088428.92"},
+    "Comisiones de cobranza": {"com": "1023988.48"},
+    "Amortizaciones de bienes de uso": {"costo": "2272800.00", "adm": "1515200.00"},
+    "Impuesto sobre créditos y débitos bancarios": {"fin": "4011210.08"},
+    "Gastos e intereses bancarios": {"fin": "649750.66"},
+}
+
+
 def expenses_2024():
-    """Same structure as 2025, scaled to the 2024 totals (ventas + otros − resultado antes de impuesto)."""
-    e25 = expenses_2025()
-    tot25 = sum(sum(v.values()) for v in e25.values())
+    """The 2024 comparative: same captions as 2025, figures of the 2024 working paper."""
+    out = {rub: {fn: Decimal(v) for fn, v in EXP_2024[rub].items()} for rub, _ in RUBRO}
     tot24 = F.PL_2024["ventas"] + sum(OTROS_2024.values()) - F.PL_2024["pre"]
-    k = tot24 / tot25
-    out, acc = {}, ZERO
-    amort = {"costo": Decimal("2272800.00"), "adm": Decimal("1515200.00")}   # same straight-line charge as 2025
-    for rub, row in e25.items():
-        if rub == "Amortizaciones de bienes de uso":
-            out[rub] = dict(amort)
-        else:
-            f = k * (Decimal("0.93") + Decimal(R("e24", rub).randint(0, 140)) / 1000)
-            out[rub] = {fn: Q(v * f) for fn, v in row.items()}
-        acc += sum(out[rub].values())
-    diff = tot24 - acc
-    out["Honorarios de colaboradores independientes"]["costo"] += diff
+    assert sum(sum(v.values()) for v in out.values()) == tot24
     return out
 
 

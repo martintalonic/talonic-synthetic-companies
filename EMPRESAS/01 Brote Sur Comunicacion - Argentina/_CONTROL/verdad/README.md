@@ -29,9 +29,9 @@
 | Ad spend not re-billed | Ribera Sur (M-05): ARS 18M spent, 14M re-billed, 4M never re-billed |
 | Invoices issued by mistake | 3 (see `comprobantes_emitidos.error`): Sonrisa Norte at the old fee, Puentes Verdes Factura A, Ombú after the contract ended |
 | Sales in the signed 2025 financial statements | ARS 708,791,255: **100,000 less than ARCA** because the books come from Colppy, where FA 00003-00001345 was typed with a net 100,000 short |
-| 2025 financial statements, headline figures | Assets 221,523,239.03; liabilities 58,421,877.91; equity 163,101,361.12; pre-tax profit 60,434,299.69; income tax 15,108,574.92; net profit 45,325,724.77 (`balance.csv`) |
+| 2025 financial statements, headline figures | Assets 216,262,490.43; liabilities 58,421,877.91; equity 157,840,612.52; pre-tax profit 53,419,968.23; income tax 13,354,992.06; net profit 40,064,976.17 (`balance.csv`). Since the extended plan the books include building fees, electricity and petty cash; the 2024 column did not change |
 | VAT returns that don't match ARCA | 4 months (08/2025, 06/2026, 07/2026, 10/2026): the return was built from Colppy (`trampas_extras.md` §2) |
-| Unused income-tax credit | 2025 return: credit of ARS 4,266,102.03, while the 2026 advances (Jun–Nov, 4,882,274.75) were still paid in cash |
+| Unused income-tax credit | 2025 return: credit of ARS 6,019,684.89, while the 2026 advances (Jun–Nov, 3,713,511.74) were still paid in cash |
 | Freelancer who should have moved up a monotributo category | Diego Rodríguez (S09): category D (cap 29,390,242.97) but billed Brote Sur 30,684,000 between Jul 2025 and Jun 2026 |
 | Social-security debt at 31 Dec 2025 (auditor's report) | ARS 16,786,876.00 = the December 2025 F.931, paid 12 Jan 2026 |
 | Withholdings with no certificate in Drive | 3 payments, 4 certificates, ARS 335,196.60: Grupo Ribera 06 Oct 2025 (Ganancias 91,056.60 + IIBB 69,300.00, payment order 0001-00019973), Bodega Cuesta Alta 30 Oct 2025 (IIBB 82,350.00) and 30 Jun 2026 (IIBB 92,490.00). Lácteos' payment advice of 5 Jan 2026 is saved twice (`retenciones_documentos.csv`) |
@@ -39,9 +39,17 @@
 | Retainer pieces planned vs published (Jan 2025 – Nov 2026) | 2,926 planned, 2,913 published: 11 paused at Tienda Maleva from 16 Nov 2026 (November billed in full, FA 1483, unpaid) and 2 Sonrisa Norte pieces of July 2025 not approved in time (published in August). Plus 111 campaign pieces billed with their projects (`entregables.csv`) |
 | Email | 1,967 distinct messages in 3 mailboxes (2,137 .eml): 170 are in more than one mailbox; 1,081 of 1,087 distinct attachments are byte-identical to a file elsewhere in `DATOS`; the other 6 (3 Northfield remittances, Ribera's payment order with 2 certificates, 2 scanned Cuesta Alta certificates) exist only in the mail |
 | Client margins, H1 2026 (MEET-10, said only in the meeting) | Target 45%: Lácteos −8.5%, Cuesta Alta 17.0%, Ribera 17.5%, Ombú 42.1%, Maleva 44.0% (38.7% with the cost of collecting), Lupular 45.0%, Puentes Verdes 45.3%, Sonrisa Norte 46.1% |
+| Card charge billed twice (extended plan) | Figma Professional, September 2026 statement (8 and 9 Sep, USD 75 each): ARS 155,181.98 paid twice, never disputed (`gastos_tarjeta.csv`, column `nota`) |
+| Electricity (extended plan) | Still in the landlord's name: 12 bimonthly Factura B to BENEGAS RAUL HERNAN, 11 debited by 30 Nov 2026 for ARS 6,262,303.24 (2025: 2,826,244.82); not in Mis Comprobantes, VAT not credited (`luz.csv`) |
+| Building fees 2025 (extended plan) | ARS 2,825,781.64 paid (ordinary fees of UF 6 only, including a 7,456.61 surcharge in Aug 2025); extraordinary works paid by the landlord (`expensas.csv`) |
+| Holiday days, Ignacio Vera, period 2025 (extended plan) | 21 days (signed notice; 5 years' seniority at 31 Dec 2025); the 2025 schedule wrongly says 14 (`vacaciones.csv`) |
+| Supplier onboarding form with outdated data (extended plan) | Distribuidora Norte Grande (27 Aug 2025): fiscal address Thames 1820, 3° B, the office before Feb 2024 |
+| Bank balance confirmations (extended plan) | Current account ARS 109,439,163.02 at 31 Dec 2024 and 130,199,157.85 at 31 Dec 2025; overdraft facility of 60M unused |
+| Fixed assets (extended plan) | 16 items, origin 21,430,000; net 7,266,000 at 31 Dec 2024 and 3,478,000 at 31 Dec 2025 (= Anexo I); BU-007 to BU-012 fully depreciated (`bienes_de_uso.csv`) |
+| 2024 financial statements (extended plan) | Net profit 2024 40,270,176.15 (= comparative of 2025); 2023 27,216,804.88; auditor's report 4 Apr 2025, CPCECABA legalization 10 Apr 2025 |
 | Reels delivered to Lácteos del Plata vs contract | 8 a month from March 2026 (contract: 6), with no fee change: agreed in the meeting of 24 Feb 2026 (MEET-06, H11), no addendum |
 
-More totals in `_resumen.json`. Traps in contracts: `../trampas_contratos.md`; in payroll, taxes, statements and monotributo: `../trampas_extras.md`; in ARCA invoices and withholding certificates: `../trampas_arca_retenciones.md`; in proposals: `../trampas_propuestas.md`; in client folders (content calendars, reports, media plans, project documents): `../trampas_clientes.md`; in Gmail and Meet: `../trampas_gmail_meet.md`.
+More totals in `_resumen.json`. Traps in contracts: `../trampas_contratos.md`; in the extended plan (card, bank, services, petty cash, HR, onboarding forms): `../trampas_extendido.md`; the answer key with 22 questions: `../preguntas_y_respuestas.md`; in payroll, taxes, statements and monotributo: `../trampas_extras.md`; in ARCA invoices and withholding certificates: `../trampas_arca_retenciones.md`; in proposals: `../trampas_propuestas.md`; in client folders (content calendars, reports, media plans, project documents): `../trampas_clientes.md`; in Gmail and Meet: `../trampas_gmail_meet.md`.
 
 ## Tables
 
@@ -63,7 +71,7 @@ More totals in `_resumen.json`. Traps in contracts: `../trampas_contratos.md`; i
 | `proveedores.csv` | 27 | Suppliers: freelancers (monotributo, Factura C), production companies, office and services; `arca_name` is the name in the ARCA register, as *Mis Comprobantes* shows it (surname first, no accents, sometimes a middle name) |
 | `comprobantes_recibidos.csv` | 382 | Supplier invoices received (ARCA *Mis Comprobantes* recibidos) |
 | `pagos.csv` | 373 | Payments to suppliers |
-| `gastos_tarjeta.csv` | 135 | Company card: software in USD and media spend |
+| `gastos_tarjeta.csv` | 136 | Company card: software in USD and media spend; `nota` marks the September 2026 Figma charge billed twice |
 | `pauta.csv` | 6 | Media pass-through campaigns: spend, re-billed, not re-billed |
 | `mercado_pago_movimientos.csv` | 584 | The Mercado Pago account statement, with running balance and link to the payment or invoice |
 | `horas.csv` | 11,426 | Weekly hours per person and client |
@@ -87,3 +95,12 @@ More totals in `_resumen.json`. Traps in contracts: `../trampas_contratos.md`; i
 | `entregables.csv` | 3,037 | One row per piece in the content calendars: date, time, network, format, pillar, topic, owner, status (published, not approved, paused), campaign project, extra reel, carried over from the previous month, repost, reach, interactions, plays |
 | `correos.csv` | 1,967 | One row per email message in `Correo - Gmail`: thread, position in the thread, date, from, to, cc, subject, attachments, the exported mailboxes that hold it (`buzones`, empty for 2 forwarded originals seen only quoted), Message-ID, type, related records (`ref`), fact, confidential, and a `nota` with the amounts and documents the thread settles |
 | `saldos_iniciales_2024.csv` | 11 | Balances open at 31 Dec 2024 (6 client invoices, 4 supplier invoices, the December card statement) and when they were settled |
+| `expensas.csv` | 23 | Building fees of Gorriti 4870, UF 6 (coefficient 8.42 %): consorcio total, ordinary fees paid by Brote Sur by transfer (account 5.1.2.15), extraordinary fees borne by the landlord, surcharge, payment date |
+| `luz.csv` | 12 | Bimonthly electricity bills (Factura B in the landlord's name), consumption, VAT contained, direct-debit date; `en_libros` false for the November 2026 bill (due in December) |
+| `caja_chica.csv` | 128 | Every petty-cash receipt: date, shop, receipt type, category, Colppy account, amount, who spent it; 2 vouchers without receipt; the monthly reimbursement is posted on the last business day |
+| `bienes_de_uso.csv` | 16 | Fixed-asset register: invoice, date, origin value, useful life, depreciation 2024–2026, net values (ties to Anexo I) |
+| `art_cuotas.csv` | 23 | ART premium per F.931 period (code 312, 1.80 % employees / 2.50 % intern) and group life (code 028), with the VEP that paid it |
+| `vacaciones.csv` | 24 | Holiday blocks for periods 2025 and 2026: LCT days, dates, notice date (≥ 45 days), days shown in the schedule |
+| `licencias_medicas.csv` | 12 | Medical certificates (sick leave, paid as usual) |
+| `ganancias_4ta.csv` | 11 | Fiscal year 2025 income tax on wages per employee (F.1357): gross pay, deductions (incl. F.572), taxable base, tax = withheld |
+| `extendido_documentos.csv` | 427 | Every file of the extended plan in `DATOS` with its type, date and the record it shows |

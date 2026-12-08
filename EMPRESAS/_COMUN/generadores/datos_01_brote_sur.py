@@ -7,7 +7,10 @@ Run from the EMPRESAS folder, after the truth tables:
 Order: Colppy, Mercado Pago and the internal sheets; contracts; payroll, taxes, financial statements and monotributo
 certificates; ARCA invoices and Mis Comprobantes; withholding certificates; the 70 commercial proposals; the client
 folders (content calendars, reports, media plans, briefs, trackers and delivery notes); Gmail (three mailboxes as
-Google Takeout .mbox and .eml) and Google Meet (notes and transcripts). Deterministic: two runs give the same bytes."""
+Google Takeout .mbox and .eml) and Google Meet (notes and transcripts); last, the extended plan (ficha §11: trial balances,
+2024 statements, fixed assets, ART, income tax on wages, holidays, card, bank, services, petty cash, registrations,
+policies, supplier onboarding, union dues, management reports, credentials) and the answer key. Deterministic: two runs
+give the same bytes."""
 import os
 import shutil
 import sys
@@ -21,7 +24,7 @@ def main(clean=False):
     from d01.base import OUT
     if clean and os.path.isdir(OUT):
         shutil.rmtree(OUT)
-    from d01 import sistemas, contratos, cx_run, cx_control, extras, arca, retenciones, prop_all, cli_all, gmail_meet
+    from d01 import sistemas, contratos, cx_run, cx_control, extras, arca, retenciones, prop_all, cli_all, gmail_meet, ext_run
     steps = [
         ("Colppy, Mercado Pago, planillas", sistemas.run),
         ("Contratos (empresa, clientes, oficina)", contratos.contracts),
@@ -33,6 +36,7 @@ def main(clean=False):
         ("Propuestas y presupuestos (70)", lambda: len(prop_all.run(log=lambda *a: None))),
         ("Carpetas de clientes", lambda: len(cli_all.run(log=lambda *a: None))),
         ("Gmail y Google Meet", gmail_meet.run),
+        ("Plan extendido (ficha §11) y preguntas", ext_run.run),
     ]
     for label, fn in steps:
         t0 = time.time()
