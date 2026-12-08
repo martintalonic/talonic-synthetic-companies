@@ -356,19 +356,18 @@ def noise(gid, msgs):
             out.append((m[0], m[1] + dt.timedelta(minutes=r.randint(1, 20)), m[2], None, "deleted"))
         if r.random() < 0.01:
             out.append((m[0], m[1] + dt.timedelta(minutes=r.randint(1, 30)), m[2], None, "sticker"))
-        if r.random() < 0.006:
-            out.append((m[0], m[1] + dt.timedelta(minutes=r.randint(1, 30)), m[2],
-                        r.choice(["Alguém sabe se a Av. Antônio Carlos tá liberada?", "Quem vai no churrasco sábado?",
-                                  "Galera, achei um carregador aqui no container", "Alguém viu minha trena?"]), None))
     return out
 
 
 def render(gid, img_counter, sample=False):
     g = GROUP_BY[gid]
     _, folder_name, title, phone, oid = g
-    msgs = [m for m in scripted() if m[0] == gid] + routine(gid)
+    from .whatsapp_dia import dedupe
+    keep = [m for m in scripted() if m[0] == gid]
+    msgs = keep + routine(gid)
     msgs = noise(gid, sorted(msgs, key=lambda m: (m[1], m[2], m[3] or "")))
     msgs.sort(key=lambda m: (m[1], 0 if m[4] and m[4] != "deleted" else 1))
+    msgs = dedupe(gid, msgs, set(keep))
     lines = []
     first = msgs[0][1] if msgs else dt.datetime(2026, 6, 1, 7, 0)
     start = min(first, dt.datetime(2026, 6, 1, 7, 0)) if gid != "g5" else dt.datetime(2026, 5, 28, 18, 2)
