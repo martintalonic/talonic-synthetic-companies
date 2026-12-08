@@ -904,7 +904,7 @@ function renderFiles(){
   $('fiView').innerHTML=`<div class="ft-head"><div><div class="eyebrow" style="margin:0">${fiSel} · ${esc(tr(c.country||''))} · ${esc(tr(c.sector||''))}</div><h3>${esc(c.name||'')}</h3><div class="m">${esc(sum)}</div></div>
       <div class="ft-tools">${o.draft?`<span class="draft">${esc(t('fiDraft'))}</span>`:''}<button type="button" class="chipbtn" data-fiall="1">${esc(t('fiOpen'))}</button><button type="button" class="chipbtn" data-fiall="0">${esc(t('fiClose'))}</button></div></div>
     <div class="ft-leg"><span><i class="sd d"></i>${esc(t('fiExists'))}</span><span><i class="sd m"></i>${esc(t('fiMixed'))}</span><span><i class="sd p"></i>${esc(t('fiPlan'))}</span><span><i class="sd l"></i>${esc(t('fiLater'))}</span></div>
-    <div class="tree">${o.tree.map(n=>dirNode(n,0,false)).join('')}</div>`;
+    <div class="tree">${o.tree.map(n=>n.f!=null?fileRow(n,false):dirNode(n,0,false)).join('')}</div>`;
 }
 /* real systems behind each company's DATOS folders: [logo file, name, companies]. Fictional banks, carriers and vendors are left out. */
 const SYS=[
