@@ -50,6 +50,8 @@ def main(clean=False, out_dir=None, indexes=True):
         base.set_out(out_dir)
     if clean and os.path.isdir(base.OUT):
         shutil.rmtree(base.OUT)
+    if not out_dir:
+        os.makedirs(os.path.join(base.CTRL, "resultados"), exist_ok=True)   # empty, for the measurement
     from d03 import hubspot, stripe_csv, stripe_pdf, exact, docusign, drive, slack, zoom, gmail
     steps = [
         ("HubSpot", hubspot.run),
@@ -68,6 +70,8 @@ def main(clean=False, out_dir=None, indexes=True):
         print(f"{label}: {res if isinstance(res, int) else len(res)}  ({time.time() - t0:.1f} s)", flush=True)
     if indexes:
         write_indexes(base, base.CO if not out_dir else os.path.dirname(base.OUT))
+        from d03 import control
+        print("Trampas y preguntas:", control.run())
     print(f"total {time.time() - t:.1f} s")
 
 

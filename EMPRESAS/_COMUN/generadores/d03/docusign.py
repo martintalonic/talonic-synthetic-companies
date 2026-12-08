@@ -537,7 +537,7 @@ def envelope(row, only_dir=None):
     r = R("envsubj", row["id"])
     subj = r.choice(SUBJ[f"{kind}_{lang}"]).format(name=c["hubspot_name"] if r.random() < 0.6 else c["legal_name"],
                                                    of=row["id"], year=signed.year)
-    folder = out(FOLDER, str(signed.year), D.fname(f"{subj} ({env_id[:8]})", 110))
+    folder = out(FOLDER, str(signed.year), D.fname(subj, 90) + f" ({env_id[:8]})")
     sent, viewed, cust_signed, tw_viewed, tw_signed = timeline(row["id"], signed, 2)
     dates = (cust_signed.date(), tw_signed.date())
     short = short_name(c)

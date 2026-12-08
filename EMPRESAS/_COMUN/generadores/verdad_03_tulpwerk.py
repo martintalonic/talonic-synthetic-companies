@@ -2117,6 +2117,16 @@ fact("T06", "C080", D(2026, 6, 12), "billed after notice",
      "Invoices of Sep, Oct and Nov 2026 must be credited and refunded", "Active subscription, paid on time",
      sum((i["total"] for i in _dn), ZERO))
 _wd = [i for i in INVOICES if i.get("trap") == "T03"]
+fact("T02", "C060", None, "CRM points to the wrong Stripe customer",
+     "HubSpot's custom property 'Stripe customer ID' is filled in for about half of the companies only; for Waalhaven it "
+     "still holds the old cus_ (billing moved to the second customer in April 2026); for the Heuvelrug foundations it is "
+     "empty because the payer is the shared service centre", "HubSpot companies export vs Stripe customers",
+     "Match on name, VAT number or subscription, not on the CRM property", "No Stripe customer = not billed")
+fact("T09", None, None, "names differ per system",
+     "The same customer has a trade name in HubSpot, the name typed at checkout in Stripe and the legal name in Exact, "
+     "often reordered ('Zorggroep Eemhorst (Stichting)'), abbreviated ('Stg.', 'BV') or a holding name ('BZ Retail "
+     "Holding B.V.' for Brood & Zo; 'Kuipers & Zn. Transportbedrijf B.V.' in Exact)", "clientes.csv (all name columns)",
+     "Match through VAT number, KvK, IBAN or e-mail domain", "Different names = different customers")
 fact("T03", "C060", D(2026, 9, 18), "duplicate Stripe customer",
      "Two Stripe customers for Waalhaven Logistics (the renewal was set up on a new customer on 24 Mar 2026 and the old "
      "subscription kept running): April and July 2026 quarters billed twice; both refunded on 24 Sep 2026, only July "
