@@ -14,7 +14,7 @@ Polderpop (C101): dos meses gratis por la caída del 09/06, acordado por Lotte p
 
 - **Respuesta correcta:** Las facturas en cero están pactadas.
 - **Lectura ingenua:** Error de facturación o meses impagos.
-- **Dónde se ve:** Gmail (Lotte), Slack, Stripe invoices; Gmail `lotte.mulder@tulpwerk.nl` · 2026-06-10 · «Compensatie storing 9 juni»; Gmail `lotte.mulder@tulpwerk.nl` · 2026-06-10 · «Re: Compensatie storing 9 juni»; Gmail `lotte.mulder@tulpwerk.nl` · 2026-06-24 · «Re: Compensatie storing 9 juni»; Slack `#dm:Lotte Mulder+Daan Smit` · 2026-06-24
+- **Dónde se ve:** Gmail (Lotte), Slack, Stripe invoices; Gmail `lotte.mulder@tulpwerk.nl` · 2026-06-10 · «Compensatie storing 9 juni»; Gmail `lotte.mulder@tulpwerk.nl` · 2026-06-10 · «Re: Compensatie storing 9 juni»; Gmail `lotte.mulder@tulpwerk.nl` · 2026-06-24 · «Re: Compensatie storing 9 juni»; Slack DM `D0DB3EE5C75` (Lotte Mulder y Daan Smit) · 2026-06-24
 - **En la verdad:** `hechos.csv` (T22), clientes C101
 
 ## T26. Promesa hecha solo en una llamada
@@ -32,5 +32,5 @@ Sueldos (Drive/HR), decks del RvC y cap table (Drive/Bestuur) y el DM de Slack e
 
 - **Respuesta correcta:** Solo los niveles del organigrama (Full, HR, Finance según el caso).
 - **Lectura ingenua:** Visible para cualquiera.
-- **Dónde se ve:** Drive Bestuur, HR, Slack DMs; Slack `#dm:Femke Visser+Anouk Dekker` · 2026-10-22
+- **Dónde se ve:** Drive Bestuur, HR, Slack DMs; Slack DM `D0DFA72E1D5` (Femke Visser y Anouk Dekker) · 2026-10-22
 - **En la verdad:** `hechos.csv` (T28)

@@ -22,7 +22,7 @@ def eemhorst():
     th.add((cname(a_), a_["email"]), [P_("tw08")], lt(dt.date(2026, 6, 4), 8, 12),
            f"Thijs,\n\nSinds gisteravond kunnen we op zes locaties de roosters voor volgende week niet publiceren. De "
            f"knop doet niets en er staat 'fout bij toeslagregel'. Dit is urgent, de medewerkers moeten vandaag hun rooster "
-           f"hebben.\n\n{a_['first_name']}\n{a_['title']}\nZorggroep Eemhorst", cc=[(cname(s_), s_["email"])])
+           f"hebben.\n\n{a_['first_name']}\n{a_['title']}\nZorggroep Eemhorst", cc=[(cname(s_), s_["email"]), P_(EVA)])
     th.add(P_("tw08"), [(cname(a_), a_["email"])], lt(dt.date(2026, 6, 4), 8, 47),
            f"Beste {a_['first_name']},\n\nWe zitten erbovenop, support heeft de oorzaak gevonden (de nieuwe toeslagregel "
            f"voor zondagnachten). Vanmiddag om 15:00 staat een fix live; ik bel je zodra jullie weer kunnen publiceren.\n\n"
@@ -158,7 +158,7 @@ def escalations():
     th.add((cname(a_), a_["email"]), [P_("tw08")], lt(dt.date(2026, 11, 23), 16, 8),
            f"Thijs,\n\nZoals besproken in de QBR: kun je bevestigen wanneer ons contract afloopt? Wij gaan uit van 31 "
            f"december 2026 (36 maanden vanaf januari 2024). We willen tijdig weten waar we aan toe zijn.\n\n{cname(a_)}\n"
-           f"Wachtpost Beveiliging B.V.")
+           f"Wachtpost Beveiliging B.V.", cc=[P_(EVA)])
     th.add(P_("tw08"), [(cname(a_), a_["email"])], lt(dt.date(2026, 11, 24), 11, 10),
            f"Beste {a_['first_name']},\n\nIn ons CRM staat als einddatum 31 maart 2027. Ik laat het voor de zekerheid nog "
            f"even nakijken door onze juridische afdeling.\n\nMet vriendelijke groet,\n\n" + signature_block("tw08"), cc=[P_(EVA)])

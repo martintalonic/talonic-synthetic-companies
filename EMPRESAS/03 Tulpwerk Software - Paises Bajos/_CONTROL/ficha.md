@@ -151,11 +151,11 @@ The 28 traps are in `verdad/hechos.csv` and explained in `_CONTROL/trampas_*.md`
 | Stripe PDFs | 215 invoices and 2 credit notes of the period (217 PDFs) |
 | Exact Online | 5 workbooks, 6 month-end open-item lists, VAT return and ICP listing for Q2 and Q3 (4 PDFs): 15 files |
 | DocuSign | 108 onboarding envelopes (Subscription Agreement + Order Form + DPA + certificate; Münster without DPA), 19 upsell and renewal Order Forms with their certificates, 1 declined envelope: 471 PDFs |
-| Gmail | 457 messages in 4 mailboxes: 4 .mbox and 533 .eml (79 messages are in two mailboxes); 53 noise messages (11.6%) |
+| Gmail | 457 messages in 4 mailboxes: 4 .mbox and 536 .eml (79 messages are in two mailboxes); 53 noise messages (11.6%) |
 | Drive | 89 files: 9 implementation plans and 9 kick-off minutes (new customers), 22 QBR decks (11 accounts, Q2 and Q3), 34 quotes with versions, price lists 2025 and 2026, MRR sheet, budget 2026, indexation sheet, renewals tracker, board decks, minutes and cap table, salary files, contract templates |
 | Slack | 13 channels and 4 DMs, 12,762 messages (≈ 94 per business day, 62–153), 1,199 day files + 4 workspace files; the story's messages sit among bots, engineering, support, sales, CS and off-topic chatter |
 | Zoom | 17 calls (22–55 minutes, 4,331 cues; QBR/annual review 53–55, kick-off/uitbreiding 50–52, verlenging/onderhandeling 34–41, exit/opzegging/klacht/escalatie 22–29): transcript + notes (34 files) |
-| **Total** | **2,581 files: ≈ 1,350 documents and ≈ 1,230 export files (mostly Slack day files)** |
+| **Total** | **2,584 files: ≈ 1,350 documents and ≈ 1,230 export files (mostly Slack day files)** |
 
 ## 9. What it tests in Talonic
 
