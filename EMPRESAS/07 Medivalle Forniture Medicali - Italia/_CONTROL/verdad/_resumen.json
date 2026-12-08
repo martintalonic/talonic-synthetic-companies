@@ -1,0 +1,119 @@
+{
+  "period": [
+    "2026-06-01",
+    "2026-11-30"
+  ],
+  "customers": 26,
+  "customers_public": 9,
+  "suppliers": 17,
+  "manufacturers": 8,
+  "items": 50,
+  "certificates": 10,
+  "lots": 192,
+  "lots_received_in_period": 92,
+  "orders": 301,
+  "order_lines": 1929,
+  "ddt": 314,
+  "ddt_lines": 2046,
+  "invoices_issued": 266,
+  "invoices_by_type": {
+    "TD01": 150,
+    "TD24": 102,
+    "TD04": 14
+  },
+  "sdi_notifications": {
+    "RC": 258,
+    "NS": 1,
+    "MC": 7,
+    "NE": 25,
+    "DT": 114
+  },
+  "sales_net_period": "8456833.40",
+  "sales_public": "5790511.16",
+  "sales_private": "2721956.22",
+  "revenue_2025_stated": "16406257",
+  "collections_period": "5816559.31",
+  "open_receivables_30_11": "4762406.34",
+  "supplier_invoices": 113,
+  "supplier_invoices_by_channel": {
+    "sdi_p7m": 34,
+    "sdi_xml": 54,
+    "pdf_ue": 25
+  },
+  "purchases_net_period": "7337222.16",
+  "supplier_payments": "4658061.34",
+  "td18": 25,
+  "stock_movements": 2499,
+  "answer_sample_question": {
+    "lots_sold_after_certificate_expired": [
+      "OR-2605-256",
+      "OR-2605-317",
+      "OR-2606-126",
+      "OR-2606-128",
+      "OR-2606-184",
+      "OR-2607-291",
+      "OR-2608-186",
+      "OR-2608-247",
+      "OR-2608-322",
+      "OR-2609-109",
+      "OR-2609-371"
+    ],
+    "deliveries_after_expiry": 50,
+    "lots_cert_expiring_60d": [
+      "HSL-P40735",
+      "HSL-P40841",
+      "HSL-P40978",
+      "HSL-P41386",
+      "HSL-P42023",
+      "HSL-P42376",
+      "HSL-P44235",
+      "HSL-P44288",
+      "HSL-P44875",
+      "HSL-P45155",
+      "HSL-P47096",
+      "HSL-P47364",
+      "HSL-P48235",
+      "HSL-P48469",
+      "HSL-P49971"
+    ],
+    "lots_cert_expiring_61_90d": [
+      "VT25G7691",
+      "VT25J8790",
+      "VT25K8345",
+      "VT26C5159",
+      "VT26D4806",
+      "VT26D8997",
+      "VT26F3330",
+      "VT26F3690",
+      "VT26F8001",
+      "VT26H5217",
+      "VT26K6228"
+    ]
+  },
+  "g4_overbilling": "11430.00",
+  "fsca_lots": [
+    "VT26D8997",
+    "VT26F3330"
+  ],
+  "fsca_customers": [
+    "C04",
+    "C05",
+    "C08",
+    "C09",
+    "P02"
+  ],
+  "fsca_not_notified": [
+    "C09"
+  ],
+  "recall_lot": "KW2658453",
+  "recall_returns": 13,
+  "sdi_rejected_invoice": "269/PA",
+  "sdi_reissued_as": "272/PA",
+  "typo_office_code": "GWMW08",
+  "p07_rejected_invoice": "313/PA",
+  "p07_credit_note": "14/NC",
+  "p07_new_invoice": "324/PA",
+  "riba_insoluta": "INC-0037",
+  "lot_mismatches": 2,
+  "purchase_mismatches": 5
+}
