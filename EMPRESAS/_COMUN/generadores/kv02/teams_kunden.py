@@ -772,13 +772,15 @@ def expand(m, d_, spec):
         kam = next((person(k)["name"] for k in ("P1226", "kv07", "kv06") if person(k)["name"] in names), host)
         mid.say(kam, "Wenn Sie noch etwas Zeit haben: ganz kurz zum Stand der Lieferungen, das machen wir ja immer so.")
         mid.ack(guest)
-        res += seg_status(mid, code, d_, kam, guest)
-        seg_deliveries_list(mid, code, d_, kam, guest)
+        if d_ >= D(2025, 3, 25):  # the ground truth starts on 1 Jan 2025: no "last three months" review before that
+            res += seg_status(mid, code, d_, kam, guest)
+            seg_deliveries_list(mid, code, d_, kam, guest)
         res += seg_calloff_lines(mid, code, d_, kam, guest, n=45)
         res += seg_forecast2(mid, code, d_, kam, guest)
         res += seg_projects(mid, code, d_, kam, guest)
         res += seg_open_orders(mid, code, d_, kam, guest)
-        res += seg_ppm(mid, code, d_, kam, guest)
+        if d_ >= D(2025, 3, 25):
+            res += seg_ppm(mid, code, d_, kam, guest)
         res += seg_open_invoices(mid, code, d_, kam, guest)
         seg_topics(mid, kam, guest, k=8 if code == "C4" else 6, d_=d_)
         agenda += ["Stand Lieferungen und Abrufe", "Offene Aufträge und offene Posten", "Qualität (ppm, Reklamationen)", "Sonstige Themen"]
@@ -825,20 +827,22 @@ def expand(m, d_, spec):
 
 
 def seg_ppm(T, code, d_, host, guest):
-    a = d_ - TD(days=365)
+    a = max(d_ - TD(days=365), D(2025, 1, 1))
+    lab = "seit Jahresanfang" if a == D(2025, 1, 1) and d_.year == 2025 else "in den letzten zwölf Monaten"
+    labr = "seit Jahresanfang" if lab.startswith("seit") else "12 Monate"
     pcs = sum(_pieces(e["lieferschein"]) for e in V.entregas if e["kunde"] == code and a.isoformat() <= e["datum"] < d_.isoformat())
     rk = [x for x in V.reclamaciones_8d if x["kunde"] == code and a.isoformat() <= x["datum"] < d_.isoformat()]
     bad = sum(int(Decimal(x["menge_betroffen"])) for x in rk)
     if not pcs:
         return []
     ppm = Decimal(bad) * 1000000 / Decimal(pcs)
-    T.say(host, f"Zur Qualität: In den letzten zwölf Monaten haben wir Ihnen {de(pcs, 0)} Teile geliefert, reklamiert waren {de(bad, 0)}. Das sind {de(ppm, 0)} ppm.")
+    T.say(host, f"Zur Qualität: {lab[0].upper() + lab[1:]} haben wir Ihnen {de(pcs, 0)} Teile geliefert, reklamiert waren {de(bad, 0)}. Das sind {de(ppm, 0)} ppm.")
     T.say(guest, T.r.choice(["Bei uns stehen Sie damit im grünen Bereich.", "Das deckt sich ungefähr mit unserer Bewertung.",
                              "Unser Ziel für Sie sind fünfzig ppm. Da liegen Sie " + ("drunter." if ppm < 50 else "drüber, das müssen wir im Auge behalten.")]))
     for x in rk:
         T.say(host, f"{x['nr']} vom {dd(x['datum'])}: {x['fehler']}, {x['menge_betroffen']} Teile, Ergebnis {x['ergebnis']}, abgeschlossen {dd(x['abgeschlossen']) if x['abgeschlossen'] else 'noch offen'}.")
         T.say(guest, T.r.choice(["Ja, erinnere ich mich.", "Die Maßnahmen waren wirksam, wir hatten keinen Wiederholer.", "Okay."]))
-    return [f"Qualität 12 Monate: {de(pcs, 0)} Teile geliefert, {de(bad, 0)} reklamiert ({de(ppm, 0)} ppm)."]
+    return [f"Qualität {labr}: {de(pcs, 0)} Teile geliefert, {de(bad, 0)} reklamiert ({de(ppm, 0)} ppm)."]
 
 
 def seg_open_orders(T, code, d_, host, guest, n=14):
