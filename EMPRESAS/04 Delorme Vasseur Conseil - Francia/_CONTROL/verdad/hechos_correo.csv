@@ -1,0 +1,17 @@
+﻿id,date,mission,party,owner,fact,kind
+H01,2026-10-21,STR-2608,C13,dv03,Hervé Morel accepte par email 8 jours complémentaires (11 200 € HT) pour approcher 3 cibles de plus; aucun avenant signé,avenant_email
+H02,2026-10-01,STR-2607,C10,dv13,Sébastien Dubost demande de poursuivre la mission jusqu'à fin novembre au même tarif; la lettre de mission expirait le 30/09; pas d'avenant,prolongation_email
+H03,2026-10-02,STR-2611,C08,dv57,Françoise Ollier conteste la facture de solde : l'acompte de 11 550 € HT n'est pas déduit; avoir émis le 06/10,contestation
+H04,2026-07-09,TRF-2601P,P02,dv57,Rejet Chorus Pro de la facture de juin du CHI des Monts d'Or : numéro d'engagement absent; le bon de commande est BC-2026-0412,rejet_chorus
+H05,2026-09-22,TRF-2601P,P02,dv34,"Le CHI envoie un second bon de commande BC-2026-0587 (180 000 € HT); le premier (BC-2026-0412, 160 000 € HT) est presque consommé",bon_commande
+H06,2026-11-25,TRF-2604P,P06,dv57,Rejet Chorus Pro de la facture INSMT : code service SG-ACHATS absent,rejet_chorus
+H07,2026-11-10,TRF-2602P,P03,dv07,"Relance du SMEGG : facture de solde mise à disposition le 01/10, service fait non validé, toujours pas mandatée",relance_public
+H08,2026-09-14,TRF-2603,C02,dv06,Guillaume Rey saisit en retard ses temps d'août sur Berthier (après la facture d'août),saisie_tardive
+H09,2026-10-07,TRF-2605,C11,dv57,Laetitia applique la grille standard (consultant senior 1 350 €) au lieu du tarif négocié de 1 250 € sur les factures d'août et de septembre de Ferroux,tarif
+H10,2026-10-14,STR-2605,C05,dv14,"Olivier Perrin signale en interne le dépassement du forfait Revermont (120 jours saisis au 14/10 pour 104 vendus), sans avenant",depassement
+H11,2026-11-13,,,dv09,Revue des rémunérations 2027 envoyée aux associés (confidentiel : salaires individuels),confidentiel_rh
+H12,2026-10-02,TRF-2609,C14,dv06,La lettre de mission Rhodanienne est signée le 02/10 alors que l'équipe travaille depuis le 14/09,ldm_tardive
+H13,2026-11-03,,,dv58,Karim prépare la liste des temps non facturés pour la revue de facturation; oublie Berthier,revue_facturation
+H14,2026-10-12,,F03,dv08,Nathalie reçoit le relevé de septembre de Voyages Affaires Saône par email et via la plateforme; enregistré deux fois,doublon_fournisseur
+H15,2026-11-06,,F12,dv08,Frédéric Aubert facture 14 jours en octobre; Harvest n'en montre que 12,freelance_jours
+H16,2026-09-30,,,dv09,"Départ de Kévin Blanc (démission), solde de tout compte",rh_depart
