@@ -33,6 +33,9 @@ def main(clean=False, samples=False):
         B.DOCS.sort(key=lambda r: r["path"])
         write_csv(B.TRUTH, "documentos.csv", B.DOCS)
         write_csv(B.TRUTH, "correos.csv", outlook.ROWS)
+        from d09 import control
+        print("Trampas y preguntas:", control.run())
+        os.makedirs(os.path.join(B.CTRL_DIR, "resultados"), exist_ok=True)
     n = sum(len(fs) for _, _, fs in os.walk(B.Out.base))
     print(f"{n} files in {B.Out.base}  ·  total {time.time() - t:.1f} s")
 

@@ -21,6 +21,7 @@ V.number_vouchers()
 ROOT = V.ROOT
 CO_DIR = os.path.join(ROOT, "09 Lindqvist Nordic Group - Suecia")
 TRUTH = V.OUT
+CTRL_DIR = os.path.dirname(V.OUT)
 OUT = os.path.join(CO_DIR, "DATOS")
 SAMPLES = os.path.join(os.path.dirname(ROOT), "MUESTRAS", "09")
 TODAY = V.TODAY
