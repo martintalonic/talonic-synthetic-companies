@@ -1,0 +1,41 @@
+﻿id,name,title,reports_to,access,email,mobile,salary,start_date,team
+cb01,Richard Hale,Managing Director,,full,richard.hale@calderbrook-estates.co.uk,07700 900289,78000,2016-09-08,
+cb02,Emma Walsh,Lettings Director,cb01,ops,emma.walsh@calderbrook-estates.co.uk,07700 900983,46000,2014-02-24,
+cb03,James Thornton,Senior Lettings Negotiator,cb02,own,james.thornton@calderbrook-estates.co.uk,07700 900093,30000,2011-10-01,
+cb04,Priya Shah,Head of Property Management,cb01,ops,priya.shah@calderbrook-estates.co.uk,07700 900384,44000,2013-08-15,
+cb05,Daniel Hughes,"Property Manager, North Leeds",cb04,own,daniel.hughes@calderbrook-estates.co.uk,07700 900522,29500,2016-10-06,
+cb06,Sophie Clarke,"Property Manager, City Centre",cb04,own,sophie.clarke@calderbrook-estates.co.uk,07700 900770,29500,2015-04-25,
+cb07,Mark Bennett,Maintenance Coordinator,cb04,own,mark.bennett@calderbrook-estates.co.uk,07700 900588,27000,2021-08-21,
+cb08,Rachel Moore,Compliance Officer,cb01,ops,rachel.moore@calderbrook-estates.co.uk,07700 900214,31000,2012-12-01,
+cb09,Gareth Lloyd,Finance Manager,cb01,fin,gareth.lloyd@calderbrook-estates.co.uk,07700 900900,47000,2018-12-26,
+cb10,Hannah Price,Client Accounts Administrator,cb09,fin,hannah.price@calderbrook-estates.co.uk,07700 900497,25500,2012-10-15,
+cb11,Oliver Grant,Head of Sales,cb01,sales,oliver.grant@calderbrook-estates.co.uk,07700 900927,42000,2021-05-03,
+cb12,Zara Adeyemi,Lettings Negotiator,cb02,own,zara.adeyemi@calderbrook-estates.co.uk,07700 900855,25250,2017-07-22,cb02
+cb13,Declan Okoro,Lettings Negotiator,cb02,own,declan.okoro@calderbrook-estates.co.uk,07700 900319,22000,2022-03-12,cb02
+cb14,Amira Jackson,Lettings Negotiator,cb02,own,amira.jackson@calderbrook-estates.co.uk,07700 900167,23000,2014-03-13,cb02
+cb15,Kwame Hall,Lettings Negotiator,cb02,own,kwame.hall@calderbrook-estates.co.uk,07700 900056,21500,2015-10-24,cb02
+cb16,Imogen Sharma,Lettings Negotiator,cb03,own,imogen.sharma@calderbrook-estates.co.uk,07700 900704,23500,2023-10-20,cb03
+cb17,Freddie Haigh,Lettings Negotiator,cb03,own,freddie.haigh@calderbrook-estates.co.uk,07700 900068,21750,2011-09-14,cb03
+cb18,Rhys Young,Lettings Negotiator,cb03,own,rhys.young@calderbrook-estates.co.uk,07700 900677,24750,2020-09-16,cb03
+cb19,Owen Smith,Lettings Negotiator,cb03,own,owen.smith@calderbrook-estates.co.uk,07700 900310,25250,2023-03-12,cb03
+cb20,Lewis Halliday,Lettings Negotiator,cb03,own,lewis.halliday@calderbrook-estates.co.uk,07700 900530,22500,2014-02-01,cb03
+cb21,Chen Thompson,Assistant Property Manager,cb05,own,chen.thompson@calderbrook-estates.co.uk,07700 900134,26500,2017-04-08,cb05
+cb22,Ava Harrison,Assistant Property Manager,cb05,own,ava.harrison@calderbrook-estates.co.uk,07700 900150,22750,2023-12-11,cb05
+cb23,William Walker,Assistant Property Manager,cb05,own,william.walker@calderbrook-estates.co.uk,07700 900396,25000,2021-12-05,cb05
+cb24,Marta Smith,Assistant Property Manager,cb06,own,marta.smith@calderbrook-estates.co.uk,07700 900397,26250,2014-01-24,cb06
+cb25,Imran Okafor,Assistant Property Manager,cb06,own,imran.okafor@calderbrook-estates.co.uk,07700 900058,23250,2013-05-24,cb06
+cb26,Imogen Kowalska,Assistant Property Manager,cb06,own,imogen.kowalska@calderbrook-estates.co.uk,07700 900850,23000,2017-10-04,cb06
+cb27,Sarah Singh,Maintenance Administrator,cb07,own,sarah.singh@calderbrook-estates.co.uk,07700 900960,23250,2014-11-05,cb07
+cb28,Hamza Morgan,Maintenance Administrator,cb07,own,hamza.morgan@calderbrook-estates.co.uk,07700 900975,21250,2019-03-22,cb07
+cb29,Graham Hirst,Accounts Assistant,cb10,fin,graham.hirst@calderbrook-estates.co.uk,07700 900357,25000,2020-07-24,cb10
+cb30,Marek Anderson,Accounts Assistant,cb10,fin,marek.anderson@calderbrook-estates.co.uk,07700 900797,24250,2015-09-22,cb10
+cb31,Freya Green,Sales Negotiator,cb11,own,freya.green@calderbrook-estates.co.uk,07700 900211,22750,2018-07-11,cb11
+cb32,Phoebe Phillips,Sales Negotiator,cb11,own,phoebe.phillips@calderbrook-estates.co.uk,07700 900464,24500,2012-06-13,cb11
+cb33,Jacob Lee,Sales Negotiator,cb11,own,jacob.lee@calderbrook-estates.co.uk,07700 900760,24250,2017-02-20,cb11
+cb34,Amelia Walker,Sales Negotiator,cb11,own,amelia.walker@calderbrook-estates.co.uk,07700 900813,24750,2025-11-23,cb11
+cb35,Kieran White,Property Management Administrator,cb04,own,kieran.white@calderbrook-estates.co.uk,07700 900173,21250,2024-12-08,cb04
+cb36,Lewis Brook,Property Management Administrator,cb04,own,lewis.brook@calderbrook-estates.co.uk,07700 900653,23500,2017-08-19,cb04
+cb37,Steven Mahmood,Property Management Administrator,cb04,own,steven.mahmood@calderbrook-estates.co.uk,07700 900169,20750,2024-10-28,cb04
+cb38,Margaret Lee,Property Management Administrator,cb04,own,margaret.lee@calderbrook-estates.co.uk,07700 900865,21500,2024-05-25,cb04
+cb39,Gemma Murphy,Property Management Administrator,cb04,own,gemma.murphy@calderbrook-estates.co.uk,07700 900536,23250,2016-02-04,cb04
+cb40,Simran Murphy,Property Management Administrator,cb04,own,simran.murphy@calderbrook-estates.co.uk,07700 900456,23250,2019-04-20,cb04

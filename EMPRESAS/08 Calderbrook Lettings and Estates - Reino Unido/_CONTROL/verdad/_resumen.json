@@ -1,0 +1,211 @@
+{
+  "period": [
+    "2026-06-01",
+    "2026-11-30"
+  ],
+  "properties": 524,
+  "units": 566,
+  "landlords": 314,
+  "tenants": 1122,
+  "tenancies": 647,
+  "occupied_units_at_2026_11_30": 557,
+  "new_lets_in_period": 94,
+  "tenancies_ended_in_period": 91,
+  "rent_reviews_served_in_period": 69,
+  "certificates_issued_in_period": {
+    "Gas Safety Record": 150,
+    "EICR": 47,
+    "EPC": 14
+  },
+  "gas_expired_at_2026_12_07": [
+    {
+      "property": "P292",
+      "address": "151 Spenser Road, LS2 6SR",
+      "expiry": "2026-09-16",
+      "tenants": []
+    },
+    {
+      "property": "P096",
+      "address": "81 Harland Avenue, LS8 3BH",
+      "expiry": "2026-10-11",
+      "tenants": [
+        "Jacob Allen; Oksana Martin; Jade Stewart"
+      ]
+    },
+    {
+      "property": "P511",
+      "address": "70 Ashgrove Gardens, LS8 1LU",
+      "expiry": "2026-10-16",
+      "tenants": [
+        "Connor Turner; Ruby Mitchell"
+      ]
+    },
+    {
+      "property": "P003",
+      "address": "132 Cliffe Road, LS6 5GT",
+      "expiry": "2026-11-18",
+      "tenants": [
+        "Nathan Atkinson",
+        "Stacey Cooper",
+        "Joshua Gill",
+        "Harry Ali",
+        "Aleksandra Adeyemi",
+        "Susan Martin"
+      ]
+    }
+  ],
+  "gas_expiring_2026_12_07_to_2027_01_06": [
+    {
+      "property": "P062",
+      "address": "Flat 2, 112 Stratford Avenue, LS2 7DE",
+      "expiry": "2026-12-08",
+      "tenants": [
+        "Isla Wang; Olivia White"
+      ]
+    },
+    {
+      "property": "P403",
+      "address": "94 Rosebank Crescent, LS8 2PD",
+      "expiry": "2026-12-12",
+      "tenants": [
+        "Lily Wright; Andrew Turner"
+      ]
+    },
+    {
+      "property": "P275",
+      "address": "Flat 2, 151 Stainbeck View, LS10 7AF",
+      "expiry": "2026-12-15",
+      "tenants": [
+        "Marta Lewis"
+      ]
+    },
+    {
+      "property": "P506",
+      "address": "124 Cardwell Gardens, LS7 4YR",
+      "expiry": "2026-12-16",
+      "tenants": [
+        "Lauren Taylor; Lewis Bell; Andrew Nowak"
+      ]
+    },
+    {
+      "property": "P110",
+      "address": "74 Ashgrove Street, LS10 7XF",
+      "expiry": "2026-12-20",
+      "tenants": [
+        "George Pickles; Mohammed Robinson"
+      ]
+    },
+    {
+      "property": "P246",
+      "address": "122 Whingate Rise, LS6 5TF",
+      "expiry": "2026-12-22",
+      "tenants": [
+        "Joanne Gill; Stacey Allen"
+      ]
+    },
+    {
+      "property": "P317",
+      "address": "149 Elmete Drive, LS17 9TG",
+      "expiry": "2026-12-24",
+      "tenants": [
+        "George Lambert"
+      ]
+    },
+    {
+      "property": "P325",
+      "address": "Flat 1, 144 Ridgeway Gardens, LS17 5SE",
+      "expiry": "2026-12-28",
+      "tenants": [
+        "Ella Lewis"
+      ]
+    },
+    {
+      "property": "P467",
+      "address": "Flat C, 21 Hawkstone Way, LS1 9FX",
+      "expiry": "2026-12-30",
+      "tenants": [
+        "Nadia Cooper"
+      ]
+    },
+    {
+      "property": "P164",
+      "address": "94 Rosebank Terrace, LS18 2DD",
+      "expiry": "2027-01-02",
+      "tenants": [
+        "Mei Morgan; Aisha Haigh"
+      ]
+    },
+    {
+      "property": "P219",
+      "address": "76 Stanmore Mount, LS6 2SH",
+      "expiry": "2027-01-04",
+      "tenants": [
+        "Isla Scott; Jack Begum; Grace Wright"
+      ]
+    },
+    {
+      "property": "P460",
+      "address": "15 Fernbank Way, LS6 2FA",
+      "expiry": "2027-01-05",
+      "tenants": [
+        "Declan Sutcliffe"
+      ]
+    }
+  ],
+  "issues": 952,
+  "works_orders": 819,
+  "contractor_invoices": 190,
+  "rent_received_in_period": "3636940.00",
+  "client_bank_receipts_in_period": "3780743.72",
+  "client_bank_payments_in_period": "-3826016.84",
+  "client_bank_opening_2026_05_31": "621242.40",
+  "client_bank_closing_2026_11_30": "575969.28",
+  "office_bank_closing_2026_11_30": "83084.70",
+  "statements_in_period": 1846,
+  "fees_invoiced_in_period_net": "544672.20",
+  "sales_completed_in_period": 41,
+  "sales_fees_invoiced_in_period_net": "119096.50",
+  "unidentified_receipts": [
+    {
+      "bank_line": "CB-003931",
+      "date": "2026-07-14",
+      "payer": "K OSEI",
+      "reference": "RENT JULY",
+      "amount": "675.00",
+      "explanation": "Reference with no tenancy; payer not a current tenant (former tenant paying arrears from 2025)"
+    },
+    {
+      "bank_line": "CB-003932",
+      "date": "2026-08-03",
+      "payer": "MRS L IQBAL",
+      "reference": "TNC-70502",
+      "amount": "1120.00",
+      "explanation": "Duplicate payment by a tenant (paid twice on the same day) (same as CB-000435)"
+    },
+    {
+      "bank_line": "CB-003933",
+      "date": "2026-09-22",
+      "payer": "M&S HOMES RELOC",
+      "reference": "INV 77810 CALDERBRK",
+      "amount": "1450.00",
+      "explanation": "Relocation company paying for an employee; no tenancy reference"
+    },
+    {
+      "bank_line": "CB-003934",
+      "date": "2026-10-30",
+      "payer": "HARROW P",
+      "reference": "FLAT 2",
+      "amount": "895.00",
+      "explanation": "Reference 'FLAT 2' only; payer name not on any tenancy"
+    },
+    {
+      "bank_line": "CB-003935",
+      "date": "2026-11-27",
+      "payer": "SMITH J",
+      "reference": "RENT",
+      "amount": "1100.00",
+      "explanation": "Common name and generic reference: several J Smith tenants, none owes this amount"
+    }
+  ],
+  "traps": 33
+}
