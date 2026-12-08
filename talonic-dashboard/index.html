@@ -271,6 +271,50 @@ details.p>summary .fd,details.l>summary .fd{color:var(--ink-2);font-weight:500}
 .sys:hover .tl,.sys:focus-visible .tl{transform:translateY(-2px);border-color:var(--accent)}
 .sys:focus-visible .tl{outline:2px solid var(--accent);outline-offset:2px}
 .cloud.dim .sys:not(.on){opacity:.16}
+dialog.wide{max-width:1140px}
+dialog.wide .db{max-height:none;display:block;padding:0}
+.exg{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:16px;padding:22px 28px 28px;max-height:64vh;overflow:auto}
+.exc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);transition:border-color .12s,transform .12s}
+.exc:hover{border-color:var(--accent);transform:translateY(-2px)}
+.exc:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.exp{height:236px;overflow:hidden;background:#f1efe9;border-bottom:1px solid var(--line);position:relative}
+.exp img{width:100%;display:block}
+.exp::after{content:"";position:absolute;left:0;right:0;bottom:0;height:36px;background:linear-gradient(transparent,#f1efe9)}
+.exp pre,.exv pre{margin:0;padding:12px 14px;font:10.5px/1.5 var(--mono);white-space:pre-wrap;word-break:break-word;color:var(--ink-2)}
+.exv pre{font-size:12px;background:#f1efe9;border:1px solid var(--line);border-radius:10px;max-height:66vh;overflow:auto}
+.exmail{padding:12px 14px;font-size:12px;line-height:1.45;background:#fff;height:100%}
+.exmail dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--divider)}
+.exmail dt{color:var(--ink-3)}.exmail dd{margin:0;color:var(--ink);word-break:break-word}
+.exmail .sj{font-weight:600}
+.exmail .bd{white-space:pre-wrap;color:var(--ink-2);margin:0}
+.exmail .att{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.extbl{table-layout:auto;width:auto;border-collapse:collapse;font:10.5px/1.35 var(--mono);background:#fff;min-width:100%}
+.extbl td{border:1px solid var(--divider);padding:3px 6px;white-space:nowrap;color:var(--ink-2)}
+.extbl tr:first-child td{font-weight:600;color:var(--ink);background:#faf9f6}
+.exchat{padding:12px 14px;display:grid;gap:8px;background:#fff;height:100%;font-size:12px;line-height:1.4}
+.exchat p{margin:0}.exchat b{color:var(--ink)}.exchat span{color:var(--ink-3);font-size:11px;margin-left:6px}
+.exaud{display:grid;place-items:center;height:100%;gap:8px;color:var(--ink-2);font-size:13px;background:#fff}
+.exaud i{font-style:normal;font-size:34px}
+.exi{padding:11px 13px 13px;display:grid;gap:4px;font-size:12.5px}
+.exi .exfn{font-weight:600;color:var(--ink);word-break:break-word}
+.exi .fo{color:var(--ink-2);font-size:11.5px;word-break:break-word}
+.exi .tg{display:flex;gap:6px;align-items:center;color:var(--ink-3);font-size:11.5px}
+.fmt{font:600 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-tint);padding:4px 6px;border-radius:5px}
+.exv{padding:20px 28px 28px;max-height:68vh;overflow:auto}
+.exv .vimg{display:block;max-width:100%;margin:0 auto;border:1px solid var(--line);box-shadow:0 18px 40px -24px #14141e55}
+.exv .exmail,.exv .exchat{border:1px solid var(--line);border-radius:10px}
+.exv .exmail{font-size:13.5px}
+.exv .extbl{font-size:12px}
+.exv .tblw{overflow:auto;border:1px solid var(--line);border-radius:10px}
+.exnav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 28px;border-bottom:1px solid var(--line);font-size:13px}
+.exnav .lnk{all:unset;cursor:pointer;color:var(--accent);font-weight:500}
+.exnav .lnk:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.exnav .sp{flex:1}
+.exlink{all:unset;cursor:pointer;color:var(--accent);font-weight:500;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+.exlink:hover{text-decoration-style:solid}
+.exlink:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.fbar .exlink{font:600 14px/1 var(--sans);color:var(--ink);font-variant-numeric:tabular-nums}
+@media (max-width:600px){.exg{padding:16px;grid-template-columns:1fr 1fr;gap:10px}.exp{height:170px}.exv,.exnav{padding-left:16px;padding-right:16px}}
 .systip{position:absolute;z-index:6;pointer-events:none;min-width:210px;max-width:280px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px -18px #14141e55;padding:12px 14px;font-size:13px;line-height:1.35;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
 .systip.on{opacity:1;transform:none}
 .systip .tt{display:block;font-weight:600;color:var(--ink)}
@@ -383,6 +427,7 @@ details.p>summary .fd,details.l>summary .fd{color:var(--ink-2);font-weight:500}
 
 <script src="organigramas.js"></script>
 <script src="archivos.js"></script>
+<script src="ejemplos.js"></script>
 <script>
 const L=(es,en)=>({es,en});
 const T={
@@ -444,6 +489,14 @@ const T={
   fiOpen:L('Abrir todo','Expand all'),fiClose:L('Cerrar todo','Collapse all'),
   fiCtl:L('No se sube a Talonic','Not uploaded to Talonic'),fiRep:L('{n} carpetas','{n} folders'),
   fiBtn:L('Ver carpetas y archivos','View folders & files'),
+  exBtn:L('Ver ejemplos de documentos','See example documents'),exLink:L('ver ejemplos','see examples'),
+  exTitle:L('Ejemplos de documentos','Example documents'),
+  exSub:L('{k} de sus {n} archivos, elegidos entre {t} tipos de documento y todos los sistemas. Todo es ficticio. Hacé click en uno para verlo en grande.','{k} of its {n} files, picked across {t} document types and every system. All fictional. Click one to see it large.'),
+  exSame:L('{n} archivos de este tipo','{n} files of this type'),exSame1:L('único de su tipo','only one of its type'),
+  exBack:L('← Todos los ejemplos','← All examples'),exOf:L('{i} de {k}','{i} of {k}'),exPrev:L('← Anterior','← Previous'),exNext:L('Siguiente →','Next →'),
+  exMsgs:L('{n} correos en este archivo; se muestra uno','{n} emails in this file; one is shown'),exRows:L('{n} filas en total','{n} rows in total'),
+  exAudio:L('Nota de voz de WhatsApp','WhatsApp voice note'),exFrom:L('De','From'),exTo:L('Para','To'),exCc:L('CC','CC'),exDate:L('Fecha','Date'),exSubj:L('Asunto','Subject'),
+  exNone:L('Todavía no hay ejemplos para esta empresa.','No examples for this company yet.'),
   noFi:L('No se pudo cargar archivos.js.','Could not load archivos.js.'),
   tabPlan:L('Plan y avance','Plan & progress'),tabInv:L('Empresas y fuentes','Companies & sources'),
   invEyebrow:L('Inventario','Inventory'),
@@ -454,7 +507,7 @@ const T={
   kInvF:L('Archivos creados','Files created'),kInvFS:L('lo que se sube a Talonic','what gets loaded into Talonic'),
   kInvS:L('Sistemas reales','Real systems'),kInvSS:L('más bancos y proveedores ficticios','plus fictional banks and vendors'),
   invTblTitle:L('Las 10 empresas','The 10 companies'),
-  invTblNote:L('Archivos creados: solo los datos que se cargan en Talonic (sin la verdad ni las trampas). Brote Sur cubre 23 meses porque fue la empresa piloto; las demás, 6. Por eso conviene comparar los archivos por mes. Pasá el mouse por una fila para ver sus fuentes en la nube.','Files created: only the data loaded into Talonic (no ground truth or traps). Brote Sur covers 23 months because it was the pilot; the others cover 6, so compare files per month. Hover a row to see its sources in the cloud.'),
+  invTblNote:L('Archivos creados: solo los datos que se cargan en Talonic (sin la verdad ni las trampas). Brote Sur cubre 23 meses porque fue la empresa piloto; las demás, 6. Por eso conviene comparar los archivos por mes. Hacé click en la cantidad de archivos para ver ejemplos. Pasá el mouse por una fila para ver sus fuentes en la nube.','Files created: only the data loaded into Talonic (no ground truth or traps). Brote Sur covers 23 months because it was the pilot; the others cover 6, so compare files per month. Click a file count to see examples. Hover a row to see its sources in the cloud.'),
   thCo:L('Empresa','Company'),thCountry:L('País','Country'),thSector:L('Rubro','Sector'),thEmp:L('Empleados','Employees'),thRev:L('Facturación','Revenue'),thSrc:L('Fuentes','Sources'),thFiles:L('Archivos creados','Files created'),thPer:L('Período','Period'),perMo:L('{n} meses','{n} months'),perMonth:L('≈ {n} por mes','≈ {n} per month'),
   totRow:L('Total','Total'),
   clTitle:L('{s} sistemas de los que salen los datos','{s} systems the data comes from'),
@@ -673,10 +726,55 @@ function openCo(id){
       <div><div class="h">${esc(t('sample'))}</div><p class="q">${esc(tr(c.q))}</p></div>
       <div><div class="h">${esc(t('progress'))}</div><div class="stl">${steps}</div></div>
       ${(o=>o?`<div><div class="h">${esc(t('orgShort'))}</div><p style="margin:0;font-size:14px">${esc(t('orgDlg').replace('{n}',o.people.length).replace('{p}',o.personas.map(x=>x.k+' '+(o.people.find(p=>p[0]===x.p)||[])[1]).join(' · ')))}</p><button type="button" class="btn" data-goorg="${c.id}">${esc(t('orgBtn'))} →</button></div>`:'')(ORGD()[c.id])}
-      <div><div class="h">${esc(t('folder'))}</div><div class="path">${esc(t('desktop'))} / EMPRESAS / ${esc(c.folder)} / _CONTROL · DATOS</div>${(ARCHD()[c.id])?`<button type="button" class="btn" data-gofiles="${c.id}">${esc(t('fiBtn'))} →</button>`:''}</div>
+      <div><div class="h">${esc(t('folder'))}</div><div class="path">${esc(t('desktop'))} / EMPRESAS / ${esc(c.folder)} / _CONTROL · DATOS</div>${(ARCHD()[c.id])?`<button type="button" class="btn" data-gofiles="${c.id}">${esc(t('fiBtn'))} →</button>`:''}${EJD()[c.id]?` <button type="button" class="btn" data-ex="${c.id}">${esc(t('exBtn'))} →</button>`:''}</div>
     </div>`;
   $('dlgClose').onclick=()=>$('dlg').close();
-  $('dlg').showModal();
+  $('dlg').classList.remove('wide');
+  if(!$('dlg').open)$('dlg').showModal();
+}
+/* example documents per company (ejemplos.js, built by _build_ejemplos.py) */
+const EJD=()=>(window.EJ&&window.EJ.companies)||{};
+function exMail(m,count){
+  const row=(k,v)=>v?`<dt>${esc(t(k))}</dt><dd${k==='exSubj'?' class="sj"':''}>${esc(v)}</dd>`:'';
+  return `<div class="exmail"><dl>${row('exFrom',m.from)}${row('exTo',m.to)}${row('exCc',m.cc)}${row('exDate',m.date)}${row('exSubj',m.subject)}</dl>`+
+    `<p class="bd">${esc(m.body)}</p>${m.att&&m.att.length?`<div class="att">${m.att.map(a=>`<span class="chip">📎 ${esc(a)}</span>`).join('')}</div>`:''}`+
+    `${count?`<p class="bd" style="margin-top:10px;color:var(--ink-3)">${esc(t('exMsgs').replace('{n}',fmt(count)))}</p>`:''}</div>`;
+}
+function exBody(it,big){
+  if(it.kind==='img')return big?`<img class="vimg" src="${esc(it.src)}" alt="${esc(it.file)}">`:`<img src="${esc(it.src)}" alt="" loading="lazy">`;
+  if(it.kind==='mail')return exMail(it.mail,it.count);
+  if(it.kind==='table'){const tb=`<table class="extbl">${it.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`;
+    return big?`<div class="tblw">${tb}</div><p class="sec-note">${esc(t('exRows').replace('{n}',fmt(it.lines)))}</p>`:tb}
+  if(it.kind==='chat')return `<div class="exchat">${it.msgs.map(([w,ts,tx])=>`<p><b>${esc(w)}</b><span>${esc(ts?new Date(+ts*1000).toLocaleString(loc(),{dateStyle:'short',timeStyle:'short'}):'')}</span><br>${esc(tx)}</p>`).join('')}</div>`;
+  if(it.kind==='audio')return big?`<div class="exaud" style="padding:40px"><i aria-hidden="true">🎙️</i>${esc(t('exAudio'))}<audio controls src="${esc(it.src)}"></audio></div>`:`<div class="exaud"><span><i aria-hidden="true">🎙️</i></span>${esc(t('exAudio'))}</div>`;
+  return `<pre>${esc(it.text||'')}</pre>`;
+}
+function exInfo(it){
+  return `<div class="exi"><div class="tg"><span class="fmt">${esc(it.ext)}</span>${esc(it.n>1?t('exSame').replace('{n}',fmt(it.n)):t('exSame1'))}</div>
+    <div class="exfn">${esc(it.file)}</div><div class="fo">DATOS / ${esc(it.folder.split('/').join(' / '))}</div></div>`;
+}
+function openEx(id,k){
+  const c=C.find(x=>x.id===id), E=EJD()[id]; if(!c) return;
+  const items=(E&&E.items)||[];
+  const head=`<div class="dh"><button type="button" class="x" id="dlgClose" aria-label="${esc(t('close'))}">×</button>
+    <div class="eyebrow" style="margin:0">${c.id} · ${esc(c.short)} · ${esc(tr(c.country))}</div>
+    <h3 id="dlgTitle">${esc(t('exTitle'))}</h3>
+    <div class="m" style="margin-bottom:0">${E?esc(t('exSub').replace('{k}',items.length).replace('{n}',fmt(E.total)).replace('{t}',E.types)):esc(t('exNone'))}</div></div>`;
+  let body;
+  if(k==null){
+    body=`<div class="exg" role="list">${items.map((it,i)=>`<button type="button" class="exc" role="listitem" data-exid="${id}" data-exk="${i}" aria-label="${esc(it.file+' · '+it.folder)}"><div class="exp">${exBody(it,false)}</div>${exInfo(it)}</button>`).join('')}</div>`;
+  }else{
+    const it=items[k], n=items.length;
+    body=`<div class="exnav"><button type="button" class="lnk" data-exid="${id}" data-exk="all">${esc(t('exBack'))}</button><span class="sp"></span>
+      <span style="color:var(--ink-3)">${esc(t('exOf').replace('{i}',k+1).replace('{k}',n))}</span>
+      <button type="button" class="lnk" data-exid="${id}" data-exk="${(k-1+n)%n}">${esc(t('exPrev'))}</button><button type="button" class="lnk" data-exid="${id}" data-exk="${(k+1)%n}">${esc(t('exNext'))}</button></div>
+      <div class="exv">${exInfo(it).replace('class="exi"','class="exi" style="padding:0 0 14px"')}${exBody(it,true)}</div>`;
+  }
+  $('dlgBody').innerHTML=head+`<div class="db">${body}</div>`;
+  $('dlgClose').onclick=()=>$('dlg').close();
+  $('dlg').classList.add('wide');
+  if(!$('dlg').open)$('dlg').showModal();
+  const f=$('dlgBody').querySelector(k==null?'.exc':'.exnav .lnk');if(f)f.focus({preventScroll:true});
 }
 const ACC={full:[L('Acceso total','Full access'),L('Todo, incluida la administración.','Everything, including admin.')],
   fin:[L('Finanzas','Finance'),L('Contabilidad, facturas, bancos y pagos.','Accounting, invoices, bank and payments.')],
@@ -812,7 +910,7 @@ function renderInv(){
   const body=rows.map(({c,f,n})=>`<tr data-co="${c.id}" tabindex="0"><td class="c-name"><span class="id">${c.id}</span> <span class="nm">${esc(c.name)}</span><span class="sub">${esc(c.city)}, ${esc(tr(c.country))}</span></td>
     <td data-l="">${esc(tr(c.sector))}</td><td class="r" data-l="${esc(t('thEmp'))}">${fmt(c.emp)}</td><td class="r" data-l="${esc(t('thRev'))}">${esc(c.ficha?tr(c.ficha.rev):'')}</td><td class="r" data-l="${esc(t('thSrc'))}">${n}</td>
     <td class="per" data-l="${esc(t('thPer'))}">${esc(tr(PER(c.id).l))}<span class="sub">${esc(t('perMo').replace('{n}',PER(c.id).m))}</span></td>
-    <td class="c-files"><div class="fbar"><i style="width:calc((100% - 62px) * ${(f/maxF).toFixed(4)})"></i><b>${fmt(f)}</b></div><span class="sub">${esc(t('perMonth').replace('{n}',fmt(Math.round(f/PER(c.id).m))))}</span></td></tr>`).join('');
+    <td class="c-files"><div class="fbar"><i style="width:calc((100% - 62px) * ${(f/maxF).toFixed(4)})"></i><button type="button" class="exlink" data-ex="${c.id}" aria-label="${esc(t('exBtn')+' · '+c.short+' · '+fmt(f))}">${fmt(f)}</button></div><span class="sub">${esc(t('perMonth').replace('{n}',fmt(Math.round(f/PER(c.id).m))))} · <button type="button" class="exlink" data-ex="${c.id}" tabindex="-1" aria-hidden="true">${esc(t('exLink'))}</button></span></td></tr>`).join('');
   const foot=`<tfoot><tr><td>${esc(t('totRow'))}: ${C.length}</td><td></td><td class="r">${fmt(totE)}</td><td></td><td class="r">${SYS.length}</td><td></td><td>${fmt(totF)}</td></tr></tfoot>`;
   $('invTbl').innerHTML=head+`<tbody>${body}</tbody>`+foot;
   renderCloud();
@@ -872,6 +970,10 @@ function streaks(){
 }
 
 document.addEventListener('click',e=>{
+  const ex=e.target.closest('[data-ex]');
+  if(ex){openEx(ex.dataset.ex);return}
+  const exk=e.target.closest('[data-exk]');
+  if(exk){openEx(exk.dataset.exid,exk.dataset.exk==='all'?null:+exk.dataset.exk);return}
   const tb=e.target.closest('.tabbtn');
   if(tb){tab=tb.dataset.tab;history.replaceState(null,'',tab==='inv'?'#fuentes':location.pathname+location.search);renderTab();if(tab==='inv')renderCloud();window.scrollTo({top:0});return}
   const lb=e.target.closest('.seg button');
