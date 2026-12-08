@@ -110,8 +110,8 @@ Status at 8 Dec 2026: generated with `datos_05_wislotrans.py --clean` (≈ 4 min
 | Item | Volume (truth) | Files in `DATOS` |
 |---|---|---|
 | Orders (*zlecenia*), trips (*kursy*), surcharges, fleet, drivers, clients | 5,416 orders (2,156 international), 5,185 trips (328 subcontracted) | 7 TMS CSV |
-| GPS stops and daily mileage | 20,744 stops | 12 CSV (Windows-1250) |
-| Fuel card transactions, tolls | 1,717 transactions, 15,442 toll rows | 12 CSV |
+| GPS stops and daily mileage | 18,329 stops | 12 CSV (Windows-1250) |
+| Fuel card transactions, tolls | 1,446 transactions (2 more on 1 Dec, outside the monthly exports), 13,706 toll rows | 12 CSV |
 | Comarch Optima | VAT registers, contractors, journal, open items | 20 XLSX |
 | Sales invoices | 452 invoices + 3 credit notes, 121 KSeF sessions | 455 FA(3) XML + 121 UPO |
 | Purchase invoices | 221 | 221 FA(3) XML |
