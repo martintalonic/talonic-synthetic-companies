@@ -1,6 +1,15 @@
 # Talonic: empresas sintéticas
 
-Diez empresas ficticias para medir Talonic: cada una trae las exportaciones y documentos de sus sistemas (`DATOS`), la verdad de lo que pasó (`_CONTROL/verdad`), trampas y preguntas con respuesta exacta.
+Diez empresas ficticias para medir Talonic: cada una trae las exportaciones y documentos de sus sistemas (`DATOS`), la verdad de lo que pasó (`_CONTROL/verdad`), trampas y preguntas con respuesta exacta. Todas las empresas, personas y datos son inventados.
+
+**Dashboard del proyecto:** https://claude.ai/artifact/PpebvXWSJnwJcGGEsLqB5x (qué tiene cada empresa, de qué sistemas salen los datos y ejemplos de documentos).
+
+## Cómo navegarlo
+
+- `EMPRESAS/NN Nombre - País/DATOS/`: los documentos tal como salen de cada sistema (correos, facturas, PDF escaneados, exportaciones de ERP…), una carpeta por sistema.
+- `EMPRESAS/NN Nombre - País/_CONTROL/ficha.md`: quién es la empresa y qué hay en sus carpetas.
+- `EMPRESAS/NN Nombre - País/_CONTROL/trampas_*.md` y `preguntas_y_respuestas.md`: los errores escondidos en los datos y las respuestas exactas.
+- `EMPRESAS/NN Nombre - País/_CONTROL/verdad/`: lo que pasó en realidad, en CSV (el README de esa carpeta explica cada tabla).
 
 | | Empresa | País | Estado |
 |---|---|---|---|
@@ -25,7 +34,7 @@ Diez empresas ficticias para medir Talonic: cada una trae las exportaciones y do
 
 ```
 EMPRESAS/
-  NN Nombre - País/          DATOS (no está en git: se regenera) y _CONTROL
+  NN Nombre - País/          DATOS (documentos) y _CONTROL (verdad, trampas y respuestas)
   _COMUN/generadores/        verdad_NN_*.py, datos_NN_*.py, paquetes dNN/, comun.py, docs.py
   _COMUN/                    organigramas de las 10 empresas
 talonic-dashboard/           dashboard del proyecto; trees/NN.py define el árbol de cada empresa

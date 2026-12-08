@@ -30,6 +30,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 15.5px/1.55 var(--s
 .wordmark::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:2px}
 .nav-tag{font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);padding-left:20px;border-left:1px solid var(--line)}
 .nav-r{margin-left:auto;display:flex;align-items:center;gap:12px}
+.ghlink{display:inline-flex;align-items:center;gap:7px;font:500 13px/1 var(--display);color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 12px}
+.ghlink:hover{border-color:var(--ink-3)}
+.ghlink:focus-visible,.ghfoot:focus-visible,.ghco:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ghfoot{color:inherit}
+.ghco{display:inline-flex;align-items:center;gap:6px;margin-left:10px;font-size:14px;color:var(--accent);vertical-align:middle}
 .pill-int{font:500 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);background:var(--accent-tint);padding:8px 10px;border-radius:999px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--surface)}
 .seg button{all:unset;cursor:pointer;font:500 12px/1 var(--mono);padding:7px 10px;border-radius:6px;color:var(--ink-2)}
@@ -341,7 +346,7 @@ dialog.wide .db{max-height:none;display:block;padding:0}
 .cl-foot .key{display:inline-flex;align-items:center;gap:8px}
 .cl-foot .key i{display:inline-block;border:1px solid var(--line-2);border-radius:5px;background:#fff}
 @media (max-width:900px){.inv-k{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.nav-in{flex-wrap:wrap;height:auto;padding:10px 0;row-gap:10px}.tabs{order:3;flex:1 1 100%}.tabbtn{flex:1;text-align:center}}
+@media (max-width:560px){.ghlink span{display:none}.ghlink{padding:7px}.nav-in{flex-wrap:wrap;height:auto;padding:10px 0;row-gap:10px}.tabs{order:3;flex:1 1 100%}.tabbtn{flex:1;text-align:center}}
 @media (max-width:720px){.nav-in{gap:10px}.tabbtn{padding:8px 9px;font-size:12.5px}.cloud{gap:14px 12px;padding:28px 10px}}
 @media (max-width:600px){.inv-t{min-width:0}.inv-t,.inv-t tbody,.inv-t tfoot{display:block;width:100%}.inv-t thead{display:none}.inv-t tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 14px;border-bottom:1px solid var(--divider)}.inv-t td{border:0;padding:0}.inv-t td.r{text-align:left;white-space:normal}.inv-t td[data-l]::before{content:attr(data-l) " ";color:var(--ink-3);font-size:12px}.inv-t td.c-name{grid-column:1/-1}.inv-t td.c-files{grid-column:1/-1}.fbar{min-width:0}.inv-t tfoot tr{display:flex;flex-wrap:wrap;gap:4px 14px}}
 @media (prefers-reduced-motion:reduce){.sys,.sys .tl,.inv-t tbody tr,.systip{transition:none}}
@@ -356,6 +361,7 @@ dialog.wide .db{max-height:none;display:block;padding:0}
     <span class="nav-tag" data-t="navTag"></span>
     <div class="tabs" role="tablist" id="tabs"><button type="button" class="tabbtn" role="tab" id="tab-plan" data-tab="plan" aria-controls="pane-plan" data-t="tabPlan"></button><button type="button" class="tabbtn" role="tab" id="tab-inv" data-tab="inv" aria-controls="pane-inv" data-t="tabInv"></button></div>
     <div class="nav-r">
+      <a class="ghlink" id="ghTop" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
       <span class="pill-int" data-t="internal"></span>
       <div class="seg" role="group" aria-label="Idioma / Language">
         <button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button>
@@ -439,7 +445,7 @@ dialog.wide .db{max-height:none;display:block;padding:0}
 </div>
 </main>
 
-<footer><div class="wrap"><span data-t="foot"></span><span data-t="footR"></span></div></footer>
+<footer><div class="wrap"><span data-t="foot"></span><a class="ghfoot" id="ghFoot" target="_blank" rel="noopener"></a><span data-t="footR"></span></div></footer>
 
 <dialog id="dlg" aria-labelledby="dlgTitle"><div id="dlgBody"></div></dialog>
 
@@ -483,7 +489,8 @@ const T={
   footR:L('Responsable: Martin · Actualizado: 8 dic 2026','Owner: Martin · Updated: 8 Dec 2026'),
   city:L('Ciudad','City'),emp:L('Empleados','Employees'),cur:L('Moneda','Currency'),langs:L('Idiomas','Languages'),
   hands:L('Qué entrega','What it hands over'),sample:L('Pregunta de ejemplo (borrador)','Sample question (draft)'),
-  folder:L('Carpeta','Folder'),desktop:L('Escritorio','Desktop'),progress:L('Avance','Progress'),close:L('Cerrar','Close'),
+  folder:L('Carpeta','Folder'),ghCo:L('Ver en GitHub','View on GitHub'),ghTitle:L('Documentos, generadores y respuestas de control en GitHub','Documents, generators and answer keys on GitHub'),ghFoot:L('Repositorio en GitHub','GitHub repository'),ghFile:L('Abrir el archivo en GitHub','Open the file on GitHub'),
+ desktop:L('Escritorio','Desktop'),progress:L('Avance','Progress'),close:L('Cerrar','Close'),
   orgEyebrow:L('Organigramas y onboarding','Org charts & onboarding'),
   orgTitle:L('Quién usa Talonic en cada empresa','Who uses Talonic in each company'),
   orgNote:L('Base para diseñar el onboarding desde distintos usuarios: el organigrama de cada empresa, qué debería ver cada persona y tres personas para diseñar la primera experiencia. Las personas están en inglés para el equipo de producto.','The base for designing onboarding from different users’ points of view: each company’s org chart, what each person should see, and three people to design the first-run experience for.'),
@@ -665,6 +672,7 @@ const $=id=>document.getElementById(id);
 function renderStatic(){
   document.documentElement.lang=lang;
   document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=t(el.dataset.t)});
+  $('ghTop').href=REPO;$('ghTop').title=t('ghTitle');$('ghFoot').href=REPO;$('ghFoot').textContent=t('ghFoot');
   document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
   $('meta').innerHTML=['owner','updated','launch'].map(k=>`<span class="tag">${esc(t(k))}</span>`).join('');
   $('callout').innerHTML=t('callout');
@@ -747,12 +755,15 @@ function openCo(id){
       <div><div class="h">${esc(t('sample'))}</div><p class="q">${esc(tr(c.q))}</p></div>
       <div><div class="h">${esc(t('progress'))}</div><div class="stl">${steps}</div></div>
       ${(o=>o?`<div><div class="h">${esc(t('orgShort'))}</div><p style="margin:0;font-size:14px">${esc(t('orgDlg').replace('{n}',o.people.length).replace('{p}',o.personas.map(x=>x.k+' '+(o.people.find(p=>p[0]===x.p)||[])[1]).join(' · ')))}</p><button type="button" class="btn" data-goorg="${c.id}">${esc(t('orgBtn'))} →</button></div>`:'')(ORGD()[c.id])}
-      <div><div class="h">${esc(t('folder'))}</div><div class="path">${esc(t('desktop'))} / EMPRESAS / ${esc(c.folder)} / _CONTROL · DATOS</div>${(ARCHD()[c.id])?`<button type="button" class="btn" data-gofiles="${c.id}">${esc(t('fiBtn'))} →</button>`:''}${EJD()[c.id]?` <button type="button" class="btn" data-ex="${c.id}">${esc(t('exBtn'))} →</button>`:''}</div>
+      <div><div class="h">${esc(t('folder'))}</div><div class="path">${esc(t('desktop'))} / EMPRESAS / ${esc(c.folder)} / _CONTROL · DATOS</div>${(ARCHD()[c.id])?`<button type="button" class="btn" data-gofiles="${c.id}">${esc(t('fiBtn'))} →</button>`:''}${EJD()[c.id]?` <button type="button" class="btn" data-ex="${c.id}">${esc(t('exBtn'))} →</button>`:''} <a class="ghco" href="${repoDir(c.folder)}" target="_blank" rel="noopener">${esc(t('ghCo'))} ↗</a></div>
     </div>`;
   $('dlgClose').onclick=()=>$('dlg').close();
   $('dlg').classList.remove('wide');
   if(!$('dlg').open)$('dlg').showModal();
 }
+/* public repository: the documents (DATOS), answer keys (_CONTROL), generators and this dashboard */
+const REPO='https://github.com/martintalonic/talonic-synthetic-companies';
+const repoDir=folder=>REPO+'/tree/main/EMPRESAS/'+encodeURIComponent(folder);
 /* example documents per company (ejemplos.js, built by _build_ejemplos.py) */
 const EJD=()=>(window.EJ&&window.EJ.companies)||{};
 function exMail(m,count){
@@ -770,9 +781,10 @@ function exBody(it,big){
   if(it.kind==='audio')return big?`<div class="exaud" style="padding:40px"><i aria-hidden="true">🎙️</i>${esc(t('exAudio'))}<audio controls src="${esc(it.src)}"></audio></div>`:`<div class="exaud"><span><i aria-hidden="true">🎙️</i></span>${esc(t('exAudio'))}</div>`;
   return `<pre>${esc(it.text||'')}</pre>`;
 }
-function exInfo(it){
+function exInfo(it,folder){
+  const gh=folder?` <a class="ghco" style="margin-left:6px" href="${REPO}/blob/main/${['EMPRESAS',folder,'DATOS',...it.folder.split('/'),it.file].map(encodeURIComponent).join('/')}" target="_blank" rel="noopener">${esc(t('ghFile'))} ↗</a>`:'';
   return `<div class="exi"><div class="tg"><span class="fmt">${esc(it.ext)}</span>${esc(it.n>1?t('exSame').replace('{n}',fmt(it.n)):t('exSame1'))}</div>
-    <div class="exfn">${esc(it.file)}</div><div class="fo">DATOS / ${esc(it.folder.split('/').join(' / '))}</div></div>`;
+    <div class="exfn">${esc(it.file)}</div><div class="fo">DATOS / ${esc(it.folder.split('/').join(' / '))}${gh}</div></div>`;
 }
 function openEx(id,k){
   const c=C.find(x=>x.id===id), E=EJD()[id]; if(!c) return;
@@ -789,7 +801,7 @@ function openEx(id,k){
     body=`<div class="exnav"><button type="button" class="lnk" data-exid="${id}" data-exk="all">${esc(t('exBack'))}</button><span class="sp"></span>
       <span style="color:var(--ink-3)">${esc(t('exOf').replace('{i}',k+1).replace('{k}',n))}</span>
       <button type="button" class="lnk" data-exid="${id}" data-exk="${(k-1+n)%n}">${esc(t('exPrev'))}</button><button type="button" class="lnk" data-exid="${id}" data-exk="${(k+1)%n}">${esc(t('exNext'))}</button></div>
-      <div class="exv">${exInfo(it).replace('class="exi"','class="exi" style="padding:0 0 14px"')}${exBody(it,true)}</div>`;
+      <div class="exv">${exInfo(it,c.folder).replace('class="exi"','class="exi" style="padding:0 0 14px"')}${exBody(it,true)}</div>`;
   }
   $('dlgBody').innerHTML=head+`<div class="db">${body}</div>`;
   $('dlgClose').onclick=()=>$('dlg').close();

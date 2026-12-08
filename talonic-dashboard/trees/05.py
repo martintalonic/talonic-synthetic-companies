@@ -65,4 +65,4 @@ TREE = [
 DRAFT = False
 FICHA = {"founded": "1998", "rev": {"es": "≈ PLN 37 M", "en": "≈ PLN 37M"},
          "cust": "24", "supp": "19", "period": {"es": "Jun – nov 2026", "en": "Jun – Nov 2026"},
-         "gen": {"es": "2.093 archivos", "en": "2,093 files"}}
+         "gen": {"es": "2.088 archivos", "en": "2,088 files"}}
