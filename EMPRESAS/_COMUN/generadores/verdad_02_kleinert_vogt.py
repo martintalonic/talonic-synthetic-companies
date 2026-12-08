@@ -1053,7 +1053,7 @@ for _ in range(15):
     l = rng.choice([x for x in inv["lines"] if x["art"] == "teil"])
     miss = max(10, int(l["menge"] * rng.uniform(0.01, 0.03)) // 10 * 10)
     dl = l["_dl"]["_del"]
-    mk_gu(CUST[inv["kunde"]], next_bd(dl["datum"] + TD(days=rng.randint(6, 20)), H), inv, "Fehlmenge",
+    mk_gu(CUST[inv["kunde"]], max(next_bd(dl["datum"] + TD(days=rng.randint(6, 20)), H), next_bd(inv["datum"] + TD(days=3), H)), inv, "Fehlmenge",
           [dict(item=l["item"], menge=miss, preis=l["preis"], text="Gutschrift Fehlmenge lt. Wareneingangsprotokoll des Kunden")])
 
 
