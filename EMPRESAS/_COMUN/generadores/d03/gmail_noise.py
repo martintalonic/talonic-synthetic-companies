@@ -17,9 +17,9 @@ SENDERS = [
     ("Payroll Connect Benelux", "webinar@payrollconnect.eu", "Webinar: koppelingen tussen planning en salarisadministratie",
      "Op donderdag organiseren wij een webinar over het koppelen van rooster- en urendata aan uw salarisadministratie. "
      "Meld u gratis aan."),
-    ("Ondernemersvereniging Utrecht-Oost", "secretariaat@ov-utrechtoost.nl", "Nieuwjaars- en zomerborrel ondernemers Biltstraat e.o.",
-     "Beste ondernemers,\n\nOp vrijdag 3 juli organiseren we de zomerborrel op het terras van De Tolhuistuin. Iedereen "
-     "welkom.\n\nHet bestuur"),
+    ("Ondernemersvereniging Utrecht-Oost", "secretariaat@ov-utrechtoost.nl", "Borrel ondernemers Biltstraat e.o.",
+     "Beste ondernemers,\n\nDe eerste vrijdag van de maand is er weer de ondernemersborrel in De Tolhuistuin, vanaf 17:00. "
+     "Iedereen welkom.\n\nHet bestuur"),
     ("TalentStroom Recruitment", "info@talentstroom.nl", "Senior developers beschikbaar - per direct",
      "Goedemiddag,\n\nWij hebben drie ervaren backend developers (Python, Go) beschikbaar voor detachering. Interesse in "
      "een vrijblijvende kennismaking?\n\nMet vriendelijke groet,\nTalentStroom"),

@@ -911,7 +911,7 @@ for code, c in sorted(CUSTOMERS.items()):
                                                                               else "charge_automatically"),
                         items=None, coupon=None, note=None)
     # signing documents: initial envelope (SA + OF + DPA)
-    sign = c["since"] - TD(days=R("sign", code).randint(8, 30))
+    sign = {"C131": D(2026, 7, 15), "C062": D(2026, 8, 19)}.get(code) or c["since"] - TD(days=R("sign", code).randint(8, 30))
     of0 = of_number(sign)
     CONTRACTS.append(dict(id=of0, customer=code, kind="initial", signed=sign, start=c["since"], term=c["term"],
                           msa=c["msa"], plan=c["plan"], users=c["users"], unit_price=con[c["plan"]]["unit"],

@@ -67,7 +67,10 @@ def impl_plan(code):
     lang = c["language"]
     nl = lang == "nl"
     owner = "tx06"
-    phases = [(start - dt.timedelta(days=28), "Kick-off en inventarisatie" if nl else "Kick-off and inventory"),
+    ko = max(start - dt.timedelta(days=28), dd(of["signed"]) + dt.timedelta(days=4))
+    while ko.weekday() > 4:
+        ko += dt.timedelta(days=1)
+    phases = [(ko, "Kick-off en inventarisatie" if nl else "Kick-off and inventory"),
               (start - dt.timedelta(days=21), "Import stamgegevens en contracturen" if nl else "Import master data and contract hours"),
               (start - dt.timedelta(days=14), "Inrichten cao-regels, toeslagen en locaties" if nl else "Configure agreement rules, allowances and sites"),
               (start - dt.timedelta(days=9), "Koppeling salarisadministratie testen" if nl else "Test payroll integration"),
@@ -76,7 +79,7 @@ def impl_plan(code):
               (start + dt.timedelta(days=30), "Evaluatie na 30 dagen" if nl else "30-day review")]
     items = [x.split(":")[0] for x in of["items"].split("|")]
     blocks = [("h1", f"Implementatieplan {c['hubspot_name']}" if nl else f"Implementation plan {c['hubspot_name']}"),
-              ("meta", f"Versie 1.{R('ipv', code).randint(1, 4)} · {pname(owner)} · {d_nl(start - dt.timedelta(days=30))}"),
+              ("meta", f"Versie 1.{R('ipv', code).randint(1, 4)} · {pname(owner)} · {d_nl(ko + dt.timedelta(days=1))}"),
               ("h2", "1. Doel" if nl else "1. Goal"),
               ("p", (f"{c['legal_name']} gaat per {d_nl(start)} roosteren met Tulpwerk {of['plan']} voor "
                      f"{D.num(int(of['users']), 0)} gebruikers. Dit plan beschrijft de stappen tot en met de livegang en "
@@ -105,7 +108,7 @@ def impl_plan(code):
     path = out(FOLDER, "Klanten", D.fname(c["hubspot_name"]), D.fname(f"Implementatieplan {c['hubspot_name']}.docx" if nl else
                                                                        f"Implementation plan {c['hubspot_name']}.docx"))
     D.docx(path, [b for b in blocks if b[0] != "table"] if False else _docx_blocks(blocks), title="Implementatieplan",
-           author=pname(owner), when=when(start - dt.timedelta(days=30)))
+           author=pname(owner), when=when(ko + dt.timedelta(days=1)))
     return idx(path, "implementation plan", code)
 
 
@@ -122,9 +125,10 @@ def _docx_blocks(blocks):
 def kickoff_notes(code):
     c = CUST[code]
     start = dd(c["customer_since"])
-    d0 = start - dt.timedelta(days=28)
+    signed = dd(next(x for x in CONTRACTS_BY[code] if x["kind"] == "initial")["signed"])
+    d0 = max(start - dt.timedelta(days=28), signed + dt.timedelta(days=4))
     while d0.weekday() > 4:
-        d0 -= dt.timedelta(days=1)
+        d0 += dt.timedelta(days=1)
     nl = c["language"] == "nl"
     sig, adm, fin = contact(code, "sig"), contact(code, "adm"), contact(code, "fin")
     acts = (["Klant levert personeelsbestand met contracturen aan uiterlijk " + d_nl(d0 + dt.timedelta(days=5)),
