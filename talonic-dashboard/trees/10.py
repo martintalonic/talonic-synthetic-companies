@@ -44,7 +44,11 @@ TREE = [
         D("‹buzón› (pedidos@, administracion@, compras@, atencioncliente@)",
           D("Takeout", D("Correo", F("Todo el correo, incluido Spam y Papelera.mbox", "mbox", r"\.mbox$"))),
           x=True, rx=r"@almacenesgarbi\.com$"))),
-    control([F("trampas_‹tema›.md", "md", r"^trampas_"), F("preguntas_y_respuestas.md", "md", r"^preguntas_y_respuestas\.md$")], []),
+    D("_CONTROL",
+      F("ficha.md", "md", r"^ficha\.md$"), F("organigrama_y_personas.md", "md", r"^organigrama_y_personas\.md$"),
+      F("trampas_‹tema›.md", "md", r"^trampas_"), F("preguntas_y_respuestas.md", "md", r"^preguntas_y_respuestas\.md$"),
+      D("verdad", F("‹tabla›.csv · README.md · empresa.json · organigrama.json · _resumen.json", ["csv", "md", "json"], r".")),
+      P(D("resultados", F("Resultados de la medición.xlsx", "xlsx", n=1)))),
 ]
 
 DRAFT = False
