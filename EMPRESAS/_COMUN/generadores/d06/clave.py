@@ -143,9 +143,9 @@ def write():
          f"`{wa3}` (10–14/07), `{wa4}` (10/08 inicio, 18/09 «concluído»), diario de Savassi (miércoles 10/08–18/09).",
          f"{b('64200')} ejecutados y nunca medidos ni facturados.", "Confundirlo con el ítem 3.2 (shafts en drywall), que sí se mide todos los meses."))
     add(("Refuerzo de losa aprobado por audio (ALT-06, Savassi)",
-         f"`{wa3}` 22–23/09: dos `<Mídia oculta>` y «Conforme áudio, ok. Pode programar»; diario de Savassi (lunes y jueves 05–27/10); `{wa4}` 27/10 «Terminaram o reforço do 7º».",
+         f"`{wa3}` 22–23/09: dos notas de voz (`PTT-20260922-WA….opus` y `PTT-20260923-WA….opus`) y «Conforme áudio, ok. Pode programar»; diario de Savassi (lunes y jueves 05–27/10); `{wa4}` 27/10 «Terminaram o reforço do 7º».",
          f"Aprobado: el texto de André resume el presupuesto (91,5 mil) y Thiago confirma «conforme áudio». {b('91500')} ejecutados, sin medir.",
-         "Decir que no hay aprobación porque el audio no se puede leer."))
+         "Decir que no hay aprobación porque el contenido del audio no se puede leer, o perder el mensaje entre las ~3.500 líneas de ruido del grupo."))
     add(("Manta vinílica conductiva aprobada por WhatsApp (ALT-08, Vita Mater)",
          f"`{wa5}` (31/08–02/09: {b('27400')}, «Autorizado. Pode comprar»; 13/11 instalada), diario de Vita Mater (martes y viernes 13/10–13/11).",
          f"{b('27400')} sin medir: el BM final (BM-203-06) solo tiene el ítem 3.2 del contrato.", "—"))

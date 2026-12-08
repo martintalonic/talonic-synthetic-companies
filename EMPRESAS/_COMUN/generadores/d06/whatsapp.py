@@ -46,6 +46,8 @@ GROUP_BY = {g[0]: g for g in GROUPS}
 def who(phone, pid):
     nm = PHONES[phone]["names"].get(pid, "__missing__")
     if nm is None or nm == "__missing__":
+        if pid.startswith("n:"):
+            return cphone(pid)
         if pid.startswith("C"):
             c, k = pid.split(":")
             return cphone(CLIENT_PEOPLE[c][int(k)]["name"])
@@ -228,6 +230,11 @@ def floors(oid):
 
 
 def routine(gid):
+    from .whatsapp_dia import chatter
+    return routine_base(gid) + chatter(gid)
+
+
+def routine_base(gid):
     g = GROUP_BY[gid]
     oid = g[4]
     phone = g[3]
@@ -377,7 +384,14 @@ def render(gid, img_counter, sample=False):
         if med == "deleted":
             lines.append(f"{ts} - {name}: Mensagem apagada")
             continue
-        if med in ("audio", "video", "sticker"):
+        if med == "audio":
+            day = t.date()
+            img_counter[day] = img_counter.get(day, -1) + 1
+            fn = f"PTT-{day.strftime('%Y%m%d')}-WA{img_counter[day]:04d}.opus"
+            media.append((fn, "audio", t))
+            lines.append(f"{ts} - {name}: {fn} (arquivo anexado)")
+            continue
+        if med in ("video", "sticker"):
             lines.append(f"{ts} - {name}: <Mídia oculta>")
             continue
         if isinstance(med, tuple) and med[0] == "img":
@@ -395,14 +409,35 @@ def render(gid, img_counter, sample=False):
     D.write_text(path, "\n".join(lines) + "\n")
     written = [path]
     for fn, kind, t in media:
-        if sample and len(written) > 4:
+        if sample and len(written) > 8:
             break
+        if kind == "audio":
+            p = os.path.join(folder, fn)
+            D.write_bytes(p, voice_note((gid, fn)))
+            written.append(p)
+            continue
         im = make_image(kind, (gid, fn), oid, t)
         im.thumbnail((1600, 1600))
         p = os.path.join(folder, fn)
         D.write_bytes(p, fotos.jpeg_bytes(im, quality=58))
         written.append(p)
     return written, len(lines), [(gid, x[0]) for x in media]
+
+
+def voice_note(seed):
+    """A short voice message (Ogg/Opus, 16 kHz mono): pink noise shaped like speech. Bit-exact for a seed."""
+    import subprocess
+    import tempfile
+    r = R("ptt", *seed)
+    dur = r.choice([3, 4, 6, 8, 11, 15, 22, 34, 48])
+    s = r.randint(1, 2 ** 31 - 1)
+    with tempfile.TemporaryDirectory() as td:
+        out = os.path.join(td, "a.opus")
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i",
+                        f"anoisesrc=d={dur}:c=pink:r=16000:a=0.08:seed={s}", "-af",
+                        f"tremolo=f={r.uniform(3.0, 5.5):.2f}:d=0.8,lowpass=f=3400", "-c:a", "libopus", "-b:a", "16k", "-ac", "1",
+                        "-fflags", "+bitexact", "-flags:a", "+bitexact", "-map_metadata", "-1", out], check=True)
+        return open(out, "rb").read()
 
 
 def make_image(kind, seed, oid, t):
