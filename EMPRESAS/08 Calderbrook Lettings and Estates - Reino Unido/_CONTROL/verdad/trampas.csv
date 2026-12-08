@@ -4,8 +4,8 @@ G2,gas,"Gas Safety Record expired on 16/10/2026 at 70 Ashgrove Gardens, LS8 1LU:
 G3,gas,"Gas Safety Record expired on 18/11/2026 at 132 Cliffe Road, LS6 5GT: HMO: the renewal was never booked","OneDrive CP12, Arthur properties, Fixflo, Outlook",Expired since 18/11/2026; tenants affected: Nathan Atkinson | Stacey Cooper | Joshua Gill | Harry Ali | Aleksandra Adeyemi | Susan Martin,Not listed (looks fine if only recent certificates are read)
 G4,gas,"CP12 renewed on 19/10/2026 at 47 Hawkstone Mount, LS17 7UU but Arthur still shows the old expiry 23/10/2026",Arthur properties vs OneDrive,Valid until 23/10/2027,Expired (Arthur)
 G6,gas,"Gas record expired on 16/09/2026 at 151 Spenser Road, LS2 6SR, but the property is empty (void)",Arthur units/tenancies,No tenants affected; must be renewed before the next let,Listed as a breach with tenants
-G5,gas,"CP12 at 14 Kirkdale Avenue, LS17 7EQ passed with an At Risk gas fire; remedial works order WO-50839 still awaiting landlord approval","OneDrive CP12, Fixflo works orders",Certificate in date but an appliance is At Risk and turned off; remedial outstanding,Compliant
-E1,electrical,"EICR at 69 Brudenell Lane, LS18 4BR unsatisfactory (C2) on 24/08/2026; remedials (WO-50837) not done in 28 days","OneDrive EICR, Fixflo",Non-compliant since 21/09/2026,Valid EICR on file
+G5,gas,"CP12 at 14 Kirkdale Avenue, LS17 7EQ passed with an At Risk gas fire; remedial works order WO-50817 still awaiting landlord approval","OneDrive CP12, Fixflo works orders",Certificate in date but an appliance is At Risk and turned off; remedial outstanding,Compliant
+E1,electrical,"EICR at 69 Brudenell Lane, LS18 4BR unsatisfactory (C2) on 24/08/2026; remedials (WO-50815) not done in 28 days","OneDrive EICR, Fixflo",Non-compliant since 21/09/2026,Valid EICR on file
 E2,electrical,"EICR at Apartment 103, Albion Yard, LS1 2ZT expired, nothing booked","Arthur, OneDrive",Expired on 06/08/2026,Not noticed
 P1,epc,"EPC rating F at 57 Cottingley Way, LS17 4FD, let on 15/08/2026 with no exemption","OneDrive EPC, Arthur",Unlawful let under MEES (minimum E),EPC in date: compliant
 P2,epc,"EPC at 124 Cardwell Gardens, LS7 4YR expired before the new let on 18/07/2026",OneDrive EPC,No valid EPC when marketed and let,Has an EPC
@@ -19,7 +19,7 @@ D2,deposit,"D2 never protected: still in the client account (TNC-74170, 105 Coni
 D3,deposit,"D3 prescribed information never served (TNC-74018, 121 Hanover Rise, LS6 5WD)","OneDrive Deposit Protection, client bank, Arthur tenancies",D3 prescribed information never served,Protected
 D4,deposit,"D4 deposit above the 5-week cap (cap 1321.15) (TNC-74392, Flat 3, 122 Ashgrove Street, LS10 7XF)","OneDrive Deposit Protection, client bank, Arthur tenancies",D4 deposit above the 5-week cap (cap 1321.15),Protected
 D5,deposit,"D5 certificate amount £100 lower than the deposit received (TNC-74311, 51 Silverdale Road, LS6 9GE)","OneDrive Deposit Protection, client bank, Arthur tenancies",D5 certificate amount £100 lower than the deposit received,Protected
-C1,maintenance,Spark & Circuit Ltd invoice SC1944 (£252.00) deducted in Sep and again in Oct,"Landlord statements, client bank",Landlord owed £252.00,"One invoice, one payment: fine"
+C1,maintenance,Spark & Circuit Ltd invoice SC1919 (£252.00) deducted in Sep and again in Oct,"Landlord statements, client bank",Landlord owed £252.00,"One invoice, one payment: fine"
 C2,maintenance,"Works orders completed with no invoice: WO-50345, WO-50282, WO-50350",Fixflo works orders,Liability not recorded; landlords not charged,All invoiced
 C3,maintenance,WO-50240 £1240.00 + VAT over the £300 limit without quote or landlord approval,"Fixflo, Outlook, statements",Unauthorised spend,Normal job
 C4,maintenance,WO-50455 invoiced £1009.80 against an approved quote of £748.00,"Fixflo quote PDF, contractor invoice",Over budget by £261.80,Matches the job

@@ -765,7 +765,8 @@ def add_cert(kind, asset_prop, asset_unit, issued, expiry, contractor, engineer=
     c = {"id": f"CRT-{CERT_N[0]:05d}", "type": kind, "property": asset_prop, "unit": asset_unit or "",
          "issued": issued, "expiry": expiry, "contractor": contractor, "engineer": engineer, "result": result,
          "serial": "", "rating": "", "score": "", "potential": "", "observations": "", "appliances": "",
-         "saved_onedrive": saved, "arthur_updated": arthur_updated, "note": note, "in_period": P_START <= issued <= P_END}
+         "saved_onedrive": saved, "arthur_updated": arthur_updated, "note": note, "in_period": P_START <= issued <= P_END,
+         "works_order": ""}
     if kind == "Gas Safety Record":
         c["serial"] = f"{CON[contractor]['gas_safe_business']}-{r.randint(100000, 999999)}"
     elif kind == "EICR":
@@ -845,8 +846,6 @@ for p in gas_assets:
         issued = c0["expiry"] - TD(days=4)
     if issued > P_END:
         continue  # due in December/January, not yet done at 30/11
-    if issued < SIM_START:
-        issued = SIM_START + TD(days=r.randint(0, 10))
     issued = next_bd(issued)
     if issued > P_END:
         continue
@@ -894,7 +893,7 @@ for c0 in eicr_due:
     if c0["property"] == EICR_TRAPS["E2"]:
         continue
     r = R("eicrrenew", c0["property"], c0["unit"])
-    issued = next_bd(max(SIM_START, c0["expiry"] - TD(days=r.randint(5, 40))))
+    issued = next_bd(c0["expiry"] - TD(days=r.randint(5, 40)))
     if issued > P_END:
         continue
     con = c0["contractor"]
@@ -929,7 +928,7 @@ for k, v in sorted(certs_by.items()):
     need = k[1] in nl_props or r.random() < 0.5
     if not need:
         continue
-    issued = next_bd(max(SIM_START, c0["expiry"] - TD(days=r.randint(-10, 30))))
+    issued = next_bd(c0["expiry"] - TD(days=r.randint(-10, 30)))
     if issued > P_END:
         continue
     add_cert("EPC", c0["property"], c0["unit"], issued, add_m(issued, 120), "C13", "Greenleaf Energy Assessments",
@@ -969,8 +968,9 @@ for tn in tenancies:
         r = R("depold", tn["id"])
         deposits.append({"tenancy": tn["id"], "amount": tn["deposit"], "received": tn["start"] - TD(days=r.randint(1, 6)),
                          "protected": tn["start"] + TD(days=r.randint(3, 20)), "scheme_ref": f"SHD-{tn['start'].year % 100:02d}-{r.randint(1000000, 9999999)}",
-                         "pi_served": tn["start"] + TD(days=r.randint(3, 20)), "certificate_amount": tn["deposit"],
+                         "pi_served": None, "certificate_amount": tn["deposit"],
                          "status": "Protected", "trap": "", "in_period": False})
+        deposits[-1]["pi_served"] = deposits[-1]["protected"] + TD(days=r.randint(0, 3))
         continue
     r = R("dep", tn["id"])
     rec = max(SIM_START, tn["start"] - TD(days=r.randint(1, 7)))
@@ -1634,11 +1634,17 @@ for k in range(86):
     if k in (7, 19, 33, 46, 61, 78):
         status = "Fallen through"
         comp = None
-    rate = Decimal("0.012")
+    rate = Decimal("0.012") if k % 9 else Decimal("0.0125")
     fee = max(m2(price * rate), Decimal("2250.00"))
-    sales.append({"id": f"SL-{2600 + k * 3}", "address": f"{rr.randint(1, 120)} {st}, {dist}, Leeds {postcode}", "property_type": rr.choice(["Terraced house", "Semi-detached house", "Flat", "Detached house"]),
+    ptype = "Flat" if hs == 0 or rr.random() > hs + 0.1 else rr.choice(["Terraced house", "Terraced house", "Semi-detached house", "Detached house"] if beds >= 3 else ["Terraced house", "Back-to-back terrace"])
+    addr = f"{rr.randint(1, 120)} {st}, {dist + ', ' if dist != 'Leeds City Centre' else ''}Leeds {postcode}"
+    if ptype == "Flat":
+        addr = f"Flat {rr.randint(1, 24)}, " + addr
+    vsol = rr.choice(SOLICITORS)
+    bsol = rr.choice([x for x in SOLICITORS if x != vsol])
+    sales.append({"id": f"SL-{2600 + k * 3}", "address": addr, "property_type": ptype,
                   "bedrooms": beds, "price": price, "vendor": f"{vf} {vl}", "vendor_email": pmail(rr, vf, vl), "buyer": f"{bf_} {bl_}",
-                  "vendor_solicitor": rr.choice(SOLICITORS), "buyer_solicitor": rr.choice(SOLICITORS), "agreed": agreed, "completion": comp,
+                  "vendor_solicitor": vsol, "buyer_solicitor": bsol, "agreed": agreed, "completion": comp,
                   "status": status, "fee_rate": rate, "fee_net": fee, "fee_vat": m2(fee * VAT), "negotiator": rr.choice(SALES_NEG),
                   "invoice": "", "invoice_date": None, "paid": None, "paid_amount": Z, "trap": "", "mos_date": agreed + TD(days=rr.randint(0, 3))})
 comp_in = [s for s in sales if s["status"] == "Completed" and s["completion"] >= P_START]
@@ -1685,7 +1691,7 @@ for s in sorted(sales, key=lambda x: (x["completion"] or D(2099, 1, 1), x["id"])
                  "due": s["completion"] + TD(days=14), "reference": f"Sale of {s['address'].split(',')[0]} ({s['id']})", "net": s["fee_net"],
                  "vat": s["fee_vat"], "total": s["fee_net"] + s["fee_vat"], "paid_date": pd, "paid": s["paid_amount"],
                  "lines": [{"kind": "Sales fee", "net": s["fee_net"], "vat": s["fee_vat"],
-                            "description": f"Estate agency fee {s['fee_rate'] * 100:.1f}% of £{s['price']:,.0f} - sale of {s['address']}"}],
+                            "description": f"Estate agency fee {s['fee_rate'] * 100:.2f}% of £{s['price']:,.0f} - sale of {s['address']}"}],
                  "month": f"{s['completion'].year}-{s['completion'].month:02d}", "solicitor": s["vendor_solicitor"]})
 
 OFFICE_BILLS = [
@@ -1925,7 +1931,7 @@ dump("statements.csv", statements)
 dump("statement_lines.csv", st_lines, ["statement", "line", "kind", "property", "tenancy", "date", "amount", "description", "ref"])
 dump("unidentified_receipts.csv", UNIDENT)
 dump("hechos_comision_aldermoor.csv", S4)
-dump("sales.csv", sales)
+dump("sales.csv", [{**x, "fee_rate": f"{x['fee_rate']:.4f}"} for x in sales])
 dump("xero_invoices.csv", [{**{k: v for k, v in x.items() if k != "lines"}} for x in xinv])
 dump("xero_invoice_lines.csv", [{"invoice": x["number"], **{k: v for k, v in l.items() if k in ("kind", "property", "net", "vat", "description")}} for x in xinv for l in x["lines"]],
      ["invoice", "kind", "property", "net", "vat", "description"])
