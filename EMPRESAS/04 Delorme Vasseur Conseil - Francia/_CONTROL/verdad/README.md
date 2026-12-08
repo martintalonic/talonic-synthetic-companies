@@ -41,8 +41,20 @@
 | `hechos_correo.csv` | Facts that live only in email (`H01`–`H16`) |
 | `reuniones.csv` | Teams meetings (`TEAMS-01`–`TEAMS-22`) |
 | `eventos.csv` | The story of the period |
+| `propositions.csv` | Commercial proposals and their versions (won, lost, pending) |
+| `documentos.csv` | Written by the DATOS run: one row per file in `DATOS` (system, type, reference, client, mission, date) |
+| `correos.csv` | Written by the DATOS run: one row per email (thread, sender, recipients, attachments, mailboxes where it was exported, fact) |
 | `_resumen.json` | Key totals: revenue, unbilled hours by client, mission days, utilisation, bank balance |
 
 ## Key answers
 
-See `../preguntas_y_respuestas.md` (recomputed from these tables by `d04/preguntas.py`).
+| Question | Answer |
+|---|---|
+| Invoiced Jun – Nov 2026 (net of credit notes, excl. VAT) | EUR 3,938,650.82 (fees 3,912,311.80 + re-billed expenses 26,339.02) |
+| Billable Harvest hours not invoiced (Jun – Nov export) | 5,456 h, EUR 739,858.45 at Harvest rates: mostly November régie (invoiced on 8 Dec) and forfaits between milestones; anomalies Berthier (48 h, T01) and Velcor STR-2603 (75 h, T08) |
+| Revermont forfait | 131.7 days for 104 sold, no avenant |
+| Chorus Pro rejections | FAC-2026-0184 (CHI, no engagement number), FAC-2026-0241 (INSMT, no service code) |
+| Bank balance at 30 Nov 2026 | EUR 1,390,900.83 (ledger only) |
+| Headcount at 30 Nov 2026 | 60 (PayFit); Harvest lists 54 people |
+
+All answers, with evidence paths: `../preguntas_y_respuestas.md` (recomputed from these tables by `d04/preguntas.py`).

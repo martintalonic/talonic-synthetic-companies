@@ -1289,6 +1289,13 @@ for inv in INVOICES:
         for d_, s, mo in [(dep, "Déposée", ""), (dep, "Mise à disposition du destinataire", ""), (dr, "Rejetée", motif)]:
             CHORUS.append(dict(chorus_id=cid, invoice=inv["number"], date=d_, status=s, motif=mo))
 CHORUS_DOCS.sort(key=lambda r: (r["deposit"], r["invoice"]))
+_remap, _cid = {}, 9_418_220
+for _r in CHORUS_DOCS:
+    _cid += R("cpp", _r["invoice"]).randint(1800, 9800)
+    _remap[_r["chorus_id"]] = str(_cid)
+    _r["chorus_id"] = str(_cid)
+for _r in CHORUS:
+    _r["chorus_id"] = _remap[_r["chorus_id"]]
 CHORUS.sort(key=lambda r: (r["date"], r["invoice"]))
 
 # Confluent pays the corrected amount (invoice minus avoir) on 20/10 (trap T13)

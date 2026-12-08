@@ -2,7 +2,7 @@
 
 > Fictional company for Talonic's synthetic test bench. Batch 1, light scope (June – November 2026).
 > This file lives in `_CONTROL` and is **never uploaded to Talonic**. It is the spec that the ground truth (`_CONTROL/verdad`) and everything in `DATOS` are generated from.
-> Owner: Martin · Version 1.0 · 8 Dec 2026 · figures match the generated truth in `verdad/` (`_resumen.json`)
+> Owner: Martin · Version 1.1 · 8 Dec 2026 · figures match the generated truth in `verdad/` (`_resumen.json`)
 > Org chart and onboarding personas: `_CONTROL/organigrama_y_personas.md`
 
 ## 1. At a glance
@@ -125,20 +125,22 @@ Public bodies (7) account for 17 % of H1 revenue. Every public client has a SIRE
 
 **Seeds for traps** (detailed in `trampas_*.md`): billable Harvest hours never invoiced; a negotiated rate replaced by the standard grid on two invoices; a forfait 27 % over budget with no avenant; an avenant that exists only in an email; two Chorus Pro rejections; travel expenses re-billed twice and never; time logged on a closed project; an LDM signed after the work started and another that expired; a final invoice that forgets the acompte; a public invoice unpaid for 60 days; a Factur-X whose PDF and XML disagree; a supplier statement booked twice; a freelancer billing more days than Harvest shows; the same client under different names in every system; payslips and a salary review that most people must not see.
 
-## 8. Volumes to generate
+## 8. Volumes generated
 
-| Item | Target | Status |
-|---|---|---|
-| Harvest exports | 6 monthly time reports (10,816 entries Jun – Nov), expenses (555 lines from Feb), projects (29 + 6 internal), clients, people, tasks | pending |
-| Pennylane exports | Grand livre, balance, customer invoices, supplier invoices, FEC (≈ 1,000 lines) | pending |
-| Customer invoices (Factur-X) | 72 documents in the period (69 invoices, 3 credit notes) | pending |
-| Supplier invoices | 61 (PDF or Factur-X) | pending |
-| Chorus Pro | Export with status history + 17 deposit receipts | pending |
-| PayFit | 358 payslips, 6 payroll journals, staff register | pending |
-| SharePoint | 22 client files, ≈ 40 proposals with versions, ≈ 35 LDMs, avenants and purchase orders, ≈ 45 deliverables | pending |
-| Outlook | ≈ 450 emails in 6 mailboxes, ≈ 10 % noise | pending |
-| Teams | 22 meetings: transcript (.vtt) + minutes (.docx) | pending |
-| **Total** | **≈ 1,150 files** | |
+Status at 8 Dec 2026: everything **done** (`datos_04_delorme_vasseur.py --clean`, about 30 s; two runs give byte-identical files). One row per file in `verdad/documentos.csv`, one row per email in `verdad/correos.csv`.
+
+| Item | Files | Content |
+|---|---:|---|
+| Harvest | 11 | 6 monthly detailed time reports (10,816 entries Jun – Nov), expenses (Jun – Nov), projects (29 missions + 6 internal, totals since each project's start), clients, people (54, incl. 3 freelancers and 1 archived user), tasks |
+| Pennylane | 5 | FEC (1,018 lines, 18 columns), grand livre, balance, customer and supplier invoice lists |
+| Customer invoices | 72 | Factur-X PDFs: 69 invoices and 3 credit notes in the period; régie invoices carry the time and expense detail |
+| Supplier invoices | 61 | Each supplier's own layout; Factur-X from September for 5 suppliers; the rent call and the insurance premium are paper scans; one statement received twice |
+| Chorus Pro | 19 | Export of invoices issued, status history, 17 deposit summaries (2 rejected) |
+| PayFit | 365 | 358 payslips (one per employee and month), 6 payroll journals, staff register |
+| SharePoint | 144 | 22 client files, 42 proposals (with versions, 6 lost or pending) and 4 Word drafts, 22 lettres de mission (16 signed scans, 6 e-signed) + 5 unsigned drafts, 3 avenants, 8 public purchase orders, 28 reports and 10 steering-committee decks |
+| Outlook | 342 | `.eml` in 6 mailboxes (261 distinct messages, 32 of them noise ≈ 12 %; a message sent to two exported mailboxes is in both) |
+| Teams | 44 | 22 meetings: `.vtt` transcript + Word minutes |
+| **Total** | **1,063** | |
 
 ## 9. What it tests in Talonic
 

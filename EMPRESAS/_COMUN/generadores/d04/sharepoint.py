@@ -355,6 +355,15 @@ PROP_NAMES = {
 }
 
 
+def _cut(t, k):
+    out = ""
+    for w in t.split():
+        if len(out) + len(w) + 1 > k:
+            break
+        out = (out + " " + w).strip()
+    return out.rstrip(" -")
+
+
 def prop_filename(p):
     code = p["mission"]
     if code in PROP_NAMES:
@@ -364,7 +373,7 @@ def prop_filename(p):
     rr = B.R("pfn", p["id"])
     d = B.dd(p["date"])
     pats = [f"Proposition {short} - {p['title']}.pdf", f"{d.strftime('%Y%m%d')}_Proposition_{short.replace(' ', '')}.pdf",
-            f"PC {short} {d.strftime('%m-%Y')}.pdf", f"Offre {short} - {p['title'][:40]}.pdf",
+            f"PC {short} {d.strftime('%m-%Y')}.pdf", f"Offre {short} - {_cut(p['title'], 40)}.pdf",
             f"Proposition d'intervention {short}.pdf"]
     if cli and cli["kind"] == "public":
         pats = [f"Offre technique et financière - {short}.pdf", f"Mémoire technique {short}.pdf"]

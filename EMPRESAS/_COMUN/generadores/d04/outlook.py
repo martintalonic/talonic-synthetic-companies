@@ -361,8 +361,8 @@ def facts():
     mail(th, "dv13", [("Sébastien Dubost", br["contact_email"])], "",
          "Bonjour Sébastien,\n\nAvec plaisir. Nous poursuivons donc l'accompagnement jusqu'au 27 novembre, aux taux journaliers de la lettre "
          "de mission du 24 juin, facturés mensuellement comme aujourd'hui.\n\nBien cordialement,\n\nMathilde Rousset\nDirectrice de mission\n"
-         "Delorme & Vasseur Conseil", when(dt.date(2026, 10, 1), 9, 5), cc=["dv03"], fact="H02", kind="hecho", ref="STR-2607",
-         boxes=[])
+         "Delorme & Vasseur Conseil\n\nPS : je mets Laetitia en copie pour la facturation.", when(dt.date(2026, 10, 1), 9, 5),
+         cc=["dv03", "compta"], fact="H02", kind="hecho", ref="STR-2607")
     # H03 Confluent contests the final invoice
     cf = B.CLI["C08"]
     th = "H03"
@@ -481,7 +481,7 @@ NOISE = [
 
 def noise():
     targets = ["dv02", "dv01", "dv07", "compta", "dv04", "dv06"]
-    for k in range(64):
+    for k in range(32):
         rr = B.R("noise", k)
         name, addr, subj, body, spam = NOISE[k % len(NOISE)]
         d = B.START + dt.timedelta(days=rr.randint(0, (B.END - B.START).days))
