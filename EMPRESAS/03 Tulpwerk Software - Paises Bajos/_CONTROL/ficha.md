@@ -153,9 +153,9 @@ The 28 traps are in `verdad/hechos.csv` and explained in `_CONTROL/trampas_*.md`
 | DocuSign | 108 onboarding envelopes (Subscription Agreement + Order Form + DPA + certificate; Münster without DPA), 19 upsell and renewal Order Forms with their certificates, 1 declined envelope: 471 PDFs |
 | Gmail | 457 messages in 4 mailboxes: 4 .mbox and 533 .eml (79 messages are in two mailboxes); 53 noise messages (11.6%) |
 | Drive | 89 files: 9 implementation plans and 9 kick-off minutes (new customers), 22 QBR decks (11 accounts, Q2 and Q3), 34 quotes with versions, price lists 2025 and 2026, MRR sheet, budget 2026, indexation sheet, renewals tracker, board decks, minutes and cap table, salary files, contract templates |
-| Slack | 9 channels and 4 DMs, 1,032 messages, 460 day files + 4 workspace files |
+| Slack | 9 channels and 4 DMs, 1,032 messages, 461 day files + 4 workspace files |
 | Zoom | 17 calls (5–9 minutes): transcript + notes (34 files) |
-| **Total** | **1,842 files: ≈ 1,350 documents and ≈ 490 export files** |
+| **Total** | **1,843 files: ≈ 1,350 documents and ≈ 490 export files** |
 
 ## 9. What it tests in Talonic
 
