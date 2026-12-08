@@ -271,6 +271,14 @@ details.p>summary .fd,details.l>summary .fd{color:var(--ink-2);font-weight:500}
 .sys:hover .tl,.sys:focus-visible .tl{transform:translateY(-2px);border-color:var(--accent)}
 .sys:focus-visible .tl{outline:2px solid var(--accent);outline-offset:2px}
 .cloud.dim .sys:not(.on){opacity:.16}
+.systip{position:absolute;z-index:6;pointer-events:none;min-width:210px;max-width:280px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px -18px #14141e55;padding:12px 14px;font-size:13px;line-height:1.35;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
+.systip.on{opacity:1;transform:none}
+.systip .tt{display:block;font-weight:600;color:var(--ink)}
+.systip .big{display:block;font:600 22px/1.1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums;margin:6px 0 2px}
+.systip .s{color:var(--ink-2);font-size:12px}
+.systip ul{list-style:none;margin:8px 0 0;padding:8px 0 0;border-top:1px solid var(--divider)}
+.systip li{display:flex;justify-content:space-between;gap:14px;padding:2px 0;color:var(--ink-2)}
+.systip li b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
 .cl-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin-top:14px;font-size:13.5px;color:var(--ink-2)}
 .cl-foot .key{display:inline-flex;align-items:center;gap:8px}
 .cl-foot .key i{display:inline-block;border:1px solid var(--line-2);border-radius:5px;background:#fff}
@@ -278,7 +286,7 @@ details.p>summary .fd,details.l>summary .fd{color:var(--ink-2);font-weight:500}
 @media (max-width:560px){.nav-in{flex-wrap:wrap;height:auto;padding:10px 0;row-gap:10px}.tabs{order:3;flex:1 1 100%}.tabbtn{flex:1;text-align:center}}
 @media (max-width:720px){.nav-in{gap:10px}.tabbtn{padding:8px 9px;font-size:12.5px}.cloud{gap:14px 12px;padding:28px 10px}}
 @media (max-width:600px){.inv-t{min-width:0}.inv-t,.inv-t tbody,.inv-t tfoot{display:block;width:100%}.inv-t thead{display:none}.inv-t tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 14px;border-bottom:1px solid var(--divider)}.inv-t td{border:0;padding:0}.inv-t td.r{text-align:left;white-space:normal}.inv-t td[data-l]::before{content:attr(data-l) " ";color:var(--ink-3);font-size:12px}.inv-t td.c-name{grid-column:1/-1}.inv-t td.c-files{grid-column:1/-1}.fbar{min-width:0}.inv-t tfoot tr{display:flex;flex-wrap:wrap;gap:4px 14px}}
-@media (prefers-reduced-motion:reduce){.sys,.sys .tl,.inv-t tbody tr{transition:none}}
+@media (prefers-reduced-motion:reduce){.sys,.sys .tl,.inv-t tbody tr,.systip{transition:none}}
 @media (prefers-reduced-motion:reduce){.co{transition:none}}
 @media print{.nav{position:static}.seg,.filters{display:none}.co{break-inside:avoid}}
 </style>
@@ -450,10 +458,10 @@ const T={
   thCo:L('Empresa','Company'),thCountry:L('País','Country'),thSector:L('Rubro','Sector'),thEmp:L('Empleados','Employees'),thRev:L('Facturación','Revenue'),thSrc:L('Fuentes','Sources'),thFiles:L('Archivos creados','Files created'),thPer:L('Período','Period'),perMo:L('{n} meses','{n} months'),perMonth:L('≈ {n} por mes','≈ {n} per month'),
   totRow:L('Total','Total'),
   clTitle:L('{s} sistemas de los que salen los datos','{s} systems the data comes from'),
-  clNote:L('Cada logo es un sistema real que exportó datos en al menos una empresa. El tamaño indica en cuántas empresas aparece; pasá el mouse para ver cuáles.','Each logo is a real system that exported data in at least one company. Size shows how many companies use it; hover to see which.'),
+  clNote:L('Cada logo es un sistema real que exportó datos en al menos una empresa. El tamaño indica en cuántas empresas aparece; pasá el mouse para ver cuáles y cuántos archivos salen de cada uno.','Each logo is a real system that exported data in at least one company. Size shows how many companies use it; hover to see which ones and how many files come from each.'),
   clKey:L('Tamaño = cantidad de empresas (1 a 6)','Size = number of companies (1 to 6)'),
   clFict:L('Sin logo, porque son ficticios: 8 bancos, 3 transportistas, el TMS KursPlan, el GPS Lokator y las tarjetas PaliwoNet. NF-e, FatturaPA y ZUGFeRD son estándares sin logo oficial: van con sus iniciales.','No logo because they are fictional: 8 banks, 3 carriers, the KursPlan TMS, the Lokator GPS and PaliwoNet fuel cards. NF-e, FatturaPA and ZUGFeRD are standards with no official logo, so they show their initials.'),
-  usedBy:L('Lo usan','Used by'),coN:L('{n} empresa','{n} company'),coNs:L('{n} empresas','{n} companies')
+  usedBy:L('Lo usan','Used by'),sysF:L('{n} archivos','{n} files'),sysF1:L('1 archivo','1 file'),sysFrom:L('archivos que salen de este sistema','files exported from this system'),coN:L('{n} empresa','{n} company'),coNs:L('{n} empresas','{n} companies')
 };
 const CATS=[
   ['mail',L('Correo','Email')],['files',L('Archivos','Files')],['erp',L('ERP / gestión','ERP / ops')],['acct',L('Contabilidad','Accounting')],
@@ -809,6 +817,24 @@ function renderInv(){
   $('invTbl').innerHTML=head+`<tbody>${body}</tbody>`+foot;
   renderCloud();
 }
+const sysBy=k=>((window.ARCH&&window.ARCH.systems)||{})[k]||{};
+const sysTotal=k=>Object.values(sysBy(k)).reduce((a,b)=>a+b,0);
+const filesTxt=n=>n===1?t('sysF1'):t('sysF').replace('{n}',fmt(n));
+function showTip(el){
+  const cl=$('cloud');let tp=$('sysTip');
+  if(!tp){tp=document.createElement('div');tp.id='sysTip';tp.className='systip';tp.setAttribute('aria-hidden','true');cl.appendChild(tp)}
+  if(!el){tp.classList.remove('on');return}
+  const k=el.dataset.sys,by=sysBy(k),short=id=>(C.find(c=>c.id===id)||{}).short||id;
+  const rows=el.dataset.cos.split(' ').sort((a,b)=>(by[b]||0)-(by[a]||0));
+  tp.innerHTML=`<span class="tt">${esc(el.dataset.name)}</span><span class="big">${esc(fmt(sysTotal(k)))}</span><span class="s">${esc(t('sysFrom'))}</span>`+
+    (rows.length>1?`<ul>${rows.map(id=>`<li><span>${esc(short(id))}</span><b>${esc(fmt(by[id]||0))}</b></li>`).join('')}</ul>`:`<ul><li><span>${esc(short(rows[0]))}</span><b>${esc(fmt(by[rows[0]]||0))}</b></li></ul>`);
+  const cr=cl.getBoundingClientRect(),er=el.querySelector('.tl').getBoundingClientRect();
+  tp.style.left='0px';tp.style.top='0px';tp.classList.add('on');
+  const w=tp.offsetWidth,h=tp.offsetHeight;
+  let x=er.left-cr.left+er.width/2-w/2; x=Math.max(8,Math.min(x,cr.width-w-8));
+  let y=er.top-cr.top-h-10; if(y<8)y=er.bottom-cr.top+10;
+  tp.style.left=x+'px';tp.style.top=y+'px';
+}
 const mono=n=>n.replace(/[^A-Za-z0-9]/g,'').slice(0,2).toUpperCase();
 function renderCloud(){
   const cl=$('cloud'), k=cl.clientWidth&&cl.clientWidth<640?.7:1;
@@ -819,8 +845,8 @@ function renderCloud(){
   $('clTitle').textContent=t('clTitle').replace('{s}',SYS.length);
   cl.innerHTML=order.map(([key,name,cos])=>{
     const n=cos.length, size=Math.round((54+17*(n-1))*k), dy=Math.round((rnd()-.5)*18*k);
-    const cnt=t(n===1?'coN':'coNs').replace('{n}',n), tip=`${name} · ${cnt}: ${cos.map(short).join(', ')}`;
-    return `<div class="sys" role="listitem" tabindex="0" data-sys="${key}" data-cos="${cos.join(' ')}" title="${esc(tip)}" aria-label="${esc(tip)}" style="--s:${size}px;--dy:${dy}px">
+    const cnt=t(n===1?'coN':'coNs').replace('{n}',n), tip=`${name} · ${filesTxt(sysTotal(key))} · ${cnt}: ${cos.map(id=>short(id)+' '+fmt(sysBy(key)[id]||0)).join(', ')}`;
+    return `<div class="sys" role="listitem" tabindex="0" data-sys="${key}" data-name="${esc(name)}" data-cos="${cos.join(' ')}" aria-label="${esc(tip)}" style="--s:${size}px;--dy:${dy}px">
       <span class="tl">${NO_LOGO.has(key)?`<span class="mono">${esc(mono(name))}</span>`:`<img src="${logoSrc(key)}" alt="" loading="lazy" data-mono="${esc(mono(name))}">`}</span><span class="nm"><b>${esc(name)}</b>${n>1?' · '+n:''}</span></div>`;
   }).join('');
   cl.querySelectorAll('img').forEach(im=>im.addEventListener('error',()=>{const m=document.createElement('span');m.className='mono';m.textContent=im.dataset.mono;im.replaceWith(m)}));
@@ -828,8 +854,9 @@ function renderCloud(){
 }
 function hiCo(id){const cl=$('cloud');cl.classList.toggle('dim',!!id);cl.querySelectorAll('.sys').forEach(l=>l.classList.toggle('on',!!id&&l.dataset.cos.split(' ').includes(id)))}
 function hiSys(el){document.querySelectorAll('#invTbl tr[data-co]').forEach(r=>r.classList.toggle('hl',!!el&&el.dataset.cos.split(' ').includes(r.dataset.co)))}
-document.addEventListener('mouseover',e=>{const r=e.target.closest&&e.target.closest('#invTbl tr[data-co]');const l=e.target.closest&&e.target.closest('.sys');hiCo(r?r.dataset.co:null);hiSys(l)});
-document.addEventListener('focusin',e=>{const r=e.target.closest('#invTbl tr[data-co]');const l=e.target.closest('.sys');hiCo(r?r.dataset.co:null);hiSys(l)});
+document.addEventListener('mouseover',e=>{const r=e.target.closest&&e.target.closest('#invTbl tr[data-co]');const l=e.target.closest&&e.target.closest('.sys');hiCo(r?r.dataset.co:null);hiSys(l);if(tab==='inv')showTip(l)});
+document.addEventListener('focusin',e=>{const r=e.target.closest('#invTbl tr[data-co]');const l=e.target.closest('.sys');hiCo(r?r.dataset.co:null);hiSys(l);if(tab==='inv')showTip(l)});
+document.addEventListener('focusout',e=>{if(e.target.closest&&e.target.closest('.sys'))showTip(null)});
 const clRO=new ResizeObserver(()=>{if(tab==='inv')renderCloud()});clRO.observe($('cloud'));
 function renderAll(){renderStatic();renderKpis();renderWhy();renderFilters();renderRows();renderMatrix();renderFiles();renderOrg();renderTab();renderInv()}
 
