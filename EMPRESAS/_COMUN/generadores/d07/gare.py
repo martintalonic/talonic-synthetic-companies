@@ -572,67 +572,410 @@ def disciplinare_story(gid):
     return story
 
 
+UO_BY_FAMILY = {
+    "Cateteri venosi centrali e PICC": ["Terapia Intensiva Generale", "Cardioanestesia", "Ematologia", "Oncologia - Day Hospital", "Nefrologia e Dialisi"],
+    "Cateteri venosi periferici": ["Pronto Soccorso", "Medicina Interna", "Chirurgia Generale", "Pediatria", "Ortopedia e Traumatologia", "Geriatria"],
+    "Viti per osteosintesi": ["Blocco Operatorio Ortopedia I", "Blocco Operatorio Ortopedia II", "Traumatologia d'urgenza", "Chirurgia della mano"],
+    "Placche per osteosintesi": ["Blocco Operatorio Ortopedia I", "Blocco Operatorio Ortopedia II", "Traumatologia d'urgenza", "Chirurgia della mano"],
+    "Medicazioni": ["Assistenza Domiciliare Integrata", "Ambulatori Vulnologici", "Medicina Interna", "Lungodegenza", "Chirurgia Generale"],
+    "Suturatrici meccaniche": ["Chirurgia Generale e d'Urgenza", "Chirurgia Toracica", "Chirurgia Colorettale", "Ginecologia"],
+    "Circuiti e accessori per anestesia": ["Blocco Operatorio Centrale", "Terapia Intensiva", "Sala Parto", "Endoscopia"],
+    "Siringhe": ["Medicina Interna", "Chirurgia Generale", "Pronto Soccorso", "Pediatria", "Terapia Intensiva", "Oncologia"],
+    "Aghi ipodermici": ["Medicina Interna", "Chirurgia Generale", "Pronto Soccorso", "Ambulatori", "Terapia Intensiva"],
+    "Accessori per infusione": ["Terapia Intensiva", "Medicina Interna", "Oncologia", "Pronto Soccorso"],
+    "Teli chirurgici": ["Blocco Operatorio Centrale", "Day Surgery", "Ortopedia", "Ostetricia e Ginecologia"],
+    "Camici chirurgici": ["Blocco Operatorio Centrale", "Day Surgery", "Ortopedia", "Ostetricia e Ginecologia"],
+}
+STERIL = {"Cateteri venosi centrali e PICC": "ossido di etilene (EN ISO 11135)", "Cateteri venosi periferici": "ossido di etilene (EN ISO 11135)",
+          "Viti per osteosintesi": "radiazioni gamma (EN ISO 11137-1)", "Placche per osteosintesi": "radiazioni gamma (EN ISO 11137-1)",
+          "Medicazioni": "radiazioni gamma (EN ISO 11137-1)", "Suturatrici meccaniche": "ossido di etilene (EN ISO 11135)",
+          "Circuiti e accessori per anestesia": "ossido di etilene (EN ISO 11135) per i codici sterili",
+          "Siringhe": "ossido di etilene (EN ISO 11135)", "Aghi ipodermici": "radiazioni gamma (EN ISO 11137-1)",
+          "Accessori per infusione": "ossido di etilene (EN ISO 11135)", "Teli chirurgici": "ossido di etilene (EN ISO 11135)",
+          "Camici chirurgici": "ossido di etilene (EN ISO 11135)"}
+
+
 def capitolato_story(gid):
     g = GARE[gid]
     code = g["ente"]
+    e = ente(code)
+    old = old_code(gid)
+    lx = "D.Lgs. 50/2016" if old else "D.Lgs. 36/2023"
     lots = gara_lots(gid)
-    story = [Spacer(1, 4 * mm), J("CAPITOLATO TECNICO", "tit"), J(f"<b>{esc(g['oggetto'])}</b>", "sub")]
+    enti = g["enti"].split("|")
+    oepv = "economicamente più vantaggiosa" in g["procedura"]
+    impl = gid == "G2"
+    resid = gid in ("G1", "G3")
+    story = [Spacer(1, 4 * mm), J("CAPITOLATO TECNICO E PRESTAZIONALE", "tit"), J(f"<b>{esc(g['oggetto'])}</b>", "sub"),
+             J(f"Allegato al disciplinare di gara - Responsabile Unico del Progetto: {esc(g['rup'])}", "sub")]
     n = 0
+    toc = []
 
     def A(title, paras):
         nonlocal n
         n += 1
+        toc.append(f"Art. {n} - {title}")
         article(story, n, title, paras)
 
-    A("Oggetto", ["Il presente capitolato definisce le caratteristiche tecniche minime, a pena di esclusione, dei dispositivi "
-                  "oggetto di fornitura, i fabbisogni presunti per l'intera durata contrattuale e le modalità di esecuzione.",
-                  "Le caratteristiche indicate come minime devono essere possedute da tutti i dispositivi offerti; il possesso "
-                  "di caratteristiche migliorative è valutato secondo i criteri del disciplinare."])
+    A("Definizioni", [
+        "Ai fini del presente capitolato si intende per: «Azienda» o «Stazione appaltante», " + esc(ente_name(code)) +
+        (" quale capofila della procedura aggregata, e ciascuna Azienda aderente per i contratti di propria competenza" if len(enti) > 1 else "") +
+        "; «Fornitore», l'operatore economico aggiudicatario di uno o più lotti; «Dispositivo», ciascun dispositivo medico "
+        "oggetto di fornitura come identificato dal codice del fabbricante e dall'UDI-DI; «Ordinativo», l'ordine elettronico "
+        "trasmesso tramite il Nodo di Smistamento degli Ordini (NSO); «UO», l'unità operativa utilizzatrice; «DEC», il "
+        "direttore dell'esecuzione del contratto nominato dall'Azienda.",
+        "I termini non definiti hanno il significato loro attribuito dal Regolamento (UE) 2017/745 (di seguito «MDR») e dal "
+        f"{lx}."])
+    rr0 = R("ctx", gid)
+    beds = rr0.randint(380, 1450)
+    pres = rr0.randint(2, 6)
+    A("Contesto organizzativo", [
+        f"{esc(ente_name(code))} assicura l'assistenza ospedaliera e territoriale attraverso {pres} presidi ospedalieri, per "
+        f"complessivi {beds} posti letto, e una rete di servizi ambulatoriali e domiciliari. Nell'ultimo triennio le prestazioni "
+        "chirurgiche e di terapia intensiva sono cresciute in misura moderata, mentre l'assistenza domiciliare ha registrato un "
+        "incremento significativo, con conseguente aumento della quota di dispositivi consegnati alle sedi territoriali.",
+        "La logistica dei beni sanitari è centralizzata presso il magazzino indicato all'art. sulle consegne, che rifornisce le "
+        "unità operative con cadenza settimanale tramite sistema informatizzato di gestione delle scorte a lettura UDI. Le "
+        "caratteristiche del confezionamento e dell'etichettatura richieste dal presente capitolato rispondono alle esigenze di "
+        "tale sistema e sono pertanto da considerarsi essenziali.",
+        "La fornitura è destinata a pazienti adulti e pediatrici; per le voci espressamente indicate è richiesta la "
+        "disponibilità di misure pediatriche."])
+    A("Oggetto della fornitura", [
+        "Il presente capitolato disciplina le caratteristiche tecniche minime, le quantità presunte e le modalità di esecuzione "
+        f"della fornitura in oggetto, suddivisa nei lotti di seguito elencati, per la durata di {months_txt(g['durata_mesi'])}.",
+        "Le caratteristiche indicate come minime devono essere possedute, a pena di esclusione, da tutti i dispositivi offerti "
+        "per il lotto. Il possesso di caratteristiche migliorative è valutato " + ("secondo i criteri di cui all'art. 21." if oepv else
+        "ai soli fini della verifica di idoneità, essendo il lotto aggiudicato con il criterio del minor prezzo."),
+        "La fornitura comprende i servizi connessi descritti negli articoli seguenti (consegna al piano, formazione, assistenza, "
+        "gestione dei resi e delle azioni correttive di sicurezza), il cui costo si intende compreso nel prezzo offerto."])
+    rows_ = [["Lotto", "CIG", "Descrizione", "Base d'asta (IVA escl.)"]]
+    for l in lots:
+        rows_.append([lot_label(l), l["cig"], l["descrizione"], eur(l["base_asta"])])
+    story.append(grid(rows_, [18 * mm, 28 * mm, 84 * mm, 40 * mm], right=(3,), font=8.2))
+    tot_b = sum(dec(l["base_asta"]) for l in lots)
+    A("Durata, rinnovo e opzioni", [
+        f"Il contratto ha durata di {months_txt(g['durata_mesi'])} decorrenti dalla data indicata nel contratto o, in caso di "
+        "esecuzione anticipata, dal verbale di avvio dell'esecuzione.",
+        "L'Azienda si riserva la facoltà di rinnovare il contratto, alle medesime condizioni, per un periodo massimo pari a "
+        "dodici mesi, previa comunicazione al Fornitore almeno sessanta giorni prima della scadenza, nonché di prorogarlo per il "
+        "tempo strettamente necessario alla conclusione della nuova procedura (proroga tecnica), per un massimo di sei mesi.",
+        "Ai fini del calcolo del valore stimato dell'appalto, comprensivo delle opzioni di rinnovo, proroga e quinto d'obbligo, "
+        "si fa riferimento al quadro economico riportato di seguito."])
+    rows_ = [["Voce", "Importo (IVA esclusa)"],
+             ["Importo a base d'asta per la durata contrattuale", eur(tot_b)],
+             ["Opzione di rinnovo (12 mesi)", eur(m2(tot_b * 12 / int(g["durata_mesi"])))],
+             ["Proroga tecnica (6 mesi)", eur(m2(tot_b * 6 / int(g["durata_mesi"])))],
+             ["Quinto d'obbligo", eur(m2(tot_b / 5))],
+             ["Oneri per la sicurezza da interferenze", eur(0)],
+             ["Valore stimato complessivo dell'appalto",
+              eur(m2(tot_b + tot_b * 12 / int(g["durata_mesi"]) + tot_b * 6 / int(g["durata_mesi"]) + tot_b / 5))]]
+    story.append(grid(rows_, [110 * mm, 60 * mm], right=(1,), font=8.2))
+    A("Prezzi e oneri compresi", [
+        "I prezzi offerti sono comprensivi di ogni onere relativo al confezionamento, al trasporto, allo scarico e alla consegna "
+        "al magazzino, alla formazione, all'assistenza, al ritiro degli imballaggi e alla gestione dei resi, nonché di ogni "
+        "altro onere necessario all'esatto adempimento delle prestazioni.",
+        "I prezzi restano fissi e invariabili per tutta la durata contrattuale, salva l'applicazione della clausola di revisione "
+        "prevista dal disciplinare di gara, che opera solo al verificarsi delle condizioni ivi indicate e a seguito di "
+        "provvedimento espresso dell'Azienda. Eventuali riduzioni dei prezzi di listino del fabbricante o di convenzioni "
+        "regionali più favorevoli sono applicate automaticamente."])
+    A("Quantità e fabbisogni presunti", [
+        "Le quantità riportate negli articoli relativi a ciascun lotto sono stimate sulla base dei consumi storici dell'ultimo "
+        "triennio e hanno valore puramente indicativo. Esse non impegnano l'Azienda, che ordinerà i soli quantitativi "
+        "effettivamente necessari, e possono variare in aumento o in diminuzione entro il limite del quinto dell'importo "
+        f"contrattuale ({'art. 106, c. 12, D.Lgs. 50/2016' if old else 'art. 120, c. 9, D.Lgs. 36/2023'}), senza che il Fornitore "
+        "possa vantare indennizzi o modificare i prezzi.",
+        "La ripartizione per unità operativa è fornita per consentire la pianificazione delle scorte e delle consegne; essa "
+        "potrà variare in funzione dell'organizzazione aziendale."])
     for l in lots:
         items = l["articoli"].split("|")
         fams = []
         for it in items:
             if family(it) not in fams:
                 fams.append(family(it))
-        paras = [f"CIG {l['cig']} - importo a base d'asta {eur(l['base_asta'])} IVA esclusa. Caratteristiche minime:"]
+        paras = [f"CIG {l['cig']} - importo a base d'asta {eur(l['base_asta'])} IVA esclusa, oneri per la sicurezza da "
+                 "interferenze pari a zero.", "Caratteristiche tecniche minime, a pena di esclusione:"]
         for f in fams:
             for s in SPECS.get(f, []):
                 paras.append(("li", "- " + esc(s)))
+        paras.append(f"Metodo di sterilizzazione ammesso: {esc(STERIL.get(fams[0], 'come dichiarato dal fabbricante'))}. "
+                     "Validità totale minima del prodotto: 36 mesi dalla data di produzione.")
         A(f"{lot_label(l)} - {l['descrizione']}", paras)
         qs = lot_quantities(l)
-        rows_ = [["Voce", "Descrizione del fabbisogno", "U.M.", "Fabbisogno presunto", "Prezzo unitario a base d'asta"]]
+        rows_ = [["Voce", "Descrizione", "CND", "Classe", "U.M.", "Fabbisogno presunto", "Prezzo unit. base d'asta"]]
         for k, (it, q, p) in enumerate(qs, 1):
-            desc = ART[it]["descrizione"].replace(", sterile", "")
-            rows_.append([f"{l['lotto']}.{k}", desc, "pz" if ART[it]["um"] == "PZ" else "conf.", qty_it(q),
-                          price_it(base_unit(l, it))])
-        story.append(grid(rows_, [12 * mm, 92 * mm, 12 * mm, 26 * mm, 30 * mm], right=(3, 4), font=8))
+            a = ART[it]
+            rows_.append([f"{l['lotto']}.{k}", a["descrizione"].replace(", sterile", ""), a["cnd"], a["classe"],
+                          "pz" if a["um"] == "PZ" else "conf.", qty_it(q), price_it(base_unit(l, it))])
+        story.append(grid(rows_, [11 * mm, 66 * mm, 19 * mm, 12 * mm, 10 * mm, 24 * mm, 28 * mm], right=(5, 6), font=7.6))
         story.append(Spacer(1, 2 * mm))
-    A("Normativa di riferimento", ["I dispositivi devono essere conformi al Regolamento (UE) 2017/745 e ai relativi atti "
-                                   "di esecuzione, al D.Lgs. 137/2022, alle norme tecniche armonizzate applicabili e alle "
-                                   "disposizioni nazionali sul Repertorio dei dispositivi medici e sulla codifica CND.",
-                                   "Per i dispositivi legittimamente immessi sul mercato ai sensi della Direttiva 93/42/CEE il "
-                                   "concorrente documenta la sussistenza delle condizioni previste dall'art. 120 del Reg. (UE) "
-                                   "2017/745, come modificato dal Reg. (UE) 2023/607, mediante dichiarazione del fabbricante e "
-                                   "lettera di conferma dell'organismo notificato.",
-                                   "La documentazione tecnica deve essere resa disponibile in lingua italiana; le schede "
-                                   "tecniche devono riportare per ciascun codice la classe di rischio, il numero di repertorio, "
-                                   "l'UDI-DI, il metodo di sterilizzazione e la validità totale del prodotto."])
+        uos = UO_BY_FAMILY.get(fams[0], ["Blocco Operatorio", "Degenze", "Ambulatori"])
+        rr = R("uo", gid, l["lotto"])
+        w = [rr.uniform(0.5, 1.5) for _ in uos]
+        rows_ = [["Unità operativa"] + [f"Voce {l['lotto']}.{k}" for k in range(1, len(qs) + 1)]]
+        for u, wi in zip(uos, w):
+            rows_.append([u] + [qty_it(int(q * wi / sum(w))) for (_, q, _) in qs])
+        story.append(J(f"Ripartizione indicativa del fabbisogno del {lot_label(l).lower()} per unità operativa (quantità per l'intera durata):", "j"))
+        wcol = (170 * mm - 52 * mm) / max(1, len(qs))
+        story.append(grid(rows_, [52 * mm] + [wcol] * len(qs), right=tuple(range(1, len(qs) + 1)), font=7.4))
+        story.append(Spacer(1, 2 * mm))
+    A("Schede dei requisiti per voce", [
+        "Per ciascuna voce di capitolato sono riportati i requisiti minimi e le modalità con cui la commissione ne verifica il "
+        "possesso. La mancanza di un requisito minimo comporta l'esclusione dell'offerta per il lotto."])
+    for l in lots:
+        for k, it in enumerate(l["articoli"].split("|"), 1):
+            a_ = ART[it]
+            fam = family(it)
+            req = [("Descrizione", a_["descrizione"], "Scheda tecnica"),
+                   ("Classe di rischio MDR", f"Classe {a_['classe']} o superiore secondo l'allegato VIII", "Dichiarazione di conformità UE"),
+                   ("Classificazione CND", a_["cnd"], "Banca dati del Ministero della Salute"),
+                   ("Registrazione", "Iscrizione al Repertorio dei Dispositivi Medici", "Numero di repertorio in offerta"),
+                   ("Sterilità", "Sterile, monouso" if a_["sterile"] == "true" else "Non sterile, monouso", "Etichetta e IFU"),
+                   ("Sterilizzazione", STERIL.get(fam, "come da scheda") if a_["sterile"] == "true" else "Non applicabile", "Certificato / IFU"),
+                   ("Validità totale", f"Non inferiore a {min(int(a_['vita_utile_mesi']), 36)} mesi", "Scheda tecnica"),
+                   ("Lattice e DEHP", "Assenti nei componenti a contatto con il paziente", "Dichiarazione del fabbricante"),
+                   ("Confezionamento", "Singolo, con apertura asettica; multipli fino a " + str(int(a_["confezione"]) * 10) + " pezzi", "Campionatura"),
+                   ("UDI", "UDI-DI su confezione primaria e secondaria, formato HRI e AIDC", "Campionatura"),
+                   ("Unità di misura d'ordine", "Pezzo" if a_["um"] == "PZ" else "Confezione da 100 pezzi", "Offerta economica")]
+            story.append(J(f"<b>Voce {l['lotto']}.{k} - {esc(a_['descrizione'].replace(', sterile', ''))}</b>", "j"))
+            story.append(grid([["Requisito", "Valore minimo richiesto", "Verifica"]] + [list(x) for x in req],
+                              [38 * mm, 92 * mm, 40 * mm], font=7.6))
+            story.append(Spacer(1, 2 * mm))
+    A("Requisiti regolatori dei dispositivi", [
+        "Tutti i dispositivi offerti devono essere conformi all'MDR e recare la marcatura CE seguita, ove previsto, dal numero "
+        "di identificazione dell'organismo notificato. Il Fornitore produce, per ciascun codice, la dichiarazione di conformità "
+        "UE del fabbricante e il certificato in corso di validità rilasciato dall'organismo notificato, con l'indicazione dei "
+        "dispositivi coperti.",
+        "Per i dispositivi immessi sul mercato in forza di un certificato rilasciato ai sensi della Direttiva 93/42/CEE, il "
+        "Fornitore documenta il ricorrere delle condizioni di cui all'art. 120, paragrafi 2 e 3, dell'MDR, come modificato dal "
+        "Reg. (UE) 2023/607, mediante dichiarazione del fabbricante e lettera di conferma dell'organismo notificato.",
+        "I dispositivi devono essere registrati nella Banca dati dei dispositivi medici del Ministero della Salute con il "
+        "relativo numero di repertorio e la classificazione CND. Il numero di repertorio va riportato in offerta, sui documenti "
+        "di trasporto e sulle fatture elettroniche (campo CodiceArticolo, tipo DM1).",
+        "Il Fornitore, in qualità di distributore, adempie agli obblighi di cui all'art. 14 dell'MDR e garantisce che, per "
+        "tutta la durata contrattuale, i dispositivi consegnati siano coperti da certificati validi. La scadenza, la "
+        "sospensione o il ritiro di un certificato, anche parziale, devono essere comunicati all'Azienda via PEC entro cinque "
+        "giorni lavorativi dalla conoscenza; in tal caso le consegne del dispositivo interessato sono sospese fino alla "
+        "presentazione del nuovo certificato o alla sostituzione con un prodotto equivalente autorizzato dall'Azienda."])
+    A("Documentazione tecnica da produrre in offerta", [
+        "Per ciascun codice offerto il concorrente produce, in lingua italiana o con traduzione:"] +
+        [("li", f"- {x}") for x in [
+            "scheda tecnica del fabbricante con materiali, dimensioni, metodo di sterilizzazione e validità totale;",
+            "dichiarazione di conformità UE e certificato dell'organismo notificato in corso di validità;",
+            "istruzioni per l'uso ed etichetta del confezionamento primario e secondario;",
+            "scheda di sicurezza ove pertinente e dichiarazione di assenza di lattice e di ftalati (DEHP);",
+            "dichiarazione recante numero di repertorio, CND, classe di rischio, UDI-DI e Basic UDI-DI;",
+            "tabella di corrispondenza tra le voci del capitolato e i codici offerti, con evidenza delle caratteristiche migliorative."]])
+    A("Confezionamento", [
+        "I dispositivi devono essere confezionati singolarmente in involucri che ne garantiscano la sterilità fino alla data di "
+        "scadenza e consentano un'apertura asettica. Le confezioni secondarie (multipli) devono essere integre, pulite e "
+        "facilmente stoccabili su scaffalature standard; il numero di pezzi per confezione è indicato in offerta.",
+        "Gli imballi di trasporto devono riportare all'esterno descrizione, codice, lotto, scadenza e quantità contenuta, "
+        "e non devono superare il peso di 15 kg per collo."])
+    A("Etichettatura e istruzioni per l'uso", [
+        "L'etichetta riporta in lingua italiana le informazioni di cui all'allegato I, capo III, dell'MDR: denominazione, "
+        "codice, lotto, data di scadenza, metodo di sterilizzazione, simboli conformi alla EN ISO 15223-1, nome e indirizzo del "
+        "fabbricante e del mandatario, ove presente.",
+        "Le istruzioni per l'uso sono fornite in lingua italiana, anche in formato elettronico nei casi consentiti dal Reg. "
+        "di esecuzione (UE) 2021/2226; il Fornitore ne garantisce la disponibilità per tutta la durata contrattuale."])
+    A("Identificazione univoca (UDI) e tracciabilità", [
+        "Ogni livello di confezionamento reca il supporto UDI in formato leggibile dall'uomo (HRI) e a lettura automatica "
+        "(AIDC), conforme al sistema di attribuzione GS1, HIBCC o ICCBBA.",
+        "Il Fornitore garantisce la tracciabilità di ciascun lotto fino alla UO destinataria e conserva i dati per almeno dieci "
+        "anni (quindici per i dispositivi impiantabili). Su richiesta dell'Azienda fornisce, entro 24 ore, l'elenco dei lotti "
+        "consegnati in un intervallo di date, con DDT, quantità e destinazione."
+        + (" Per i dispositivi impiantabili sono fornite le etichette adesive di tracciabilità per la cartella clinica e la "
+           "tessera per il paziente di cui all'art. 18 dell'MDR." if impl else "")])
+    A("Modalità e termini di consegna", [
+        "Le consegne sono effettuate a cura, rischio e spese del Fornitore (porto franco) presso: " + esc(e["luogo_consegna"]) +
+        ", nei giorni feriali dal lunedì al venerdì dalle ore 8:00 alle ore 13:00, salvo diverso accordo con il magazzino.",
+        "Il termine di consegna ordinario è di cinque giorni lavorativi dalla ricezione dell'ordinativo NSO; per le richieste "
+        "urgenti, segnalate come tali nell'ordinativo, il termine è di 48 ore. Le consegne parziali sono ammesse solo se "
+        "preventivamente comunicate e non danno diritto a spese aggiuntive.",
+        "Ogni consegna è accompagnata da documento di trasporto che riporta numero e data dell'ordinativo NSO, CIG, codice "
+        "dell'Azienda e del fabbricante, numero di repertorio, lotto, data di scadenza e quantità. La firma per ricevuta non "
+        "costituisce accettazione della merce, che resta subordinata alla verifica quali-quantitativa."])
+    A("Validità residua dei prodotti", [
+        ("Al momento della consegna i dispositivi devono avere una validità residua non inferiore ai due terzi della validità "
+         "totale. Le consegne che non rispettano tale requisito possono essere respinte; se accettate per esigenze cliniche, "
+         "il Fornitore è tenuto a sostituire senza oneri le unità non utilizzate entro la scadenza.") if resid else
+        ("Al momento della consegna i dispositivi devono avere una validità residua non inferiore a dodici mesi; eventuali "
+         "deroghe sono preventivamente autorizzate dalla Farmacia.")])
+    A("Conto deposito", [
+        ("Per i lotti di dispositivi impiantabili il Fornitore costituisce, senza oneri per l'Azienda, un conto deposito presso "
+         "il blocco operatorio, composto dalle misure e dai codici concordati con i chirurghi utilizzatori. Il reintegro è "
+         "effettuato entro 48 ore dalla comunicazione di utilizzo; l'ordinativo e la fattura sono emessi a utilizzo avvenuto, "
+         "sulla base del verbale di impianto. Il Fornitore effettua un inventario congiunto con cadenza trimestrale.") if impl else
+        "Per i lotti oggetto del presente capitolato non è previsto il conto deposito. L'Azienda si riserva di richiederlo per "
+        "singoli codici a basso consumo, alle medesime condizioni economiche."])
+    A("Formazione del personale", [
+        "All'avvio della fornitura e ad ogni variazione di prodotto il Fornitore organizza, senza oneri, sessioni di formazione "
+        "per il personale sanitario delle UO utilizzatrici, in orari concordati e con rilascio di materiale didattico in lingua "
+        "italiana. La formazione è erogata da personale qualificato del Fornitore o del fabbricante.",
+        "Le sessioni sono registrate con foglio firme trasmesso al DEC entro dieci giorni."])
+    A("Assistenza tecnica e referenti", [
+        "Il Fornitore indica un referente commerciale, un referente per la logistica e un referente per la vigilanza, "
+        "raggiungibili nei giorni lavorativi dalle 8:30 alle 17:30, con recapiti telefonici e PEC.",
+        "Il Fornitore trasmette al DEC, con cadenza trimestrale, un report dei consumi per UO e per codice, in formato "
+        "elettronico elaborabile."])
+    A("Non conformità, reclami e resi", [
+        "In caso di non conformità quantitativa o qualitativa, o di difetti riscontrati in uso, l'Azienda invia segnalazione "
+        "scritta al Fornitore, che provvede al ritiro e alla sostituzione entro tre giorni lavorativi, senza oneri.",
+        "Il Fornitore trasmette entro trenta giorni l'esito dell'indagine del fabbricante sui reclami tecnici. Le merci respinte "
+        "sono ritirate a cura e spese del Fornitore; l'Azienda non risponde dei prodotti non ritirati entro quindici giorni."])
+    A("Vigilanza, avvisi di sicurezza e richiami", [
+        "Il Fornitore comunica all'Azienda, via PEC alla Farmacia e al referente aziendale per la dispositivo-vigilanza, ogni "
+        "avviso di sicurezza (FSN), azione correttiva di sicurezza (FSCA) o richiamo riguardante i dispositivi forniti, entro "
+        "24 ore dalla ricezione, allegando l'elenco dei lotti consegnati all'Azienda con le relative quantità e i DDT.",
+        "Il Fornitore ritira e sostituisce senza oneri le unità interessate ed emette nota di credito per quelle non "
+        "sostituibili. La mancata o tardiva comunicazione costituisce grave inadempimento."])
+    A("Ordinativi tramite NSO", [
+        "Gli ordinativi sono emessi esclusivamente in formato elettronico tramite il Nodo di Smistamento degli Ordini (NSO), ai "
+        "sensi del D.M. 7 dicembre 2018 e successive modificazioni. Il Fornitore è tenuto a dotarsi, prima della stipula, di un "
+        "punto di accesso o di un intermediario abilitato e a comunicare il proprio identificativo.",
+        "Il Fornitore non può dare esecuzione a ordini ricevuti con modalità diverse, salvo i casi di urgenza documentata, "
+        "regolarizzati con ordinativo NSO entro due giorni lavorativi. L'identificativo dell'ordinativo è riportato nel DDT e "
+        "nella fattura elettronica."])
+    A("Fatturazione e pagamenti", [
+        "Le fatture sono emesse in formato elettronico (FatturaPA) e trasmesse tramite il Sistema di Interscambio al codice "
+        f"univoco ufficio indicato nell'ordinativo; per la presente Azienda il codice è {e['codice_ipa']}.",
+        "A pena di rifiuto, ciascuna fattura riporta: il CIG del lotto, gli estremi dell'ordinativo NSO nel blocco "
+        "DatiOrdineAcquisto, i riferimenti dei DDT, il numero di repertorio di ciascun dispositivo (CodiceArticolo, tipo DM1) e "
+        "il lotto. Si applica la scissione dei pagamenti di cui all'art. 17-ter del D.P.R. 633/1972.",
+        "I pagamenti sono disposti entro 60 giorni dal ricevimento della fattura, previa verifica della regolarità contributiva "
+        "e della conformità della fornitura; il termine è sospeso in caso di contestazione."])
+    A("Gestione delle carenze e prodotti sostitutivi", [
+        "In caso di temporanea indisponibilità di un dispositivo, il Fornitore ne dà comunicazione scritta all'Azienda con "
+        "almeno dieci giorni di anticipo, indicando la durata prevista e proponendo un prodotto equivalente, che può essere "
+        "fornito solo previa autorizzazione della Farmacia e allo stesso prezzo di aggiudicazione.",
+        "In mancanza, l'Azienda può approvvigionarsi presso terzi addebitando al Fornitore la differenza di prezzo e le spese "
+        "sostenute, oltre all'applicazione delle penali."])
+    A("Criteri ambientali minimi e sostenibilità", [
+        "Gli imballaggi sono costituiti, ove tecnicamente possibile, da materiali riciclabili e monomateriale; è vietato "
+        "l'utilizzo di imballaggi in PVC. Il Fornitore ritira a propria cura gli imballaggi terziari e i pallet.",
+        "Il Fornitore privilegia modalità di trasporto a basso impatto ambientale e consegne aggregate, compatibilmente con i "
+        "termini di consegna previsti."])
+    A("Sicurezza e interferenze", [
+        "Le attività di consegna al magazzino non comportano rischi da interferenza tali da richiedere la redazione del DUVRI; "
+        "gli oneri per la sicurezza da interferenze sono pertanto pari a zero. Il personale del Fornitore che accede ai locali "
+        "aziendali è munito di tessera di riconoscimento e rispetta le procedure di sicurezza dell'Azienda.",
+        "Per le attività di formazione e di gestione del conto deposito all'interno dei reparti il Fornitore riceve "
+        "l'informativa sui rischi specifici di cui all'art. 26 del D.Lgs. 81/2008."])
+    A("Aggiornamento tecnologico e variazioni di prodotto", [
+        "Qualora in corso di contratto il fabbricante immetta sul mercato versioni migliorative dei dispositivi aggiudicati, il "
+        "Fornitore può proporne la sostituzione alle medesime condizioni economiche, previa valutazione e autorizzazione "
+        "scritta dell'Azienda. Non sono ammesse variazioni unilaterali di codice, di fabbricante o di confezionamento."])
+    A("Garanzia e responsabilità per danno da prodotto", [
+        "Il Fornitore garantisce che i dispositivi sono esenti da vizi e difetti di fabbricazione e idonei all'uso cui sono "
+        "destinati, per tutta la loro validità. La garanzia comprende la sostituzione gratuita dei dispositivi difettosi e il "
+        "risarcimento dei danni conseguenti.",
+        "Il Fornitore risponde nei confronti dell'Azienda e dei terzi dei danni derivanti dai dispositivi forniti ai sensi degli "
+        "artt. 114 e seguenti del D.Lgs. 206/2005, ferma la responsabilità solidale con il fabbricante prevista dall'art. 10 "
+        "dell'MDR, e mantiene idonea copertura assicurativa per la responsabilità civile prodotti."])
+    A("Sorveglianza post-commercializzazione e obblighi informativi", [
+        "Il Fornitore collabora con l'Azienda e con il fabbricante nelle attività di sorveglianza post-commercializzazione, "
+        "trasmettendo senza ritardo le segnalazioni di incidente e di reclamo ricevute dalle unità operative e fornendo i "
+        "campioni e le informazioni necessari alle indagini.",
+        "Su richiesta, il Fornitore mette a disposizione la sintesi relativa alla sicurezza e alla prestazione clinica (SSCP) "
+        "per i dispositivi impiantabili e di classe III, e i rapporti periodici di aggiornamento sulla sicurezza (PSUR) nei "
+        "limiti in cui il fabbricante ne consenta la divulgazione.",
+        "Il Fornitore comunica entro trenta giorni ogni modifica rilevante dei dati di registrazione del dispositivo nella "
+        "Banca dati nazionale e in EUDAMED."])
+    A("Verifica di conformità", [
+        "Il DEC verifica la regolare esecuzione della fornitura mediante controlli a campione sulle consegne, sulla "
+        "documentazione di trasporto e sulle fatture. Al termine di ciascun anno contrattuale è redatto il certificato di "
+        "verifica di conformità, presupposto per lo svincolo progressivo della garanzia definitiva."])
+    rows_ = [["Inadempimento", "Penale"]]
+    for a_, b_ in [("Ritardo nella consegna ordinaria", "1 per mille dell'importo dell'ordinativo per ogni giorno lavorativo di ritardo"),
+                   ("Ritardo nella consegna urgente", "2 per mille dell'importo dell'ordinativo per ogni giorno di ritardo, minimo € 100,00"),
+                   ("Consegna di prodotti non conformi o con validità residua insufficiente", "€ 250,00 per consegna, oltre alla sostituzione"),
+                   ("Mancata o tardiva comunicazione di avvisi di sicurezza o di variazioni dei certificati", "€ 1.000,00 per evento"),
+                   ("Mancata formazione o reportistica", "€ 300,00 per evento"),
+                   ("Fattura priva dei dati obbligatori (CIG, NSO, DDT, repertorio)", "Rifiuto della fattura senza penale; sospensione dei termini di pagamento")]:
+        rows_.append([a_, b_])
+    A("Penali", ["In caso di inadempimento sono applicate, previa contestazione scritta e valutazione delle controdeduzioni "
+                 "del Fornitore, le penali indicate nella tabella seguente. L'importo complessivo delle penali non può superare "
+                 "il 10% dell'importo contrattuale; il superamento costituisce causa di risoluzione."])
+    story.append(grid(rows_, [95 * mm, 75 * mm], font=8))
+    if oepv:
+        A("Criteri di valutazione dell'offerta tecnica", [
+            "L'offerta tecnica è valutata dalla commissione giudicatrice sulla base dei criteri e sub-criteri seguenti, per un "
+            "massimo di 70 punti; i restanti 30 punti sono attribuiti all'offerta economica con la formula indicata nel "
+            "disciplinare. È prevista una soglia di sbarramento di 42 punti sul punteggio tecnico, prima della "
+            "riparametrazione."])
+        crit = [("Qualità dei materiali e caratteristiche costruttive rispetto all'uso clinico", "D", 18),
+                ("Sicurezza per l'operatore e per il paziente (dispositivi di sicurezza, assenza di lattice e DEHP)", "D", 14),
+                ("Maneggevolezza e prova in uso sulla campionatura", "D", 12),
+                ("Completezza della gamma e delle misure offerte", "Q", 8),
+                ("Confezionamento, etichettatura e leggibilità dell'UDI", "D", 6),
+                ("Formazione, assistenza e servizi logistici aggiuntivi", "D", 6),
+                ("Certificazioni ambientali e sostenibilità del confezionamento (CAM)", "T", 6)]
+        rows_ = [["Criterio", "Tipo", "Punti max"]] + [[a_, b_, str(c_)] for a_, b_, c_ in crit] + [["Totale offerta tecnica", "", "70"]]
+        story.append(grid(rows_, [130 * mm, 15 * mm, 25 * mm], right=(2,), font=8))
+        story.append(J("D = discrezionale (coefficienti da 0 a 1 attribuiti dai commissari), Q = quantitativo, T = tabellare.", "j"))
     A("Campionatura", ["Ai fini della verifica di conformità e della prova in uso, i concorrenti consegnano, entro il termine "
                        "indicato dalla stazione appaltante, campionatura gratuita pari a 10 pezzi per ciascun codice offerto, "
                        "presso il magazzino indicato, con bolla recante la dicitura «Campionatura gara» e il riferimento al "
                        "lotto. La campionatura non viene restituita."])
-    A("Confezionamento ed etichettatura", ["Ogni confezione deve riportare in lingua italiana le informazioni di cui "
-                                           "all'allegato I, capo III del Reg. (UE) 2017/745: denominazione, codice, lotto, "
-                                           "data di scadenza, metodo di sterilizzazione, UDI, nome del fabbricante e del "
-                                           "mandatario, ove presente.",
-                                           "Le istruzioni per l'uso sono fornite in lingua italiana, anche in formato "
-                                           "elettronico ove consentito dal Reg. (UE) 2021/2226."])
-    A("Servizi connessi", ["Il fornitore garantisce un referente commerciale e un referente per la vigilanza, la formazione "
-                           "del personale sanitario all'avvio della fornitura e ad ogni variazione di prodotto, e la "
-                           "reportistica trimestrale dei consumi per unità operativa.",
-                           "Eventuali variazioni di prodotto (cambio di codice, di fabbricante o di confezionamento) in corso "
-                           "di contratto devono essere preventivamente autorizzate dall'Azienda."])
-    story += [Spacer(1, 5 * mm), J(f"Il Responsabile Unico del Progetto<br/>{esc(g['rup'])}", "j")]
+    A("Prova in uso", [
+        "La commissione può disporre una prova in uso della campionatura presso una o più unità operative individuate "
+        "dall'Azienda, per un periodo non superiore a quindici giorni. La prova è condotta dal personale sanitario secondo una "
+        "scheda di valutazione predisposta dalla commissione, che considera la maneggevolezza, la sicurezza per l'operatore, la "
+        "qualità del confezionamento e la rispondenza alle caratteristiche dichiarate.",
+        "Le schede di valutazione, firmate dai responsabili delle unità operative, sono acquisite agli atti della commissione. "
+        "Il concorrente può assistere all'avvio della prova per illustrare il corretto utilizzo dei dispositivi, ma non può "
+        "interferire con le valutazioni."])
+    A("Trasporto e conservazione", [
+        "Il Fornitore garantisce che il trasporto e lo stoccaggio dei dispositivi, dal fabbricante fino alla consegna, avvengano "
+        "nel rispetto delle condizioni di conservazione indicate dal fabbricante, in particolare per temperatura e umidità, e "
+        "conserva per almeno due anni la registrazione delle condizioni di stoccaggio del proprio magazzino.",
+        "I mezzi di trasporto devono essere idonei, puliti e tali da evitare danneggiamenti agli imballi. Le consegne con "
+        "imballi danneggiati o bagnati possono essere respinte o accettate con riserva, annotata sul documento di trasporto.",
+        "Il Fornitore indica in offerta il proprio magazzino di riferimento e il vettore incaricato, e comunica ogni variazione."])
+    A("Riservatezza e trattamento dei dati", [
+        "Il Fornitore mantiene riservati i dati e le informazioni di cui viene a conoscenza nell'esecuzione del contratto. Per "
+        "le attività che comportano il trattamento di dati personali (in particolare i dati di tracciabilità dei dispositivi "
+        "impiantati) il Fornitore è nominato responsabile del trattamento ai sensi dell'art. 28 del Reg. (UE) 2016/679."])
+    A("Rinvio", [f"Per quanto non previsto dal presente capitolato si rinvia al disciplinare di gara, al {lx}, al codice "
+                 "civile e alla normativa di settore."])
+    story += [Spacer(1, 6 * mm), J(f"Il Responsabile Unico del Progetto<br/>{esc(g['rup'])}", "j"), PageBreak(),
+              J("ALLEGATO 1 - SCHEMA DI SCHEDA TECNICA RIEPILOGATIVA", "tit"),
+              J("Da compilare per ciascun codice offerto e allegare all'offerta tecnica.", "sub")]
+    rows_ = [["Campo", "Contenuto richiesto"]] + [[a_, b_] for a_, b_ in [
+        ("Lotto / voce", "Numero del lotto e della voce del capitolato"), ("Denominazione commerciale", "Come da etichetta"),
+        ("Codice del fabbricante (REF)", ""), ("Fabbricante e mandatario", "Ragione sociale e indirizzo"),
+        ("Classe di rischio e regola di classificazione", "Ai sensi dell'allegato VIII MDR"), ("CND", ""),
+        ("Numero di repertorio", "Banca dati del Ministero della Salute"), ("Basic UDI-DI / UDI-DI", ""),
+        ("Organismo notificato e certificato", "Numero, data di emissione e di scadenza"),
+        ("Materiali", "Componenti a contatto con il paziente"), ("Lattice / DEHP", "Presenza o assenza"),
+        ("Sterilizzazione", "Metodo e norma di riferimento"), ("Validità totale", "Mesi dalla produzione"),
+        ("Confezionamento", "Pezzi per confezione primaria e secondaria"), ("Condizioni di conservazione", "Temperatura e umidità"),
+        ("Caratteristiche migliorative", "Rispetto ai requisiti minimi")]]
+    story.append(grid(rows_, [60 * mm, 110 * mm], font=8.2))
+    story += [Spacer(1, 6 * mm), J("ALLEGATO 2 - SEDI DI UTILIZZO E RIFERIMENTI LOGISTICI", "tit")]
+    rr1 = R("sedi", gid)
+    rows_ = [["Sede", "Tipologia", "Posti letto", "Rifornimento"]]
+    tot_b = 0
+    names = ["Presidio Ospedaliero principale", "Ospedale di comunità", "Presidio Ospedaliero Nord", "Presidio Ospedaliero Sud",
+             "Casa della Comunità", "Polo ambulatoriale"]
+    for k in range(pres):
+        b_ = beds // pres + (beds % pres if k == 0 else 0)
+        tot_b += b_
+        rows_.append([f"{names[k]}", ["Ospedale per acuti", "Ospedale di comunità", "Ospedale per acuti", "Ospedale per acuti",
+                                      "Struttura territoriale", "Struttura ambulatoriale"][k], str(b_),
+                      ["Settimanale", "Quindicinale", "Settimanale", "Settimanale", "Quindicinale", "Mensile"][k]])
+    rows_.append(["Totale", "", str(tot_b), ""])
+    story.append(grid(rows_, [62 * mm, 48 * mm, 25 * mm, 35 * mm], right=(2,), font=8.2))
+    story.append(J(f"Tutte le consegne del Fornitore sono effettuate al magazzino centralizzato: {esc(e['luogo_consegna'])}. "
+                   "La distribuzione alle sedi è a cura dell'Azienda.", "j"))
+    story += [Spacer(1, 6 * mm), J("ALLEGATO 3 - MODELLO DI VERBALE DI NON CONFORMITÀ", "tit")]
+    rows_ = [["Campo", "Da compilare a cura dell'Azienda"]] + [[a_, ""] for a_ in [
+        "Numero e data del verbale", "Unità operativa / magazzino che rileva la non conformità", "Fornitore", "CIG e lotto di gara",
+        "Ordinativo NSO e DDT di riferimento", "Codice articolo, REF e numero di repertorio", "Lotto e data di scadenza",
+        "Quantità interessata", "Tipo di non conformità (quantitativa, qualitativa, documentale, validità residua, imballo)",
+        "Descrizione dettagliata e documentazione fotografica", "Eventuale incidente o mancato incidente (sì / no)",
+        "Richiesta al Fornitore (sostituzione, ritiro, nota di credito, indagine)", "Termine assegnato",
+        "Firma del rilevatore e del DEC", "Riscontro del Fornitore e data di chiusura"]]
+    story.append(grid(rows_, [80 * mm, 90 * mm], font=8.2))
     return story
 
 
@@ -803,9 +1146,24 @@ def contract_story(gid, code, signed_scan=False):
         n += 1
         article(story, n, title, paras)
 
-    A("Premesse e documenti contrattuali", ["Le premesse costituiscono parte integrante del presente contratto. Fanno "
-                                            "parte del contratto, anche se non materialmente allegati, il disciplinare di gara, "
-                                            "il capitolato tecnico, l'offerta tecnica e l'offerta economica del Fornitore."])
+    A("Premesse e documenti contrattuali", ["Le premesse costituiscono parte integrante e sostanziale del presente contratto.",
+                                            "Fanno parte del contratto, anche se non materialmente allegati e depositati agli atti "
+                                            "dell'Azienda, i seguenti documenti, che il Fornitore dichiara di conoscere e accettare:",
+                                            ("li", "a) il disciplinare di gara e i relativi allegati;"),
+                                            ("li", "b) il capitolato tecnico e prestazionale;"),
+                                            ("li", "c) i chiarimenti pubblicati sulla piattaforma telematica nel corso della procedura;"),
+                                            ("li", "d) l'offerta tecnica e l'offerta economica presentate dal Fornitore;"),
+                                            ("li", f"e) il provvedimento di aggiudicazione ({esc(g['atto'])});"),
+                                            ("li", "f) il patto di integrità sottoscritto in sede di gara;"),
+                                            ("li", "g) la garanzia definitiva e le polizze assicurative previste dal presente contratto."),
+                                            "In caso di contrasto prevalgono, nell'ordine, il presente contratto, il capitolato "
+                                            "tecnico, il disciplinare di gara e l'offerta del Fornitore, salvo che quest'ultima "
+                                            "contenga condizioni migliorative per l'Azienda."])
+    A("Definizioni", ["Ai fini del presente contratto si intende per «DEC» il direttore dell'esecuzione del contratto nominato "
+                      "dall'Azienda; per «Ordinativo» l'ordine elettronico trasmesso tramite il Nodo di Smistamento degli Ordini "
+                      "(NSO); per «Dispositivi» i dispositivi medici di cui all'Allegato A, identificati dal codice del "
+                      "fabbricante, dal numero di repertorio e dall'UDI-DI; per «Luoghi di consegna» i magazzini di cui "
+                      "all'Allegato B."])
     rows_ = [["Lotto", "CIG", "Descrizione", "Importo contrattuale (IVA esclusa)"]]
     for c in cts:
         l = next(x for x in GLOT if x["gara"] == gid and x["lotto"] == c["lotto"])
@@ -818,6 +1176,20 @@ def contract_story(gid, code, signed_scan=False):
     A("Durata", [f"Il contratto ha durata di {months_txt(g['durata_mesi'])} con decorrenza dal {d_it(cts[0]['decorrenza'])} e "
                  f"scadenza al {d_it(cts[0]['scadenza'])}, fatta salva la facoltà di rinnovo e di proroga tecnica prevista "
                  f"dai documenti di gara."])
+    A("Opzioni, quinto d'obbligo e proroga tecnica", [
+        f"L'Azienda si riserva la facoltà di incrementare o ridurre le prestazioni fino a concorrenza di un quinto dell'importo "
+        f"contrattuale, alle stesse condizioni ({'art. 106, c. 12, D.Lgs. 50/2016' if old else 'art. 120, c. 9, D.Lgs. 36/2023'}). "
+        "Il Fornitore non può far valere il diritto alla risoluzione del contratto.",
+        "Alla scadenza, nelle more dell'individuazione del nuovo contraente, il Fornitore è tenuto a proseguire la fornitura "
+        "alle medesime condizioni per il tempo strettamente necessario, comunque non superiore a sei mesi (proroga tecnica).",
+        "Le quantità indicate nei documenti di gara sono presunte: il Fornitore è tenuto a eseguire gli ordinativi nei limiti "
+        "dell'importo contrattuale, senza diritto a quantitativi minimi garantiti."])
+    A("Direttore dell'esecuzione e referenti", [
+        f"L'Azienda nomina quale direttore dell'esecuzione del contratto il {esc(g['rup'])} o suo delegato, che cura i rapporti con "
+        "il Fornitore, verifica la regolare esecuzione e contesta gli inadempimenti.",
+        f"Il Fornitore indica quale referente contrattuale {esc(CHIARA['name'])} (Ufficio Gare, gare@medivalle-forniture.it) e "
+        f"quale referente per la dispositivo-vigilanza {esc(ELENA['name'])} (Responsabile Qualità e Regolatorio, "
+        "qualita@medivalle-forniture.it). Ogni variazione dei referenti è comunicata via PEC."])
     A("Ordini, consegne e documenti di trasporto", [
         "Gli ordini sono trasmessi esclusivamente tramite NSO; il Fornitore non può dare corso a ordini pervenuti con altre "
         "modalità. Le consegne avvengono entro cinque giorni lavorativi (48 ore per le urgenze) presso il magazzino indicato "
@@ -838,24 +1210,108 @@ def contract_story(gid, code, signed_scan=False):
     A("Tracciabilità dei flussi finanziari", [
         f"Il Fornitore assume gli obblighi di cui alla Legge 136/2010 e indica quale conto corrente dedicato il conto IBAN "
         f"{fmt_iban(BANK1['iban'])} presso {esc(BANK1['nome'])}, sul quale è delegato ad operare {esc(ALESSANDRO['name'])}. "
-        f"Il mancato utilizzo del bonifico bancario o postale costituisce causa di risoluzione del contratto."])
+        f"Il mancato utilizzo del bonifico bancario o postale costituisce causa di risoluzione del contratto.",
+        "Ciascuna transazione riporta il CIG del lotto di riferimento. Il Fornitore comunica entro sette giorni ogni variazione "
+        "del conto dedicato e delle persone delegate ad operare su di esso.",
+        "Il Fornitore inserisce nei contratti con i propri subcontraenti, a pena di nullità, la clausola con cui ciascuno di essi "
+        "assume gli obblighi di tracciabilità, e informa l'Azienda e la Prefettura dell'eventuale inadempimento della controparte."])
     A("Garanzia definitiva", [f"A garanzia degli obblighi assunti il Fornitore ha costituito garanzia definitiva mediante "
                               f"polizza fideiussoria n. {R('pol', gid, code).randint(100000, 999999)}/{stip.year} per un importo "
                               f"di {eur(m2(tot * Decimal('0.05')))}, ridotto ai sensi di legge per il possesso della "
-                              f"certificazione di qualità."])
+                              f"certificazione di qualità.",
+                              "La garanzia copre l'adempimento di tutte le obbligazioni contrattuali, il risarcimento dei danni "
+                              "derivanti dall'inadempimento e il rimborso delle somme pagate in più rispetto alle risultanze "
+                              "della liquidazione finale; essa prevede la rinuncia al beneficio della preventiva escussione del "
+                              "debitore principale e l'operatività entro quindici giorni a semplice richiesta scritta.",
+                              "La garanzia è progressivamente svincolata a misura dell'avanzamento dell'esecuzione, nel limite "
+                              "massimo dell'80% dell'importo iniziale; il residuo è svincolato all'emissione del certificato di "
+                              "verifica di conformità finale. Il Fornitore reintegra la garanzia escussa entro dieci giorni."])
     A("Vigilanza, certificazioni e avvisi di sicurezza", [
         "Il Fornitore garantisce la validità delle certificazioni CE/UE dei dispositivi per l'intera durata contrattuale e "
         "comunica senza ritardo ogni variazione, sospensione o scadenza delle stesse.",
         "Gli avvisi di sicurezza e i richiami sono comunicati via PEC alla Farmacia entro 24 ore dalla ricezione, con "
         "l'elenco dei lotti e delle quantità consegnate all'Azienda."])
-    A("Penali, risoluzione e recesso", [f"Si applicano le penali previste dal disciplinare di gara. L'Azienda può risolvere il "
-                                        f"contratto e recedere nei casi previsti dagli artt. {'108 e 109' if old else '122 e 123'} "
-                                        f"del {lx}."])
-    A("Subappalto e cessione", ["È vietata la cessione del contratto. Il subappalto è ammesso nei limiti dichiarati in sede "
-                                "di offerta per i soli servizi di trasporto."])
-    A("Spese, registrazione e foro", [f"Il presente contratto è soggetto a registrazione solo in caso d'uso. L'imposta di "
-                                      f"bollo è a carico del Fornitore. Per ogni controversia è competente il Foro di "
-                                      f"{FORO.get(e['provincia'], 'Bologna')}."])
+    A("Sospensione dell'esecuzione", [
+        "L'Azienda può sospendere l'esecuzione del contratto, in tutto o in parte, per ragioni di pubblico interesse o per "
+        "circostanze speciali che impediscono temporaneamente la regolare esecuzione, dandone comunicazione via PEC al Fornitore "
+        "con l'indicazione delle ragioni e della durata presunta. La sospensione non dà diritto a indennizzi.",
+        "Il Fornitore non può sospendere unilateralmente le consegne, neppure in caso di ritardo nei pagamenti, salvo quanto "
+        "previsto dall'art. 1460 c.c. e previa diffida."])
+    A("Carenze di prodotto e dispositivi equivalenti", [
+        "In caso di indisponibilità temporanea di un dispositivo il Fornitore lo comunica con almeno dieci giorni di anticipo e "
+        "propone un dispositivo equivalente, fornito solo previa autorizzazione scritta della Farmacia, allo stesso prezzo. "
+        "In mancanza l'Azienda può acquistare presso terzi con addebito al Fornitore della differenza di prezzo."])
+    A("Regolarità contributiva e intervento sostitutivo", [
+        "Il pagamento è subordinato all'acquisizione del documento unico di regolarità contributiva (DURC) in corso di validità. "
+        "In caso di inadempienza contributiva l'Azienda trattiene l'importo corrispondente e lo versa direttamente agli enti "
+        "previdenziali e assicurativi.",
+        "Per pagamenti superiori a € 5.000,00 l'Azienda effettua la verifica di cui all'art. 48-bis del D.P.R. 602/1973 presso "
+        "l'Agenzia delle Entrate-Riscossione."])
+    A("Assicurazioni", [
+        "Il Fornitore dichiara di essere titolare di polizza di responsabilità civile verso terzi (RCT) e responsabilità civile "
+        "prodotti (RCP) con primaria compagnia, con massimale unico non inferiore a € 5.000.000,00 per sinistro, e si impegna a "
+        "mantenerla in vigore per tutta la durata del contratto e a trasmetterne copia delle quietanze di rinnovo.",
+        "La polizza copre anche i danni derivanti da dispositivi difettosi distribuiti dal Fornitore, fatto salvo il diritto di "
+        "rivalsa nei confronti del fabbricante."])
+    A("Verifica di conformità e accettazione della merce", [
+        "La firma apposta sul documento di trasporto attesta la sola consegna dei colli. L'accettazione della merce è "
+        "subordinata alla verifica quali-quantitativa effettuata dal magazzino e dalla Farmacia entro trenta giorni dalla "
+        "consegna; i vizi occulti possono essere contestati anche successivamente, entro i termini di legge.",
+        "Al termine di ciascun anno contrattuale il DEC rilascia il certificato di verifica di conformità."])
+    A("Obblighi del Fornitore", [
+        "Il Fornitore esegue la fornitura a regola d'arte, con organizzazione di mezzi propri e a proprio rischio, nel rispetto "
+        "delle norme in materia di lavoro, previdenza, sicurezza (D.Lgs. 81/2008) e tutela ambientale.",
+        "Il Fornitore mantiene per tutta la durata del contratto i requisiti di ordine generale e speciale dichiarati in gara, "
+        "la certificazione del sistema di gestione per la qualità e la registrazione come distributore di dispositivi medici.",
+        "Il Fornitore risponde dei danni causati a persone o cose nell'esecuzione del contratto e mantiene in vigore una "
+        "polizza di responsabilità civile verso terzi e prodotti con massimale non inferiore a € 5.000.000,00 per sinistro."])
+    A("Penali", ["Per i ritardi e gli inadempimenti si applicano le penali indicate nell'Allegato C, previa contestazione scritta "
+                 "via PEC e assegnazione di un termine non inferiore a cinque giorni per le controdeduzioni.",
+                 "Le penali sono compensate con i crediti del Fornitore o escusse sulla garanzia definitiva. L'importo "
+                 "complessivo delle penali non può superare il 10% dell'importo contrattuale."])
+    A("Risoluzione del contratto", [
+        f"Oltre ai casi previsti dall'art. {'108' if old else '122'} del {lx}, l'Azienda può risolvere il contratto ai sensi "
+        "dell'art. 1456 c.c., mediante comunicazione PEC, nei seguenti casi:",
+        ("li", "a) applicazione di penali per un importo superiore al 10% dell'importo contrattuale;"),
+        ("li", "b) consegna reiterata di dispositivi non conformi o privi di certificazione valida;"),
+        ("li", "c) mancata comunicazione di avvisi di sicurezza o di variazioni dei certificati;"),
+        ("li", "d) violazione degli obblighi di tracciabilità dei flussi finanziari;"),
+        ("li", "e) perdita dei requisiti di ordine generale o violazione del patto di integrità;"),
+        ("li", "f) cessione del contratto o subappalto non autorizzato."),
+        "In caso di risoluzione l'Azienda incamera la garanzia definitiva e si riserva di affidare la fornitura al concorrente "
+        "che segue in graduatoria, addebitando al Fornitore i maggiori costi sostenuti."])
+    A("Recesso", [f"L'Azienda può recedere dal contratto in qualunque momento ai sensi dell'art. {'109' if old else '123'} del "
+                  f"{lx}, con preavviso di almeno venti giorni, pagando le prestazioni eseguite e il decimo dell'importo delle "
+                  "prestazioni non eseguite.",
+                  "L'Azienda può altresì recedere qualora intervenga l'attivazione di una convenzione regionale o nazionale per "
+                  "i medesimi dispositivi a condizioni più vantaggiose, salvo che il Fornitore accetti di adeguarsi."])
+    A("Subappalto e cessione del contratto", ["È vietata la cessione, anche parziale, del contratto a pena di nullità. Il "
+                                              "subappalto è ammesso nei limiti dichiarati in sede di offerta per i soli servizi "
+                                              "di trasporto e consegna, previa autorizzazione dell'Azienda."])
+    A("Cessione dei crediti", ["La cessione dei crediti derivanti dal presente contratto è ammessa nel rispetto dell'art. 106, "
+                               "c. 13, D.Lgs. 50/2016 ovvero dell'art. 120, c. 12, D.Lgs. 36/2023 e della L. 52/1991; essa è "
+                               "efficace se notificata all'Azienda e da questa non rifiutata entro 45 giorni. Il cessionario è "
+                               "tenuto al rispetto degli obblighi di tracciabilità."])
+    A("Riservatezza e trattamento dei dati personali", [
+        "Il Fornitore mantiene riservate le informazioni di cui viene a conoscenza. Per i trattamenti di dati personali "
+        "connessi alla tracciabilità dei dispositivi il Fornitore è designato responsabile del trattamento ai sensi dell'art. 28 "
+        "del Reg. (UE) 2016/679, con atto separato che costituisce parte integrante del contratto."])
+    A("Codice di comportamento, anticorruzione e pantouflage", [
+        "Il Fornitore si impegna a rispettare e a far rispettare ai propri collaboratori gli obblighi di condotta previsti dal "
+        "codice di comportamento dei dipendenti dell'Azienda e dal patto di integrità sottoscritto in sede di gara.",
+        "Il Fornitore dichiara di non aver concluso contratti di lavoro subordinato o autonomo e di non aver attribuito "
+        "incarichi a ex dipendenti dell'Azienda che abbiano esercitato poteri autoritativi o negoziali nei suoi confronti nel "
+        "triennio successivo alla cessazione del rapporto (art. 53, c. 16-ter, D.Lgs. 165/2001)."])
+    A("Comunicazioni", [f"Tutte le comunicazioni relative al contratto sono effettuate via PEC agli indirizzi {e['pec']} per "
+                        f"l'Azienda e {PEC_ADDR} per il Fornitore. Le comunicazioni operative relative a ordini e consegne "
+                        "possono avvenire tramite NSO e posta elettronica ordinaria."])
+    A("Spese, imposta di bollo e registrazione", [f"Il presente contratto è stipulato in modalità elettronica e sottoscritto con "
+                                                  f"firma digitale. L'imposta di bollo è a carico del Fornitore"
+                                                  f"{', assolta in modo virtuale' if not old else ''}. Il contratto è soggetto "
+                                                  "a registrazione solo in caso d'uso, ai sensi del D.P.R. 131/1986."])
+    A("Foro competente", [f"Per ogni controversia relativa all'interpretazione e all'esecuzione del presente contratto è "
+                          f"competente in via esclusiva il Foro di {FORO.get(e['provincia'], 'Bologna')}. È esclusa la "
+                          "competenza arbitrale."])
     story += [CondPageBreak(60 * mm), Spacer(1, 4 * mm), J(f"{esc(e['comune'])}, {d_it(stip)}", "j")]
     if signed_scan:
         sig = D.Table([[J(f"Per l'Azienda<br/>{esc(DIRETTORE[code])}", "j"), J(f"Per il Fornitore<br/>{esc(ALESSANDRO['name'])}", "j")],
@@ -872,6 +1328,61 @@ def contract_story(gid, code, signed_scan=False):
             a = ART[it]
             rows_.append([c["lotto"], it, a["ref"], a["descrizione"], a["repertorio"], price_it(CPRICE[(c["id"], it)]["prezzo_aggiudicato"])])
     story.append(grid(rows_, [11 * mm, 27 * mm, 25 * mm, 73 * mm, 17 * mm, 21 * mm], right=(5,), font=7.5))
+    story += [Spacer(1, 6 * mm), J("ALLEGATO B - LUOGHI DI CONSEGNA E REFERENTI", "tit")]
+    rows_ = [["Voce", "Azienda", "Fornitore"],
+             ["Luogo di consegna", e["luogo_consegna"], "-"],
+             ["Orari di consegna", "Lunedì-venerdì 8:00-13:00", "-"],
+             ["Ricezione ordinativi", "Nodo di Smistamento degli Ordini (NSO)", f"Codice destinatario NSO {PIVA}"],
+             ["Fatturazione elettronica", f"Codice univoco ufficio {e['codice_ipa']}", f"P.IVA {PIVA}"],
+             ["Referente contrattuale", f"{g['rup']} (DEC)", f"{CHIARA['name']} - gare@medivalle-forniture.it"],
+             ["Dispositivo-vigilanza", "Referente aziendale per la vigilanza - Farmacia", f"{ELENA['name']} - qualita@medivalle-forniture.it"],
+             ["Ordini e consegne", "Magazzino / Farmacia", f"Customer service - commerciale@medivalle-forniture.it - {TEL}"],
+             ["PEC", e["pec"], PEC_ADDR]]
+    story.append(grid(rows_, [42 * mm, 66 * mm, 66 * mm], font=8))
+    story += [Spacer(1, 6 * mm), J("ALLEGATO C - PENALI", "tit")]
+    rows_ = [["Inadempimento", "Penale"]] + [[a_, b_] for a_, b_ in [
+        ("Ritardo nella consegna ordinaria (oltre 5 giorni lavorativi)", "1 per mille dell'importo dell'ordinativo per giorno lavorativo"),
+        ("Ritardo nella consegna urgente (oltre 48 ore)", "2 per mille dell'importo dell'ordinativo per giorno, minimo € 100,00"),
+        ("Consegna di dispositivi non conformi o con validità residua insufficiente", "€ 250,00 per consegna, oltre a ritiro e sostituzione"),
+        ("Mancata comunicazione entro 24 ore di avvisi di sicurezza o richiami", "€ 1.000,00 per evento"),
+        ("Mancata comunicazione di scadenza, sospensione o ritiro di un certificato", "€ 1.000,00 per evento"),
+        ("Mancata sostituzione di prodotti difettosi entro 3 giorni lavorativi", "€ 150,00 per giorno di ritardo"),
+        ("Mancata trasmissione della reportistica trimestrale dei consumi", "€ 300,00 per evento")]]
+    story.append(grid(rows_, [100 * mm, 74 * mm], font=8))
+    story += [CondPageBreak(90 * mm), Spacer(1, 6 * mm),
+              J("ALLEGATO D - DICHIARAZIONE DI TRACCIABILITÀ DEI FLUSSI FINANZIARI (L. 136/2010)", "tit"),
+              J(f"Il sottoscritto {esc(ALESSANDRO['name'])}, nato a Bologna il 14/03/1971, C.F. {CF_LR}, in qualità di legale "
+                f"rappresentante di {esc(RAGIONE)}, C.F. e P.IVA {PIVA}, consapevole delle sanzioni previste dall'art. 76 del "
+                "D.P.R. 445/2000 per le dichiarazioni mendaci,", "j"),
+              J("<b>DICHIARA</b>", "c"),
+              J(f"- che il conto corrente dedicato, anche in via non esclusiva, alle commesse pubbliche è il seguente: IBAN "
+                f"{fmt_iban(BANK1['iban'])}, intestato a {esc(RAGIONE)}, presso {esc(BANK1['nome'])}, {esc(BANK1['filiale'])};", "li"),
+              J(f"- che la persona delegata ad operare sul conto è {esc(ALESSANDRO['name'])}, C.F. {CF_LR}, e, in sua assenza, "
+                f"{esc(P['mv02']['name'])}, Responsabile Amministrazione e Finanza;", "li"),
+              J("- di assumere tutti gli obblighi di tracciabilità dei flussi finanziari di cui all'art. 3 della L. 136/2010 e "
+                "di impegnarsi a comunicare tempestivamente ogni variazione dei dati sopra indicati.", "li"),
+              J(f"{esc(SEDE['comune'])}, {d_it(stip)} - Documento sottoscritto con firma digitale", "j"),
+              PageBreak(), J("ALLEGATO E - ATTO DI DESIGNAZIONE DEL RESPONSABILE DEL TRATTAMENTO (ART. 28 REG. UE 2016/679)", "tit")]
+    for k, t in enumerate([
+            f"{esc(ente_name(code))}, in qualità di titolare del trattamento, designa {esc(RAGIONE)} responsabile del "
+            "trattamento dei dati personali connessi all'esecuzione del contratto, con particolare riferimento ai dati di "
+            "tracciabilità dei dispositivi impiantati e ai dati identificativi del personale aziendale referente.",
+            "Il responsabile tratta i dati esclusivamente per le finalità contrattuali e secondo le istruzioni documentate del "
+            "titolare; garantisce che le persone autorizzate al trattamento si siano impegnate alla riservatezza; adotta le "
+            "misure tecniche e organizzative di cui all'art. 32 del Regolamento, tra cui la cifratura dei dati in transito, il "
+            "controllo degli accessi e la registrazione delle operazioni.",
+            "Il responsabile non ricorre ad altri responsabili senza previa autorizzazione scritta del titolare; assiste il "
+            "titolare nel garantire il rispetto degli obblighi di cui agli artt. da 32 a 36 del Regolamento e nel dare seguito "
+            "alle richieste degli interessati.",
+            "Il responsabile notifica al titolare, senza ingiustificato ritardo e comunque entro 24 ore dalla conoscenza, ogni "
+            "violazione dei dati personali, fornendo le informazioni necessarie alla notifica all'autorità di controllo.",
+            "Al termine del contratto il responsabile restituisce o cancella i dati, salvo che la conservazione sia richiesta dal "
+            "diritto dell'Unione o nazionale, ivi compresi gli obblighi di conservazione dei dati di tracciabilità previsti "
+            "dall'MDR, e mette a disposizione del titolare le informazioni necessarie a dimostrare il rispetto degli obblighi.",
+            "Il titolare può effettuare verifiche e ispezioni, anche tramite terzi incaricati, con preavviso di almeno dieci "
+            "giorni lavorativi."], 1):
+        story.append(J(f"{k}. {t}", "j"))
+    story.append(J(f"Per il titolare: {esc(DIRETTORE[code])} - Per il responsabile: {esc(ALESSANDRO['name'])}", "j"))
     return story, stip
 
 
