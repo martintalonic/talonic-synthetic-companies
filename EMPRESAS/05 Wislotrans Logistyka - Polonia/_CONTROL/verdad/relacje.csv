@@ -1,0 +1,99 @@
+﻿lane_id,client,origin,dest,origin_city,dest_city,origin_cc,dest_cc,km,currency,intl,price_2025,price_2026,weight,trailer
+K01-R01,K01,MW-WRZ,C-BIE,Września,Bielefeld,PL,DE,778,EUR,true,1095.00,1140.00,5,plandeka
+K01-R02,K01,MW-WRZ,C-HER2,Września,Herford,PL,DE,758,EUR,true,1145.00,1190.00,4,plandeka
+K01-R03,K01,MW-WRZ,C-DUI,Września,Duisburg,PL,DE,941,EUR,true,1435.00,1520.00,3,plandeka
+K01-R04,K01,MW-WRZ,C-TIL,Września,Tilburg,PL,NL,1086,EUR,true,1620.00,1685.00,2,plandeka
+K01-R05,K01,MW-WRZ,C-STP,Września,Saint-Priest,PL,FR,1559,EUR,true,2295.00,2380.00,1,plandeka
+K01-R06,K01,MW-WRZ,C-BLO,Września,Błonie,PL,PL,279,PLN,false,1930.00,2020.00,5,plandeka
+K01-R07,K01,MW-WRZ,C-GDA,Września,Gdańsk,PL,PL,297,PLN,false,1770.00,1870.00,3,plandeka
+K01-R08,K01,MW-SWA,C-STR,Swarzędz,Stryków,PL,PL,235,PLN,false,1620.00,1700.00,4,plandeka
+K01-R09,K01,MW-SWA,C-KRA,Swarzędz,Kraków,PL,PL,422,PLN,false,2550.00,2670.00,3,plandeka
+K01-R10,K01,MW-SWA,C-BIE,Swarzędz,Bielefeld,PL,DE,724,EUR,true,1095.00,1160.00,2,plandeka
+K02-R01,K02,MW-SWA,HK-HER,Swarzędz,Herford,PL,DE,726,EUR,true,1145.00,1200.00,3,plandeka
+K02-R02,K02,KX-LUB,HK-HER,Luboń,Herford,PL,DE,702,EUR,true,1110.00,1160.00,2,plandeka
+K02-R03,K02,ED-WRO,HK-HER,Wronki,Herford,PL,DE,664,EUR,true,995.00,1045.00,1,plandeka
+K02-R04,K02,HK-HER,MW-WRZ,Herford,Września,DE,PL,751,EUR,true,1115.00,1170.00,4,plandeka
+K02-R05,K02,WT-TPG,HK-HER,Tarnowo Podgórne,Herford,PL,DE,687,EUR,true,995.00,1055.00,2,plandeka
+K03-R01,K03,ZK-KOL,C-BLO,Koło,Błonie,PL,PL,186,PLN,false,1260.00,1300.00,4,chłodnia
+K03-R02,K03,ZK-KOL,C-STR,Koło,Stryków,PL,PL,107,PLN,false,1100.00,1160.00,5,chłodnia
+K03-R03,K03,ZK-KOL,C-GDA,Koło,Gdańsk,PL,PL,319,PLN,false,2170.00,2310.00,2,chłodnia
+K03-R04,K03,ZK-KOL,C-KRA,Koło,Kraków,PL,PL,332,PLN,false,2040.00,2140.00,2,chłodnia
+K03-R05,K03,ZK-KOL,C-WRO,Koło,Bielany Wrocławskie,PL,PL,238,PLN,false,1490.00,1580.00,3,chłodnia
+K03-R06,K03,ZK-KOL,C-SOS,Koło,Sosnowiec,PL,PL,273,PLN,false,1920.00,2020.00,2,chłodnia
+K03-R07,K03,ZK-KOL,C-POZ,Koło,Poznań,PL,PL,157,PLN,false,1000.00,1050.00,4,chłodnia
+K03-R08,K03,ZK-KOL,C-PRA,Koło,Praha,PL,CZ,489,EUR,true,675.00,710.00,1,chłodnia
+K03-R09,K03,ZK-KOL,C-RZE,Koło,Rzeszów,PL,PL,426,PLN,false,2800.00,2950.00,1,chłodnia
+K03-R10,K03,ZK-KOL,C-BIA,Koło,Białystok,PL,PL,419,PLN,false,2500.00,2620.00,1,chłodnia
+K04-R01,K04,DX-SWA,C-STU,Swarzędz,Stuttgart,PL,DE,900,EUR,true,1295.00,1360.00,4,plandeka
+K04-R02,K04,DX-SWA,C-MUC,Swarzędz,München,PL,DE,844,EUR,true,1245.00,1305.00,3,plandeka
+K04-R03,K04,DX-SWA,C-BRN,Swarzędz,Brno,PL,CZ,603,EUR,true,835.00,885.00,2,plandeka
+K04-R04,K04,DX-SWA,C-BRA,Swarzędz,Bratislava,PL,SK,676,EUR,true,920.00,960.00,2,plandeka
+K04-R05,K04,DX-SWA,C-KOL,Swarzędz,Köln,PL,DE,899,EUR,true,1400.00,1450.00,2,plandeka
+K04-R06,K04,DX-OST,DX-SWA,Ostrava,Swarzędz,CZ,PL,433,EUR,true,595.00,625.00,5,plandeka
+K05-R01,K05,C-GAD,VDM-VEN,Gądki,Venlo,PL,NL,933,EUR,true,1365.00,1415.00,4,plandeka
+K05-R02,K05,C-STR,VDM-VEN,Stryków,Venlo,PL,NL,1144,EUR,true,1585.00,1680.00,3,plandeka
+K05-R03,K05,C-WRO,VDM-VEN,Bielany Wrocławskie,Venlo,PL,NL,1005,EUR,true,1570.00,1645.00,2,plandeka
+K05-R04,K05,VDM-VEN,C-STR,Venlo,Stryków,NL,PL,1156,EUR,true,1775.00,1840.00,4,plandeka
+K05-R05,K05,VDM-VEN,C-TPG,Venlo,Tarnowo Podgórne,NL,PL,907,EUR,true,1305.00,1385.00,3,plandeka
+K06-R01,K06,ED-WRO,C-STR,Wronki,Stryków,PL,PL,313,PLN,false,2000.00,2120.00,5,plandeka
+K06-R02,K06,ED-WRO,C-BLO,Wronki,Błonie,PL,PL,365,PLN,false,2490.00,2610.00,4,plandeka
+K06-R03,K06,ED-WRO,C-WRO,Wronki,Bielany Wrocławskie,PL,PL,251,PLN,false,1620.00,1720.00,3,plandeka
+K06-R04,K06,ED-WRO,C-GDA,Wronki,Gdańsk,PL,PL,304,PLN,false,2030.00,2160.00,2,plandeka
+K06-R05,K06,ED-WRO,C-SOS,Wronki,Sosnowiec,PL,PL,418,PLN,false,2830.00,3000.00,2,plandeka
+K06-R06,K06,ED-WRO,C-LUD,Wronki,Ludwigsfelde,PL,DE,280,EUR,true,495.00,520.00,2,plandeka
+K06-R07,K06,ED-WRO,C-PRA,Wronki,Praha,PL,CZ,488,EUR,true,750.00,785.00,1,plandeka
+K06-R08,K06,ED-WRO,C-WIE,Wronki,Wiener Neudorf,PL,AT,787,EUR,true,1165.00,1210.00,1,plandeka
+K06-R09,K06,ED-WRO,WT-TPG,Wronki,Tarnowo Podgórne,PL,PL,48,PLN,false,990.00,1050.00,3,plandeka
+K07-R01,K07,NJ-GRO,C-POZ,Grodzisk Wielkopolski,Poznań,PL,PL,59,PLN,false,1010.00,1050.00,5,plandeka
+K07-R02,K07,NJ-GRO,C-BLO,Grodzisk Wielkopolski,Błonie,PL,PL,359,PLN,false,2330.00,2440.00,3,plandeka
+K07-R03,K07,NJ-GRO,C-SZC,Grodzisk Wielkopolski,Szczecin,PL,PL,241,PLN,false,1630.00,1700.00,3,plandeka
+K07-R04,K07,NJ-GRO,C-BYD,Grodzisk Wielkopolski,Bydgoszcz,PL,PL,202,PLN,false,1250.00,1310.00,3,plandeka
+K07-R05,K07,NJ-GRO,C-WRO,Grodzisk Wielkopolski,Bielany Wrocławskie,PL,PL,186,PLN,false,1140.00,1200.00,3,plandeka
+K07-R06,K07,NJ-GRO,C-STR,Grodzisk Wielkopolski,Stryków,PL,PL,301,PLN,false,1850.00,1930.00,3,plandeka
+K07-R07,K07,NJ-GRO,C-PIO,Grodzisk Wielkopolski,Piotrków Trybunalski,PL,PL,324,PLN,false,2000.00,2090.00,2,plandeka
+K08-R01,K08,CB-OPO,C-TPG,Opoczno,Tarnowo Podgórne,PL,PL,363,PLN,false,2440.00,2570.00,3,plandeka
+K08-R02,K08,CB-OPO,C-GDA,Opoczno,Gdańsk,PL,PL,443,PLN,false,2800.00,2910.00,2,plandeka
+K08-R03,K08,CB-OPO,C-SZC,Opoczno,Szczecin,PL,PL,574,PLN,false,3560.00,3760.00,2,plandeka
+K08-R04,K08,CB-OPO,C-PRA,Opoczno,Praha,PL,CZ,557,EUR,true,865.00,905.00,1,plandeka
+K08-R05,K08,CB-OPO,C-LEI,Opoczno,Leipzig,PL,DE,737,EUR,true,1100.00,1165.00,2,plandeka
+K08-R06,K08,CB-OPO,C-LUBL,Opoczno,Lublin,PL,PL,221,PLN,false,1460.00,1540.00,2,plandeka
+K09-R01,K09,MW-WRZ,C-STP,Września,Saint-Priest,PL,FR,1552,EUR,true,2230.00,2365.00,3,plandeka
+K09-R02,K09,MW-SWA,C-GON,Swarzędz,Gonesse,PL,FR,1393,EUR,true,2135.00,2255.00,2,plandeka
+K09-R03,K09,WT-TPG,C-LES,Tarnowo Podgórne,Lesquin,PL,FR,1200,EUR,true,1780.00,1845.00,1,plandeka
+K10-R01,K10,BB-GDY,C-TPG,Gdynia,Tarnowo Podgórne,PL,PL,333,EUR,false,610.00,645.00,3,plandeka
+K10-R02,K10,BB-GDY,C-LUD,Gdynia,Ludwigsfelde,PL,DE,565,EUR,true,815.00,850.00,2,plandeka
+K10-R03,K10,BB-GDY,C-HAM,Gdynia,Hamburg,PL,DE,855,EUR,true,1270.00,1330.00,2,plandeka
+K10-R04,K10,BB-GDY,C-WRO,Gdynia,Bielany Wrocławskie,PL,PL,517,EUR,false,750.00,790.00,2,plandeka
+K10-R05,K10,BB-GDY,C-PRA,Gdynia,Praha,PL,CZ,762,EUR,true,1090.00,1155.00,1,plandeka
+K11-R01,K11,KX-LUB,ED-WRO,Luboń,Wronki,PL,PL,91,PLN,false,990.00,1050.00,4,plandeka
+K11-R02,K11,KX-LUB,MW-WRZ,Luboń,Września,PL,PL,78,PLN,false,990.00,1050.00,4,plandeka
+K11-R03,K11,KX-LUB,NJ-GRO,Luboń,Grodzisk Wielkopolski,PL,PL,56,PLN,false,990.00,1050.00,3,plandeka
+K11-R04,K11,KX-LUB,C-STR,Luboń,Stryków,PL,PL,247,PLN,false,1740.00,1810.00,2,plandeka
+K11-R05,K11,KX-LUB,ZK-KOL,Luboń,Koło,PL,PL,176,PLN,false,1200.00,1240.00,2,plandeka
+K11-R06,K11,KX-LUB,C-GAD,Luboń,Gądki,PL,PL,38,PLN,false,1000.00,1050.00,2,plandeka
+K12-R01,K12,MW-WRZ,LA-LIS,Września,Lissone,PL,IT,1441,EUR,true,2325.00,2415.00,2,plandeka
+K12-R02,K12,MW-SWA,C-VER,Swarzędz,Verona,PL,IT,1321,EUR,true,1940.00,2025.00,1,plandeka
+K12-R03,K12,LA-LIS,MW-WRZ,Lissone,Września,IT,PL,1433,EUR,true,2055.00,2150.00,2,plandeka
+S01-R01,S01,C-TPG,C-BLO,Tarnowo Podgórne,Błonie,PL,PL,338,PLN,false,2150.00,2270.00,1,plandeka
+S01-R02,S01,C-TPG,C-HAN,Tarnowo Podgórne,Hannover,PL,DE,594,EUR,true,875.00,910.00,1,plandeka
+S02-R01,S02,C-PIO,C-POZ,Piotrków Trybunalski,Poznań,PL,PL,283,PLN,false,1790.00,1860.00,1,plandeka
+S02-R02,S02,C-POZ,C-RZE,Poznań,Rzeszów,PL,PL,560,PLN,false,3670.00,3860.00,1,plandeka
+S03-R01,S03,C-TPG,C-WRO,Tarnowo Podgórne,Bielany Wrocławskie,PL,PL,223,PLN,false,1400.00,1490.00,1,plandeka
+S03-R02,S03,C-GAD,C-LUBL,Gądki,Lublin,PL,PL,507,PLN,false,3040.00,3210.00,1,plandeka
+S04-R01,S04,C-GAD,C-STU,Gądki,Stuttgart,PL,DE,906,EUR,true,1275.00,1320.00,1,plandeka
+S04-R02,S04,C-GAD,C-SOS,Gądki,Sosnowiec,PL,PL,333,PLN,false,2270.00,2390.00,1,plandeka
+S05-R01,S05,C-TPG,C-UTR,Tarnowo Podgórne,Utrecht,PL,NL,1035,EUR,true,1585.00,1645.00,1,plandeka
+S05-R02,S05,C-TPG,C-GEN,Tarnowo Podgórne,Genk,PL,BE,1003,EUR,true,1570.00,1645.00,1,plandeka
+S06-R01,S06,C-BYD,C-ROT,Bydgoszcz,Rotterdam,PL,NL,1191,EUR,true,1675.00,1735.00,1,plandeka
+S06-R02,S06,C-BYD,C-WRO,Bydgoszcz,Bielany Wrocławskie,PL,PL,317,PLN,false,1960.00,2080.00,1,plandeka
+S07-R01,S07,C-GAD,C-KOL,Gądki,Köln,PL,DE,895,EUR,true,1315.00,1385.00,1,plandeka
+S07-R02,S07,C-GAD,C-STR,Gądki,Stryków,PL,PL,230,PLN,false,1630.00,1690.00,1,plandeka
+S08-R01,S08,C-GAD,C-HAM,Gądki,Hamburg,PL,DE,618,EUR,true,975.00,1020.00,1,plandeka
+S08-R02,S08,C-GAD,C-BIA,Gądki,Białystok,PL,PL,534,PLN,false,3430.00,3580.00,1,plandeka
+S09-R01,S09,C-LODZ,C-HAN,Łódź,Hannover,PL,DE,833,EUR,true,1265.00,1315.00,1,plandeka
+S09-R02,S09,C-LODZ,C-GDA,Łódź,Gdańsk,PL,PL,373,PLN,false,2320.00,2440.00,1,plandeka
+S10-R01,S10,C-TPG,C-HAN,Tarnowo Podgórne,Hannover,PL,DE,584,EUR,true,875.00,915.00,1,plandeka
+S11-R01,S11,C-GDA,C-POZ,Gdańsk,Poznań,PL,PL,325,PLN,false,2180.00,2320.00,1,plandeka
+S11-R02,S11,C-GDA,C-PRA,Gdańsk,Praha,PL,CZ,743,EUR,true,1100.00,1160.00,1,plandeka
+S12-R01,S12,C-PIO,C-GON,Piotrków Trybunalski,Gonesse,PL,FR,1639,EUR,true,2330.00,2445.00,1,plandeka
+S12-R02,S12,C-TPG,C-LEI,Tarnowo Podgórne,Leipzig,PL,DE,419,EUR,true,645.00,680.00,1,plandeka

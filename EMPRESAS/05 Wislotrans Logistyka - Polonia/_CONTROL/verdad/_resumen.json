@@ -1,0 +1,165 @@
+{
+  "period": [
+    "2026-06-01",
+    "2026-11-30"
+  ],
+  "export_date": "2026-12-07",
+  "counts": {
+    "klienci": 24,
+    "lokalizacje": 52,
+    "relacje": 98,
+    "cenniki": 24,
+    "umowy": 37,
+    "indeks_paliwowy": 12,
+    "kursy_nbp": 237,
+    "pojazdy": 104,
+    "naczepy": 118,
+    "kierowcy": 212,
+    "dostawcy": 19,
+    "zlecenia": 5416,
+    "kursy": 5185,
+    "postoje_gps": 18329,
+    "doplaty": 1322,
+    "faktury_sprzedazy": 455,
+    "faktury_sprzedazy_pozycje": 6952,
+    "sesje_ksef": 121,
+    "wplaty": 302,
+    "saldo_otwarcia_naleznosci": 32,
+    "faktury_zakupu": 221,
+    "faktury_zakupu_pozycje": 950,
+    "platnosci_dostawcy": 177,
+    "paliwo_transakcje": 1446,
+    "oplaty_drogowe": 13706,
+    "reklamacje": 25,
+    "magazyn_k06": 6,
+    "trampas": 20,
+    "eventos": 36
+  },
+  "orders": 5416,
+  "orders_completed": 5391,
+  "orders_intl": 2156,
+  "kursy": 5185,
+  "kursy_own": 4857,
+  "kursy_sub": 328,
+  "invoices": 452,
+  "corrections": 3,
+  "revenue_net_by_currency": {
+    "PLN": "6249398.15",
+    "EUR": "3055102.65"
+  },
+  "revenue_net_pln": "19144662.11",
+  "purchases": 221,
+  "purchases_net_pln": "13855144.99",
+  "fuel_litres": "1072601.02",
+  "km_own": 3937564,
+  "claims": 25,
+  "sessions": 121,
+  "traps": {
+    "T01": [
+      "ZL/26/06/0392",
+      "ZL/26/06/0113",
+      "ZL/26/07/0321",
+      "ZL/26/09/0913",
+      "ZL/26/08/0483",
+      "ZL/26/11/0439"
+    ],
+    "T01B": [
+      "ZL/26/11/0108",
+      "ZL/26/10/0963"
+    ],
+    "T02": [
+      "ZL/26/09/0183",
+      "ZL/26/08/0690",
+      "ZL/26/09/0552"
+    ],
+    "T03": [
+      "ZL/26/07/0552",
+      "ZL/26/07/0481",
+      "ZL/26/11/0259",
+      "ZL/26/11/0017",
+      "ZL/26/07/0227"
+    ],
+    "T04": [
+      "ZL/26/06/0489 (załadunek)",
+      "ZL/26/07/0220 (załadunek)",
+      "ZL/26/07/0312 (załadunek)",
+      "ZL/26/07/0477 (załadunek)",
+      "ZL/26/08/0105 (rozładunek)",
+      "ZL/26/08/0466 (rozładunek)",
+      "ZL/26/09/0867 (rozładunek)",
+      "ZL/26/10/0209 (załadunek)",
+      "ZL/26/10/0457 (rozładunek)",
+      "ZL/26/10/0957 (rozładunek)",
+      "ZL/26/11/0501 (załadunek)",
+      "ZL/26/11/0926 (załadunek)"
+    ],
+    "T05": [
+      "ZL/26/07/0017",
+      "ZL/26/07/0748",
+      "ZL/26/11/0553",
+      "ZL/26/11/0723",
+      "ZL/26/11/0844"
+    ],
+    "T06": [
+      "FV/0009/11/2026",
+      "FV/0010/10/2026",
+      "FVE/033/11/2026",
+      "FVE/038/10/2026"
+    ],
+    "T07": [
+      "FV/0001/08/2026",
+      "FV/0001/09/2026",
+      "FV/0002/07/2026",
+      "FV/0002/08/2026"
+    ],
+    "T08": [
+      "FV/0013/09/2026",
+      "FV/0021/09/2026",
+      "ZL/26/09/0023"
+    ],
+    "T09": [
+      "FK/001/10/2026",
+      "FVE/002/09/2026",
+      "ZL/26/09/0422"
+    ],
+    "T10": [
+      "ZL/26/10/0532",
+      "REK/001/2026",
+      "FK/001/11/2026"
+    ],
+    "T11": [
+      "ZL/26/07/0881",
+      "REK/025/2026",
+      "FVE/058/09/2026"
+    ],
+    "T12": [
+      "FVE/007/08/2026"
+    ],
+    "T13": [
+      "ZAK-0102",
+      "KR-2610-0411"
+    ],
+    "T14": [
+      "C043 2026-10-01 19:11",
+      "C057 2026-09-11 22:37"
+    ],
+    "T15": [
+      "C047"
+    ],
+    "T16": [
+      "KIE-043"
+    ],
+    "T17": [
+      "KR-2608-0691",
+      "KR-2608-0382"
+    ],
+    "T18": [
+      "K04",
+      "K05"
+    ],
+    "T19": [
+      "ZL/26/06/0683",
+      "ZL/26/09/0089"
+    ]
+  }
+}
