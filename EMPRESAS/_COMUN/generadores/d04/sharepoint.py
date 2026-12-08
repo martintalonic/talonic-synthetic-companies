@@ -865,6 +865,8 @@ def run():
             fn = rr.choice([f"LDM {c['short']} {d.year} signée.pdf", f"Scan_LDM_{c['short'].replace(' ', '')}_{d.strftime('%Y%m%d')}.pdf",
                             f"Lettre de mission {c['short']} - signée.pdf", f"{code} LDM signee.pdf"])
             path = os.path.join(folder, D.fname(fn))
+            if os.path.exists(path):
+                path = path[:-4] + f" {m['harvest_name']}.pdf"
             D.scan(tmp, path, seed=code, when=dt.datetime(d.year, d.month, d.day, 16, 30))
             os.remove(tmp)
             B.reg(path, "SharePoint", "lettre_mission_scan", code, m["client"], code, d, "signature manuscrite")
