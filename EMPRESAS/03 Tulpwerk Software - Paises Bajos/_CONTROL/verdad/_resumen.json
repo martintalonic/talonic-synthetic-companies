@@ -1,0 +1,340 @@
+{
+  "customers_total": 108,
+  "customers_active_2026_05_31": 97,
+  "customers_new_in_period": [
+    "C020",
+    "C024",
+    "C030",
+    "C062",
+    "C094",
+    "C103",
+    "C118",
+    "C131"
+  ],
+  "customers_lost_in_period": [
+    "C045",
+    "C080",
+    "C081"
+  ],
+  "customers_active_2026_11_30": 102,
+  "contract_mrr_2026_05": "582922.31",
+  "contract_mrr_2026_11": "628992.89",
+  "contract_arr_2026_11": "7547914.68",
+  "stripe_mrr_2026_11": "607831.82",
+  "invoiced_net_2025": "6669709.52",
+  "invoiced_net_2026_jan_nov": "6542877.32",
+  "period_invoices": 215,
+  "period_invoices_net": "4003490.11",
+  "period_invoices_total": "4696323.09",
+  "period_charges_succeeded": 204,
+  "period_charges_failed": 18,
+  "period_payouts": 24,
+  "period_payouts_total": "4282971.94",
+  "stripe_open_invoices_2026_11_30": [
+    [
+      "C442EE5B-0009",
+      "C061",
+      "15920.82",
+      "2026-07-31"
+    ],
+    [
+      "8BE3195C-0015",
+      "C033",
+      "19844.16",
+      "2026-08-31"
+    ],
+    [
+      "A56F1AEB-0004",
+      "C043",
+      "32118.24",
+      "2026-10-31"
+    ],
+    [
+      "CA85D9BE-0005",
+      "C085",
+      "34303.50",
+      "2026-10-31"
+    ],
+    [
+      "297D5260-0008",
+      "C090",
+      "104195.52",
+      "2026-12-01"
+    ],
+    [
+      "3D6795DA-0007",
+      "C092",
+      "123069.34",
+      "2026-12-01"
+    ],
+    [
+      "583827C2-0006",
+      "C035",
+      "19405.98",
+      "2026-12-01"
+    ],
+    [
+      "8BE3195C-0016",
+      "C033",
+      "19844.16",
+      "2026-12-01"
+    ]
+  ],
+  "stripe_uncollectible": [
+    [
+      "1D8E14BB-0030",
+      "C081",
+      "1277.28"
+    ],
+    [
+      "1D8E14BB-0031",
+      "C081",
+      "1277.28"
+    ],
+    [
+      "1D8E14BB-0032",
+      "C081",
+      "1277.28"
+    ]
+  ],
+  "exact_open_2026_11_30": "332909.71",
+  "btw": [
+    {
+      "quarter": "2026-Q1",
+      "period_start": "2026-01-01",
+      "period_end": "2026-03-31",
+      "r1a_turnover": "1311677",
+      "r1a_vat": "275452",
+      "r3b_turnover": "357431",
+      "r4a_turnover": "6060",
+      "r4a_vat": "1272",
+      "r4b_turnover": "38550",
+      "r4b_vat": "8095",
+      "r5a": "284819",
+      "r5b": "64886",
+      "r5g": "219933",
+      "exact_net_due": "219935.14",
+      "filed": "2026-04-20",
+      "paid": "2026-04-28",
+      "kenmerk": "858624163.B01.61922"
+    },
+    {
+      "quarter": "2026-Q2",
+      "period_start": "2026-04-01",
+      "period_end": "2026-06-30",
+      "r1a_turnover": "1223868",
+      "r1a_vat": "257012",
+      "r3b_turnover": "336702",
+      "r4a_turnover": "6060",
+      "r4a_vat": "1272",
+      "r4b_turnover": "26670",
+      "r4b_vat": "5600",
+      "r5a": "263884",
+      "r5b": "57740",
+      "r5g": "206144",
+      "exact_net_due": "206146.53",
+      "filed": "2026-07-20",
+      "paid": "2026-07-28",
+      "kenmerk": "858624163.B01.62617"
+    },
+    {
+      "quarter": "2026-Q3",
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "r1a_turnover": "1698836",
+      "r1a_vat": "356755",
+      "r3b_turnover": "493696",
+      "r4a_turnover": "6060",
+      "r4a_vat": "1272",
+      "r4b_turnover": "26670",
+      "r4b_vat": "5600",
+      "r5a": "363627",
+      "r5b": "60413",
+      "r5g": "303214",
+      "exact_net_due": "303216.24",
+      "filed": "2026-10-19",
+      "paid": "2026-10-28",
+      "kenmerk": "858624163.B01.63741"
+    }
+  ],
+  "renewal_deals_closed_won_in_period": 37,
+  "sample_question_renewed_without_charge": [
+    {
+      "customer": "C001",
+      "company": "Eemhorst Zorg",
+      "deal": "25351727848",
+      "close": "2026-08-28",
+      "renewal": "2026-09-01",
+      "status": "no invoice",
+      "invoice": "None",
+      "total": "None",
+      "due": "None",
+      "overdue": "None"
+    },
+    {
+      "customer": "C035",
+      "company": "De Boomhut",
+      "deal": "21394082615",
+      "close": "2026-10-13",
+      "renewal": "2026-11-01",
+      "status": "invoice open",
+      "invoice": "583827C2-0006",
+      "total": "19405.98",
+      "due": "2026-12-01",
+      "overdue": "False"
+    },
+    {
+      "customer": "C061",
+      "company": "Transportbedrijf Kuipers",
+      "deal": "29660591316",
+      "close": "2026-06-23",
+      "renewal": "2026-07-01",
+      "status": "invoice open",
+      "invoice": "C442EE5B-0009",
+      "total": "15920.82",
+      "due": "2026-07-31",
+      "overdue": "True"
+    },
+    {
+      "customer": "C085",
+      "company": "Hoge Veluwe Recreatie",
+      "deal": "22734244305",
+      "close": "2026-09-11",
+      "renewal": "2026-10-01",
+      "status": "invoice open",
+      "invoice": "CA85D9BE-0005",
+      "total": "34303.50",
+      "due": "2026-10-31",
+      "overdue": "True"
+    },
+    {
+      "customer": "C090",
+      "company": "Glansrijk Schoonmaak",
+      "deal": "29323173779",
+      "close": "2026-10-23",
+      "renewal": "2026-11-01",
+      "status": "invoice open",
+      "invoice": "297D5260-0008",
+      "total": "104195.52",
+      "due": "2026-12-01",
+      "overdue": "False"
+    },
+    {
+      "customer": "C092",
+      "company": "Rivierenland Facilitair",
+      "deal": "25524168458",
+      "close": "2026-10-31",
+      "renewal": "2026-11-01",
+      "status": "invoice open",
+      "invoice": "3D6795DA-0007",
+      "total": "123069.34",
+      "due": "2026-12-01",
+      "overdue": "False"
+    }
+  ],
+  "persona_b_renewing_90d_with_issues": [
+    {
+      "customer": "C022",
+      "company": "Zorghuis Veluwezoom",
+      "renewal": "2027-03-01",
+      "escalations": [
+        "Koppeling met ONS-dossier valt dagelijks uit"
+      ],
+      "unpaid": []
+    },
+    {
+      "customer": "C033",
+      "company": "Speelwijs",
+      "renewal": "2027-02-01",
+      "escalations": [],
+      "unpaid": [
+        "8BE3195C-0015"
+      ]
+    },
+    {
+      "customer": "C063",
+      "company": "Venlo Fulfilment",
+      "renewal": "2027-02-01",
+      "escalations": [
+        "Klant overweegt overstap: ontevreden over support-responstijd"
+      ],
+      "unpaid": []
+    },
+    {
+      "customer": "C083",
+      "company": "Hotel De Domtoren",
+      "renewal": "2027-01-01",
+      "escalations": [
+        "SSO-koppeling Azure AD faalt voor nieuwe medewerkers"
+      ],
+      "unpaid": []
+    },
+    {
+      "customer": "C091",
+      "company": "Wachtpost Beveiliging",
+      "renewal": "2027-01-01",
+      "escalations": [
+        "Export naar salarisadministratie mist toeslaguren"
+      ],
+      "unpaid": []
+    }
+  ],
+  "persona_c_index_not_applied": [
+    {
+      "customer": "C002",
+      "anniversary": "2026-07-01",
+      "underbilled": "-1440.38"
+    },
+    {
+      "customer": "C041",
+      "anniversary": "2026-09-01",
+      "underbilled": "-425.80"
+    },
+    {
+      "customer": "C090",
+      "anniversary": "2026-11-01",
+      "underbilled": "-2671.68"
+    },
+    {
+      "customer": "C130",
+      "anniversary": "2026-10-01",
+      "underbilled": "-280.80"
+    }
+  ],
+  "facts": {
+    "T01": "213477.24",
+    "T06": "10672.20",
+    "T03": "59760.70",
+    "T04": "2013.92",
+    "T05": "-24126.43",
+    "T07": "-18776.80",
+    "T08": "3831.84",
+    "T10": "-280.80",
+    "T11": "244.80",
+    "T12": "884.27",
+    "T13": "6833.74",
+    "T14": "14520.00",
+    "T16": "32118.24",
+    "T17": "83406.01",
+    "T19": "29880.35",
+    "T20": "6183.45",
+    "T23": "-8537.76",
+    "T25": "72595.20",
+    "T27": "15920.82"
+  },
+  "counts": {
+    "contracts": 127,
+    "deals": 297,
+    "line_items": 337,
+    "tickets": 142,
+    "invoices_kept": 774,
+    "charges": 1729,
+    "refunds": 2,
+    "credit_notes": 2,
+    "payouts": 290,
+    "journal_lines_2026": 2800,
+    "exact_sales": 1653,
+    "purchases": 166,
+    "debtors": 108
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "legal_name": "Tulpwerk Software B.V.",
+  "trade_name": "Tulpwerk",
+  "kvk": "71834526",
+  "vat_id": "NL858624163B01",
+  "rsin": "858624163",
+  "address": "Biltstraat 140",
+  "postcode": "3572 BK",
+  "city": "Utrecht",
+  "country": "NL",
+  "iban": "NL93DMST4831100366",
+  "bank": "Domstad Bank N.V.",
+  "bic": "DMSTNL2U",
+  "founded": 2017,
+  "founders": [
+    "Sanne de Vries",
+    "Joost Bakker"
+  ],
+  "email_domain": "tulpwerk.nl",
+  "web": "www.tulpwerk.nl",
+  "employees": 120,
+  "currency": "EUR",
+  "fiscal_year": "calendar",
+  "stripe_account": "acct_1Tw7QpLk2RmNl",
+  "stripe_statement_descriptor": "TULPWERK",
+  "stripe_payout_schedule": "weekly, Monday",
+  "exact_division": "Tulpwerk Software B.V. (administratie 1)",
+  "data_period": [
+    "2026-06-01",
+    "2026-11-30"
+  ],
+  "simulation_from": "2019-03-01",
+  "export_date": "2026-12-07",
+  "people_not_in_org_chart": [
+    {
+      "id": "tx01",
+      "name": "Sophie Brouwer",
+      "title_local": "Medewerker debiteurenbeheer",
+      "title_en": "Accounts receivable clerk",
+      "reports_to": "tw04",
+      "email": "sophie.brouwer@tulpwerk.nl",
+      "since": "2023-05-01"
+    },
+    {
+      "id": "tx02",
+      "name": "Kevin Bosman",
+      "title_local": "Account Executive",
+      "title_en": "Account executive",
+      "reports_to": "tw06",
+      "email": "kevin.bosman@tulpwerk.nl",
+      "since": "2022-09-01"
+    },
+    {
+      "id": "tx03",
+      "name": "Fleur van der Linden",
+      "title_local": "Account Executive",
+      "title_en": "Account executive",
+      "reports_to": "tw06",
+      "email": "fleur.vanderlinden@tulpwerk.nl",
+      "since": "2024-02-01"
+    },
+    {
+      "id": "tx04",
+      "name": "Mehmet Yildiz",
+      "title_local": "Customer Success Manager",
+      "title_en": "Customer success manager",
+      "reports_to": "tw07",
+      "email": "mehmet.yildiz@tulpwerk.nl",
+      "since": "2023-01-09"
+    },
+    {
+      "id": "tx05",
+      "name": "Lisa van Leeuwen",
+      "title_local": "Customer Success Manager",
+      "title_en": "Customer success manager",
+      "reports_to": "tw07",
+      "email": "lisa.vanleeuwen@tulpwerk.nl",
+      "since": "2021-11-01"
+    },
+    {
+      "id": "tx06",
+      "name": "Jeroen Schouten",
+      "title_local": "Implementatieconsultant",
+      "title_en": "Implementation consultant",
+      "reports_to": "tw07",
+      "email": "jeroen.schouten@tulpwerk.nl",
+      "since": "2022-03-01"
+    },
+    {
+      "id": "tx07",
+      "name": "Yara Haddou",
+      "title_local": "Support Engineer",
+      "title_en": "Support engineer",
+      "reports_to": "tw12",
+      "email": "yara.haddou@tulpwerk.nl",
+      "since": "2024-06-03"
+    },
+    {
+      "id": "tx08",
+      "name": "Tim Verhoeven",
+      "title_local": "Account Executive (DACH)",
+      "title_en": "Account executive, DACH",
+      "reports_to": "tw06",
+      "email": "tim.verhoeven@tulpwerk.nl",
+      "since": "2025-01-06"
+    }
+  ],
+  "shared_service_centre": {
+    "legal_name": "Zorgadministratie Utrechtse Heuvelrug B.V.",
+    "street": "Hoofdstraat 88",
+    "postcode": "3972 LC",
+    "city": "Driebergen-Rijsenburg",
+    "vat_id": "NL240787869B01",
+    "kvk": "61022068",
+    "email": "facturen@zaheuvelrug.nl",
+    "iban": "NL74ZDBK8838818975"
+  }
+}
