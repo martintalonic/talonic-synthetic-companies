@@ -2299,8 +2299,10 @@ def out(name, rows_, fields=None):
 
 
 os.makedirs(OUT, exist_ok=True)
+KEEP_FILES = {"README.md", "contratos_documentos.csv", "stripe_documentos.csv", "drive_documentos.csv", "correos.csv",
+              "slack_mensajes.csv", "llamadas.csv"}      # written by hand or by the DATOS generator
 for f_ in os.listdir(OUT):
-    if not f_.startswith("organigrama"):
+    if not f_.startswith("organigrama") and f_ not in KEEP_FILES:
         os.remove(os.path.join(OUT, f_))
 
 write_json(OUT, "empresa.json", {**COMPANY, "people_not_in_org_chart": [
