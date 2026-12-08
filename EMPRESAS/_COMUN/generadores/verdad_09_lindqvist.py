@@ -643,7 +643,7 @@ SUPPLIER_SPEC = {
         ("Rodamientos Navarra S.A.", "ES", "EUR", "goods", "biweekly", 0.40), ("Hidráulica Levantina S.L.", "ES", "EUR", "goods", "biweekly", 0.30),
         ("Suministros Industriales del Turia S.L.", "ES", "EUR", "goods", "monthly", 0.30),
         ("Naves Industriales Paterna S.L.", "ES", "EUR", "rent", "monthly", 31500), ("Transportes Hermanos Climent S.L.", "ES", "EUR", "freight", "weekly", 9800),
-        ("Logística Palleter S.L.", "ES", "EUR", "freight", "monthly", 8700), ("Iberdrola Comercializadora Levante S.A.U.", "ES", "EUR", "energy", "monthly", 6100),
+        ("Logística Palleter S.L.", "ES", "EUR", "freight", "monthly", 8700), ("Comercializadora Eléctrica del Turia S.L.", "ES", "EUR", "energy", "monthly", 6100),
         ("Carretillas Elevadoras Mediterráneo S.L.", "ES", "EUR", "lease", "monthly", 4200), ("Turia Assessors S.L.P.", "ES", "EUR", "audit", "monthly", 5900),
         ("Sistemas Informáticos Campanar S.L.", "ES", "EUR", "it", "monthly", 3800), ("Embalajes Ribera S.L.", "ES", "EUR", "packaging", "monthly", 4100),
         ("Telecomunicaciones Valencianas S.L.", "ES", "EUR", "telecom", "monthly", 1600), ("Limpiezas Fuente del Jarro S.L.", "ES", "EUR", "office", "monthly", 1450)],
@@ -1513,7 +1513,7 @@ INIT = {  # balances at 1 Mar 2026 (start of the engine) besides open items; ret
            "equity_sc": -CO["UK"]["share_capital"]},
 }
 SERIES = {  # voucher series per system and event
-    "Fortnox": dict(sale="B", sale_pay="C", purch="D", purch_pay="E", manual="A", payroll="L", ic_sell="B", ic_sell_pay="C",
+    "Fortnox": dict(sale="B", sale_cn="B", ic_buy_cn="D", sale_pay="C", purch="D", purch_pay="E", manual="A", payroll="L", ic_sell="B", ic_sell_pay="C",
                     ic_buy="D", ic_buy_pay="E", fx="A", bank="A"),
     "SAP": dict(sale="DR", sale_cn="DG", sale_pay="DZ", purch="KR", purch_cn="KG", purch_pay="KZ", manual="SA",
                 payroll="PR", ic_sell="DR", ic_sell_pay="DZ", ic_buy="KR", ic_buy_cn="KG", ic_buy_pay="KZ", fx="SA", bank="ZP"),
@@ -2522,7 +2522,7 @@ def main():
              note="Q3 2026 note calculated at 4.60% (T08): EUR 47,022.22 instead of 41,911.11; excess 5,111.11"),
         dict(id="LOAN-UK", lender="NG", borrower="UK", currency="GBP", principal="1500000.00", rate_pct="5.85", basis="act/365",
              interest="half-yearly in arrears (31 May, 30 Nov); accrued monthly by both", agreement="2023-12-01", maturity="2028-11-30",
-             note="note of 30 Nov 2026 = GBP 43,993.15 (183 days)"),
+             note="note of 30 Nov 2026 = GBP 43,995.21 (183 days)"),
         dict(id="LOAN-ES", lender="NG", borrower="ES", currency="EUR", principal="1200000.00", rate_pct="4.50", basis="30/360",
              interest="annually in arrears on 31 May", agreement="2022-06-01", maturity="2027-05-31",
              note="NG accrues EUR 4,500 a month; ES books interest only when the note arrives (T09)")])
