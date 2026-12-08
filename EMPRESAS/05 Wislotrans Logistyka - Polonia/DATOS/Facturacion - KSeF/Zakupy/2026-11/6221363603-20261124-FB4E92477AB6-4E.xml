@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Faktura xmlns:etd="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2022/01/05/eD/DefinicjeTypy/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://crd.gov.pl/wzor/2025/06/25/13775/">
+<Naglowek><KodFormularza kodSystemowy="FA (3)" wersjaSchemy="1-0E">FA</KodFormularza><WariantFormularza>3</WariantFormularza><DataWytworzeniaFa>2026-11-24T10:47:00Z</DataWytworzeniaFa><SystemInfo>Aplikacja Podatnika KSeF</SystemInfo></Naglowek>
+<Podmiot1><DaneIdentyfikacyjne><NIP>6221363603</NIP><Nazwa>Usługi Transportowe Marek Lis</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Pałucka 4</AdresL1><AdresL2>62-200 Gniezno</AdresL2></Adres><DaneKontaktowe><Email>biuro@uslugi-transport.pl</Email></DaneKontaktowe></Podmiot1>
+<Podmiot2><DaneIdentyfikacyjne><NIP>7798067992</NIP><Nazwa>Wisłotrans Logistyka Sp. z o.o.</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Starołęcka 214</AdresL1><AdresL2>61-361 Poznań</AdresL2></Adres><JST>2</JST><GV>2</GV></Podmiot2>
+<Fa>
+<KodWaluty>EUR</KodWaluty>
+<P_1>2026-11-24</P_1>
+<P_1M>Gniezno</P_1M>
+<P_2>FV/043/11/2026</P_2>
+<P_13_6_1>529.00</P_13_6_1>
+<P_15>529.00</P_15>
+<Adnotacje><P_16>2</P_16><P_17>2</P_17><P_18>2</P_18><P_18A>2</P_18A><Zwolnienie><P_19N>1</P_19N></Zwolnienie><NoweSrodkiTransportu><P_22N>1</P_22N></NoweSrodkiTransportu><P_23>2</P_23><PMarzy><P_PMarzyN>1</P_PMarzyN></PMarzy></Adnotacje><RodzajFaktury>VAT</RodzajFaktury>
+<DodatkowyOpis><Klucz>Kurs</Klucz><Wartosc>NBP 227/A/NBP/2026 z 23.11.2026: 4,2593</Wartosc></DodatkowyOpis>
+<FaWiersz><NrWierszaFa>1</NrWierszaFa><P_7>Usługa transportowa Ostrava – Swarzędz, zlecenie PZ-2611-0590</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>529.00</P_9A><P_11>529.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2593</KursWaluty></FaWiersz>
+<Platnosc><TerminPlatnosci><Termin>2027-01-08</Termin></TerminPlatnosci><FormaPlatnosci>6</FormaPlatnosci><RachunekBankowy><NrRB>PL67114552861187655950877370</NrRB></RachunekBankowy></Platnosc>
+</Fa></Faktura>

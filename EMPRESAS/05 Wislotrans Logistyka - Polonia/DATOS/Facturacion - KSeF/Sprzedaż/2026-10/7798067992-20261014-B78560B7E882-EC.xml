@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Faktura xmlns:etd="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2022/01/05/eD/DefinicjeTypy/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://crd.gov.pl/wzor/2025/06/25/13775/">
+<Naglowek><KodFormularza kodSystemowy="FA (3)" wersjaSchemy="1-0E">FA</KodFormularza><WariantFormularza>3</WariantFormularza><DataWytworzeniaFa>2026-10-14T15:44:00Z</DataWytworzeniaFa><SystemInfo>KursPlan TMS 7.2 – moduł KSeF</SystemInfo></Naglowek>
+<Podmiot1><DaneIdentyfikacyjne><NIP>7798067992</NIP><Nazwa>Wisłotrans Logistyka Sp. z o.o.</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Starołęcka 214</AdresL1><AdresL2>61-361 Poznań</AdresL2></Adres><DaneKontaktowe><Email>rozliczenia@wislotrans-poznan.pl</Email><Telefon>+48 61 874 22 10</Telefon></DaneKontaktowe></Podmiot1>
+<Podmiot2><DaneIdentyfikacyjne><KodUE>FR</KodUE><NrVatUE>47869613968</NrVatUE><Nazwa>Maison Delacroix Distribution SAS</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>FR</KodKraju><AdresL1>14 rue du Dauphiné</AdresL1><AdresL2>69800 Saint-Priest</AdresL2></Adres><JST>2</JST><GV>2</GV></Podmiot2>
+<Fa>
+<KodWaluty>EUR</KodWaluty>
+<P_1>2026-10-14</P_1>
+<P_1M>Poznań</P_1M>
+<P_2>FVE/019/10/2026</P_2>
+<P_6>2026-10-05</P_6>
+<P_13_9>2309.12</P_13_9>
+<P_15>2309.12</P_15>
+<Adnotacje><P_16>2</P_16><P_17>2</P_17><P_18>1</P_18><P_18A>2</P_18A><Zwolnienie><P_19N>1</P_19N></Zwolnienie><NoweSrodkiTransportu><P_22N>1</P_22N></NoweSrodkiTransportu><P_23>2</P_23><PMarzy><P_PMarzyN>1</P_PMarzyN></PMarzy></Adnotacje>
+<RodzajFaktury>VAT</RodzajFaktury>
+<DodatkowyOpis><Klucz>Kurs waluty</Klucz><Wartosc>Średni kurs NBP z dnia 13.10.2026, tabela nr 199/A/NBP/2026: 1 EUR = 4,2528 PLN</Wartosc></DodatkowyOpis>
+<DodatkowyOpis><Klucz>Uwagi</Klucz><Wartosc>Odwrotne obciążenie – reverse charge (art. 28b ustawy o VAT, art. 196 dyrektywy 2006/112/WE)</Wartosc></DodatkowyOpis>
+<FaWiersz>
+<NrWierszaFa>1</NrWierszaFa>
+<P_6A>2026-10-05</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Gonesse (FR), zlec. ZL/26/10/0099, zlec. klienta PO-89346, CMR 465518, nr rej. PO 4AG10, załadunek 02.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2255.00</P_9A><P_11>2255.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.2528</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>2</NrWierszaFa>
+<P_7>Dopłata paliwowa 2,4% do frachtów z załadunkiem w 10/2026 (indeks ON 09/2026: 6,05 zł/l) od kwoty 2 255,00 EUR</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>54.12</P_9A><P_11>54.12</P_11><P_12>np II</P_12>
+<KursWaluty>4.2528</KursWaluty>
+</FaWiersz>
+<Platnosc><TerminPlatnosci><TerminOpis><Ilosc>45</Ilosc><Jednostka>dni</Jednostka><ZdarzeniePoczatkowe>otrzymanie faktury wraz z oryginałem CMR</ZdarzeniePoczatkowe></TerminOpis></TerminPlatnosci><FormaPlatnosci>6</FormaPlatnosci><RachunekBankowy><NrRB>PL58187333104182338465995429</NrRB><SWIFT>WBKUPLP1XXX</SWIFT><NazwaBanku>Wielkopolski Bank Kupiecki S.A.</NazwaBanku></RachunekBankowy></Platnosc>
+<WarunkiTransakcji>
+<Zamowienia><DataZamowienia>2026-09-28</DataZamowienia><NrZamowienia>PO-89346</NrZamowienia></Zamowienia>
+</WarunkiTransakcji>
+</Fa>
+<Stopka><Informacje><StopkaFaktury>Wisłotrans Logistyka Sp. z o.o., Sąd Rejonowy Poznań – Nowe Miasto i Wilda w Poznaniu, VIII Wydział Gospodarczy KRS, KRS 0000214877, kapitał zakładowy 2 500 000,00 zł. Licencja wspólnotowa nr PL 0118742/2014, ważna do 15.04.2029.</StopkaFaktury></Informacje><Rejestry><KRS>0000214877</KRS><REGON>632505357</REGON></Rejestry></Stopka>
+</Faktura>

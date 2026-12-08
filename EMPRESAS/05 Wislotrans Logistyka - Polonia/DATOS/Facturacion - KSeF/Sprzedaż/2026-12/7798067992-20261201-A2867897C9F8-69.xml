@@ -1,0 +1,500 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Faktura xmlns:etd="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2022/01/05/eD/DefinicjeTypy/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://crd.gov.pl/wzor/2025/06/25/13775/">
+<Naglowek><KodFormularza kodSystemowy="FA (3)" wersjaSchemy="1-0E">FA</KodFormularza><WariantFormularza>3</WariantFormularza><DataWytworzeniaFa>2026-12-01T17:27:00Z</DataWytworzeniaFa><SystemInfo>KursPlan TMS 7.2 – moduł KSeF</SystemInfo></Naglowek>
+<Podmiot1><DaneIdentyfikacyjne><NIP>7798067992</NIP><Nazwa>Wisłotrans Logistyka Sp. z o.o.</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Starołęcka 214</AdresL1><AdresL2>61-361 Poznań</AdresL2></Adres><DaneKontaktowe><Email>rozliczenia@wislotrans-poznan.pl</Email><Telefon>+48 61 874 22 10</Telefon></DaneKontaktowe></Podmiot1>
+<Podmiot2><DaneIdentyfikacyjne><NIP>5845631951</NIP><Nazwa>NAPOJE JANTAR SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Słoneczna 3</AdresL1><AdresL2>62-065 Grodzisk Wielkopolski</AdresL2></Adres><JST>2</JST><GV>2</GV></Podmiot2>
+<Fa>
+<KodWaluty>PLN</KodWaluty>
+<P_1>2026-12-01</P_1>
+<P_1M>Poznań</P_1M>
+<P_2>FV/0001/12/2026</P_2>
+<OkresFa><P_6_Od>2026-11-16</P_6_Od><P_6_Do>2026-11-30</P_6_Do></OkresFa>
+<P_13_1>100445.32</P_13_1><P_14_1>23102.42</P_14_1>
+<P_15>123547.74</P_15>
+<Adnotacje><P_16>2</P_16><P_17>2</P_17><P_18>2</P_18><P_18A>2</P_18A><Zwolnienie><P_19N>1</P_19N></Zwolnienie><NoweSrodkiTransportu><P_22N>1</P_22N></NoweSrodkiTransportu><P_23>2</P_23><PMarzy><P_PMarzyN>1</P_PMarzyN></PMarzy></Adnotacje>
+<RodzajFaktury>VAT</RodzajFaktury>
+<FaWiersz>
+<NrWierszaFa>1</NrWierszaFa>
+<P_6A>2026-11-16</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Stryków (PL), zlec. ZL/26/11/0450, zlec. klienta NJ/642/11/26, nr rej. PO 8AE94, załadunek 16.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1930.00</P_9A><P_11>1930.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>2</NrWierszaFa>
+<P_6A>2026-11-16</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Bydgoszcz (PL), zlec. ZL/26/11/0453, zlec. klienta NJ/632/11/26, nr rej. PO 9XE20, załadunek 16.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1310.00</P_9A><P_11>1310.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>3</NrWierszaFa>
+<P_6A>2026-11-16</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Piotrków Trybunalski (PL) + Błonie, zlec. ZL/26/11/0455, zlec. klienta NJ/606/11/26, nr rej. PO 9LU14, załadunek 16.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2090.00</P_9A><P_11>2090.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>4</NrWierszaFa>
+<P_6A>2026-11-16</P_6A>
+<P_7>Dodatkowy punkt rozładunku (Błonie), zlec. ZL/26/11/0455</P_7><P_8A>szt.</P_8A><P_8B>1</P_8B><P_9A>150.00</P_9A><P_11>150.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>5</NrWierszaFa>
+<P_6A>2026-11-17</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Poznań (PL), zlec. ZL/26/11/0447, zlec. klienta NJ/375/11/26, nr rej. PO 9EE71, załadunek 16.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>6</NrWierszaFa>
+<P_6A>2026-11-17</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Poznań (PL), zlec. ZL/26/11/0448, zlec. klienta NJ/475/11/26, nr rej. PO 9EE71, załadunek 16.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>7</NrWierszaFa>
+<P_6A>2026-11-17</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Poznań) – 1 h, zlec. ZL/26/11/0448</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>90.00</P_9A><P_11>90.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>8</NrWierszaFa>
+<P_6A>2026-11-17</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Poznań (PL), zlec. ZL/26/11/0449, zlec. klienta NJ/497/11/26, nr rej. PO 5PF37, załadunek 16.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>9</NrWierszaFa>
+<P_6A>2026-11-17</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Poznań (PL), zlec. ZL/26/11/0451, zlec. klienta NJ/141/11/26, nr rej. PO 6NL43, załadunek 16.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>10</NrWierszaFa>
+<P_6A>2026-11-17</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Poznań) – 1 h, zlec. ZL/26/11/0451</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>90.00</P_9A><P_11>90.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>11</NrWierszaFa>
+<P_6A>2026-11-17</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Bydgoszcz (PL), zlec. ZL/26/11/0452, zlec. klienta NJ/772/11/26, nr rej. PO 6NL43, załadunek 16.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1310.00</P_9A><P_11>1310.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>12</NrWierszaFa>
+<P_6A>2026-11-17</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Bielany Wrocławskie (PL), zlec. ZL/26/11/0454, zlec. klienta NJ/603/11/26, nr rej. PO 5MV17, załadunek 16.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1200.00</P_9A><P_11>1200.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>13</NrWierszaFa>
+<P_6A>2026-11-17</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Poznań (PL), zlec. ZL/26/11/0497, zlec. klienta NJ/850/11/26, nr rej. PO 7CF67, załadunek 17.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>14</NrWierszaFa>
+<P_6A>2026-11-17</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Błonie (PL), zlec. ZL/26/11/0498, zlec. klienta NJ/599/11/26, nr rej. PO 3VU37, załadunek 17.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2440.00</P_9A><P_11>2440.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>15</NrWierszaFa>
+<P_6A>2026-11-17</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Błonie) – 3 h, zlec. ZL/26/11/0498</P_7><P_8A>h</P_8A><P_8B>3</P_8B><P_9A>90.00</P_9A><P_11>270.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>16</NrWierszaFa>
+<P_6A>2026-11-18</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Bielany Wrocławskie (PL), zlec. ZL/26/11/0542, zlec. klienta NJ/172/11/26, nr rej. PKA 36843, załadunek 18.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1200.00</P_9A><P_11>1200.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>17</NrWierszaFa>
+<P_6A>2026-11-19</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Poznań (PL), zlec. ZL/26/11/0540, zlec. klienta NJ/683/11/26, nr rej. PO 6TL95, załadunek 18.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>18</NrWierszaFa>
+<P_6A>2026-11-19</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Bydgoszcz (PL), zlec. ZL/26/11/0541, zlec. klienta NJ/804/11/26, nr rej. PO 5KG66, załadunek 18.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1310.00</P_9A><P_11>1310.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>19</NrWierszaFa>
+<P_6A>2026-11-19</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Poznań (PL), zlec. ZL/26/11/0580, zlec. klienta NJ/586/11/26, nr rej. PO 3KG10, załadunek 19.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>20</NrWierszaFa>
+<P_6A>2026-11-19</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Poznań (PL), zlec. ZL/26/11/0581, zlec. klienta NJ/220/11/26, nr rej. PO 9CM81, załadunek 19.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>21</NrWierszaFa>
+<P_6A>2026-11-19</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Poznań (PL) + Bydgoszcz, zlec. ZL/26/11/0582, zlec. klienta NJ/144/11/26, nr rej. PO 9TA73, załadunek 19.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>22</NrWierszaFa>
+<P_6A>2026-11-19</P_6A>
+<P_7>Dodatkowy punkt rozładunku (Bydgoszcz), zlec. ZL/26/11/0582</P_7><P_8A>szt.</P_8A><P_8B>1</P_8B><P_9A>150.00</P_9A><P_11>150.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>23</NrWierszaFa>
+<P_6A>2026-11-20</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Szczecin (PL), zlec. ZL/26/11/0578, zlec. klienta NJ/435/11/26, nr rej. PO 1AV12, załadunek 19.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1700.00</P_9A><P_11>1700.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>24</NrWierszaFa>
+<P_6A>2026-11-20</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Bydgoszcz (PL), zlec. ZL/26/11/0579, zlec. klienta NJ/369/11/26, nr rej. PO 6VX81, załadunek 19.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1310.00</P_9A><P_11>1310.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>25</NrWierszaFa>
+<P_6A>2026-11-20</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Grodzisk Wielkopolski) – 1 h, zlec. ZL/26/11/0579</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>90.00</P_9A><P_11>90.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>26</NrWierszaFa>
+<P_6A>2026-11-20</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Bielany Wrocławskie (PL), zlec. ZL/26/11/0621, zlec. klienta NJ/171/11/26, nr rej. PO 8VJ40, załadunek 20.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1200.00</P_9A><P_11>1200.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>27</NrWierszaFa>
+<P_6A>2026-11-20</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Grodzisk Wielkopolski) – 1 h, zlec. ZL/26/11/0621</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>90.00</P_9A><P_11>90.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>28</NrWierszaFa>
+<P_6A>2026-11-20</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Bielany Wrocławskie) – 1 h, zlec. ZL/26/11/0621</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>90.00</P_9A><P_11>90.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>29</NrWierszaFa>
+<P_6A>2026-11-20</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Bydgoszcz (PL), zlec. ZL/26/11/0622, zlec. klienta NJ/824/11/26, nr rej. PO 9TA73, załadunek 20.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1310.00</P_9A><P_11>1310.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>30</NrWierszaFa>
+<P_6A>2026-11-20</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Stryków (PL), zlec. ZL/26/11/0624, zlec. klienta NJ/221/11/26, nr rej. PO 2ET93, załadunek 20.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1930.00</P_9A><P_11>1930.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>31</NrWierszaFa>
+<P_6A>2026-11-20</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Stryków) – 1 h, zlec. ZL/26/11/0624</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>90.00</P_9A><P_11>90.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>32</NrWierszaFa>
+<P_6A>2026-11-21</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Poznań (PL), zlec. ZL/26/11/0623, zlec. klienta NJ/981/11/26, nr rej. PO 2ET93, załadunek 20.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>33</NrWierszaFa>
+<P_6A>2026-11-23</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Bydgoszcz (PL), zlec. ZL/26/11/0677, zlec. klienta NJ/546/11/26, nr rej. PO 8VJ40, załadunek 23.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1310.00</P_9A><P_11>1310.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>34</NrWierszaFa>
+<P_6A>2026-11-23</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Poznań (PL), zlec. ZL/26/11/0681, zlec. klienta NJ/603/11/26, nr rej. PO 8NG96, załadunek 23.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>35</NrWierszaFa>
+<P_6A>2026-11-24</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Szczecin (PL), zlec. ZL/26/11/0678, zlec. klienta NJ/607/11/26, nr rej. PO 6UA62, załadunek 23.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1700.00</P_9A><P_11>1700.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>36</NrWierszaFa>
+<P_6A>2026-11-24</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Grodzisk Wielkopolski) – 1 h, zlec. ZL/26/11/0678</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>90.00</P_9A><P_11>90.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>37</NrWierszaFa>
+<P_6A>2026-11-24</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Szczecin (PL), zlec. ZL/26/11/0679, zlec. klienta NJ/907/11/26, nr rej. PO 5MV17, załadunek 23.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1700.00</P_9A><P_11>1700.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>38</NrWierszaFa>
+<P_6A>2026-11-24</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Bydgoszcz (PL), zlec. ZL/26/11/0680, zlec. klienta NJ/820/11/26, nr rej. PO 3YJ57, załadunek 23.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1310.00</P_9A><P_11>1310.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>39</NrWierszaFa>
+<P_6A>2026-11-24</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Stryków (PL), zlec. ZL/26/11/0682, zlec. klienta NJ/694/11/26, nr rej. PO 9LU14, załadunek 23.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1930.00</P_9A><P_11>1930.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>40</NrWierszaFa>
+<P_6A>2026-11-24</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Stryków) – 1 h, zlec. ZL/26/11/0682</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>90.00</P_9A><P_11>90.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>41</NrWierszaFa>
+<P_6A>2026-11-24</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Stryków (PL), zlec. ZL/26/11/0684, zlec. klienta NJ/325/11/26, nr rej. PO 9LU14, załadunek 23.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1930.00</P_9A><P_11>1930.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>42</NrWierszaFa>
+<P_6A>2026-11-24</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Piotrków Trybunalski (PL), zlec. ZL/26/11/0731, zlec. klienta NJ/890/11/26, nr rej. PO 3AW36, załadunek 24.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2090.00</P_9A><P_11>2090.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>43</NrWierszaFa>
+<P_6A>2026-11-25</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Piotrków Trybunalski (PL), zlec. ZL/26/11/0683, zlec. klienta NJ/896/11/26, nr rej. PO 6UA62, załadunek 23.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2090.00</P_9A><P_11>2090.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>44</NrWierszaFa>
+<P_6A>2026-11-25</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Grodzisk Wielkopolski) – 1 h, zlec. ZL/26/11/0683</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>90.00</P_9A><P_11>90.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>45</NrWierszaFa>
+<P_6A>2026-11-25</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Bydgoszcz (PL), zlec. ZL/26/11/0729, zlec. klienta NJ/243/11/26, nr rej. PO 9FP27, załadunek 24.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1310.00</P_9A><P_11>1310.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>46</NrWierszaFa>
+<P_6A>2026-11-25</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Bielany Wrocławskie (PL), zlec. ZL/26/11/0730, zlec. klienta NJ/268/11/26, nr rej. PO 1FS88, załadunek 24.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1200.00</P_9A><P_11>1200.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>47</NrWierszaFa>
+<P_6A>2026-11-25</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Błonie (PL), zlec. ZL/26/11/0732, zlec. klienta NJ/211/11/26, nr rej. PO 3AW36, załadunek 24.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2440.00</P_9A><P_11>2440.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>48</NrWierszaFa>
+<P_6A>2026-11-25</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Piotrków Trybunalski (PL), zlec. ZL/26/11/0765, zlec. klienta NJ/131/11/26, nr rej. PO 6NL43, załadunek 25.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2090.00</P_9A><P_11>2090.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>49</NrWierszaFa>
+<P_6A>2026-11-25</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Bydgoszcz (PL) + Gądki, zlec. ZL/26/11/0766, zlec. klienta NJ/765/11/26, nr rej. PO 5WC91, załadunek 25.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1310.00</P_9A><P_11>1310.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>50</NrWierszaFa>
+<P_6A>2026-11-25</P_6A>
+<P_7>Dodatkowy punkt rozładunku (Gądki), zlec. ZL/26/11/0766</P_7><P_8A>szt.</P_8A><P_8B>1</P_8B><P_9A>150.00</P_9A><P_11>150.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>51</NrWierszaFa>
+<P_6A>2026-11-25</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Poznań (PL) + Tarnowo Podgórne, zlec. ZL/26/11/0767, zlec. klienta NJ/143/11/26, nr rej. PO 1FS88, załadunek 25.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>52</NrWierszaFa>
+<P_6A>2026-11-25</P_6A>
+<P_7>Dodatkowy punkt rozładunku (Tarnowo Podgórne), zlec. ZL/26/11/0767</P_7><P_8A>szt.</P_8A><P_8B>1</P_8B><P_9A>150.00</P_9A><P_11>150.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>53</NrWierszaFa>
+<P_6A>2026-11-26</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Piotrków Trybunalski (PL), zlec. ZL/26/11/0768, zlec. klienta NJ/729/11/26, nr rej. PO 8NG96, załadunek 25.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2090.00</P_9A><P_11>2090.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>54</NrWierszaFa>
+<P_6A>2026-11-26</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Szczecin (PL), zlec. ZL/26/11/0809, zlec. klienta NJ/531/11/26, nr rej. PO 7FK41, załadunek 26.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1700.00</P_9A><P_11>1700.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>55</NrWierszaFa>
+<P_6A>2026-11-26</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Szczecin) – 4 h, zlec. ZL/26/11/0809</P_7><P_8A>h</P_8A><P_8B>4</P_8B><P_9A>90.00</P_9A><P_11>360.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>56</NrWierszaFa>
+<P_6A>2026-11-26</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Bydgoszcz (PL), zlec. ZL/26/11/0811, zlec. klienta NJ/640/11/26, nr rej. PO 3JA15, załadunek 26.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1310.00</P_9A><P_11>1310.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>57</NrWierszaFa>
+<P_6A>2026-11-26</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Grodzisk Wielkopolski) – 1 h, zlec. ZL/26/11/0811</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>90.00</P_9A><P_11>90.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>58</NrWierszaFa>
+<P_6A>2026-11-26</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Piotrków Trybunalski (PL), zlec. ZL/26/11/0814, zlec. klienta NJ/923/11/26, nr rej. PO 5MV17, załadunek 26.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2090.00</P_9A><P_11>2090.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>59</NrWierszaFa>
+<P_6A>2026-11-26</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Szczecin (PL), zlec. ZL/26/11/0816, zlec. klienta NJ/512/11/26, nr rej. PO 9EE71, załadunek 26.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1700.00</P_9A><P_11>1700.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>60</NrWierszaFa>
+<P_6A>2026-11-26</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Bydgoszcz (PL), zlec. ZL/26/11/0817, zlec. klienta NJ/652/11/26, nr rej. PO 3JA15, załadunek 26.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1310.00</P_9A><P_11>1310.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>61</NrWierszaFa>
+<P_6A>2026-11-26</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Grodzisk Wielkopolski) – 1 h, zlec. ZL/26/11/0817</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>90.00</P_9A><P_11>90.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>62</NrWierszaFa>
+<P_6A>2026-11-26</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Poznań (PL), zlec. ZL/26/11/0818, zlec. klienta NJ/102/11/26, nr rej. PO 5JC32, załadunek 26.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>63</NrWierszaFa>
+<P_6A>2026-11-26</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Poznań) – 4 h, zlec. ZL/26/11/0818</P_7><P_8A>h</P_8A><P_8B>4</P_8B><P_9A>90.00</P_9A><P_11>360.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>64</NrWierszaFa>
+<P_6A>2026-11-27</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Błonie (PL), zlec. ZL/26/11/0808, zlec. klienta NJ/884/11/26, nr rej. PO 5MV17, załadunek 26.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2440.00</P_9A><P_11>2440.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>65</NrWierszaFa>
+<P_6A>2026-11-27</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Szczecin (PL), zlec. ZL/26/11/0810, zlec. klienta NJ/135/11/26, nr rej. PO 7YL51, załadunek 26.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1700.00</P_9A><P_11>1700.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>66</NrWierszaFa>
+<P_6A>2026-11-27</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Szczecin (PL), zlec. ZL/26/11/0812, zlec. klienta NJ/760/11/26, nr rej. PO 7FK41, załadunek 26.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1700.00</P_9A><P_11>1700.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>67</NrWierszaFa>
+<P_6A>2026-11-27</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Błonie (PL), zlec. ZL/26/11/0813, zlec. klienta NJ/694/11/26, nr rej. PO 5PF37, załadunek 26.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2440.00</P_9A><P_11>2440.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>68</NrWierszaFa>
+<P_6A>2026-11-27</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Piotrków Trybunalski (PL), zlec. ZL/26/11/0815, zlec. klienta NJ/821/11/26, nr rej. PO 6VX81, załadunek 26.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2090.00</P_9A><P_11>2090.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>69</NrWierszaFa>
+<P_6A>2026-11-27</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Stryków (PL), zlec. ZL/26/11/0819, zlec. klienta NJ/704/11/26, nr rej. PO 5PF37, załadunek 26.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1930.00</P_9A><P_11>1930.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>70</NrWierszaFa>
+<P_6A>2026-11-27</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Stryków) – 1 h, zlec. ZL/26/11/0819</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>90.00</P_9A><P_11>90.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>71</NrWierszaFa>
+<P_6A>2026-11-27</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Szczecin (PL), zlec. ZL/26/11/0820, zlec. klienta NJ/542/11/26, nr rej. PO 4XH46, załadunek 26.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1700.00</P_9A><P_11>1700.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>72</NrWierszaFa>
+<P_6A>2026-11-27</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Poznań (PL), zlec. ZL/26/11/0857, zlec. klienta NJ/449/11/26, nr rej. PO 3JA15, załadunek 27.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>73</NrWierszaFa>
+<P_6A>2026-11-27</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Poznań) – 1 h, zlec. ZL/26/11/0857</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>90.00</P_9A><P_11>90.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>74</NrWierszaFa>
+<P_6A>2026-11-27</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Bielany Wrocławskie (PL), zlec. ZL/26/11/0862, zlec. klienta NJ/449/11/26, nr rej. PO 8NG96, załadunek 27.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1200.00</P_9A><P_11>1200.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>75</NrWierszaFa>
+<P_6A>2026-11-28</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Poznań (PL), zlec. ZL/26/11/0858, zlec. klienta NJ/518/11/26, nr rej. PO 6JA32, załadunek 27.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>76</NrWierszaFa>
+<P_6A>2026-11-28</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Poznań (PL), zlec. ZL/26/11/0859, zlec. klienta NJ/915/11/26, nr rej. PO 2EU19, załadunek 27.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>77</NrWierszaFa>
+<P_6A>2026-11-28</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Bydgoszcz (PL), zlec. ZL/26/11/0860, zlec. klienta NJ/920/11/26, nr rej. PO 6JA32, załadunek 27.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1310.00</P_9A><P_11>1310.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>78</NrWierszaFa>
+<P_6A>2026-11-28</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Poznań (PL), zlec. ZL/26/11/0861, zlec. klienta NJ/577/11/26, nr rej. PO 9YE52, załadunek 27.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>79</NrWierszaFa>
+<P_6A>2026-11-28</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Grodzisk Wielkopolski) – 1 h, zlec. ZL/26/11/0861</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>90.00</P_9A><P_11>90.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>80</NrWierszaFa>
+<P_6A>2026-11-28</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Szczecin (PL), zlec. ZL/26/11/0863, zlec. klienta NJ/778/11/26, nr rej. PO 3GX48, załadunek 27.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1700.00</P_9A><P_11>1700.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>81</NrWierszaFa>
+<P_6A>2026-11-30</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Poznań (PL), zlec. ZL/26/11/0891, zlec. klienta NJ/963/11/26, nr rej. PO 3TC41, załadunek 28.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>82</NrWierszaFa>
+<P_6A>2026-11-30</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Grodzisk Wielkopolski) – 3 h, zlec. ZL/26/11/0891</P_7><P_8A>h</P_8A><P_8B>3</P_8B><P_9A>90.00</P_9A><P_11>270.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>83</NrWierszaFa>
+<P_6A>2026-11-30</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Piotrków Trybunalski (PL) + Sosnowiec, zlec. ZL/26/11/0916, zlec. klienta NJ/987/11/26, nr rej. PO 9TA73, załadunek 30.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2090.00</P_9A><P_11>2090.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>84</NrWierszaFa>
+<P_6A>2026-11-30</P_6A>
+<P_7>Dodatkowy punkt rozładunku (Sosnowiec), zlec. ZL/26/11/0916</P_7><P_8A>szt.</P_8A><P_8B>1</P_8B><P_9A>150.00</P_9A><P_11>150.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>85</NrWierszaFa>
+<P_6A>2026-11-30</P_6A>
+<P_7>Usługa transportowa Grodzisk Wielkopolski (PL) – Stryków (PL), zlec. ZL/26/11/0919, zlec. klienta NJ/251/11/26, nr rej. PO 2EU19, załadunek 30.11.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1930.00</P_9A><P_11>1930.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>86</NrWierszaFa>
+<P_7>Dopłata paliwowa 3,4% do frachtów z załadunkiem w 11/2026 (indeks ON 10/2026: 6,12 zł/l) od kwoty 93 980,00 PLN</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>3195.32</P_9A><P_11>3195.32</P_11><P_12>23</P_12>
+</FaWiersz>
+<Platnosc><TerminPlatnosci><Termin>2026-12-31</Termin></TerminPlatnosci><FormaPlatnosci>6</FormaPlatnosci><RachunekBankowy><NrRB>PL67187491226324548780188125</NrRB><SWIFT>WBKUPLP1XXX</SWIFT><NazwaBanku>Wielkopolski Bank Kupiecki S.A.</NazwaBanku></RachunekBankowy></Platnosc>
+<WarunkiTransakcji>
+<Zamowienia><DataZamowienia>2026-11-13</DataZamowienia><NrZamowienia>NJ/642/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-14</DataZamowienia><NrZamowienia>NJ/632/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-14</DataZamowienia><NrZamowienia>NJ/606/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-12</DataZamowienia><NrZamowienia>NJ/375/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-12</DataZamowienia><NrZamowienia>NJ/475/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-15</DataZamowienia><NrZamowienia>NJ/497/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-12</DataZamowienia><NrZamowienia>NJ/141/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-14</DataZamowienia><NrZamowienia>NJ/772/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-15</DataZamowienia><NrZamowienia>NJ/603/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-15</DataZamowienia><NrZamowienia>NJ/850/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-14</DataZamowienia><NrZamowienia>NJ/599/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-17</DataZamowienia><NrZamowienia>NJ/172/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-15</DataZamowienia><NrZamowienia>NJ/683/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-17</DataZamowienia><NrZamowienia>NJ/804/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-18</DataZamowienia><NrZamowienia>NJ/586/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-18</DataZamowienia><NrZamowienia>NJ/220/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-18</DataZamowienia><NrZamowienia>NJ/144/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-17</DataZamowienia><NrZamowienia>NJ/435/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-17</DataZamowienia><NrZamowienia>NJ/369/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-19</DataZamowienia><NrZamowienia>NJ/171/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-18</DataZamowienia><NrZamowienia>NJ/824/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-17</DataZamowienia><NrZamowienia>NJ/221/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-19</DataZamowienia><NrZamowienia>NJ/981/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-20</DataZamowienia><NrZamowienia>NJ/546/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-19</DataZamowienia><NrZamowienia>NJ/603/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-22</DataZamowienia><NrZamowienia>NJ/607/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-22</DataZamowienia><NrZamowienia>NJ/907/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-22</DataZamowienia><NrZamowienia>NJ/820/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-20</DataZamowienia><NrZamowienia>NJ/694/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-21</DataZamowienia><NrZamowienia>NJ/325/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-22</DataZamowienia><NrZamowienia>NJ/890/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-19</DataZamowienia><NrZamowienia>NJ/896/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-20</DataZamowienia><NrZamowienia>NJ/243/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-22</DataZamowienia><NrZamowienia>NJ/268/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-23</DataZamowienia><NrZamowienia>NJ/211/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-24</DataZamowienia><NrZamowienia>NJ/131/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-24</DataZamowienia><NrZamowienia>NJ/765/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-21</DataZamowienia><NrZamowienia>NJ/143/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-24</DataZamowienia><NrZamowienia>NJ/729/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-24</DataZamowienia><NrZamowienia>NJ/531/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-25</DataZamowienia><NrZamowienia>NJ/640/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-23</DataZamowienia><NrZamowienia>NJ/923/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-22</DataZamowienia><NrZamowienia>NJ/512/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-22</DataZamowienia><NrZamowienia>NJ/652/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-25</DataZamowienia><NrZamowienia>NJ/102/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-25</DataZamowienia><NrZamowienia>NJ/884/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-24</DataZamowienia><NrZamowienia>NJ/135/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-25</DataZamowienia><NrZamowienia>NJ/760/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-23</DataZamowienia><NrZamowienia>NJ/694/11/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-11-22</DataZamowienia><NrZamowienia>NJ/821/11/26</NrZamowienia></Zamowienia>
+</WarunkiTransakcji>
+</Fa>
+<Stopka><Informacje><StopkaFaktury>Wisłotrans Logistyka Sp. z o.o., Sąd Rejonowy Poznań – Nowe Miasto i Wilda w Poznaniu, VIII Wydział Gospodarczy KRS, KRS 0000214877, kapitał zakładowy 2 500 000,00 zł. Licencja wspólnotowa nr PL 0118742/2014, ważna do 15.04.2029.</StopkaFaktury></Informacje><Rejestry><KRS>0000214877</KRS><REGON>632505357</REGON></Rejestry></Stopka>
+</Faktura>

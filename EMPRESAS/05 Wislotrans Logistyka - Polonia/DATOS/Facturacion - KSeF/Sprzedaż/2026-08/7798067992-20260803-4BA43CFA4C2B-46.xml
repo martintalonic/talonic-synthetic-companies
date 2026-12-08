@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Faktura xmlns:etd="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2022/01/05/eD/DefinicjeTypy/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://crd.gov.pl/wzor/2025/06/25/13775/">
+<Naglowek><KodFormularza kodSystemowy="FA (3)" wersjaSchemy="1-0E">FA</KodFormularza><WariantFormularza>3</WariantFormularza><DataWytworzeniaFa>2026-08-03T16:19:00Z</DataWytworzeniaFa><SystemInfo>KursPlan TMS 7.2 – moduł KSeF</SystemInfo></Naglowek>
+<Podmiot1><DaneIdentyfikacyjne><NIP>7798067992</NIP><Nazwa>Wisłotrans Logistyka Sp. z o.o.</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Starołęcka 214</AdresL1><AdresL2>61-361 Poznań</AdresL2></Adres><DaneKontaktowe><Email>rozliczenia@wislotrans-poznan.pl</Email><Telefon>+48 61 874 22 10</Telefon></DaneKontaktowe></Podmiot1>
+<Podmiot2><DaneIdentyfikacyjne><NIP>7690008654</NIP><Nazwa>MLECZARNIA ZŁOTY KŁOS SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Toruńska 77</AdresL1><AdresL2>62-600 Koło</AdresL2></Adres><JST>2</JST><GV>2</GV></Podmiot2>
+<Fa>
+<KodWaluty>EUR</KodWaluty>
+<P_1>2026-08-03</P_1>
+<P_1M>Poznań</P_1M>
+<P_2>FVE/005/08/2026</P_2>
+<OkresFa><P_6_Od>2026-07-24</P_6_Od><P_6_Do>2026-07-31</P_6_Do></OkresFa>
+<P_13_6_1>2244.55</P_13_6_1>
+<P_15>2244.55</P_15>
+<Adnotacje><P_16>2</P_16><P_17>2</P_17><P_18>2</P_18><P_18A>2</P_18A><Zwolnienie><P_19N>1</P_19N></Zwolnienie><NoweSrodkiTransportu><P_22N>1</P_22N></NoweSrodkiTransportu><P_23>2</P_23><PMarzy><P_PMarzyN>1</P_PMarzyN></PMarzy></Adnotacje>
+<RodzajFaktury>VAT</RodzajFaktury>
+<DodatkowyOpis><Klucz>Kurs waluty</Klucz><Wartosc>Średni kurs NBP z dnia 31.07.2026, tabela nr 147/A/NBP/2026: 1 EUR = 4,1752 PLN</Wartosc></DodatkowyOpis>
+<DodatkowyOpis><Klucz>Podstawa stawki 0%</Klucz><Wartosc>Art. 83 ust. 1 pkt 23 ustawy o VAT – międzynarodowy transport towarów</Wartosc></DodatkowyOpis>
+<FaWiersz>
+<NrWierszaFa>1</NrWierszaFa>
+<P_6A>2026-07-24</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Praha (CZ), zlec. ZL/26/07/0623, zlec. klienta ZK/4749/07, CMR 268393, nr rej. PO 2KU48, załadunek 23.07.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>710.00</P_9A><P_11>710.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1752</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>2</NrWierszaFa>
+<P_6A>2026-07-30</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Praha (CZ), zlec. ZL/26/07/0806, zlec. klienta ZK/6072/07, CMR 831847, nr rej. PO 8GY22, załadunek 29.07.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>710.00</P_9A><P_11>710.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1752</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>3</NrWierszaFa>
+<P_6A>2026-07-30</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Koło) – 1 h, zlec. ZL/26/07/0806</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>40.00</P_9A><P_11>40.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1752</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>4</NrWierszaFa>
+<P_6A>2026-07-31</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Praha (CZ), zlec. ZL/26/07/0846, zlec. klienta ZK/5881/07, CMR 597983, nr rej. PO 6JK47, załadunek 30.07.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>710.00</P_9A><P_11>710.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1752</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>5</NrWierszaFa>
+<P_7>Dopłata paliwowa 3,5% do frachtów z załadunkiem w 07/2026 (indeks ON 06/2026: 6,10 zł/l) od kwoty 2 130,00 EUR</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>74.55</P_9A><P_11>74.55</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1752</KursWaluty>
+</FaWiersz>
+<Platnosc><TerminPlatnosci><Termin>2026-09-02</Termin></TerminPlatnosci><FormaPlatnosci>6</FormaPlatnosci><RachunekBankowy><NrRB>PL58187333104182338465995429</NrRB><SWIFT>WBKUPLP1XXX</SWIFT><NazwaBanku>Wielkopolski Bank Kupiecki S.A.</NazwaBanku></RachunekBankowy></Platnosc>
+<WarunkiTransakcji>
+<Zamowienia><DataZamowienia>2026-07-22</DataZamowienia><NrZamowienia>ZK/4749/07</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-07-28</DataZamowienia><NrZamowienia>ZK/6072/07</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-07-27</DataZamowienia><NrZamowienia>ZK/5881/07</NrZamowienia></Zamowienia>
+</WarunkiTransakcji>
+</Fa>
+<Stopka><Informacje><StopkaFaktury>Wisłotrans Logistyka Sp. z o.o., Sąd Rejonowy Poznań – Nowe Miasto i Wilda w Poznaniu, VIII Wydział Gospodarczy KRS, KRS 0000214877, kapitał zakładowy 2 500 000,00 zł. Licencja wspólnotowa nr PL 0118742/2014, ważna do 15.04.2029.</StopkaFaktury></Informacje><Rejestry><KRS>0000214877</KRS><REGON>632505357</REGON></Rejestry></Stopka>
+</Faktura>

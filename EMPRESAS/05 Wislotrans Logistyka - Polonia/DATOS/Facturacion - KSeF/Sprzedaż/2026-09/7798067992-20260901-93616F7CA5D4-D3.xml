@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Faktura xmlns:etd="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2022/01/05/eD/DefinicjeTypy/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://crd.gov.pl/wzor/2025/06/25/13775/">
+<Naglowek><KodFormularza kodSystemowy="FA (3)" wersjaSchemy="1-0E">FA</KodFormularza><WariantFormularza>3</WariantFormularza><DataWytworzeniaFa>2026-09-01T16:10:00Z</DataWytworzeniaFa><SystemInfo>KursPlan TMS 7.2 – moduł KSeF</SystemInfo></Naglowek>
+<Podmiot1><DaneIdentyfikacyjne><NIP>7798067992</NIP><Nazwa>Wisłotrans Logistyka Sp. z o.o.</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Starołęcka 214</AdresL1><AdresL2>61-361 Poznań</AdresL2></Adres><DaneKontaktowe><Email>rozliczenia@wislotrans-poznan.pl</Email><Telefon>+48 61 874 22 10</Telefon></DaneKontaktowe></Podmiot1>
+<Podmiot2><DaneIdentyfikacyjne><NIP>6188313593</NIP><Nazwa>ELECTRA-DOM SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Sportowa 4</AdresL1><AdresL2>64-510 Wronki</AdresL2></Adres><JST>2</JST><GV>2</GV></Podmiot2>
+<Fa>
+<KodWaluty>PLN</KodWaluty>
+<P_1>2026-09-01</P_1>
+<P_1M>Poznań</P_1M>
+<P_2>FV/0012/09/2026</P_2>
+<OkresFa><P_6_Od>2026-08-17</P_6_Od><P_6_Do>2026-08-31</P_6_Do></OkresFa>
+<P_13_1>96684.10</P_13_1><P_14_1>22237.34</P_14_1>
+<P_15>118921.44</P_15>
+<Adnotacje><P_16>2</P_16><P_17>2</P_17><P_18>2</P_18><P_18A>2</P_18A><Zwolnienie><P_19N>1</P_19N></Zwolnienie><NoweSrodkiTransportu><P_22N>1</P_22N></NoweSrodkiTransportu><P_23>2</P_23><PMarzy><P_PMarzyN>1</P_PMarzyN></PMarzy></Adnotacje>
+<RodzajFaktury>VAT</RodzajFaktury>
+<FaWiersz>
+<NrWierszaFa>1</NrWierszaFa>
+<P_6A>2026-08-17</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Błonie (PL), zlec. ZL/26/08/0340, zlec. klienta ED-WZ-87619, nr rej. PO 2VA81, załadunek 14.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2610.00</P_9A><P_11>2610.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>2</NrWierszaFa>
+<P_6A>2026-08-17</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Wronki) – 1 h, zlec. ZL/26/08/0340</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>90.00</P_9A><P_11>90.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>3</NrWierszaFa>
+<P_6A>2026-08-17</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Bielany Wrocławskie (PL), zlec. ZL/26/08/0342, zlec. klienta ED-WZ-85081, nr rej. PO 2VW46, załadunek 14.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1720.00</P_9A><P_11>1720.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>4</NrWierszaFa>
+<P_6A>2026-08-17</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Bielany Wrocławskie (PL), zlec. ZL/26/08/0376, zlec. klienta ED-WZ-82243, nr rej. PO 3AW36, załadunek 17.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1720.00</P_9A><P_11>1720.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>5</NrWierszaFa>
+<P_6A>2026-08-17</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Tarnowo Podgórne (PL), zlec. ZL/26/08/0379, zlec. klienta ED-WZ-83090, nr rej. PO 6JC90, załadunek 17.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>6</NrWierszaFa>
+<P_6A>2026-08-18</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Bielany Wrocławskie (PL), zlec. ZL/26/08/0377, zlec. klienta ED-WZ-77272, nr rej. PO 2SC68, załadunek 17.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1720.00</P_9A><P_11>1720.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>7</NrWierszaFa>
+<P_6A>2026-08-18</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Sosnowiec (PL), zlec. ZL/26/08/0378, zlec. klienta ED-WZ-74021, nr rej. PO 9CX83, załadunek 17.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>3000.00</P_9A><P_11>3000.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>8</NrWierszaFa>
+<P_6A>2026-08-18</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Bielany Wrocławskie (PL), zlec. ZL/26/08/0401, zlec. klienta ED-WZ-79687, nr rej. POS 81038, załadunek 18.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1720.00</P_9A><P_11>1720.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>9</NrWierszaFa>
+<P_6A>2026-08-19</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Błonie (PL), zlec. ZL/26/08/0400, zlec. klienta ED-WZ-82417, nr rej. PO 9TA73, załadunek 18.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2610.00</P_9A><P_11>2610.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>10</NrWierszaFa>
+<P_6A>2026-08-20</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Stryków (PL), zlec. ZL/26/08/0423, zlec. klienta ED-WZ-75211, nr rej. PO 1XR72, załadunek 19.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2120.00</P_9A><P_11>2120.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>11</NrWierszaFa>
+<P_6A>2026-08-20</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Stryków (PL), zlec. ZL/26/08/0424, zlec. klienta ED-WZ-89396, nr rej. PO 9SF60, załadunek 19.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2120.00</P_9A><P_11>2120.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>12</NrWierszaFa>
+<P_6A>2026-08-20</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Błonie (PL), zlec. ZL/26/08/0425, zlec. klienta ED-WZ-78262, nr rej. PO 2RH92, załadunek 19.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2610.00</P_9A><P_11>2610.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>13</NrWierszaFa>
+<P_6A>2026-08-21</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Stryków (PL), zlec. ZL/26/08/0456, zlec. klienta ED-WZ-79387, nr rej. PO 4KV87, załadunek 20.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2120.00</P_9A><P_11>2120.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>14</NrWierszaFa>
+<P_6A>2026-08-21</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Bielany Wrocławskie (PL), zlec. ZL/26/08/0457, zlec. klienta ED-WZ-81363, nr rej. PO 3AW36, załadunek 20.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1720.00</P_9A><P_11>1720.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>15</NrWierszaFa>
+<P_6A>2026-08-21</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Stryków (PL), zlec. ZL/26/08/0489, zlec. klienta ED-WZ-77876, nr rej. PO 4XH46, załadunek 21.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2120.00</P_9A><P_11>2120.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>16</NrWierszaFa>
+<P_6A>2026-08-21</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Stryków) – 1 h, zlec. ZL/26/08/0489</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>90.00</P_9A><P_11>90.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>17</NrWierszaFa>
+<P_6A>2026-08-22</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Tarnowo Podgórne (PL), zlec. ZL/26/08/0488, zlec. klienta ED-WZ-88021, nr rej. PO 9YE52, załadunek 21.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>18</NrWierszaFa>
+<P_6A>2026-08-22</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Bielany Wrocławskie (PL), zlec. ZL/26/08/0490, zlec. klienta ED-WZ-88948, nr rej. PO 4VY43, załadunek 21.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1720.00</P_9A><P_11>1720.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>19</NrWierszaFa>
+<P_6A>2026-08-22</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Bielany Wrocławskie) – 1 h, zlec. ZL/26/08/0490</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>90.00</P_9A><P_11>90.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>20</NrWierszaFa>
+<P_6A>2026-08-22</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Bielany Wrocławskie (PL), zlec. ZL/26/08/0491, zlec. klienta ED-WZ-88397, nr rej. PO 3TW28, załadunek 21.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1720.00</P_9A><P_11>1720.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>21</NrWierszaFa>
+<P_6A>2026-08-22</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Gdańsk (PL), zlec. ZL/26/08/0492, zlec. klienta ED-WZ-85160, nr rej. PO 9CX83, załadunek 21.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2160.00</P_9A><P_11>2160.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>22</NrWierszaFa>
+<P_6A>2026-08-22</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Sosnowiec (PL), zlec. ZL/26/08/0509, zlec. klienta ED-WZ-85906, nr rej. PO 7CF67, załadunek 22.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>3000.00</P_9A><P_11>3000.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>23</NrWierszaFa>
+<P_6A>2026-08-24</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Błonie (PL), zlec. ZL/26/08/0536, zlec. klienta ED-WZ-86517, nr rej. PO 4KV87, załadunek 24.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2610.00</P_9A><P_11>2610.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>24</NrWierszaFa>
+<P_6A>2026-08-25</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Stryków (PL), zlec. ZL/26/08/0567, zlec. klienta ED-WZ-88223, nr rej. PO 3AW36, załadunek 25.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2120.00</P_9A><P_11>2120.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>25</NrWierszaFa>
+<P_6A>2026-08-25</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Błonie (PL), zlec. ZL/26/08/0568, zlec. klienta ED-WZ-76681, nr rej. PO 6NL43, załadunek 25.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2610.00</P_9A><P_11>2610.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>26</NrWierszaFa>
+<P_6A>2026-08-26</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Stryków (PL) + Łódź, zlec. ZL/26/08/0569, zlec. klienta ED-WZ-85662, nr rej. PKA 8ER24, załadunek 25.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2120.00</P_9A><P_11>2120.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>27</NrWierszaFa>
+<P_6A>2026-08-26</P_6A>
+<P_7>Dodatkowy punkt rozładunku (Łódź), zlec. ZL/26/08/0569</P_7><P_8A>szt.</P_8A><P_8B>1</P_8B><P_9A>150.00</P_9A><P_11>150.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>28</NrWierszaFa>
+<P_6A>2026-08-26</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Sosnowiec (PL) + Kraków, zlec. ZL/26/08/0571, zlec. klienta ED-WZ-86327, nr rej. PO 3JA15, załadunek 25.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>3000.00</P_9A><P_11>3000.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>29</NrWierszaFa>
+<P_6A>2026-08-26</P_6A>
+<P_7>Dodatkowy punkt rozładunku (Kraków), zlec. ZL/26/08/0571</P_7><P_8A>szt.</P_8A><P_8B>1</P_8B><P_9A>150.00</P_9A><P_11>150.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>30</NrWierszaFa>
+<P_6A>2026-08-26</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Błonie (PL), zlec. ZL/26/08/0572, zlec. klienta ED-WZ-76466, nr rej. PO 4EK51, załadunek 25.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2610.00</P_9A><P_11>2610.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>31</NrWierszaFa>
+<P_6A>2026-08-26</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Stryków (PL), zlec. ZL/26/08/0602, zlec. klienta ED-WZ-71756, nr rej. PO 8ML97, załadunek 26.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2120.00</P_9A><P_11>2120.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>32</NrWierszaFa>
+<P_6A>2026-08-26</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Stryków (PL), zlec. ZL/26/08/0608, zlec. klienta ED-WZ-77928, nr rej. PO 1XR72, załadunek 26.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2120.00</P_9A><P_11>2120.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>33</NrWierszaFa>
+<P_6A>2026-08-26</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Stryków) – 1 h, zlec. ZL/26/08/0608</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>90.00</P_9A><P_11>90.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>34</NrWierszaFa>
+<P_6A>2026-08-26</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Błonie (PL), zlec. ZL/26/08/0609, zlec. klienta ED-WZ-88706, nr rej. PO 3TN75, załadunek 26.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2610.00</P_9A><P_11>2610.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>35</NrWierszaFa>
+<P_6A>2026-08-27</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Bielany Wrocławskie (PL), zlec. ZL/26/08/0603, zlec. klienta ED-WZ-78361, nr rej. PO 6JC90, załadunek 26.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1720.00</P_9A><P_11>1720.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>36</NrWierszaFa>
+<P_6A>2026-08-27</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Gdańsk (PL), zlec. ZL/26/08/0604, zlec. klienta ED-WZ-83098, nr rej. PO 9EE71, załadunek 26.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2160.00</P_9A><P_11>2160.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>37</NrWierszaFa>
+<P_6A>2026-08-27</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Wronki) – 6 h, zlec. ZL/26/08/0604</P_7><P_8A>h</P_8A><P_8B>6</P_8B><P_9A>90.00</P_9A><P_11>540.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>38</NrWierszaFa>
+<P_6A>2026-08-27</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Stryków (PL), zlec. ZL/26/08/0605, zlec. klienta ED-WZ-71510, nr rej. PO 5LT27, załadunek 26.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2120.00</P_9A><P_11>2120.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>39</NrWierszaFa>
+<P_6A>2026-08-27</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Bielany Wrocławskie (PL), zlec. ZL/26/08/0606, zlec. klienta ED-WZ-82743, nr rej. PL 41822, załadunek 26.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1720.00</P_9A><P_11>1720.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>40</NrWierszaFa>
+<P_6A>2026-08-27</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Błonie (PL), zlec. ZL/26/08/0607, zlec. klienta ED-WZ-85296, nr rej. PO 9TA73, załadunek 26.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2610.00</P_9A><P_11>2610.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>41</NrWierszaFa>
+<P_6A>2026-08-27</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Błonie (PL), zlec. ZL/26/08/0648, zlec. klienta ED-WZ-77136, nr rej. PO 4KV87, załadunek 27.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2610.00</P_9A><P_11>2610.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>42</NrWierszaFa>
+<P_6A>2026-08-28</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Błonie (PL), zlec. ZL/26/08/0646, zlec. klienta ED-WZ-83350, nr rej. PO 7JW51, załadunek 27.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2610.00</P_9A><P_11>2610.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>43</NrWierszaFa>
+<P_6A>2026-08-28</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Błonie (PL), zlec. ZL/26/08/0679, zlec. klienta ED-WZ-73635, nr rej. PO 5HG27, załadunek 28.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2610.00</P_9A><P_11>2610.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>44</NrWierszaFa>
+<P_6A>2026-08-29</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Błonie (PL), zlec. ZL/26/08/0678, zlec. klienta ED-WZ-88207, nr rej. PO 7FK41, załadunek 28.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2610.00</P_9A><P_11>2610.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>45</NrWierszaFa>
+<P_6A>2026-08-29</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Błonie (PL), zlec. ZL/26/08/0680, zlec. klienta ED-WZ-85499, nr rej. PO 8NG96, załadunek 28.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2610.00</P_9A><P_11>2610.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>46</NrWierszaFa>
+<P_6A>2026-08-29</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Tarnowo Podgórne (PL), zlec. ZL/26/08/0681, zlec. klienta ED-WZ-77023, nr rej. PKA 30001, załadunek 28.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>47</NrWierszaFa>
+<P_6A>2026-08-31</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Bielany Wrocławskie (PL), zlec. ZL/26/08/0731, zlec. klienta ED-WZ-77020, nr rej. PO 2SC68, załadunek 31.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1720.00</P_9A><P_11>1720.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>48</NrWierszaFa>
+<P_6A>2026-08-31</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Błonie (PL), zlec. ZL/26/08/0732, zlec. klienta ED-WZ-73160, nr rej. PGN 11036, załadunek 31.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2610.00</P_9A><P_11>2610.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>49</NrWierszaFa>
+<P_6A>2026-08-31</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Błonie (PL), zlec. ZL/26/08/0734, zlec. klienta ED-WZ-75076, nr rej. POS 46353, załadunek 31.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2610.00</P_9A><P_11>2610.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>50</NrWierszaFa>
+<P_7>Dopłata paliwowa 3,9% do frachtów z załadunkiem w 08/2026 (indeks ON 07/2026: 6,21 zł/l) od kwoty 91 900,00 PLN</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>3584.10</P_9A><P_11>3584.10</P_11><P_12>23</P_12>
+</FaWiersz>
+<Platnosc><TerminPlatnosci><Termin>2026-10-16</Termin></TerminPlatnosci><FormaPlatnosci>6</FormaPlatnosci><RachunekBankowy><NrRB>PL67187491226324548780188125</NrRB><SWIFT>WBKUPLP1XXX</SWIFT><NazwaBanku>Wielkopolski Bank Kupiecki S.A.</NazwaBanku></RachunekBankowy></Platnosc>
+<WarunkiTransakcji>
+<Zamowienia><DataZamowienia>2026-08-10</DataZamowienia><NrZamowienia>ED-WZ-87619</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-11</DataZamowienia><NrZamowienia>ED-WZ-85081</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-15</DataZamowienia><NrZamowienia>ED-WZ-82243</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-13</DataZamowienia><NrZamowienia>ED-WZ-83090</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-16</DataZamowienia><NrZamowienia>ED-WZ-77272</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-16</DataZamowienia><NrZamowienia>ED-WZ-74021</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-16</DataZamowienia><NrZamowienia>ED-WZ-79687</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-17</DataZamowienia><NrZamowienia>ED-WZ-82417</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-18</DataZamowienia><NrZamowienia>ED-WZ-75211</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-18</DataZamowienia><NrZamowienia>ED-WZ-89396</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-17</DataZamowienia><NrZamowienia>ED-WZ-78262</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-19</DataZamowienia><NrZamowienia>ED-WZ-79387</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-19</DataZamowienia><NrZamowienia>ED-WZ-81363</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-20</DataZamowienia><NrZamowienia>ED-WZ-77876</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-20</DataZamowienia><NrZamowienia>ED-WZ-88021</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-19</DataZamowienia><NrZamowienia>ED-WZ-88948</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-20</DataZamowienia><NrZamowienia>ED-WZ-88397</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-20</DataZamowienia><NrZamowienia>ED-WZ-85160</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-20</DataZamowienia><NrZamowienia>ED-WZ-85906</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-21</DataZamowienia><NrZamowienia>ED-WZ-86517</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-23</DataZamowienia><NrZamowienia>ED-WZ-88223</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-21</DataZamowienia><NrZamowienia>ED-WZ-76681</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-21</DataZamowienia><NrZamowienia>ED-WZ-85662</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-24</DataZamowienia><NrZamowienia>ED-WZ-86327</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-23</DataZamowienia><NrZamowienia>ED-WZ-76466</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-24</DataZamowienia><NrZamowienia>ED-WZ-71756</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-25</DataZamowienia><NrZamowienia>ED-WZ-77928</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-25</DataZamowienia><NrZamowienia>ED-WZ-88706</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-22</DataZamowienia><NrZamowienia>ED-WZ-78361</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-23</DataZamowienia><NrZamowienia>ED-WZ-83098</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-23</DataZamowienia><NrZamowienia>ED-WZ-71510</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-25</DataZamowienia><NrZamowienia>ED-WZ-82743</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-23</DataZamowienia><NrZamowienia>ED-WZ-85296</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-25</DataZamowienia><NrZamowienia>ED-WZ-77136</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-25</DataZamowienia><NrZamowienia>ED-WZ-83350</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-27</DataZamowienia><NrZamowienia>ED-WZ-73635</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-26</DataZamowienia><NrZamowienia>ED-WZ-88207</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-27</DataZamowienia><NrZamowienia>ED-WZ-85499</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-26</DataZamowienia><NrZamowienia>ED-WZ-77023</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-30</DataZamowienia><NrZamowienia>ED-WZ-77020</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-29</DataZamowienia><NrZamowienia>ED-WZ-73160</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-29</DataZamowienia><NrZamowienia>ED-WZ-75076</NrZamowienia></Zamowienia>
+</WarunkiTransakcji>
+</Fa>
+<Stopka><Informacje><StopkaFaktury>Wisłotrans Logistyka Sp. z o.o., Sąd Rejonowy Poznań – Nowe Miasto i Wilda w Poznaniu, VIII Wydział Gospodarczy KRS, KRS 0000214877, kapitał zakładowy 2 500 000,00 zł. Licencja wspólnotowa nr PL 0118742/2014, ważna do 15.04.2029.</StopkaFaktury></Informacje><Rejestry><KRS>0000214877</KRS><REGON>632505357</REGON></Rejestry></Stopka>
+</Faktura>

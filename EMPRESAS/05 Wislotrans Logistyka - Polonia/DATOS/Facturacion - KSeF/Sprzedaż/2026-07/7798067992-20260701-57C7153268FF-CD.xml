@@ -1,0 +1,450 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Faktura xmlns:etd="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2022/01/05/eD/DefinicjeTypy/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://crd.gov.pl/wzor/2025/06/25/13775/">
+<Naglowek><KodFormularza kodSystemowy="FA (3)" wersjaSchemy="1-0E">FA</KodFormularza><WariantFormularza>3</WariantFormularza><DataWytworzeniaFa>2026-07-01T16:39:00Z</DataWytworzeniaFa><SystemInfo>KursPlan TMS 7.2 – moduł KSeF</SystemInfo></Naglowek>
+<Podmiot1><DaneIdentyfikacyjne><NIP>7798067992</NIP><Nazwa>Wisłotrans Logistyka Sp. z o.o.</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Starołęcka 214</AdresL1><AdresL2>61-361 Poznań</AdresL2></Adres><DaneKontaktowe><Email>rozliczenia@wislotrans-poznan.pl</Email><Telefon>+48 61 874 22 10</Telefon></DaneKontaktowe></Podmiot1>
+<Podmiot2><DaneIdentyfikacyjne><KodUE>DE</KodUE><NrVatUE>206204812</NrVatUE><Nazwa>Hausmann Küchen GmbH</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>DE</KodKraju><AdresL1>Industriestraße 41</AdresL1><AdresL2>32051 Herford</AdresL2></Adres><JST>2</JST><GV>2</GV></Podmiot2>
+<Fa>
+<KodWaluty>EUR</KodWaluty>
+<P_1>2026-07-01</P_1>
+<P_1M>Poznań</P_1M>
+<P_2>FVE/051/07/2026</P_2>
+<OkresFa><P_6_Od>2026-06-03</P_6_Od><P_6_Do>2026-06-30</P_6_Do></OkresFa>
+<P_13_9>64186.92</P_13_9>
+<P_15>64186.92</P_15>
+<Adnotacje><P_16>2</P_16><P_17>2</P_17><P_18>1</P_18><P_18A>2</P_18A><Zwolnienie><P_19N>1</P_19N></Zwolnienie><NoweSrodkiTransportu><P_22N>1</P_22N></NoweSrodkiTransportu><P_23>2</P_23><PMarzy><P_PMarzyN>1</P_PMarzyN></PMarzy></Adnotacje>
+<RodzajFaktury>VAT</RodzajFaktury>
+<DodatkowyOpis><Klucz>Kurs waluty</Klucz><Wartosc>Średni kurs NBP z dnia 30.06.2026, tabela nr 124/A/NBP/2026: 1 EUR = 4,1959 PLN</Wartosc></DodatkowyOpis>
+<DodatkowyOpis><Klucz>Uwagi</Klucz><Wartosc>Odwrotne obciążenie – reverse charge (art. 28b ustawy o VAT, art. 196 dyrektywy 2006/112/WE)</Wartosc></DodatkowyOpis>
+<FaWiersz>
+<NrWierszaFa>1</NrWierszaFa>
+<P_6A>2026-06-03</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Herford (DE), zlec. ZL/26/06/0042, zlec. klienta BA-4166547, CMR 283141, nr rej. PO 7FK41, załadunek 02.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1160.00</P_9A><P_11>1160.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>2</NrWierszaFa>
+<P_6A>2026-06-03</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Herford) – 1 h, zlec. ZL/26/06/0042</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>40.00</P_9A><P_11>40.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>3</NrWierszaFa>
+<P_6A>2026-06-05</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Herford (DE), zlec. ZL/26/06/0079, zlec. klienta BA-4157417, CMR 961664, nr rej. PO 3LP73, załadunek 03.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1200.00</P_9A><P_11>1200.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>4</NrWierszaFa>
+<P_6A>2026-06-05</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Herford (DE), zlec. ZL/26/06/0080, zlec. klienta BA-4141415, CMR 230506, nr rej. PO 2PJ63, załadunek 03.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1160.00</P_9A><P_11>1160.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>5</NrWierszaFa>
+<P_6A>2026-06-05</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Herford) – 3 h, zlec. ZL/26/06/0080</P_7><P_8A>h</P_8A><P_8B>3</P_8B><P_9A>40.00</P_9A><P_11>120.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>6</NrWierszaFa>
+<P_6A>2026-06-05</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Herford (DE), zlec. ZL/26/06/0081, zlec. klienta BA-4115435, CMR 381386, nr rej. PO 6AF75, załadunek 03.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1200.00</P_9A><P_11>1200.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>7</NrWierszaFa>
+<P_6A>2026-06-06</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Herford (DE), zlec. ZL/26/06/0116, zlec. klienta BA-4143850, CMR 163259, nr rej. PO 2ET93, załadunek 05.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1200.00</P_9A><P_11>1200.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>8</NrWierszaFa>
+<P_6A>2026-06-06</P_6A>
+<P_7>Usługa transportowa Herford (DE) – Września (PL), zlec. ZL/26/06/0117, zlec. klienta BA-4195696, CMR 704903, nr rej. POS 68498, załadunek 05.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1170.00</P_9A><P_11>1170.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>9</NrWierszaFa>
+<P_6A>2026-06-06</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Herford (DE), zlec. ZL/26/06/0118, zlec. klienta BA-4105604, CMR 362076, nr rej. PO 4LU78, załadunek 05.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1200.00</P_9A><P_11>1200.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>10</NrWierszaFa>
+<P_6A>2026-06-06</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Herford (DE), zlec. ZL/26/06/0119, zlec. klienta BA-4194901, CMR 128899, nr rej. PO 1AV12, załadunek 05.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1160.00</P_9A><P_11>1160.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>11</NrWierszaFa>
+<P_6A>2026-06-08</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Herford (DE), zlec. ZL/26/06/0144, zlec. klienta BA-4179724, CMR 445684, nr rej. PO 9CX83, załadunek 06.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1160.00</P_9A><P_11>1160.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>12</NrWierszaFa>
+<P_6A>2026-06-09</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Herford (DE), zlec. ZL/26/06/0153, zlec. klienta BA-4185009, CMR 727882, nr rej. PO 8NG96, załadunek 08.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1160.00</P_9A><P_11>1160.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>13</NrWierszaFa>
+<P_6A>2026-06-09</P_6A>
+<P_7>Usługa transportowa Herford (DE) – Września (PL), zlec. ZL/26/06/0154, zlec. klienta BA-4181769, CMR 267402, nr rej. PO 2ET93, załadunek 08.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1170.00</P_9A><P_11>1170.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>14</NrWierszaFa>
+<P_6A>2026-06-10</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Herford (DE), zlec. ZL/26/06/0200, zlec. klienta BA-4175730, CMR 686580, nr rej. PO 7RC99, załadunek 09.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1200.00</P_9A><P_11>1200.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>15</NrWierszaFa>
+<P_6A>2026-06-10</P_6A>
+<P_7>Usługa transportowa Tarnowo Podgórne (PL) – Herford (DE), zlec. ZL/26/06/0201, zlec. klienta BA-4181864, CMR 753487, nr rej. PO 5HG27, załadunek 09.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1055.00</P_9A><P_11>1055.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>16</NrWierszaFa>
+<P_6A>2026-06-10</P_6A>
+<P_7>Usługa transportowa Herford (DE) – Września (PL), zlec. ZL/26/06/0202, zlec. klienta BA-4138481, CMR 595847, nr rej. PO 3LP73, załadunek 09.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1170.00</P_9A><P_11>1170.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>17</NrWierszaFa>
+<P_6A>2026-06-10</P_6A>
+<P_7>Usługa transportowa Tarnowo Podgórne (PL) – Herford (DE), zlec. ZL/26/06/0203, zlec. klienta BA-4147363, CMR 942195, nr rej. PO 5PF37, załadunek 09.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1055.00</P_9A><P_11>1055.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>18</NrWierszaFa>
+<P_6A>2026-06-11</P_6A>
+<P_7>Usługa transportowa Herford (DE) – Września (PL), zlec. ZL/26/06/0241, zlec. klienta BA-4151942, CMR 991874, nr rej. PO 7FK41, załadunek 10.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1170.00</P_9A><P_11>1170.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>19</NrWierszaFa>
+<P_6A>2026-06-12</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Herford (DE), zlec. ZL/26/06/0277, zlec. klienta BA-4157945, CMR 829736, nr rej. PO 5WC91, załadunek 11.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1045.00</P_9A><P_11>1045.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>20</NrWierszaFa>
+<P_6A>2026-06-12</P_6A>
+<P_7>Usługa transportowa Herford (DE) – Września (PL), zlec. ZL/26/06/0278, zlec. klienta BA-4115401, CMR 164809, nr rej. PO 9CX83, załadunek 11.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1170.00</P_9A><P_11>1170.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>21</NrWierszaFa>
+<P_6A>2026-06-13</P_6A>
+<P_7>Usługa transportowa Tarnowo Podgórne (PL) – Herford (DE), zlec. ZL/26/06/0279, zlec. klienta BA-4173101, CMR 400227, nr rej. PO 5HG27, załadunek 11.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1055.00</P_9A><P_11>1055.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>22</NrWierszaFa>
+<P_6A>2026-06-13</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Herford (DE), zlec. ZL/26/06/0326, zlec. klienta BA-4194953, CMR 206150, nr rej. PO 2RH92, załadunek 12.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1160.00</P_9A><P_11>1160.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>23</NrWierszaFa>
+<P_6A>2026-06-15</P_6A>
+<P_7>Usługa transportowa Herford (DE) – Września (PL), zlec. ZL/26/06/0324, zlec. klienta BA-4138656, CMR 689236, nr rej. EL 6RT78, załadunek 12.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1170.00</P_9A><P_11>1170.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>24</NrWierszaFa>
+<P_6A>2026-06-15</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Herford (DE), zlec. ZL/26/06/0325, zlec. klienta BA-4192215, CMR 120717, nr rej. PO 4VY43, załadunek 12.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1160.00</P_9A><P_11>1160.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>25</NrWierszaFa>
+<P_6A>2026-06-15</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Herford (DE), zlec. ZL/26/06/0363, zlec. klienta BA-4190191, CMR 799167, nr rej. PO 9CX83, załadunek 13.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1160.00</P_9A><P_11>1160.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>26</NrWierszaFa>
+<P_6A>2026-06-15</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Luboń) – 4 h, zlec. ZL/26/06/0363</P_7><P_8A>h</P_8A><P_8B>4</P_8B><P_9A>40.00</P_9A><P_11>160.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>27</NrWierszaFa>
+<P_6A>2026-06-16</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Herford (DE), zlec. ZL/26/06/0378, zlec. klienta BA-4170287, CMR 990476, nr rej. PO 6AF75, załadunek 15.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1160.00</P_9A><P_11>1160.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>28</NrWierszaFa>
+<P_6A>2026-06-16</P_6A>
+<P_7>Usługa transportowa Herford (DE) – Września (PL), zlec. ZL/26/06/0379, zlec. klienta BA-4188688, CMR 954187, nr rej. POS 58557, załadunek 15.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1170.00</P_9A><P_11>1170.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>29</NrWierszaFa>
+<P_6A>2026-06-16</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Herford (DE), zlec. ZL/26/06/0380, zlec. klienta BA-4183374, CMR 877675, nr rej. PO 4KV87, załadunek 15.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1200.00</P_9A><P_11>1200.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>30</NrWierszaFa>
+<P_6A>2026-06-16</P_6A>
+<P_7>Usługa transportowa Tarnowo Podgórne (PL) – Herford (DE), zlec. ZL/26/06/0381, zlec. klienta BA-4108572, CMR 964029, nr rej. PO 3AW36, załadunek 15.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1055.00</P_9A><P_11>1055.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>31</NrWierszaFa>
+<P_6A>2026-06-16</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Herford) – 1 h, zlec. ZL/26/06/0381</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>40.00</P_9A><P_11>40.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>32</NrWierszaFa>
+<P_6A>2026-06-17</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Herford (DE), zlec. ZL/26/06/0382, zlec. klienta BA-4157643, CMR 971998, nr rej. PO 8KC20, załadunek 15.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1160.00</P_9A><P_11>1160.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>33</NrWierszaFa>
+<P_6A>2026-06-17</P_6A>
+<P_7>Usługa transportowa Tarnowo Podgórne (PL) – Herford (DE), zlec. ZL/26/06/0418, zlec. klienta BA-4163852, CMR 810948, nr rej. PO 5WC91, załadunek 16.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1055.00</P_9A><P_11>1055.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>34</NrWierszaFa>
+<P_6A>2026-06-17</P_6A>
+<P_7>Usługa transportowa Tarnowo Podgórne (PL) – Herford (DE), zlec. ZL/26/06/0419, zlec. klienta BA-4118790, CMR 116337, nr rej. PO 7FK41, załadunek 16.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1055.00</P_9A><P_11>1055.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>35</NrWierszaFa>
+<P_6A>2026-06-18</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Herford (DE), zlec. ZL/26/06/0463, zlec. klienta BA-4120959, CMR 570505, nr rej. PO 9FP27, załadunek 17.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1200.00</P_9A><P_11>1200.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>36</NrWierszaFa>
+<P_6A>2026-06-18</P_6A>
+<P_7>Usługa transportowa Herford (DE) – Września (PL), zlec. ZL/26/06/0464, zlec. klienta BA-4156610, CMR 448381, nr rej. PO 6AF75, załadunek 17.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1170.00</P_9A><P_11>1170.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>37</NrWierszaFa>
+<P_6A>2026-06-18</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Września) – 4 h, zlec. ZL/26/06/0464</P_7><P_8A>h</P_8A><P_8B>4</P_8B><P_9A>40.00</P_9A><P_11>160.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>38</NrWierszaFa>
+<P_6A>2026-06-18</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Herford (DE), zlec. ZL/26/06/0465, zlec. klienta BA-4149154, CMR 760990, nr rej. PO 1XR72, załadunek 17.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1045.00</P_9A><P_11>1045.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>39</NrWierszaFa>
+<P_6A>2026-06-19</P_6A>
+<P_7>Usługa transportowa Herford (DE) – Września (PL), zlec. ZL/26/06/0498, zlec. klienta BA-4113132, CMR 652018, nr rej. PO 3TC41, załadunek 18.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1170.00</P_9A><P_11>1170.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>40</NrWierszaFa>
+<P_6A>2026-06-20</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Herford (DE), zlec. ZL/26/06/0543, zlec. klienta BA-4132703, CMR 275012, nr rej. PO 8EK29, załadunek 19.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1200.00</P_9A><P_11>1200.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>41</NrWierszaFa>
+<P_6A>2026-06-20</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Herford (DE), zlec. ZL/26/06/0546, zlec. klienta BA-4135669, CMR 479560, nr rej. PO 8KC20, załadunek 19.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1200.00</P_9A><P_11>1200.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>42</NrWierszaFa>
+<P_6A>2026-06-22</P_6A>
+<P_7>Usługa transportowa Herford (DE) – Września (PL), zlec. ZL/26/06/0544, zlec. klienta BA-4170252, CMR 209071, nr rej. PO 1FS88, załadunek 19.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1170.00</P_9A><P_11>1170.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>43</NrWierszaFa>
+<P_6A>2026-06-22</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Herford) – 3 h, zlec. ZL/26/06/0544</P_7><P_8A>h</P_8A><P_8B>3</P_8B><P_9A>40.00</P_9A><P_11>120.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>44</NrWierszaFa>
+<P_6A>2026-06-22</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Herford (DE), zlec. ZL/26/06/0545, zlec. klienta BA-4188031, CMR 544913, nr rej. PO 8GC94, załadunek 19.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1200.00</P_9A><P_11>1200.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>45</NrWierszaFa>
+<P_6A>2026-06-22</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Herford (DE), zlec. ZL/26/06/0582, zlec. klienta BA-4120749, CMR 363979, nr rej. PO 5MV17, załadunek 20.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1200.00</P_9A><P_11>1200.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>46</NrWierszaFa>
+<P_6A>2026-06-22</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Swarzędz) – 1 h, zlec. ZL/26/06/0582</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>40.00</P_9A><P_11>40.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>47</NrWierszaFa>
+<P_6A>2026-06-23</P_6A>
+<P_7>Usługa transportowa Herford (DE) – Września (PL), zlec. ZL/26/06/0593, zlec. klienta BA-4171106, CMR 689433, nr rej. PO 8EK29, załadunek 22.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1170.00</P_9A><P_11>1170.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>48</NrWierszaFa>
+<P_6A>2026-06-23</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Herford (DE), zlec. ZL/26/06/0594, zlec. klienta BA-4107980, CMR 938287, nr rej. PO 6NL43, załadunek 22.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1160.00</P_9A><P_11>1160.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>49</NrWierszaFa>
+<P_6A>2026-06-23</P_6A>
+<P_7>Usługa transportowa Herford (DE) – Września (PL), zlec. ZL/26/06/0595, zlec. klienta BA-4162412, CMR 486783, nr rej. PO 8GC94, załadunek 22.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1170.00</P_9A><P_11>1170.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>50</NrWierszaFa>
+<P_6A>2026-06-23</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Herford (DE), zlec. ZL/26/06/0596, zlec. klienta BA-4177929, CMR 668089, nr rej. PO 2SC68, załadunek 22.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1200.00</P_9A><P_11>1200.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>51</NrWierszaFa>
+<P_6A>2026-06-23</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Herford (DE), zlec. ZL/26/06/0597, zlec. klienta BA-4132130, CMR 579047, nr rej. PO 9CX83, załadunek 22.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1045.00</P_9A><P_11>1045.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>52</NrWierszaFa>
+<P_6A>2026-06-24</P_6A>
+<P_7>Usługa transportowa Herford (DE) – Września (PL), zlec. ZL/26/06/0630, zlec. klienta BA-4148555, CMR 973659, nr rej. PO 6NL43, załadunek 23.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1170.00</P_9A><P_11>1170.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>53</NrWierszaFa>
+<P_6A>2026-06-24</P_6A>
+<P_7>Usługa transportowa Herford (DE) – Września (PL), zlec. ZL/26/06/0631, zlec. klienta BA-4136393, CMR 957391, nr rej. PO 5MV17, załadunek 23.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1170.00</P_9A><P_11>1170.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>54</NrWierszaFa>
+<P_6A>2026-06-24</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Herford (DE), zlec. ZL/26/06/0632, zlec. klienta BA-4156950, CMR 371119, nr rej. PO 6TL95, załadunek 23.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1160.00</P_9A><P_11>1160.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>55</NrWierszaFa>
+<P_6A>2026-06-24</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Luboń) – 1 h, zlec. ZL/26/06/0632</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>40.00</P_9A><P_11>40.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>56</NrWierszaFa>
+<P_6A>2026-06-25</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Herford (DE), zlec. ZL/26/06/0661, zlec. klienta BA-4128906, CMR 756548, nr rej. PO 9CP49, załadunek 24.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1045.00</P_9A><P_11>1045.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>57</NrWierszaFa>
+<P_6A>2026-06-26</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Herford (DE), zlec. ZL/26/06/0686, zlec. klienta BA-4141081, CMR 426041, nr rej. EL 2VC13, załadunek 25.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1045.00</P_9A><P_11>1045.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>58</NrWierszaFa>
+<P_6A>2026-06-26</P_6A>
+<P_7>Usługa transportowa Tarnowo Podgórne (PL) – Herford (DE), zlec. ZL/26/06/0688, zlec. klienta BA-4117951, CMR 273542, nr rej. PO 6NL43, załadunek 25.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1055.00</P_9A><P_11>1055.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>59</NrWierszaFa>
+<P_6A>2026-06-27</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Herford (DE), zlec. ZL/26/06/0687, zlec. klienta BA-4106163, CMR 752963, nr rej. PO 8KC20, załadunek 25.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1160.00</P_9A><P_11>1160.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>60</NrWierszaFa>
+<P_6A>2026-06-27</P_6A>
+<P_7>Usługa transportowa Herford (DE) – Września (PL), zlec. ZL/26/06/0737, zlec. klienta BA-4103436, CMR 242721, nr rej. PO 6JC90, załadunek 26.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1170.00</P_9A><P_11>1170.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>61</NrWierszaFa>
+<P_6A>2026-06-30</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Herford (DE), zlec. ZL/26/06/0768, zlec. klienta BA-4101243, CMR 396864, nr rej. PGN 95502, załadunek 29.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1200.00</P_9A><P_11>1200.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>62</NrWierszaFa>
+<P_6A>2026-06-30</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Herford (DE), zlec. ZL/26/06/0769, zlec. klienta BA-4118113, CMR 631919, nr rej. PO 1GT25, załadunek 29.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1200.00</P_9A><P_11>1200.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>63</NrWierszaFa>
+<P_7>Dopłata paliwowa 2,3% do frachtów z załadunkiem w 06/2026 (indeks ON 05/2026: 6,02 zł/l) od kwoty 62 040,00 EUR</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1426.92</P_9A><P_11>1426.92</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<Platnosc><TerminPlatnosci><Termin>2026-07-31</Termin></TerminPlatnosci><FormaPlatnosci>6</FormaPlatnosci><RachunekBankowy><NrRB>PL58187333104182338465995429</NrRB><SWIFT>WBKUPLP1XXX</SWIFT><NazwaBanku>Wielkopolski Bank Kupiecki S.A.</NazwaBanku></RachunekBankowy></Platnosc>
+<WarunkiTransakcji>
+<Zamowienia><DataZamowienia>2026-05-29</DataZamowienia><NrZamowienia>BA-4166547</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-05-30</DataZamowienia><NrZamowienia>BA-4157417</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-02</DataZamowienia><NrZamowienia>BA-4141415</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-01</DataZamowienia><NrZamowienia>BA-4115435</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-03</DataZamowienia><NrZamowienia>BA-4143850</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-04</DataZamowienia><NrZamowienia>BA-4195696</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-02</DataZamowienia><NrZamowienia>BA-4105604</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-03</DataZamowienia><NrZamowienia>BA-4194901</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-02</DataZamowienia><NrZamowienia>BA-4179724</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-06</DataZamowienia><NrZamowienia>BA-4185009</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-05</DataZamowienia><NrZamowienia>BA-4181769</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-08</DataZamowienia><NrZamowienia>BA-4175730</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-07</DataZamowienia><NrZamowienia>BA-4181864</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-07</DataZamowienia><NrZamowienia>BA-4138481</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-07</DataZamowienia><NrZamowienia>BA-4147363</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-07</DataZamowienia><NrZamowienia>BA-4151942</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-10</DataZamowienia><NrZamowienia>BA-4157945</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-08</DataZamowienia><NrZamowienia>BA-4115401</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-10</DataZamowienia><NrZamowienia>BA-4173101</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-08</DataZamowienia><NrZamowienia>BA-4194953</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-08</DataZamowienia><NrZamowienia>BA-4138656</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-09</DataZamowienia><NrZamowienia>BA-4192215</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-11</DataZamowienia><NrZamowienia>BA-4190191</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-14</DataZamowienia><NrZamowienia>BA-4170287</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-13</DataZamowienia><NrZamowienia>BA-4188688</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-14</DataZamowienia><NrZamowienia>BA-4183374</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-14</DataZamowienia><NrZamowienia>BA-4108572</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-13</DataZamowienia><NrZamowienia>BA-4157643</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-12</DataZamowienia><NrZamowienia>BA-4163852</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-15</DataZamowienia><NrZamowienia>BA-4118790</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-14</DataZamowienia><NrZamowienia>BA-4120959</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-13</DataZamowienia><NrZamowienia>BA-4156610</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-13</DataZamowienia><NrZamowienia>BA-4149154</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-16</DataZamowienia><NrZamowienia>BA-4113132</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-16</DataZamowienia><NrZamowienia>BA-4132703</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-15</DataZamowienia><NrZamowienia>BA-4135669</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-15</DataZamowienia><NrZamowienia>BA-4170252</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-17</DataZamowienia><NrZamowienia>BA-4188031</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-18</DataZamowienia><NrZamowienia>BA-4120749</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-21</DataZamowienia><NrZamowienia>BA-4171106</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-19</DataZamowienia><NrZamowienia>BA-4107980</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-21</DataZamowienia><NrZamowienia>BA-4162412</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-19</DataZamowienia><NrZamowienia>BA-4177929</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-21</DataZamowienia><NrZamowienia>BA-4132130</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-21</DataZamowienia><NrZamowienia>BA-4148555</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-21</DataZamowienia><NrZamowienia>BA-4136393</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-22</DataZamowienia><NrZamowienia>BA-4156950</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-23</DataZamowienia><NrZamowienia>BA-4128906</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-23</DataZamowienia><NrZamowienia>BA-4141081</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-24</DataZamowienia><NrZamowienia>BA-4117951</NrZamowienia></Zamowienia>
+</WarunkiTransakcji>
+</Fa>
+<Stopka><Informacje><StopkaFaktury>Wisłotrans Logistyka Sp. z o.o., Sąd Rejonowy Poznań – Nowe Miasto i Wilda w Poznaniu, VIII Wydział Gospodarczy KRS, KRS 0000214877, kapitał zakładowy 2 500 000,00 zł. Licencja wspólnotowa nr PL 0118742/2014, ważna do 15.04.2029.</StopkaFaktury></Informacje><Rejestry><KRS>0000214877</KRS><REGON>632505357</REGON></Rejestry></Stopka>
+</Faktura>

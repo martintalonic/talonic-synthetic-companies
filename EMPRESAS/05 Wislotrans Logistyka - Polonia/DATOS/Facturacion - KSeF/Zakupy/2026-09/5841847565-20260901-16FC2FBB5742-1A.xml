@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Faktura xmlns:etd="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2022/01/05/eD/DefinicjeTypy/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://crd.gov.pl/wzor/2025/06/25/13775/">
+<Naglowek><KodFormularza kodSystemowy="FA (3)" wersjaSchemy="1-0E">FA</KodFormularza><WariantFormularza>3</WariantFormularza><DataWytworzeniaFa>2026-09-01T12:15:00Z</DataWytworzeniaFa><SystemInfo>EuroMyto ERP</SystemInfo></Naglowek>
+<Podmiot1><DaneIdentyfikacyjne><NIP>5841847565</NIP><Nazwa>EuroMyto Serwis Sp. z o.o.</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Strzegomska 140</AdresL1><AdresL2>54-429 Wrocław</AdresL2></Adres><DaneKontaktowe><Email>faktury@euromyto.pl</Email></DaneKontaktowe></Podmiot1>
+<Podmiot2><DaneIdentyfikacyjne><NIP>7798067992</NIP><Nazwa>Wisłotrans Logistyka Sp. z o.o.</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Starołęcka 214</AdresL1><AdresL2>61-361 Poznań</AdresL2></Adres><JST>2</JST><GV>2</GV></Podmiot2>
+<Fa>
+<KodWaluty>PLN</KodWaluty>
+<P_1>2026-09-01</P_1>
+<P_1M>Wrocław</P_1M>
+<P_2>EMS/2609/2495</P_2>
+<P_13_1>1240.00</P_13_1><P_14_1>285.20</P_14_1>
+<P_13_8>329350.33</P_13_8>
+<P_15>330875.53</P_15>
+<Adnotacje><P_16>2</P_16><P_17>2</P_17><P_18>2</P_18><P_18A>2</P_18A><Zwolnienie><P_19N>1</P_19N></Zwolnienie><NoweSrodkiTransportu><P_22N>1</P_22N></NoweSrodkiTransportu><P_23>2</P_23><PMarzy><P_PMarzyN>1</P_PMarzyN></PMarzy></Adnotacje><RodzajFaktury>VAT</RodzajFaktury>
+<DodatkowyOpis><Klucz>Uwagi</Klucz><Wartosc>zestawienie przejazdów w załączniku (CSV)</Wartosc></DodatkowyOpis>
+<FaWiersz><NrWierszaFa>1</NrWierszaFa><P_7>Opłaty drogowe Toll Collect (DE) 08/2026 – 68181.40 EUR wg kursu NBP 4.1803</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>285018.71</P_9A><P_11>285018.71</P_11><P_12>np I</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>2</NrWierszaFa><P_7>Opłaty drogowe Vrachtwagenheffing (NL) 08/2026 – 183.43 EUR wg kursu NBP 4.1803</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>766.79</P_9A><P_11>766.79</P_11><P_12>np I</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>3</NrWierszaFa><P_7>Opłaty drogowe Viapass (BE) 08/2026 – 271.67 EUR wg kursu NBP 4.1803</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1135.66</P_9A><P_11>1135.66</P_11><P_12>np I</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>4</NrWierszaFa><P_7>Opłaty drogowe Télépéage (FR) 08/2026 – 2807.70 EUR wg kursu NBP 4.1803</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>11737.03</P_9A><P_11>11737.03</P_11><P_12>np I</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>5</NrWierszaFa><P_7>Opłaty drogowe Telepass (IT) 08/2026 – 1711.89 EUR wg kursu NBP 4.1803</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>7156.21</P_9A><P_11>7156.21</P_11><P_12>np I</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>6</NrWierszaFa><P_7>Opłaty drogowe MYTO CZ (CZ) 08/2026 – 1702.60 EUR wg kursu NBP 4.1803</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>7117.38</P_9A><P_11>7117.38</P_11><P_12>np I</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>7</NrWierszaFa><P_7>Opłaty drogowe eMýto (SK) 08/2026 – 270.94 EUR wg kursu NBP 4.1803</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1132.61</P_9A><P_11>1132.61</P_11><P_12>np I</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>8</NrWierszaFa><P_7>Opłaty drogowe GO-Maut (AT) 08/2026 – 3656.66 EUR wg kursu NBP 4.1803</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>15285.94</P_9A><P_11>15285.94</P_11><P_12>np I</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>9</NrWierszaFa><P_7>Prowizja za obsługę opłat drogowych 08/2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1240.00</P_9A><P_11>1240.00</P_11><P_12>23</P_12></FaWiersz>
+<Platnosc><TerminPlatnosci><Termin>2026-09-15</Termin></TerminPlatnosci><FormaPlatnosci>6</FormaPlatnosci><RachunekBankowy><NrRB>PL09124597649428452470631582</NrRB></RachunekBankowy></Platnosc>
+</Fa></Faktura>

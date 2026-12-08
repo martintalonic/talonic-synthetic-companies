@@ -1,0 +1,455 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Faktura xmlns:etd="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2022/01/05/eD/DefinicjeTypy/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://crd.gov.pl/wzor/2025/06/25/13775/">
+<Naglowek><KodFormularza kodSystemowy="FA (3)" wersjaSchemy="1-0E">FA</KodFormularza><WariantFormularza>3</WariantFormularza><DataWytworzeniaFa>2026-06-16T16:08:00Z</DataWytworzeniaFa><SystemInfo>KursPlan TMS 7.2 – moduł KSeF</SystemInfo></Naglowek>
+<Podmiot1><DaneIdentyfikacyjne><NIP>7798067992</NIP><Nazwa>Wisłotrans Logistyka Sp. z o.o.</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Starołęcka 214</AdresL1><AdresL2>61-361 Poznań</AdresL2></Adres><DaneKontaktowe><Email>rozliczenia@wislotrans-poznan.pl</Email><Telefon>+48 61 874 22 10</Telefon></DaneKontaktowe></Podmiot1>
+<Podmiot2><DaneIdentyfikacyjne><NIP>7690008654</NIP><Nazwa>MLECZARNIA ZŁOTY KŁOS SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Toruńska 77</AdresL1><AdresL2>62-600 Koło</AdresL2></Adres><JST>2</JST><GV>2</GV></Podmiot2>
+<Fa>
+<KodWaluty>PLN</KodWaluty>
+<P_1>2026-06-16</P_1>
+<P_1M>Poznań</P_1M>
+<P_2>FV/0003/06/2026</P_2>
+<OkresFa><P_6_Od>2026-06-01</P_6_Od><P_6_Do>2026-06-15</P_6_Do></OkresFa>
+<P_13_1>98336.70</P_13_1><P_14_1>22617.44</P_14_1>
+<P_15>120954.14</P_15>
+<Adnotacje><P_16>2</P_16><P_17>2</P_17><P_18>2</P_18><P_18A>2</P_18A><Zwolnienie><P_19N>1</P_19N></Zwolnienie><NoweSrodkiTransportu><P_22N>1</P_22N></NoweSrodkiTransportu><P_23>2</P_23><PMarzy><P_PMarzyN>1</P_PMarzyN></PMarzy></Adnotacje>
+<RodzajFaktury>VAT</RodzajFaktury>
+<FaWiersz>
+<NrWierszaFa>1</NrWierszaFa>
+<P_6A>2026-06-01</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Błonie (PL), zlec. ZL/26/06/0005, zlec. klienta ZK/2212/06, nr rej. PO 1KY59, załadunek 01.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1300.00</P_9A><P_11>1300.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>2</NrWierszaFa>
+<P_6A>2026-06-01</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Stryków (PL), zlec. ZL/26/06/0006, zlec. klienta ZK/6391/06, nr rej. PO 2KU48, załadunek 01.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1160.00</P_9A><P_11>1160.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>3</NrWierszaFa>
+<P_6A>2026-06-01</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Stryków (PL), zlec. ZL/26/06/0007, zlec. klienta ZK/1877/06, nr rej. PO 8GY22, załadunek 01.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1160.00</P_9A><P_11>1160.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>4</NrWierszaFa>
+<P_6A>2026-06-01</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Błonie (PL), zlec. ZL/26/06/0008, zlec. klienta ZK/3647/06, nr rej. PO 6JK47, załadunek 01.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1300.00</P_9A><P_11>1300.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>5</NrWierszaFa>
+<P_6A>2026-06-01</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Błonie (PL), zlec. ZL/26/06/0009, zlec. klienta ZK/7669/06, nr rej. PO 4XL19, załadunek 01.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1300.00</P_9A><P_11>1300.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>6</NrWierszaFa>
+<P_6A>2026-06-02</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Kraków (PL), zlec. ZL/26/06/0004, zlec. klienta ZK/8340/06, nr rej. PO 9LT54, załadunek 01.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2140.00</P_9A><P_11>2140.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>7</NrWierszaFa>
+<P_6A>2026-06-02</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Bielany Wrocławskie (PL), zlec. ZL/26/06/0043, zlec. klienta ZK/6706/06, nr rej. PO 2NF84, załadunek 02.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1580.00</P_9A><P_11>1580.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>8</NrWierszaFa>
+<P_6A>2026-06-02</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Poznań (PL), zlec. ZL/26/06/0045, zlec. klienta ZK/8547/06, nr rej. PO 8GY22, załadunek 02.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>9</NrWierszaFa>
+<P_6A>2026-06-02</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Poznań (PL), zlec. ZL/26/06/0046, zlec. klienta ZK/9249/06, nr rej. PO 2KU48, załadunek 02.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>10</NrWierszaFa>
+<P_6A>2026-06-02</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Gdańsk (PL), zlec. ZL/26/06/0047, zlec. klienta ZK/9647/06, nr rej. PO 8AS47, załadunek 02.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2310.00</P_9A><P_11>2310.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>11</NrWierszaFa>
+<P_6A>2026-06-02</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Stryków (PL), zlec. ZL/26/06/0049, zlec. klienta ZK/6718/06, nr rej. PO 1KY59, załadunek 02.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1160.00</P_9A><P_11>1160.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>12</NrWierszaFa>
+<P_6A>2026-06-02</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Stryków (PL), zlec. ZL/26/06/0050, zlec. klienta ZK/8464/06, nr rej. PO 7GR64, załadunek 02.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1160.00</P_9A><P_11>1160.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>13</NrWierszaFa>
+<P_6A>2026-06-02</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Gdańsk (PL), zlec. ZL/26/06/0051, zlec. klienta ZK/5486/06, nr rej. PO 4EH42, załadunek 02.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2310.00</P_9A><P_11>2310.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>14</NrWierszaFa>
+<P_6A>2026-06-02</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Gdańsk) – 1 h, zlec. ZL/26/06/0051</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>90.00</P_9A><P_11>90.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>15</NrWierszaFa>
+<P_6A>2026-06-03</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Kraków (PL), zlec. ZL/26/06/0044, zlec. klienta ZK/6941/06, nr rej. PO 4XL19, załadunek 02.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2140.00</P_9A><P_11>2140.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>16</NrWierszaFa>
+<P_6A>2026-06-03</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Sosnowiec (PL), zlec. ZL/26/06/0048, zlec. klienta ZK/9422/06, nr rej. PO 7GR64, załadunek 02.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2020.00</P_9A><P_11>2020.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>17</NrWierszaFa>
+<P_6A>2026-06-03</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Koło) – 1 h, zlec. ZL/26/06/0048</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>90.00</P_9A><P_11>90.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>18</NrWierszaFa>
+<P_6A>2026-06-03</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Stryków (PL), zlec. ZL/26/06/0087, zlec. klienta ZK/1534/06, nr rej. PO 1KY59, załadunek 03.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1160.00</P_9A><P_11>1160.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>19</NrWierszaFa>
+<P_6A>2026-06-03</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Stryków) – 1 h, zlec. ZL/26/06/0087</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>90.00</P_9A><P_11>90.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>20</NrWierszaFa>
+<P_6A>2026-06-05</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Sosnowiec (PL), zlec. ZL/26/06/0082, zlec. klienta ZK/6848/06, nr rej. PO 6JK47, załadunek 03.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2020.00</P_9A><P_11>2020.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>21</NrWierszaFa>
+<P_6A>2026-06-05</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Sosnowiec) – 1 h, zlec. ZL/26/06/0082</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>90.00</P_9A><P_11>90.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>22</NrWierszaFa>
+<P_6A>2026-06-05</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Poznań (PL) + Tarnowo Podgórne, zlec. ZL/26/06/0083, zlec. klienta ZK/5196/06, nr rej. PO 7MY24, załadunek 03.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>23</NrWierszaFa>
+<P_6A>2026-06-05</P_6A>
+<P_7>Dodatkowy punkt rozładunku (Tarnowo Podgórne), zlec. ZL/26/06/0083</P_7><P_8A>szt.</P_8A><P_8B>1</P_8B><P_9A>150.00</P_9A><P_11>150.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>24</NrWierszaFa>
+<P_6A>2026-06-05</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Gdańsk (PL), zlec. ZL/26/06/0084, zlec. klienta ZK/3859/06, nr rej. PO 2KU48, załadunek 03.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2310.00</P_9A><P_11>2310.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>25</NrWierszaFa>
+<P_6A>2026-06-05</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Błonie (PL), zlec. ZL/26/06/0085, zlec. klienta ZK/4249/06, nr rej. PO 8GY22, załadunek 03.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1300.00</P_9A><P_11>1300.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>26</NrWierszaFa>
+<P_6A>2026-06-05</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Błonie (PL), zlec. ZL/26/06/0086, zlec. klienta ZK/8643/06, nr rej. PO 7JC94, załadunek 03.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1300.00</P_9A><P_11>1300.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>27</NrWierszaFa>
+<P_6A>2026-06-05</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Bielany Wrocławskie (PL), zlec. ZL/26/06/0088, zlec. klienta ZK/3762/06, nr rej. PO 8YA81, załadunek 03.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1580.00</P_9A><P_11>1580.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>28</NrWierszaFa>
+<P_6A>2026-06-05</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Koło) – 5 h, zlec. ZL/26/06/0088</P_7><P_8A>h</P_8A><P_8B>5</P_8B><P_9A>90.00</P_9A><P_11>450.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>29</NrWierszaFa>
+<P_6A>2026-06-05</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Stryków (PL), zlec. ZL/26/06/0089, zlec. klienta ZK/2890/06, nr rej. PO 2HE54, załadunek 03.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1160.00</P_9A><P_11>1160.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>30</NrWierszaFa>
+<P_6A>2026-06-05</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Koło) – 2 h, zlec. ZL/26/06/0089</P_7><P_8A>h</P_8A><P_8B>2</P_8B><P_9A>90.00</P_9A><P_11>180.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>31</NrWierszaFa>
+<P_6A>2026-06-05</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Stryków (PL) + Piotrków Trybunalski, zlec. ZL/26/06/0120, zlec. klienta ZK/9778/06, nr rej. PO 3UG42, załadunek 05.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1160.00</P_9A><P_11>1160.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>32</NrWierszaFa>
+<P_6A>2026-06-05</P_6A>
+<P_7>Dodatkowy punkt rozładunku (Piotrków Trybunalski), zlec. ZL/26/06/0120</P_7><P_8A>szt.</P_8A><P_8B>1</P_8B><P_9A>150.00</P_9A><P_11>150.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>33</NrWierszaFa>
+<P_6A>2026-06-05</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Stryków (PL), zlec. ZL/26/06/0123, zlec. klienta ZK/4514/06, nr rej. PO 5EK25, załadunek 05.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1160.00</P_9A><P_11>1160.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>34</NrWierszaFa>
+<P_6A>2026-06-06</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Kraków (PL), zlec. ZL/26/06/0121, zlec. klienta ZK/6921/06, nr rej. PO 2HE54, załadunek 05.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2140.00</P_9A><P_11>2140.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>35</NrWierszaFa>
+<P_6A>2026-06-06</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Gdańsk (PL), zlec. ZL/26/06/0122, zlec. klienta ZK/7500/06, nr rej. PO 1KY59, załadunek 05.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2310.00</P_9A><P_11>2310.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>36</NrWierszaFa>
+<P_6A>2026-06-06</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Koło) – 5 h, zlec. ZL/26/06/0122</P_7><P_8A>h</P_8A><P_8B>5</P_8B><P_9A>90.00</P_9A><P_11>450.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>37</NrWierszaFa>
+<P_6A>2026-06-08</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Błonie (PL) + Piotrków Trybunalski, zlec. ZL/26/06/0158, zlec. klienta ZK/1725/06, nr rej. PO 5EK25, załadunek 08.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1300.00</P_9A><P_11>1300.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>38</NrWierszaFa>
+<P_6A>2026-06-08</P_6A>
+<P_7>Dodatkowy punkt rozładunku (Piotrków Trybunalski), zlec. ZL/26/06/0158</P_7><P_8A>szt.</P_8A><P_8B>1</P_8B><P_9A>150.00</P_9A><P_11>150.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>39</NrWierszaFa>
+<P_6A>2026-06-09</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Stryków (PL), zlec. ZL/26/06/0155, zlec. klienta ZK/5694/06, nr rej. PO 8GY22, załadunek 08.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1160.00</P_9A><P_11>1160.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>40</NrWierszaFa>
+<P_6A>2026-06-09</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Gdańsk (PL), zlec. ZL/26/06/0156, zlec. klienta ZK/5095/06, nr rej. PO 7JC94, załadunek 08.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2310.00</P_9A><P_11>2310.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>41</NrWierszaFa>
+<P_6A>2026-06-09</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Koło) – 1 h, zlec. ZL/26/06/0156</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>90.00</P_9A><P_11>90.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>42</NrWierszaFa>
+<P_6A>2026-06-09</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Bielany Wrocławskie (PL), zlec. ZL/26/06/0157, zlec. klienta ZK/5674/06, nr rej. PO 3UG42, załadunek 08.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1580.00</P_9A><P_11>1580.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>43</NrWierszaFa>
+<P_6A>2026-06-09</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Koło) – 1 h, zlec. ZL/26/06/0157</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>90.00</P_9A><P_11>90.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>44</NrWierszaFa>
+<P_6A>2026-06-09</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Poznań (PL), zlec. ZL/26/06/0159, zlec. klienta ZK/2431/06, nr rej. PO 7MY24, załadunek 08.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>45</NrWierszaFa>
+<P_6A>2026-06-09</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Poznań (PL) + Tarnowo Podgórne, zlec. ZL/26/06/0205, zlec. klienta ZK/5758/06, nr rej. PO 2KU48, załadunek 09.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>46</NrWierszaFa>
+<P_6A>2026-06-09</P_6A>
+<P_7>Dodatkowy punkt rozładunku (Tarnowo Podgórne), zlec. ZL/26/06/0205</P_7><P_8A>szt.</P_8A><P_8B>1</P_8B><P_9A>150.00</P_9A><P_11>150.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>47</NrWierszaFa>
+<P_6A>2026-06-09</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Błonie (PL), zlec. ZL/26/06/0206, zlec. klienta ZK/7870/06, nr rej. PO 7GR64, załadunek 09.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1300.00</P_9A><P_11>1300.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>48</NrWierszaFa>
+<P_6A>2026-06-09</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Błonie (PL), zlec. ZL/26/06/0209, zlec. klienta ZK/9164/06, nr rej. PO 8YA81, załadunek 09.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1300.00</P_9A><P_11>1300.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>49</NrWierszaFa>
+<P_6A>2026-06-09</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Sosnowiec (PL), zlec. ZL/26/06/0210, zlec. klienta ZK/8881/06, nr rej. PO 6JK47, załadunek 09.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2020.00</P_9A><P_11>2020.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>50</NrWierszaFa>
+<P_6A>2026-06-10</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Bielany Wrocławskie (PL), zlec. ZL/26/06/0204, zlec. klienta ZK/8036/06, nr rej. PO 5EK25, załadunek 09.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1580.00</P_9A><P_11>1580.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>51</NrWierszaFa>
+<P_6A>2026-06-10</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Koło) – 6 h, zlec. ZL/26/06/0204</P_7><P_8A>h</P_8A><P_8B>6</P_8B><P_9A>90.00</P_9A><P_11>540.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>52</NrWierszaFa>
+<P_6A>2026-06-10</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Sosnowiec (PL), zlec. ZL/26/06/0207, zlec. klienta ZK/3056/06, nr rej. PO 1KY59, załadunek 09.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2020.00</P_9A><P_11>2020.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>53</NrWierszaFa>
+<P_6A>2026-06-10</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Koło) – 5 h, zlec. ZL/26/06/0207</P_7><P_8A>h</P_8A><P_8B>5</P_8B><P_9A>90.00</P_9A><P_11>450.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>54</NrWierszaFa>
+<P_6A>2026-06-10</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Rzeszów (PL), zlec. ZL/26/06/0208, zlec. klienta ZK/9017/06, nr rej. PO 2NF84, załadunek 09.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2950.00</P_9A><P_11>2950.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>55</NrWierszaFa>
+<P_6A>2026-06-10</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Rzeszów) – 1 h, zlec. ZL/26/06/0208</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>90.00</P_9A><P_11>90.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>56</NrWierszaFa>
+<P_6A>2026-06-10</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Błonie (PL), zlec. ZL/26/06/0242, zlec. klienta ZK/7067/06, nr rej. PO 8GY22, załadunek 10.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1300.00</P_9A><P_11>1300.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>57</NrWierszaFa>
+<P_6A>2026-06-11</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Błonie (PL), zlec. ZL/26/06/0243, zlec. klienta ZK/7609/06, nr rej. PO 7GR64, załadunek 10.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1300.00</P_9A><P_11>1300.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>58</NrWierszaFa>
+<P_6A>2026-06-11</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Rzeszów (PL), zlec. ZL/26/06/0244, zlec. klienta ZK/2264/06, nr rej. PO 7MY24, załadunek 10.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2950.00</P_9A><P_11>2950.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>59</NrWierszaFa>
+<P_6A>2026-06-11</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Stryków (PL), zlec. ZL/26/06/0245, zlec. klienta ZK/6039/06, nr rej. PO 8YA81, załadunek 10.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1160.00</P_9A><P_11>1160.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>60</NrWierszaFa>
+<P_6A>2026-06-11</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Sosnowiec (PL), zlec. ZL/26/06/0280, zlec. klienta ZK/6862/06, nr rej. PO 2KU48, załadunek 11.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2020.00</P_9A><P_11>2020.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>61</NrWierszaFa>
+<P_6A>2026-06-11</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Stryków (PL), zlec. ZL/26/06/0281, zlec. klienta ZK/1636/06, nr rej. PO 8YA81, załadunek 11.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1160.00</P_9A><P_11>1160.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>62</NrWierszaFa>
+<P_6A>2026-06-11</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Stryków (PL) + Błonie, zlec. ZL/26/06/0283, zlec. klienta ZK/2602/06, nr rej. PO 8GY22, załadunek 11.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1160.00</P_9A><P_11>1160.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>63</NrWierszaFa>
+<P_6A>2026-06-11</P_6A>
+<P_7>Dodatkowy punkt rozładunku (Błonie), zlec. ZL/26/06/0283</P_7><P_8A>szt.</P_8A><P_8B>1</P_8B><P_9A>150.00</P_9A><P_11>150.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>64</NrWierszaFa>
+<P_6A>2026-06-12</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Białystok (PL), zlec. ZL/26/06/0282, zlec. klienta ZK/9156/06, nr rej. PO 3UG42, załadunek 11.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2620.00</P_9A><P_11>2620.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>65</NrWierszaFa>
+<P_6A>2026-06-12</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Poznań (PL), zlec. ZL/26/06/0328, zlec. klienta ZK/4253/06, nr rej. PO 5EK25, załadunek 12.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>66</NrWierszaFa>
+<P_6A>2026-06-12</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Poznań) – 1 h, zlec. ZL/26/06/0328</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>90.00</P_9A><P_11>90.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>67</NrWierszaFa>
+<P_6A>2026-06-12</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Błonie (PL), zlec. ZL/26/06/0329, zlec. klienta ZK/8573/06, nr rej. PO 7GR64, załadunek 12.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1300.00</P_9A><P_11>1300.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>68</NrWierszaFa>
+<P_6A>2026-06-12</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Kraków (PL), zlec. ZL/26/06/0330, zlec. klienta ZK/5796/06, nr rej. PO 8YA81, załadunek 12.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2140.00</P_9A><P_11>2140.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>69</NrWierszaFa>
+<P_6A>2026-06-12</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Bielany Wrocławskie (PL), zlec. ZL/26/06/0331, zlec. klienta ZK/7335/06, nr rej. PO 2KU48, załadunek 12.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1580.00</P_9A><P_11>1580.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>70</NrWierszaFa>
+<P_6A>2026-06-12</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Kraków (PL), zlec. ZL/26/06/0332, zlec. klienta ZK/4984/06, nr rej. PO 8GY22, załadunek 12.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2140.00</P_9A><P_11>2140.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>71</NrWierszaFa>
+<P_6A>2026-06-13</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Kraków (PL), zlec. ZL/26/06/0327, zlec. klienta ZK/2303/06, nr rej. PO 1KY59, załadunek 12.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2140.00</P_9A><P_11>2140.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>72</NrWierszaFa>
+<P_6A>2026-06-15</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Bielany Wrocławskie (PL), zlec. ZL/26/06/0364, zlec. klienta ZK/4536/06, nr rej. PO 2KU48, załadunek 13.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1580.00</P_9A><P_11>1580.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>73</NrWierszaFa>
+<P_6A>2026-06-15</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Stryków (PL), zlec. ZL/26/06/0365, zlec. klienta ZK/4430/06, nr rej. PO 7GR64, załadunek 13.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1160.00</P_9A><P_11>1160.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>74</NrWierszaFa>
+<P_6A>2026-06-15</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Kraków (PL) + Sosnowiec, zlec. ZL/26/06/0383, zlec. klienta ZK/1282/06, nr rej. PO 6JK47, załadunek 15.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2140.00</P_9A><P_11>2140.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>75</NrWierszaFa>
+<P_6A>2026-06-15</P_6A>
+<P_7>Dodatkowy punkt rozładunku (Sosnowiec), zlec. ZL/26/06/0383</P_7><P_8A>szt.</P_8A><P_8B>1</P_8B><P_9A>150.00</P_9A><P_11>150.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>76</NrWierszaFa>
+<P_6A>2026-06-15</P_6A>
+<P_7>Usługa transportowa Koło (PL) – Bielany Wrocławskie (PL), zlec. ZL/26/06/0385, zlec. klienta ZK/7610/06, nr rej. PO 4EH42, załadunek 15.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1580.00</P_9A><P_11>1580.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>77</NrWierszaFa>
+<P_7>Dopłata paliwowa 3,0% do frachtów z załadunkiem w 06/2026 (indeks ON 05/2026: 6,02 zł/l) od kwoty 91 890,00 PLN</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2756.70</P_9A><P_11>2756.70</P_11><P_12>23</P_12>
+</FaWiersz>
+<Platnosc><TerminPlatnosci><Termin>2026-07-16</Termin></TerminPlatnosci><FormaPlatnosci>6</FormaPlatnosci><RachunekBankowy><NrRB>PL67187491226324548780188125</NrRB><SWIFT>WBKUPLP1XXX</SWIFT><NazwaBanku>Wielkopolski Bank Kupiecki S.A.</NazwaBanku></RachunekBankowy></Platnosc>
+<WarunkiTransakcji>
+<Zamowienia><DataZamowienia>2026-05-29</DataZamowienia><NrZamowienia>ZK/2212/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-05-28</DataZamowienia><NrZamowienia>ZK/6391/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-05-31</DataZamowienia><NrZamowienia>ZK/1877/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-05-29</DataZamowienia><NrZamowienia>ZK/3647/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-05-28</DataZamowienia><NrZamowienia>ZK/7669/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-05-30</DataZamowienia><NrZamowienia>ZK/8340/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-05-31</DataZamowienia><NrZamowienia>ZK/6706/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-05-31</DataZamowienia><NrZamowienia>ZK/8547/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-05-31</DataZamowienia><NrZamowienia>ZK/9249/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-05-30</DataZamowienia><NrZamowienia>ZK/9647/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-05-31</DataZamowienia><NrZamowienia>ZK/6718/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-05-31</DataZamowienia><NrZamowienia>ZK/8464/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-05-29</DataZamowienia><NrZamowienia>ZK/5486/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-01</DataZamowienia><NrZamowienia>ZK/6941/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-05-31</DataZamowienia><NrZamowienia>ZK/9422/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-02</DataZamowienia><NrZamowienia>ZK/1534/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-01</DataZamowienia><NrZamowienia>ZK/6848/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-01</DataZamowienia><NrZamowienia>ZK/5196/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-02</DataZamowienia><NrZamowienia>ZK/3859/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-01</DataZamowienia><NrZamowienia>ZK/4249/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-01</DataZamowienia><NrZamowienia>ZK/8643/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-01</DataZamowienia><NrZamowienia>ZK/3762/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-02</DataZamowienia><NrZamowienia>ZK/2890/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-02</DataZamowienia><NrZamowienia>ZK/9778/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-03</DataZamowienia><NrZamowienia>ZK/4514/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-03</DataZamowienia><NrZamowienia>ZK/6921/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-03</DataZamowienia><NrZamowienia>ZK/7500/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-07</DataZamowienia><NrZamowienia>ZK/1725/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-07</DataZamowienia><NrZamowienia>ZK/5694/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-06</DataZamowienia><NrZamowienia>ZK/5095/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-06</DataZamowienia><NrZamowienia>ZK/5674/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-07</DataZamowienia><NrZamowienia>ZK/2431/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-08</DataZamowienia><NrZamowienia>ZK/5758/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-07</DataZamowienia><NrZamowienia>ZK/7870/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-06</DataZamowienia><NrZamowienia>ZK/9164/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-08</DataZamowienia><NrZamowienia>ZK/8881/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-08</DataZamowienia><NrZamowienia>ZK/8036/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-08</DataZamowienia><NrZamowienia>ZK/3056/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-07</DataZamowienia><NrZamowienia>ZK/9017/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-09</DataZamowienia><NrZamowienia>ZK/7067/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-09</DataZamowienia><NrZamowienia>ZK/7609/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-08</DataZamowienia><NrZamowienia>ZK/2264/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-07</DataZamowienia><NrZamowienia>ZK/6039/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-09</DataZamowienia><NrZamowienia>ZK/6862/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-10</DataZamowienia><NrZamowienia>ZK/1636/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-10</DataZamowienia><NrZamowienia>ZK/2602/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-10</DataZamowienia><NrZamowienia>ZK/9156/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-10</DataZamowienia><NrZamowienia>ZK/4253/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-11</DataZamowienia><NrZamowienia>ZK/8573/06</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-10</DataZamowienia><NrZamowienia>ZK/5796/06</NrZamowienia></Zamowienia>
+</WarunkiTransakcji>
+</Fa>
+<Stopka><Informacje><StopkaFaktury>Wisłotrans Logistyka Sp. z o.o., Sąd Rejonowy Poznań – Nowe Miasto i Wilda w Poznaniu, VIII Wydział Gospodarczy KRS, KRS 0000214877, kapitał zakładowy 2 500 000,00 zł. Licencja wspólnotowa nr PL 0118742/2014, ważna do 15.04.2029.</StopkaFaktury></Informacje><Rejestry><KRS>0000214877</KRS><REGON>632505357</REGON></Rejestry></Stopka>
+</Faktura>

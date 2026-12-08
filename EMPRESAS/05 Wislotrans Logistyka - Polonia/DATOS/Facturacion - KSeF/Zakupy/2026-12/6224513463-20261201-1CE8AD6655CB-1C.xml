@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Faktura xmlns:etd="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2022/01/05/eD/DefinicjeTypy/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://crd.gov.pl/wzor/2025/06/25/13775/">
+<Naglowek><KodFormularza kodSystemowy="FA (3)" wersjaSchemy="1-0E">FA</KodFormularza><WariantFormularza>3</WariantFormularza><DataWytworzeniaFa>2026-12-01T13:06:00Z</DataWytworzeniaFa><SystemInfo>inFakt</SystemInfo></Naglowek>
+<Podmiot1><DaneIdentyfikacyjne><NIP>6224513463</NIP><Nazwa>Euro-Kurs Sp. z o.o.</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Kaliska 99</AdresL1><AdresL2>63-400 Ostrów Wielkopolski</AdresL2></Adres><DaneKontaktowe><Email>biuro@eurokurs-transport.pl</Email></DaneKontaktowe></Podmiot1>
+<Podmiot2><DaneIdentyfikacyjne><NIP>7798067992</NIP><Nazwa>Wisłotrans Logistyka Sp. z o.o.</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Starołęcka 214</AdresL1><AdresL2>61-361 Poznań</AdresL2></Adres><JST>2</JST><GV>2</GV></Podmiot2>
+<Fa>
+<KodWaluty>EUR</KodWaluty>
+<P_1>2026-12-01</P_1>
+<P_1M>Ostrów Wielkopolski</P_1M>
+<P_2>FV/011/12/2026</P_2>
+<P_13_6_1>7432.00</P_13_6_1>
+<P_15>7432.00</P_15>
+<Adnotacje><P_16>2</P_16><P_17>2</P_17><P_18>2</P_18><P_18A>2</P_18A><Zwolnienie><P_19N>1</P_19N></Zwolnienie><NoweSrodkiTransportu><P_22N>1</P_22N></NoweSrodkiTransportu><P_23>2</P_23><PMarzy><P_PMarzyN>1</P_PMarzyN></PMarzy></Adnotacje><RodzajFaktury>VAT</RodzajFaktury>
+<DodatkowyOpis><Klucz>Kurs</Klucz><Wartosc>NBP 232/A/NBP/2026 z 30.11.2026: 4,2769</Wartosc></DodatkowyOpis>
+<FaWiersz><NrWierszaFa>1</NrWierszaFa><P_7>Transport Września – Tilburg, zlec. PZ-2611-0003</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1368.00</P_9A><P_11>1368.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2769</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>2</NrWierszaFa><P_7>Transport Swarzędz – München, zlec. PZ-2611-0137</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1120.00</P_9A><P_11>1120.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2769</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>3</NrWierszaFa><P_7>Transport Września – Bielefeld, zlec. PZ-2611-0210</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>970.00</P_9A><P_11>970.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2769</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>4</NrWierszaFa><P_7>Transport Tarnowo Podgórne – Lesquin, zlec. PZ-2611-0213</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1493.00</P_9A><P_11>1493.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2769</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>5</NrWierszaFa><P_7>Transport Opoczno – Praha, zlec. PZ-2611-0374</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>740.00</P_9A><P_11>740.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2769</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>6</NrWierszaFa><P_7>Transport Opoczno – Praha, zlec. PZ-2611-0386</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>738.00</P_9A><P_11>738.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2769</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>7</NrWierszaFa><P_7>Transport Września – Herford, zlec. PZ-2611-0401</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1003.00</P_9A><P_11>1003.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2769</KursWaluty></FaWiersz>
+<Platnosc><TerminPlatnosci><Termin>2027-01-15</Termin></TerminPlatnosci><FormaPlatnosci>6</FormaPlatnosci><RachunekBankowy><NrRB>PL75102297988577492979184296</NrRB></RachunekBankowy></Platnosc>
+</Fa></Faktura>

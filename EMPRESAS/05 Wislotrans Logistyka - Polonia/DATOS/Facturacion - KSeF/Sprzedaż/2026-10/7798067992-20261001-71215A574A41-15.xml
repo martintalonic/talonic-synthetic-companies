@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Faktura xmlns:etd="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2022/01/05/eD/DefinicjeTypy/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://crd.gov.pl/wzor/2025/06/25/13775/">
+<Naglowek><KodFormularza kodSystemowy="FA (3)" wersjaSchemy="1-0E">FA</KodFormularza><WariantFormularza>3</WariantFormularza><DataWytworzeniaFa>2026-10-01T15:37:00Z</DataWytworzeniaFa><SystemInfo>KursPlan TMS 7.2 – moduł KSeF</SystemInfo></Naglowek>
+<Podmiot1><DaneIdentyfikacyjne><NIP>7798067992</NIP><Nazwa>Wisłotrans Logistyka Sp. z o.o.</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Starołęcka 214</AdresL1><AdresL2>61-361 Poznań</AdresL2></Adres><DaneKontaktowe><Email>rozliczenia@wislotrans-poznan.pl</Email><Telefon>+48 61 874 22 10</Telefon></DaneKontaktowe></Podmiot1>
+<Podmiot2><DaneIdentyfikacyjne><NIP>6188313593</NIP><Nazwa>ELECTRA-DOM SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Sportowa 4</AdresL1><AdresL2>64-510 Wronki</AdresL2></Adres><JST>2</JST><GV>2</GV></Podmiot2>
+<Fa>
+<KodWaluty>EUR</KodWaluty>
+<P_1>2026-10-01</P_1>
+<P_1M>Poznań</P_1M>
+<P_2>FVE/039/10/2026</P_2>
+<OkresFa><P_6_Od>2026-09-16</P_6_Od><P_6_Do>2026-09-28</P_6_Do></OkresFa>
+<P_13_6_1>7663.44</P_13_6_1>
+<P_15>7663.44</P_15>
+<Adnotacje><P_16>2</P_16><P_17>2</P_17><P_18>2</P_18><P_18A>2</P_18A><Zwolnienie><P_19N>1</P_19N></Zwolnienie><NoweSrodkiTransportu><P_22N>1</P_22N></NoweSrodkiTransportu><P_23>2</P_23><PMarzy><P_PMarzyN>1</P_PMarzyN></PMarzy></Adnotacje>
+<RodzajFaktury>VAT</RodzajFaktury>
+<DodatkowyOpis><Klucz>Kurs waluty</Klucz><Wartosc>Średni kurs NBP z dnia 30.09.2026, tabela nr 190/A/NBP/2026: 1 EUR = 4,2207 PLN</Wartosc></DodatkowyOpis>
+<DodatkowyOpis><Klucz>Podstawa stawki 0%</Klucz><Wartosc>Art. 83 ust. 1 pkt 23 ustawy o VAT – międzynarodowy transport towarów</Wartosc></DodatkowyOpis>
+<FaWiersz>
+<NrWierszaFa>1</NrWierszaFa>
+<P_6A>2026-09-16</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Praha (CZ), zlec. ZL/26/09/0471, zlec. klienta ED-WZ-82620, CMR 322793, nr rej. PO 4KV87, załadunek 15.09.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>785.00</P_9A><P_11>785.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2207</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>2</NrWierszaFa>
+<P_6A>2026-09-16</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Wronki) – 1 h, zlec. ZL/26/09/0471</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>40.00</P_9A><P_11>40.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2207</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>3</NrWierszaFa>
+<P_6A>2026-09-18</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Wiener Neudorf (AT), zlec. ZL/26/09/0552, zlec. klienta ED-WZ-74532, CMR 252908, nr rej. PO 9LU14, załadunek 17.09.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1210.00</P_9A><P_11>1210.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2207</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>4</NrWierszaFa>
+<P_6A>2026-09-18</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Praha (CZ), zlec. ZL/26/09/0554, zlec. klienta ED-WZ-83573, CMR 393674, nr rej. POS 20093, załadunek 17.09.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>785.00</P_9A><P_11>785.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2207</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>5</NrWierszaFa>
+<P_6A>2026-09-19</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Ludwigsfelde (DE), zlec. ZL/26/09/0592, zlec. klienta ED-WZ-83875, CMR 159632, nr rej. PO 6AF75, załadunek 18.09.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>520.00</P_9A><P_11>520.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2207</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>6</NrWierszaFa>
+<P_6A>2026-09-19</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Praha (CZ), zlec. ZL/26/09/0615, zlec. klienta ED-WZ-86943, CMR 284500, nr rej. PO 1JU71, załadunek 19.09.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>785.00</P_9A><P_11>785.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2207</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>7</NrWierszaFa>
+<P_6A>2026-09-19</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Praha) – 1 h, zlec. ZL/26/09/0615</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>40.00</P_9A><P_11>40.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2207</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>8</NrWierszaFa>
+<P_6A>2026-09-23</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Praha (CZ), zlec. ZL/26/09/0674, zlec. klienta ED-WZ-73679, CMR 462243, nr rej. PO 2VA81, załadunek 22.09.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>785.00</P_9A><P_11>785.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2207</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>9</NrWierszaFa>
+<P_6A>2026-09-23</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Praha) – 5 h, zlec. ZL/26/09/0674</P_7><P_8A>h</P_8A><P_8B>5</P_8B><P_9A>40.00</P_9A><P_11>200.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2207</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>10</NrWierszaFa>
+<P_6A>2026-09-23</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Ludwigsfelde (DE), zlec. ZL/26/09/0715, zlec. klienta ED-WZ-87462, CMR 542863, nr rej. PO 1JU71, załadunek 23.09.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>520.00</P_9A><P_11>520.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2207</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>11</NrWierszaFa>
+<P_6A>2026-09-24</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Wiener Neudorf (AT), zlec. ZL/26/09/0717, zlec. klienta ED-WZ-77489, CMR 539500, nr rej. PO 9TA73, załadunek 23.09.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1210.00</P_9A><P_11>1210.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2207</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>12</NrWierszaFa>
+<P_6A>2026-09-28</P_6A>
+<P_7>Usługa transportowa Wronki (PL) – Ludwigsfelde (DE), zlec. ZL/26/09/0823, zlec. klienta ED-WZ-78658, CMR 130000, nr rej. PO 9YE52, załadunek 26.09.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>520.00</P_9A><P_11>520.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2207</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>13</NrWierszaFa>
+<P_7>Dopłata paliwowa 3,7% do frachtów z załadunkiem w 09/2026 (indeks ON 08/2026: 6,18 zł/l) od kwoty 7 120,00 EUR</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>263.44</P_9A><P_11>263.44</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2207</KursWaluty>
+</FaWiersz>
+<Platnosc><TerminPlatnosci><Termin>2026-11-15</Termin></TerminPlatnosci><FormaPlatnosci>6</FormaPlatnosci><RachunekBankowy><NrRB>PL58187333104182338465995429</NrRB><SWIFT>WBKUPLP1XXX</SWIFT><NazwaBanku>Wielkopolski Bank Kupiecki S.A.</NazwaBanku></RachunekBankowy></Platnosc>
+<WarunkiTransakcji>
+<Zamowienia><DataZamowienia>2026-09-14</DataZamowienia><NrZamowienia>ED-WZ-82620</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-09-15</DataZamowienia><NrZamowienia>ED-WZ-74532</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-09-13</DataZamowienia><NrZamowienia>ED-WZ-83573</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-09-15</DataZamowienia><NrZamowienia>ED-WZ-83875</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-09-15</DataZamowienia><NrZamowienia>ED-WZ-86943</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-09-20</DataZamowienia><NrZamowienia>ED-WZ-73679</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-09-20</DataZamowienia><NrZamowienia>ED-WZ-87462</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-09-21</DataZamowienia><NrZamowienia>ED-WZ-77489</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-09-23</DataZamowienia><NrZamowienia>ED-WZ-78658</NrZamowienia></Zamowienia>
+</WarunkiTransakcji>
+</Fa>
+<Stopka><Informacje><StopkaFaktury>Wisłotrans Logistyka Sp. z o.o., Sąd Rejonowy Poznań – Nowe Miasto i Wilda w Poznaniu, VIII Wydział Gospodarczy KRS, KRS 0000214877, kapitał zakładowy 2 500 000,00 zł. Licencja wspólnotowa nr PL 0118742/2014, ważna do 15.04.2029.</StopkaFaktury></Informacje><Rejestry><KRS>0000214877</KRS><REGON>632505357</REGON></Rejestry></Stopka>
+</Faktura>

@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Faktura xmlns:etd="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2022/01/05/eD/DefinicjeTypy/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://crd.gov.pl/wzor/2025/06/25/13775/">
+<Naglowek><KodFormularza kodSystemowy="FA (3)" wersjaSchemy="1-0E">FA</KodFormularza><WariantFormularza>3</WariantFormularza><DataWytworzeniaFa>2026-08-17T16:26:00Z</DataWytworzeniaFa><SystemInfo>KursPlan TMS 7.2 – moduł KSeF</SystemInfo></Naglowek>
+<Podmiot1><DaneIdentyfikacyjne><NIP>7798067992</NIP><Nazwa>Wisłotrans Logistyka Sp. z o.o.</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Starołęcka 214</AdresL1><AdresL2>61-361 Poznań</AdresL2></Adres><DaneKontaktowe><Email>rozliczenia@wislotrans-poznan.pl</Email><Telefon>+48 61 874 22 10</Telefon></DaneKontaktowe></Podmiot1>
+<Podmiot2><DaneIdentyfikacyjne><NIP>5841574110</NIP><Nazwa>BALTIC BRIDGE SPEDYCJA SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Hutnicza 35</AdresL1><AdresL2>81-061 Gdynia</AdresL2></Adres><JST>2</JST><GV>2</GV></Podmiot2>
+<Fa>
+<KodWaluty>EUR</KodWaluty>
+<P_1>2026-08-17</P_1>
+<P_1M>Poznań</P_1M>
+<P_2>FVE/008/08/2026</P_2>
+<OkresFa><P_6_Od>2026-08-01</P_6_Od><P_6_Do>2026-08-13</P_6_Do></OkresFa>
+<P_13_1>4465.81</P_13_1><P_14_1>1027.14</P_14_1>
+<P_14_1W>4288.10</P_14_1W>
+<P_13_6_1>10727.78</P_13_6_1>
+<P_15>16220.73</P_15>
+<Adnotacje><P_16>2</P_16><P_17>2</P_17><P_18>2</P_18><P_18A>2</P_18A><Zwolnienie><P_19N>1</P_19N></Zwolnienie><NoweSrodkiTransportu><P_22N>1</P_22N></NoweSrodkiTransportu><P_23>2</P_23><PMarzy><P_PMarzyN>1</P_PMarzyN></PMarzy></Adnotacje>
+<RodzajFaktury>VAT</RodzajFaktury>
+<DodatkowyOpis><Klucz>Kurs waluty</Klucz><Wartosc>Średni kurs NBP z dnia 14.08.2026, tabela nr 157/A/NBP/2026: 1 EUR = 4,1748 PLN</Wartosc></DodatkowyOpis>
+<DodatkowyOpis><Klucz>Podstawa stawki 0%</Klucz><Wartosc>Art. 83 ust. 1 pkt 23 ustawy o VAT – międzynarodowy transport towarów</Wartosc></DodatkowyOpis>
+<FaWiersz>
+<NrWierszaFa>1</NrWierszaFa>
+<P_6A>2026-08-01</P_6A>
+<P_7>Usługa transportowa Gdynia (PL) – Bielany Wrocławskie (PL), zlec. ZL/26/07/0904, zlec. klienta BB/1433/26, nr rej. PO 1GT25, załadunek 31.07.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>790.00</P_9A><P_11>790.00</P_11><P_12>23</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>2</NrWierszaFa>
+<P_6A>2026-08-03</P_6A>
+<P_7>Usługa transportowa Gdynia (PL) – Tarnowo Podgórne (PL), zlec. ZL/26/08/0041, zlec. klienta BB/1436/26, nr rej. PO 6NL43, załadunek 03.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>645.00</P_9A><P_11>645.00</P_11><P_12>23</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>3</NrWierszaFa>
+<P_6A>2026-08-04</P_6A>
+<P_7>Usługa transportowa Gdynia (PL) – Ludwigsfelde (DE), zlec. ZL/26/08/0042, zlec. klienta BB/1644/26, CMR 246068, nr rej. PO 2VA81, załadunek 03.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>850.00</P_9A><P_11>850.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>4</NrWierszaFa>
+<P_6A>2026-08-04</P_6A>
+<P_7>Usługa transportowa Gdynia (PL) – Hamburg (DE), zlec. ZL/26/08/0043, zlec. klienta BB/1889/26, CMR 320573, nr rej. PO 5MV17, załadunek 03.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1330.00</P_9A><P_11>1330.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>5</NrWierszaFa>
+<P_6A>2026-08-06</P_6A>
+<P_7>Usługa transportowa Gdynia (PL) – Hamburg (DE), zlec. ZL/26/08/0077, zlec. klienta BB/1636/26, CMR 503773, nr rej. PO 8NG96, załadunek 04.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1330.00</P_9A><P_11>1330.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>6</NrWierszaFa>
+<P_6A>2026-08-06</P_6A>
+<P_7>Usługa transportowa Gdynia (PL) – Hamburg (DE), zlec. ZL/26/08/0078, zlec. klienta BB/1784/26, CMR 674826, nr rej. PO 7FK41, załadunek 04.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1330.00</P_9A><P_11>1330.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>7</NrWierszaFa>
+<P_6A>2026-08-07</P_6A>
+<P_7>Usługa transportowa Gdynia (PL) – Bielany Wrocławskie (PL), zlec. ZL/26/08/0143, zlec. klienta BB/1632/26, nr rej. PO 2ET93, załadunek 06.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>790.00</P_9A><P_11>790.00</P_11><P_12>23</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>8</NrWierszaFa>
+<P_6A>2026-08-07</P_6A>
+<P_7>Usługa transportowa Gdynia (PL) – Ludwigsfelde (DE), zlec. ZL/26/08/0144, zlec. klienta BB/1953/26, CMR 165917, nr rej. PO 4HJ99, załadunek 06.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>850.00</P_9A><P_11>850.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>9</NrWierszaFa>
+<P_6A>2026-08-08</P_6A>
+<P_7>Usługa transportowa Gdynia (PL) – Ludwigsfelde (DE), zlec. ZL/26/08/0177, zlec. klienta BB/1829/26, CMR 117481, nr rej. PO 7VA77, załadunek 07.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>850.00</P_9A><P_11>850.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>10</NrWierszaFa>
+<P_6A>2026-08-11</P_6A>
+<P_7>Usługa transportowa Gdynia (PL) – Hamburg (DE), zlec. ZL/26/08/0218, zlec. klienta BB/1320/26, CMR 184908, nr rej. PO 7KC51, załadunek 10.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1330.00</P_9A><P_11>1330.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>11</NrWierszaFa>
+<P_6A>2026-08-11</P_6A>
+<P_7>Usługa transportowa Gdynia (PL) – Tarnowo Podgórne (PL), zlec. ZL/26/08/0219, zlec. klienta BB/1681/26, nr rej. PO 8GC94, załadunek 10.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>645.00</P_9A><P_11>645.00</P_11><P_12>23</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>12</NrWierszaFa>
+<P_6A>2026-08-11</P_6A>
+<P_7>Usługa transportowa Gdynia (PL) – Tarnowo Podgórne (PL), zlec. ZL/26/08/0220, zlec. klienta BB/1337/26, nr rej. PO 1XR72, załadunek 10.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>645.00</P_9A><P_11>645.00</P_11><P_12>23</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>13</NrWierszaFa>
+<P_6A>2026-08-11</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Gdynia) – 4 h, zlec. ZL/26/08/0220</P_7><P_8A>h</P_8A><P_8B>4</P_8B><P_9A>40.00</P_9A><P_11>160.00</P_11><P_12>23</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>14</NrWierszaFa>
+<P_6A>2026-08-13</P_6A>
+<P_7>Usługa transportowa Gdynia (PL) – Hamburg (DE), zlec. ZL/26/08/0283, zlec. klienta BB/1561/26, CMR 724375, nr rej. PO 4EK51, załadunek 12.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1330.00</P_9A><P_11>1330.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>15</NrWierszaFa>
+<P_6A>2026-08-13</P_6A>
+<P_7>Usługa transportowa Gdynia (PL) – Praha (CZ), zlec. ZL/26/08/0284, zlec. klienta BB/1831/26, CMR 714462, nr rej. PO 6JC90, załadunek 12.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1155.00</P_9A><P_11>1155.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>16</NrWierszaFa>
+<P_6A>2026-08-13</P_6A>
+<P_7>Usługa transportowa Gdynia (PL) – Tarnowo Podgórne (PL), zlec. ZL/26/08/0313, zlec. klienta BB/1375/26, nr rej. PO 4HJ99, załadunek 13.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>645.00</P_9A><P_11>645.00</P_11><P_12>23</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>17</NrWierszaFa>
+<P_7>Dopłata paliwowa 3,1% do frachtów z załadunkiem w 07/2026 (indeks ON 06/2026: 6,10 zł/l) od kwoty 790,00 EUR</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>24.49</P_9A><P_11>24.49</P_11><P_12>23</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>18</NrWierszaFa>
+<P_7>Dopłata paliwowa 3,6% do frachtów z załadunkiem w 08/2026 (indeks ON 07/2026: 6,21 zł/l) od kwoty 10 355,00 EUR</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>372.78</P_9A><P_11>372.78</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>19</NrWierszaFa>
+<P_7>Dopłata paliwowa 3,6% do frachtów z załadunkiem w 08/2026 (indeks ON 07/2026: 6,21 zł/l) od kwoty 3 370,00 EUR</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>121.32</P_9A><P_11>121.32</P_11><P_12>23</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<Platnosc><TerminPlatnosci><Termin>2026-09-16</Termin></TerminPlatnosci><FormaPlatnosci>6</FormaPlatnosci><RachunekBankowy><NrRB>PL58187333104182338465995429</NrRB><SWIFT>WBKUPLP1XXX</SWIFT><NazwaBanku>Wielkopolski Bank Kupiecki S.A.</NazwaBanku></RachunekBankowy></Platnosc>
+<WarunkiTransakcji>
+<Zamowienia><DataZamowienia>2026-07-29</DataZamowienia><NrZamowienia>BB/1433/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-02</DataZamowienia><NrZamowienia>BB/1436/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-01</DataZamowienia><NrZamowienia>BB/1644/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-07-30</DataZamowienia><NrZamowienia>BB/1889/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-03</DataZamowienia><NrZamowienia>BB/1636/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-02</DataZamowienia><NrZamowienia>BB/1784/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-05</DataZamowienia><NrZamowienia>BB/1632/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-03</DataZamowienia><NrZamowienia>BB/1953/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-06</DataZamowienia><NrZamowienia>BB/1829/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-09</DataZamowienia><NrZamowienia>BB/1320/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-08</DataZamowienia><NrZamowienia>BB/1681/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-07</DataZamowienia><NrZamowienia>BB/1337/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-08</DataZamowienia><NrZamowienia>BB/1561/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-09</DataZamowienia><NrZamowienia>BB/1831/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-12</DataZamowienia><NrZamowienia>BB/1375/26</NrZamowienia></Zamowienia>
+</WarunkiTransakcji>
+</Fa>
+<Stopka><Informacje><StopkaFaktury>Wisłotrans Logistyka Sp. z o.o., Sąd Rejonowy Poznań – Nowe Miasto i Wilda w Poznaniu, VIII Wydział Gospodarczy KRS, KRS 0000214877, kapitał zakładowy 2 500 000,00 zł. Licencja wspólnotowa nr PL 0118742/2014, ważna do 15.04.2029.</StopkaFaktury></Informacje><Rejestry><KRS>0000214877</KRS><REGON>632505357</REGON></Rejestry></Stopka>
+</Faktura>

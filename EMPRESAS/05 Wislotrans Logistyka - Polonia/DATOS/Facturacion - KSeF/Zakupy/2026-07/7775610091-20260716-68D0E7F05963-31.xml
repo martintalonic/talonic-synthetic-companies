@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Faktura xmlns:etd="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2022/01/05/eD/DefinicjeTypy/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://crd.gov.pl/wzor/2025/06/25/13775/">
+<Naglowek><KodFormularza kodSystemowy="FA (3)" wersjaSchemy="1-0E">FA</KodFormularza><WariantFormularza>3</WariantFormularza><DataWytworzeniaFa>2026-07-16T09:00:00Z</DataWytworzeniaFa><SystemInfo>PaliwoNet Billing 3.1</SystemInfo></Naglowek>
+<Podmiot1><DaneIdentyfikacyjne><NIP>7775610091</NIP><Nazwa>PaliwoNet Sp. z o.o.</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Grzybowska 87</AdresL1><AdresL2>00-844 Warszawa</AdresL2></Adres><DaneKontaktowe><Email>faktury@paliwonet.pl</Email></DaneKontaktowe></Podmiot1>
+<Podmiot2><DaneIdentyfikacyjne><NIP>7798067992</NIP><Nazwa>Wisłotrans Logistyka Sp. z o.o.</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Starołęcka 214</AdresL1><AdresL2>61-361 Poznań</AdresL2></Adres><JST>2</JST><GV>2</GV></Podmiot2>
+<Fa>
+<KodWaluty>PLN</KodWaluty>
+<P_1>2026-07-16</P_1>
+<P_1M>Warszawa</P_1M>
+<P_2>PN/2026/07/70382</P_2>
+<P_13_1>365332.06</P_13_1><P_14_1>84026.37</P_14_1>
+<P_13_8>213424.97</P_13_8>
+<P_15>662783.40</P_15>
+<Adnotacje><P_16>2</P_16><P_17>2</P_17><P_18>2</P_18><P_18A>2</P_18A><Zwolnienie><P_19N>1</P_19N></Zwolnienie><NoweSrodkiTransportu><P_22N>1</P_22N></NoweSrodkiTransportu><P_23>2</P_23><PMarzy><P_PMarzyN>1</P_PMarzyN></PMarzy></Adnotacje><RodzajFaktury>VAT</RodzajFaktury>
+<DodatkowyOpis><Klucz>Uwagi</Klucz><Wartosc>zestawienie transakcji 01-15.07.2026</Wartosc></DodatkowyOpis>
+<FaWiersz><NrWierszaFa>1</NrWierszaFa><P_7>Olej napędowy – transakcje kartami flotowymi w Polsce 01–15.07.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>363446.06</P_9A><P_11>363446.06</P_11><P_12>23</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>2</NrWierszaFa><P_7>AdBlue – transakcje w Polsce 01–15.07.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1470.00</P_9A><P_11>1470.00</P_11><P_12>23</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>3</NrWierszaFa><P_7>Olej napędowy – transakcje zagraniczne (przeliczone po kursie NBP 4.1978 EUR/PLN)</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>212148.00</P_9A><P_11>212148.00</P_11><P_12>np I</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>4</NrWierszaFa><P_7>AdBlue – transakcje zagraniczne</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1276.97</P_9A><P_11>1276.97</P_11><P_12>np I</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>5</NrWierszaFa><P_7>Opłata za obsługę kart flotowych (104 karty)</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>416.00</P_9A><P_11>416.00</P_11><P_12>23</P_12></FaWiersz>
+<Platnosc><TerminPlatnosci><Termin>2026-07-30</Termin></TerminPlatnosci><FormaPlatnosci>6</FormaPlatnosci><RachunekBankowy><NrRB>PL34116035150659306324393879</NrRB></RachunekBankowy></Platnosc>
+</Fa></Faktura>

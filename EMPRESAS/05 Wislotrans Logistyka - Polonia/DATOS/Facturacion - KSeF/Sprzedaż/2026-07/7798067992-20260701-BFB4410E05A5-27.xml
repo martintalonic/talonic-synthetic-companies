@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Faktura xmlns:etd="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2022/01/05/eD/DefinicjeTypy/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://crd.gov.pl/wzor/2025/06/25/13775/">
+<Naglowek><KodFormularza kodSystemowy="FA (3)" wersjaSchemy="1-0E">FA</KodFormularza><WariantFormularza>3</WariantFormularza><DataWytworzeniaFa>2026-07-01T16:17:00Z</DataWytworzeniaFa><SystemInfo>KursPlan TMS 7.2 – moduł KSeF</SystemInfo></Naglowek>
+<Podmiot1><DaneIdentyfikacyjne><NIP>7798067992</NIP><Nazwa>Wisłotrans Logistyka Sp. z o.o.</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Starołęcka 214</AdresL1><AdresL2>61-361 Poznań</AdresL2></Adres><DaneKontaktowe><Email>rozliczenia@wislotrans-poznan.pl</Email><Telefon>+48 61 874 22 10</Telefon></DaneKontaktowe></Podmiot1>
+<Podmiot2><DaneIdentyfikacyjne><NIP>7692174693</NIP><Nazwa>KARTONEX SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Armii Poznań 50</AdresL1><AdresL2>62-030 Luboń</AdresL2></Adres><JST>2</JST><GV>2</GV></Podmiot2>
+<Fa>
+<KodWaluty>PLN</KodWaluty>
+<P_1>2026-07-01</P_1>
+<P_1M>Poznań</P_1M>
+<P_2>FV/0007/07/2026</P_2>
+<OkresFa><P_6_Od>2026-06-16</P_6_Od><P_6_Do>2026-06-30</P_6_Do></OkresFa>
+<P_13_1>44999.48</P_13_1><P_14_1>10349.88</P_14_1>
+<P_15>55349.36</P_15>
+<Adnotacje><P_16>2</P_16><P_17>2</P_17><P_18>2</P_18><P_18A>2</P_18A><Zwolnienie><P_19N>1</P_19N></Zwolnienie><NoweSrodkiTransportu><P_22N>1</P_22N></NoweSrodkiTransportu><P_23>2</P_23><PMarzy><P_PMarzyN>1</P_PMarzyN></PMarzy></Adnotacje>
+<RodzajFaktury>VAT</RodzajFaktury>
+<FaWiersz>
+<NrWierszaFa>1</NrWierszaFa>
+<P_6A>2026-06-16</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Września (PL), zlec. ZL/26/06/0412, zlec. klienta KX-3692, nr rej. PO 7FK41, załadunek 15.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>2</NrWierszaFa>
+<P_6A>2026-06-16</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Gądki (PL), zlec. ZL/26/06/0413, zlec. klienta KX-3312, nr rej. PO 7FK41, załadunek 15.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>3</NrWierszaFa>
+<P_6A>2026-06-17</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Koło (PL), zlec. ZL/26/06/0450, zlec. klienta KX-3684, nr rej. PO 7EE94, załadunek 16.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1240.00</P_9A><P_11>1240.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>4</NrWierszaFa>
+<P_6A>2026-06-17</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Koło) – 2 h, zlec. ZL/26/06/0450</P_7><P_8A>h</P_8A><P_8B>2</P_8B><P_9A>90.00</P_9A><P_11>180.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>5</NrWierszaFa>
+<P_6A>2026-06-17</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Gądki (PL), zlec. ZL/26/06/0451, zlec. klienta KX-3568, nr rej. PO 2VA81, załadunek 16.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>6</NrWierszaFa>
+<P_6A>2026-06-17</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Września (PL) + Gądki, zlec. ZL/26/06/0489, zlec. klienta KX-3738, nr rej. PO 1FS88, załadunek 17.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>7</NrWierszaFa>
+<P_6A>2026-06-17</P_6A>
+<P_7>Dodatkowy punkt rozładunku (Gądki), zlec. ZL/26/06/0489</P_7><P_8A>szt.</P_8A><P_8B>1</P_8B><P_9A>150.00</P_9A><P_11>150.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>8</NrWierszaFa>
+<P_6A>2026-06-17</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Gądki (PL) + Tarnowo Podgórne, zlec. ZL/26/06/0490, zlec. klienta KX-3707, nr rej. PO 1AV12, załadunek 17.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>9</NrWierszaFa>
+<P_6A>2026-06-17</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Gądki) – 1 h, zlec. ZL/26/06/0490</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>90.00</P_9A><P_11>90.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>10</NrWierszaFa>
+<P_6A>2026-06-17</P_6A>
+<P_7>Dodatkowy punkt rozładunku (Tarnowo Podgórne), zlec. ZL/26/06/0490</P_7><P_8A>szt.</P_8A><P_8B>1</P_8B><P_9A>150.00</P_9A><P_11>150.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>11</NrWierszaFa>
+<P_6A>2026-06-17</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Września (PL) + Gądki, zlec. ZL/26/06/0491, zlec. klienta KX-3431, nr rej. PO 8EK29, załadunek 17.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>12</NrWierszaFa>
+<P_6A>2026-06-17</P_6A>
+<P_7>Dodatkowy punkt rozładunku (Gądki), zlec. ZL/26/06/0491</P_7><P_8A>szt.</P_8A><P_8B>1</P_8B><P_9A>150.00</P_9A><P_11>150.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>13</NrWierszaFa>
+<P_6A>2026-06-17</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Stryków (PL), zlec. ZL/26/06/0492, zlec. klienta KX-3515, nr rej. PO 6JC90, załadunek 17.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1810.00</P_9A><P_11>1810.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>14</NrWierszaFa>
+<P_6A>2026-06-18</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Grodzisk Wielkopolski (PL), zlec. ZL/26/06/0488, zlec. klienta KX-3835, nr rej. PO 6JC90, załadunek 17.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>15</NrWierszaFa>
+<P_6A>2026-06-18</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Wronki (PL), zlec. ZL/26/06/0531, zlec. klienta KX-3558, nr rej. PKN 61606, załadunek 18.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>16</NrWierszaFa>
+<P_6A>2026-06-18</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Września (PL), zlec. ZL/26/06/0532, zlec. klienta KX-3936, nr rej. PKN 61606, załadunek 18.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>17</NrWierszaFa>
+<P_6A>2026-06-19</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Koło (PL), zlec. ZL/26/06/0530, zlec. klienta KX-3117, nr rej. PO 8FJ88, załadunek 18.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1240.00</P_9A><P_11>1240.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>18</NrWierszaFa>
+<P_6A>2026-06-20</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Września (PL), zlec. ZL/26/06/0580, zlec. klienta KX-3848, nr rej. PO 6NL43, załadunek 19.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>19</NrWierszaFa>
+<P_6A>2026-06-20</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Września (PL), zlec. ZL/26/06/0590, zlec. klienta KX-3790, nr rej. PO 3TC41, załadunek 20.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>20</NrWierszaFa>
+<P_6A>2026-06-22</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Grodzisk Wielkopolski (PL), zlec. ZL/26/06/0618, zlec. klienta KX-3100, nr rej. PO 4AN15, załadunek 22.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>21</NrWierszaFa>
+<P_6A>2026-06-22</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Grodzisk Wielkopolski (PL), zlec. ZL/26/06/0619, zlec. klienta KX-3821, nr rej. PO 9SF60, załadunek 22.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>22</NrWierszaFa>
+<P_6A>2026-06-22</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Września (PL), zlec. ZL/26/06/0621, zlec. klienta KX-3678, nr rej. PO 1GT25, załadunek 22.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>23</NrWierszaFa>
+<P_6A>2026-06-23</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Stryków (PL) + Łódź, zlec. ZL/26/06/0620, zlec. klienta KX-3396, nr rej. PO 4AG10, załadunek 22.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1810.00</P_9A><P_11>1810.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>24</NrWierszaFa>
+<P_6A>2026-06-23</P_6A>
+<P_7>Dodatkowy punkt rozładunku (Łódź), zlec. ZL/26/06/0620</P_7><P_8A>szt.</P_8A><P_8B>1</P_8B><P_9A>150.00</P_9A><P_11>150.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>25</NrWierszaFa>
+<P_6A>2026-06-23</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Wronki (PL), zlec. ZL/26/06/0622, zlec. klienta KX-3339, nr rej. PO 4XH46, załadunek 22.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>26</NrWierszaFa>
+<P_6A>2026-06-23</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Wronki) – 5 h, zlec. ZL/26/06/0622</P_7><P_8A>h</P_8A><P_8B>5</P_8B><P_9A>90.00</P_9A><P_11>450.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>27</NrWierszaFa>
+<P_6A>2026-06-23</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Września (PL), zlec. ZL/26/06/0654, zlec. klienta KX-3262, nr rej. PO 7EE94, załadunek 23.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>28</NrWierszaFa>
+<P_6A>2026-06-23</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Stryków (PL) + Łódź, zlec. ZL/26/06/0656, zlec. klienta KX-3865, nr rej. PO 9FP27, załadunek 23.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1810.00</P_9A><P_11>1810.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>29</NrWierszaFa>
+<P_6A>2026-06-23</P_6A>
+<P_7>Dodatkowy punkt rozładunku (Łódź), zlec. ZL/26/06/0656</P_7><P_8A>szt.</P_8A><P_8B>1</P_8B><P_9A>150.00</P_9A><P_11>150.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>30</NrWierszaFa>
+<P_6A>2026-06-24</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Grodzisk Wielkopolski (PL) + Poznań, zlec. ZL/26/06/0655, zlec. klienta KX-3216, nr rej. PO 3JA15, załadunek 23.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>31</NrWierszaFa>
+<P_6A>2026-06-24</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Grodzisk Wielkopolski) – 1 h, zlec. ZL/26/06/0655</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>90.00</P_9A><P_11>90.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>32</NrWierszaFa>
+<P_6A>2026-06-24</P_6A>
+<P_7>Dodatkowy punkt rozładunku (Poznań), zlec. ZL/26/06/0655</P_7><P_8A>szt.</P_8A><P_8B>1</P_8B><P_9A>150.00</P_9A><P_11>150.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>33</NrWierszaFa>
+<P_6A>2026-06-24</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Gądki (PL), zlec. ZL/26/06/0682, zlec. klienta KX-3504, nr rej. PO 3LP73, załadunek 24.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>34</NrWierszaFa>
+<P_6A>2026-06-26</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Gądki (PL), zlec. ZL/26/06/0759, zlec. klienta KX-3437, nr rej. PO 9CM81, załadunek 26.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>35</NrWierszaFa>
+<P_6A>2026-06-26</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Wronki (PL), zlec. ZL/26/06/0761, zlec. klienta KX-3935, nr rej. PO 4TH23, załadunek 26.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>36</NrWierszaFa>
+<P_6A>2026-06-27</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Września (PL), zlec. ZL/26/06/0758, zlec. klienta KX-3343, nr rej. PO 3JA15, załadunek 26.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>37</NrWierszaFa>
+<P_6A>2026-06-27</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Luboń) – 6 h, zlec. ZL/26/06/0758</P_7><P_8A>h</P_8A><P_8B>6</P_8B><P_9A>90.00</P_9A><P_11>540.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>38</NrWierszaFa>
+<P_6A>2026-06-27</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Koło (PL), zlec. ZL/26/06/0760, zlec. klienta KX-3020, nr rej. PO 7YL51, załadunek 26.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1240.00</P_9A><P_11>1240.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>39</NrWierszaFa>
+<P_6A>2026-06-27</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Września (PL), zlec. ZL/26/06/0762, zlec. klienta KX-3412, nr rej. PO 4AN15, załadunek 27.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>40</NrWierszaFa>
+<P_6A>2026-06-27</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Luboń) – 1 h, zlec. ZL/26/06/0762</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>90.00</P_9A><P_11>90.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>41</NrWierszaFa>
+<P_6A>2026-06-29</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Września (PL), zlec. ZL/26/06/0799, zlec. klienta KX-3784, nr rej. PO 1GT25, załadunek 29.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>42</NrWierszaFa>
+<P_6A>2026-06-29</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Grodzisk Wielkopolski (PL), zlec. ZL/26/06/0800, zlec. klienta KX-3449, nr rej. PO 4EK51, załadunek 29.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>43</NrWierszaFa>
+<P_6A>2026-06-29</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Września (PL), zlec. ZL/26/06/0801, zlec. klienta KX-3900, nr rej. PGN 22109, załadunek 29.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>44</NrWierszaFa>
+<P_6A>2026-06-29</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Gądki (PL), zlec. ZL/26/06/0802, zlec. klienta KX-3609, nr rej. PO 1GT25, załadunek 29.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>45</NrWierszaFa>
+<P_6A>2026-06-29</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Grodzisk Wielkopolski (PL), zlec. ZL/26/06/0803, zlec. klienta KX-3838, nr rej. PO 6JC90, załadunek 29.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>46</NrWierszaFa>
+<P_6A>2026-06-30</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Wronki (PL), zlec. ZL/26/06/0804, zlec. klienta KX-3937, nr rej. PO 3VU37, załadunek 29.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>47</NrWierszaFa>
+<P_6A>2026-06-30</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Stryków (PL), zlec. ZL/26/06/0843, zlec. klienta KX-3997, nr rej. PO 6NL43, załadunek 30.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1810.00</P_9A><P_11>1810.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>48</NrWierszaFa>
+<P_6A>2026-06-30</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Stryków) – 1 h, zlec. ZL/26/06/0843</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>90.00</P_9A><P_11>90.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>49</NrWierszaFa>
+<P_6A>2026-06-30</P_6A>
+<P_7>Usługa transportowa Luboń (PL) – Gądki (PL), zlec. ZL/26/06/0845, zlec. klienta KX-3354, nr rej. PO 6NL43, załadunek 30.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1050.00</P_9A><P_11>1050.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>50</NrWierszaFa>
+<P_7>Dopłata paliwowa 2,8% do frachtów z załadunkiem w 06/2026 (indeks ON 05/2026: 6,02 zł/l) od kwoty 41 410,00 PLN</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1159.48</P_9A><P_11>1159.48</P_11><P_12>23</P_12>
+</FaWiersz>
+<Platnosc><TerminPlatnosci><Termin>2026-07-22</Termin></TerminPlatnosci><FormaPlatnosci>6</FormaPlatnosci><RachunekBankowy><NrRB>PL67187491226324548780188125</NrRB><SWIFT>WBKUPLP1XXX</SWIFT><NazwaBanku>Wielkopolski Bank Kupiecki S.A.</NazwaBanku></RachunekBankowy></Platnosc>
+<WarunkiTransakcji>
+<Zamowienia><DataZamowienia>2026-06-14</DataZamowienia><NrZamowienia>KX-3692</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-14</DataZamowienia><NrZamowienia>KX-3312</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-15</DataZamowienia><NrZamowienia>KX-3684</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-14</DataZamowienia><NrZamowienia>KX-3568</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-14</DataZamowienia><NrZamowienia>KX-3738</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-15</DataZamowienia><NrZamowienia>KX-3707</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-15</DataZamowienia><NrZamowienia>KX-3431</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-13</DataZamowienia><NrZamowienia>KX-3515</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-16</DataZamowienia><NrZamowienia>KX-3835</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-15</DataZamowienia><NrZamowienia>KX-3558</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-16</DataZamowienia><NrZamowienia>KX-3936</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-14</DataZamowienia><NrZamowienia>KX-3117</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-17</DataZamowienia><NrZamowienia>KX-3848</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-16</DataZamowienia><NrZamowienia>KX-3790</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-19</DataZamowienia><NrZamowienia>KX-3100</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-18</DataZamowienia><NrZamowienia>KX-3821</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-21</DataZamowienia><NrZamowienia>KX-3678</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-21</DataZamowienia><NrZamowienia>KX-3396</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-18</DataZamowienia><NrZamowienia>KX-3339</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-19</DataZamowienia><NrZamowienia>KX-3262</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-21</DataZamowienia><NrZamowienia>KX-3865</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-21</DataZamowienia><NrZamowienia>KX-3216</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-20</DataZamowienia><NrZamowienia>KX-3504</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-22</DataZamowienia><NrZamowienia>KX-3437</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-25</DataZamowienia><NrZamowienia>KX-3935</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-23</DataZamowienia><NrZamowienia>KX-3343</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-22</DataZamowienia><NrZamowienia>KX-3020</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-26</DataZamowienia><NrZamowienia>KX-3412</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-27</DataZamowienia><NrZamowienia>KX-3784</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-28</DataZamowienia><NrZamowienia>KX-3449</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-28</DataZamowienia><NrZamowienia>KX-3900</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-27</DataZamowienia><NrZamowienia>KX-3609</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-28</DataZamowienia><NrZamowienia>KX-3838</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-26</DataZamowienia><NrZamowienia>KX-3937</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-27</DataZamowienia><NrZamowienia>KX-3997</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-29</DataZamowienia><NrZamowienia>KX-3354</NrZamowienia></Zamowienia>
+</WarunkiTransakcji>
+</Fa>
+<Stopka><Informacje><StopkaFaktury>Wisłotrans Logistyka Sp. z o.o., Sąd Rejonowy Poznań – Nowe Miasto i Wilda w Poznaniu, VIII Wydział Gospodarczy KRS, KRS 0000214877, kapitał zakładowy 2 500 000,00 zł. Licencja wspólnotowa nr PL 0118742/2014, ważna do 15.04.2029.</StopkaFaktury></Informacje><Rejestry><KRS>0000214877</KRS><REGON>632505357</REGON></Rejestry></Stopka>
+</Faktura>

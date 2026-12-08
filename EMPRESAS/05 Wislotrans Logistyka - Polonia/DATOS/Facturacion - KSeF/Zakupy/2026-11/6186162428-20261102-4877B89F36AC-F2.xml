@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Faktura xmlns:etd="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2022/01/05/eD/DefinicjeTypy/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://crd.gov.pl/wzor/2025/06/25/13775/">
+<Naglowek><KodFormularza kodSystemowy="FA (3)" wersjaSchemy="1-0E">FA</KodFormularza><WariantFormularza>3</WariantFormularza><DataWytworzeniaFa>2026-11-02T14:32:00Z</DataWytworzeniaFa><SystemInfo>inFakt</SystemInfo></Naglowek>
+<Podmiot1><DaneIdentyfikacyjne><NIP>6186162428</NIP><Nazwa>KRAM-TRANS Sp. z o.o.</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Częstochowska 140</AdresL1><AdresL2>62-800 Kalisz</AdresL2></Adres><DaneKontaktowe><Email>biuro@kramtrans-transport.pl</Email></DaneKontaktowe></Podmiot1>
+<Podmiot2><DaneIdentyfikacyjne><NIP>7798067992</NIP><Nazwa>Wisłotrans Logistyka Sp. z o.o.</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Starołęcka 214</AdresL1><AdresL2>61-361 Poznań</AdresL2></Adres><JST>2</JST><GV>2</GV></Podmiot2>
+<Fa>
+<KodWaluty>EUR</KodWaluty>
+<P_1>2026-11-02</P_1>
+<P_1M>Kalisz</P_1M>
+<P_2>FV/010/11/2026</P_2>
+<P_13_1>524.00</P_13_1><P_14_1>120.52</P_14_1>
+<P_14_1W>513.02</P_14_1W>
+<P_13_6_1>12445.00</P_13_6_1>
+<P_15>13089.52</P_15>
+<Adnotacje><P_16>2</P_16><P_17>2</P_17><P_18>2</P_18><P_18A>2</P_18A><Zwolnienie><P_19N>1</P_19N></Zwolnienie><NoweSrodkiTransportu><P_22N>1</P_22N></NoweSrodkiTransportu><P_23>2</P_23><PMarzy><P_PMarzyN>1</P_PMarzyN></PMarzy></Adnotacje><RodzajFaktury>VAT</RodzajFaktury>
+<DodatkowyOpis><Klucz>Kurs</Klucz><Wartosc>NBP 212/A/NBP/2026 z 30.10.2026: 4,2567</Wartosc></DodatkowyOpis>
+<FaWiersz><NrWierszaFa>1</NrWierszaFa><P_7>Transport Gdynia – Ludwigsfelde, zlec. PZ-2610-0082</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>698.00</P_9A><P_11>698.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2567</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>2</NrWierszaFa><P_7>Transport Swarzędz – Herford, zlec. PZ-2610-0307</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>980.00</P_9A><P_11>980.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2567</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>3</NrWierszaFa><P_7>Transport Wronki – Herford, zlec. PZ-2610-0361</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>869.00</P_9A><P_11>869.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2567</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>4</NrWierszaFa><P_7>Transport Lissone – Września, zlec. PZ-2610-0400</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1860.00</P_9A><P_11>1860.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2567</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>5</NrWierszaFa><P_7>Transport Września – Saint-Priest, zlec. PZ-2610-0455</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2003.00</P_9A><P_11>2003.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2567</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>6</NrWierszaFa><P_7>Transport Gdynia – Hamburg, zlec. PZ-2610-0528</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1142.00</P_9A><P_11>1142.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2567</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>7</NrWierszaFa><P_7>Transport Wronki – Herford, zlec. PZ-2610-0741</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>899.00</P_9A><P_11>899.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2567</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>8</NrWierszaFa><P_7>Transport Gdynia – Tarnowo Podgórne, zlec. PZ-2610-0745</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>524.00</P_9A><P_11>524.00</P_11><P_12>23</P_12><KursWaluty>4.2567</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>9</NrWierszaFa><P_7>Transport Venlo – Tarnowo Podgórne, zlec. PZ-2610-0763</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1154.00</P_9A><P_11>1154.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2567</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>10</NrWierszaFa><P_7>Transport Września – Bielefeld, zlec. PZ-2610-0781</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>953.00</P_9A><P_11>953.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2567</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>11</NrWierszaFa><P_7>Transport Swarzędz – München, zlec. PZ-2610-0963</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1074.00</P_9A><P_11>1074.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2567</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>12</NrWierszaFa><P_7>Transport Swarzędz – Bratislava, zlec. PZ-2610-0984</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>813.00</P_9A><P_11>813.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2567</KursWaluty></FaWiersz>
+<Platnosc><TerminPlatnosci><Termin>2026-12-17</Termin></TerminPlatnosci><FormaPlatnosci>6</FormaPlatnosci><RachunekBankowy><NrRB>PL44124688547033235251273745</NrRB></RachunekBankowy></Platnosc>
+</Fa></Faktura>

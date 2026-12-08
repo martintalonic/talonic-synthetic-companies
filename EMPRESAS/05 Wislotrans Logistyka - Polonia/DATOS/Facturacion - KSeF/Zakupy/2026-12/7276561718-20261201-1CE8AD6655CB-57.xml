@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Faktura xmlns:etd="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2022/01/05/eD/DefinicjeTypy/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://crd.gov.pl/wzor/2025/06/25/13775/">
+<Naglowek><KodFormularza kodSystemowy="FA (3)" wersjaSchemy="1-0E">FA</KodFormularza><WariantFormularza>3</WariantFormularza><DataWytworzeniaFa>2026-12-01T08:56:00Z</DataWytworzeniaFa><SystemInfo>Aplikacja Podatnika KSeF</SystemInfo></Naglowek>
+<Podmiot1><DaneIdentyfikacyjne><NIP>7276561718</NIP><Nazwa>Trans-Kos Jan Kos</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Spółdzielców 14</AdresL1><AdresL2>62-510 Konin</AdresL2></Adres><DaneKontaktowe><Email>biuro@transkos-transport.pl</Email></DaneKontaktowe></Podmiot1>
+<Podmiot2><DaneIdentyfikacyjne><NIP>7798067992</NIP><Nazwa>Wisłotrans Logistyka Sp. z o.o.</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Starołęcka 214</AdresL1><AdresL2>61-361 Poznań</AdresL2></Adres><JST>2</JST><GV>2</GV></Podmiot2>
+<Fa>
+<KodWaluty>EUR</KodWaluty>
+<P_1>2026-12-01</P_1>
+<P_1M>Konin</P_1M>
+<P_2>FV/011/12/2026</P_2>
+<P_13_6_1>4702.00</P_13_6_1>
+<P_15>4702.00</P_15>
+<Adnotacje><P_16>2</P_16><P_17>2</P_17><P_18>2</P_18><P_18A>2</P_18A><Zwolnienie><P_19N>1</P_19N></Zwolnienie><NoweSrodkiTransportu><P_22N>1</P_22N></NoweSrodkiTransportu><P_23>2</P_23><PMarzy><P_PMarzyN>1</P_PMarzyN></PMarzy></Adnotacje><RodzajFaktury>VAT</RodzajFaktury>
+<DodatkowyOpis><Klucz>Kurs</Klucz><Wartosc>NBP 232/A/NBP/2026 z 30.11.2026: 4,2769</Wartosc></DodatkowyOpis>
+<FaWiersz><NrWierszaFa>1</NrWierszaFa><P_7>Transport Ostrava – Swarzędz, zlec. PZ-2611-0082</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>519.00</P_9A><P_11>519.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2769</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>2</NrWierszaFa><P_7>Transport Września – Herford, zlec. PZ-2611-0286</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1044.00</P_9A><P_11>1044.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2769</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>3</NrWierszaFa><P_7>Transport Swarzędz – Köln, zlec. PZ-2611-0333</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1209.00</P_9A><P_11>1209.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2769</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>4</NrWierszaFa><P_7>Transport Wronki – Ludwigsfelde, zlec. PZ-2611-0353</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>447.00</P_9A><P_11>447.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2769</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>5</NrWierszaFa><P_7>Transport Września – Herford, zlec. PZ-2611-0647</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>957.00</P_9A><P_11>957.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2769</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>6</NrWierszaFa><P_7>Transport Ostrava – Swarzędz, zlec. PZ-2611-0845</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>526.00</P_9A><P_11>526.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2769</KursWaluty></FaWiersz>
+<Platnosc><TerminPlatnosci><Termin>2027-01-15</Termin></TerminPlatnosci><FormaPlatnosci>6</FormaPlatnosci><RachunekBankowy><NrRB>PL70109545601354978641762602</NrRB></RachunekBankowy></Platnosc>
+</Fa></Faktura>

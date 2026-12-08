@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Faktura xmlns:etd="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2022/01/05/eD/DefinicjeTypy/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://crd.gov.pl/wzor/2025/06/25/13775/">
+<Naglowek><KodFormularza kodSystemowy="FA (3)" wersjaSchemy="1-0E">FA</KodFormularza><WariantFormularza>3</WariantFormularza><DataWytworzeniaFa>2026-06-16T15:44:00Z</DataWytworzeniaFa><SystemInfo>KursPlan TMS 7.2 – moduł KSeF</SystemInfo></Naglowek>
+<Podmiot1><DaneIdentyfikacyjne><NIP>7798067992</NIP><Nazwa>Wisłotrans Logistyka Sp. z o.o.</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Starołęcka 214</AdresL1><AdresL2>61-361 Poznań</AdresL2></Adres><DaneKontaktowe><Email>rozliczenia@wislotrans-poznan.pl</Email><Telefon>+48 61 874 22 10</Telefon></DaneKontaktowe></Podmiot1>
+<Podmiot2><DaneIdentyfikacyjne><NIP>6185941509</NIP><Nazwa>DETALIX AUTOMOTIVE SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Kórnicka 140</AdresL1><AdresL2>62-020 Swarzędz</AdresL2></Adres><JST>2</JST><GV>2</GV></Podmiot2>
+<Fa>
+<KodWaluty>EUR</KodWaluty>
+<P_1>2026-06-16</P_1>
+<P_1M>Poznań</P_1M>
+<P_2>FVE/001/06/2026</P_2>
+<OkresFa><P_6_Od>2026-06-01</P_6_Od><P_6_Do>2026-06-15</P_6_Do></OkresFa>
+<P_13_6_1>45509.96</P_13_6_1>
+<P_15>45509.96</P_15>
+<Adnotacje><P_16>2</P_16><P_17>2</P_17><P_18>2</P_18><P_18A>2</P_18A><Zwolnienie><P_19N>1</P_19N></Zwolnienie><NoweSrodkiTransportu><P_22N>1</P_22N></NoweSrodkiTransportu><P_23>2</P_23><PMarzy><P_PMarzyN>1</P_PMarzyN></PMarzy></Adnotacje>
+<RodzajFaktury>VAT</RodzajFaktury>
+<DodatkowyOpis><Klucz>Kurs waluty</Klucz><Wartosc>Średni kurs NBP z dnia 15.06.2026, tabela nr 113/A/NBP/2026: 1 EUR = 4,2287 PLN</Wartosc></DodatkowyOpis>
+<DodatkowyOpis><Klucz>Podstawa stawki 0%</Klucz><Wartosc>Art. 83 ust. 1 pkt 23 ustawy o VAT – międzynarodowy transport towarów</Wartosc></DodatkowyOpis>
+<FaWiersz>
+<NrWierszaFa>1</NrWierszaFa>
+<P_6A>2026-06-01</P_6A>
+<P_7>Usługa transportowa Ostrava (CZ) – Swarzędz (PL), zlec. ZL/26/06/0010, zlec. klienta 4500681982, CMR 890055, nr rej. PO 9XE20, załadunek 01.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>625.00</P_9A><P_11>625.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>2</NrWierszaFa>
+<P_6A>2026-06-02</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Bratislava (SK), zlec. ZL/26/06/0011, zlec. klienta 4500249715, CMR 757175, nr rej. PO 8ML97, załadunek 01.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>960.00</P_9A><P_11>960.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>3</NrWierszaFa>
+<P_6A>2026-06-02</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Stuttgart (DE), zlec. ZL/26/06/0012, zlec. klienta 4500763904, CMR 990005, nr rej. PO 5LT27, załadunek 01.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1360.00</P_9A><P_11>1360.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>4</NrWierszaFa>
+<P_6A>2026-06-02</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Brno (CZ), zlec. ZL/26/06/0013, zlec. klienta 4500472340, CMR 776608, nr rej. PKA 4FW25, załadunek 01.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>885.00</P_9A><P_11>885.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>5</NrWierszaFa>
+<P_6A>2026-06-03</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Stuttgart (DE), zlec. ZL/26/06/0052, zlec. klienta 4500308365, CMR 826408, nr rej. PO 7JW51, załadunek 02.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1360.00</P_9A><P_11>1360.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>6</NrWierszaFa>
+<P_6A>2026-06-03</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Stuttgart (DE), zlec. ZL/26/06/0053, zlec. klienta 4500489813, CMR 989919, nr rej. PO 2VA81, załadunek 02.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1360.00</P_9A><P_11>1360.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>7</NrWierszaFa>
+<P_6A>2026-06-03</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Brno (CZ), zlec. ZL/26/06/0054, zlec. klienta 4500699016, CMR 836994, nr rej. PO 6VX81, załadunek 02.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>885.00</P_9A><P_11>885.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>8</NrWierszaFa>
+<P_6A>2026-06-05</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Bratislava (SK), zlec. ZL/26/06/0090, zlec. klienta 4500490215, CMR 515010, nr rej. PO 4YT76, załadunek 03.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>960.00</P_9A><P_11>960.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>9</NrWierszaFa>
+<P_6A>2026-06-05</P_6A>
+<P_7>Usługa transportowa Ostrava (CZ) – Swarzędz (PL), zlec. ZL/26/06/0091, zlec. klienta 4500753954, CMR 326440, nr rej. PO 8ML97, załadunek 03.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>625.00</P_9A><P_11>625.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>10</NrWierszaFa>
+<P_6A>2026-06-05</P_6A>
+<P_7>Usługa transportowa Ostrava (CZ) – Swarzędz (PL), zlec. ZL/26/06/0124, zlec. klienta 4500123646, CMR 537542, nr rej. PO 6VX81, załadunek 05.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>625.00</P_9A><P_11>625.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>11</NrWierszaFa>
+<P_6A>2026-06-06</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Köln (DE), zlec. ZL/26/06/0125, zlec. klienta 4500950353, CMR 166960, nr rej. PO 4TH23, załadunek 05.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1450.00</P_9A><P_11>1450.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>12</NrWierszaFa>
+<P_6A>2026-06-06</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – München (DE), zlec. ZL/26/06/0126, zlec. klienta 4500800634, CMR 278387, nr rej. PO 8KC20, załadunek 05.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1305.00</P_9A><P_11>1305.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>13</NrWierszaFa>
+<P_6A>2026-06-06</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Swarzędz) – 1 h, zlec. ZL/26/06/0126</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>40.00</P_9A><P_11>40.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>14</NrWierszaFa>
+<P_6A>2026-06-09</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Stuttgart (DE), zlec. ZL/26/06/0160, zlec. klienta 4500456441, CMR 295656, nr rej. PO 6VX81, załadunek 08.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1360.00</P_9A><P_11>1360.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>15</NrWierszaFa>
+<P_6A>2026-06-09</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Bratislava (SK), zlec. ZL/26/06/0162, zlec. klienta 4500561870, CMR 586626, nr rej. PO 2RH92, załadunek 08.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>960.00</P_9A><P_11>960.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>16</NrWierszaFa>
+<P_6A>2026-06-09</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Swarzędz) – 3 h, zlec. ZL/26/06/0162</P_7><P_8A>h</P_8A><P_8B>3</P_8B><P_9A>40.00</P_9A><P_11>120.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>17</NrWierszaFa>
+<P_6A>2026-06-09</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Stuttgart (DE), zlec. ZL/26/06/0163, zlec. klienta 4500505117, CMR 905273, nr rej. PO 2SC68, załadunek 08.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1360.00</P_9A><P_11>1360.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>18</NrWierszaFa>
+<P_6A>2026-06-09</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Brno (CZ), zlec. ZL/26/06/0164, zlec. klienta 4500179787, CMR 435617, nr rej. PO 8VJ40, załadunek 08.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>885.00</P_9A><P_11>885.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>19</NrWierszaFa>
+<P_6A>2026-06-09</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Brno) – 1 h, zlec. ZL/26/06/0164</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>40.00</P_9A><P_11>40.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>20</NrWierszaFa>
+<P_6A>2026-06-10</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Stuttgart (DE), zlec. ZL/26/06/0161, zlec. klienta 4500868641, CMR 465790, nr rej. PO 8GC94, załadunek 08.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1360.00</P_9A><P_11>1360.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>21</NrWierszaFa>
+<P_6A>2026-06-10</P_6A>
+<P_7>Usługa transportowa Ostrava (CZ) – Swarzędz (PL), zlec. ZL/26/06/0211, zlec. klienta 4500135449, CMR 330467, nr rej. PO 7YL51, załadunek 09.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>625.00</P_9A><P_11>625.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>22</NrWierszaFa>
+<P_6A>2026-06-10</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Ostrava) – 1 h, zlec. ZL/26/06/0211</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>40.00</P_9A><P_11>40.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>23</NrWierszaFa>
+<P_6A>2026-06-10</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Köln (DE), zlec. ZL/26/06/0212, zlec. klienta 4500474199, CMR 251548, nr rej. PO 1GT25, załadunek 09.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1450.00</P_9A><P_11>1450.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>24</NrWierszaFa>
+<P_6A>2026-06-10</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Stuttgart (DE), zlec. ZL/26/06/0213, zlec. klienta 4500816844, CMR 217594, nr rej. PO 6TL95, załadunek 09.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1360.00</P_9A><P_11>1360.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>25</NrWierszaFa>
+<P_6A>2026-06-10</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Stuttgart (DE), zlec. ZL/26/06/0214, zlec. klienta 4500691162, CMR 792556, nr rej. PGN 98127, załadunek 09.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1360.00</P_9A><P_11>1360.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>26</NrWierszaFa>
+<P_6A>2026-06-11</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Brno (CZ), zlec. ZL/26/06/0246, zlec. klienta 4500461708, CMR 913276, nr rej. PO 1XR72, załadunek 10.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>885.00</P_9A><P_11>885.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>27</NrWierszaFa>
+<P_6A>2026-06-11</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Brno) – 1 h, zlec. ZL/26/06/0246</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>40.00</P_9A><P_11>40.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>28</NrWierszaFa>
+<P_6A>2026-06-11</P_6A>
+<P_7>Usługa transportowa Ostrava (CZ) – Swarzędz (PL), zlec. ZL/26/06/0247, zlec. klienta 4500153863, CMR 159410, nr rej. PO 5PN67, załadunek 10.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>625.00</P_9A><P_11>625.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>29</NrWierszaFa>
+<P_6A>2026-06-11</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Ostrava) – 1 h, zlec. ZL/26/06/0247</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>40.00</P_9A><P_11>40.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>30</NrWierszaFa>
+<P_6A>2026-06-11</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Köln (DE), zlec. ZL/26/06/0248, zlec. klienta 4500148223, CMR 822495, nr rej. PO 4AG10, załadunek 10.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1450.00</P_9A><P_11>1450.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>31</NrWierszaFa>
+<P_6A>2026-06-11</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – München (DE), zlec. ZL/26/06/0249, zlec. klienta 4500984974, CMR 537250, nr rej. PO 7CF67, załadunek 10.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1305.00</P_9A><P_11>1305.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>32</NrWierszaFa>
+<P_6A>2026-06-11</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Swarzędz) – 1 h, zlec. ZL/26/06/0249</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>40.00</P_9A><P_11>40.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>33</NrWierszaFa>
+<P_6A>2026-06-11</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Stuttgart (DE), zlec. ZL/26/06/0250, zlec. klienta 4500371511, CMR 870492, nr rej. PO 7YL51, załadunek 10.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1360.00</P_9A><P_11>1360.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>34</NrWierszaFa>
+<P_6A>2026-06-11</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Stuttgart (DE), zlec. ZL/26/06/0251, zlec. klienta 4500601340, CMR 107768, nr rej. PKA 6GN32, załadunek 10.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1360.00</P_9A><P_11>1360.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>35</NrWierszaFa>
+<P_6A>2026-06-11</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – München (DE), zlec. ZL/26/06/0252, zlec. klienta 4500416945, CMR 660090, nr rej. PO 8EK29, załadunek 10.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1305.00</P_9A><P_11>1305.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>36</NrWierszaFa>
+<P_6A>2026-06-11</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Bratislava (SK), zlec. ZL/26/06/0253, zlec. klienta 4500179491, CMR 849881, nr rej. PO 3TC41, załadunek 10.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>960.00</P_9A><P_11>960.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>37</NrWierszaFa>
+<P_6A>2026-06-11</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Bratislava) – 1 h, zlec. ZL/26/06/0253</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>40.00</P_9A><P_11>40.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>38</NrWierszaFa>
+<P_6A>2026-06-11</P_6A>
+<P_7>Usługa transportowa Ostrava (CZ) – Swarzędz (PL), zlec. ZL/26/06/0254, zlec. klienta 4500492569, CMR 120969, nr rej. PO 8VJ40, załadunek 10.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>625.00</P_9A><P_11>625.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>39</NrWierszaFa>
+<P_6A>2026-06-12</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Stuttgart (DE), zlec. ZL/26/06/0284, zlec. klienta 4500882486, CMR 528469, nr rej. EL 5VU81, załadunek 11.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1360.00</P_9A><P_11>1360.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>40</NrWierszaFa>
+<P_6A>2026-06-12</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – München (DE), zlec. ZL/26/06/0285, zlec. klienta 4500538598, CMR 961212, nr rej. PO 5PN67, załadunek 11.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1305.00</P_9A><P_11>1305.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>41</NrWierszaFa>
+<P_6A>2026-06-12</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Bratislava (SK), zlec. ZL/26/06/0286, zlec. klienta 4500118497, CMR 500298, nr rej. PO 7FK41, załadunek 11.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>960.00</P_9A><P_11>960.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>42</NrWierszaFa>
+<P_6A>2026-06-13</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Brno (CZ), zlec. ZL/26/06/0334, zlec. klienta 4500415873, CMR 444467, nr rej. PO 4LU78, załadunek 12.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>885.00</P_9A><P_11>885.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>43</NrWierszaFa>
+<P_6A>2026-06-13</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Stuttgart (DE), zlec. ZL/26/06/0335, zlec. klienta 4500410302, CMR 840860, nr rej. PO 2LN31, załadunek 12.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1360.00</P_9A><P_11>1360.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>44</NrWierszaFa>
+<P_6A>2026-06-13</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Swarzędz) – 2 h, zlec. ZL/26/06/0335</P_7><P_8A>h</P_8A><P_8B>2</P_8B><P_9A>40.00</P_9A><P_11>80.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>45</NrWierszaFa>
+<P_6A>2026-06-13</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Stuttgart (DE), zlec. ZL/26/06/0337, zlec. klienta 4500477362, CMR 461367, nr rej. PO 9SF60, załadunek 12.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1360.00</P_9A><P_11>1360.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>46</NrWierszaFa>
+<P_6A>2026-06-13</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Stuttgart) – 6 h, zlec. ZL/26/06/0337</P_7><P_8A>h</P_8A><P_8B>6</P_8B><P_9A>40.00</P_9A><P_11>240.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>47</NrWierszaFa>
+<P_6A>2026-06-15</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Stuttgart (DE), zlec. ZL/26/06/0333, zlec. klienta 4500557797, CMR 442739, nr rej. PO 7RC99, załadunek 12.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1360.00</P_9A><P_11>1360.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>48</NrWierszaFa>
+<P_6A>2026-06-15</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Stuttgart (DE), zlec. ZL/26/06/0336, zlec. klienta 4500795668, CMR 176131, nr rej. EL 70995, załadunek 12.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1360.00</P_9A><P_11>1360.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>49</NrWierszaFa>
+<P_6A>2026-06-15</P_6A>
+<P_7>Usługa transportowa Ostrava (CZ) – Swarzędz (PL), zlec. ZL/26/06/0366, zlec. klienta 4500760475, CMR 277538, nr rej. PO 4KV87, załadunek 13.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>625.00</P_9A><P_11>625.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>50</NrWierszaFa>
+<P_7>Dopłata paliwowa 2,8% do frachtów z załadunkiem w 06/2026 (indeks ON 05/2026: 6,02 zł/l) od kwoty 43 570,00 EUR</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1219.96</P_9A><P_11>1219.96</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.2287</KursWaluty>
+</FaWiersz>
+<Platnosc><TerminPlatnosci><Termin>2026-08-15</Termin></TerminPlatnosci><FormaPlatnosci>6</FormaPlatnosci><RachunekBankowy><NrRB>PL58187333104182338465995429</NrRB><SWIFT>WBKUPLP1XXX</SWIFT><NazwaBanku>Wielkopolski Bank Kupiecki S.A.</NazwaBanku></RachunekBankowy></Platnosc>
+<WarunkiTransakcji>
+<Zamowienia><DataZamowienia>2026-05-31</DataZamowienia><NrZamowienia>4500681982</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-05-30</DataZamowienia><NrZamowienia>4500249715</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-05-29</DataZamowienia><NrZamowienia>4500763904</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-05-31</DataZamowienia><NrZamowienia>4500472340</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-05-31</DataZamowienia><NrZamowienia>4500308365</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-05-31</DataZamowienia><NrZamowienia>4500489813</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-05-29</DataZamowienia><NrZamowienia>4500699016</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-05-30</DataZamowienia><NrZamowienia>4500490215</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-05-30</DataZamowienia><NrZamowienia>4500753954</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-01</DataZamowienia><NrZamowienia>4500123646</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-04</DataZamowienia><NrZamowienia>4500950353</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-03</DataZamowienia><NrZamowienia>4500800634</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-06</DataZamowienia><NrZamowienia>4500456441</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-05</DataZamowienia><NrZamowienia>4500561870</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-07</DataZamowienia><NrZamowienia>4500505117</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-04</DataZamowienia><NrZamowienia>4500179787</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-05</DataZamowienia><NrZamowienia>4500868641</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-08</DataZamowienia><NrZamowienia>4500135449</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-05</DataZamowienia><NrZamowienia>4500474199</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-07</DataZamowienia><NrZamowienia>4500816844</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-08</DataZamowienia><NrZamowienia>4500691162</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-08</DataZamowienia><NrZamowienia>4500461708</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-08</DataZamowienia><NrZamowienia>4500153863</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-09</DataZamowienia><NrZamowienia>4500148223</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-09</DataZamowienia><NrZamowienia>4500984974</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-07</DataZamowienia><NrZamowienia>4500371511</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-09</DataZamowienia><NrZamowienia>4500601340</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-07</DataZamowienia><NrZamowienia>4500416945</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-08</DataZamowienia><NrZamowienia>4500179491</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-08</DataZamowienia><NrZamowienia>4500492569</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-10</DataZamowienia><NrZamowienia>4500882486</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-10</DataZamowienia><NrZamowienia>4500538598</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-07</DataZamowienia><NrZamowienia>4500118497</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-11</DataZamowienia><NrZamowienia>4500415873</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-08</DataZamowienia><NrZamowienia>4500410302</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-11</DataZamowienia><NrZamowienia>4500477362</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-09</DataZamowienia><NrZamowienia>4500557797</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-11</DataZamowienia><NrZamowienia>4500795668</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-10</DataZamowienia><NrZamowienia>4500760475</NrZamowienia></Zamowienia>
+</WarunkiTransakcji>
+</Fa>
+<Stopka><Informacje><StopkaFaktury>Wisłotrans Logistyka Sp. z o.o., Sąd Rejonowy Poznań – Nowe Miasto i Wilda w Poznaniu, VIII Wydział Gospodarczy KRS, KRS 0000214877, kapitał zakładowy 2 500 000,00 zł. Licencja wspólnotowa nr PL 0118742/2014, ważna do 15.04.2029.</StopkaFaktury></Informacje><Rejestry><KRS>0000214877</KRS><REGON>632505357</REGON></Rejestry></Stopka>
+</Faktura>

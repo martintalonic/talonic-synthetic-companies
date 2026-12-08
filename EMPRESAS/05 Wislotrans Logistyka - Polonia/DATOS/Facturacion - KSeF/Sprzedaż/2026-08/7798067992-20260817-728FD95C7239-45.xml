@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Faktura xmlns:etd="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2022/01/05/eD/DefinicjeTypy/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://crd.gov.pl/wzor/2025/06/25/13775/">
+<Naglowek><KodFormularza kodSystemowy="FA (3)" wersjaSchemy="1-0E">FA</KodFormularza><WariantFormularza>3</WariantFormularza><DataWytworzeniaFa>2026-08-17T16:11:00Z</DataWytworzeniaFa><SystemInfo>KursPlan TMS 7.2 – moduł KSeF</SystemInfo></Naglowek>
+<Podmiot1><DaneIdentyfikacyjne><NIP>7798067992</NIP><Nazwa>Wisłotrans Logistyka Sp. z o.o.</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Starołęcka 214</AdresL1><AdresL2>61-361 Poznań</AdresL2></Adres><DaneKontaktowe><Email>rozliczenia@wislotrans-poznan.pl</Email><Telefon>+48 61 874 22 10</Telefon></DaneKontaktowe></Podmiot1>
+<Podmiot2><DaneIdentyfikacyjne><NIP>6180786990</NIP><Nazwa>MEBLE WARTA SPÓŁKA AKCYJNA</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Fabryczna 18</AdresL1><AdresL2>62-300 Września</AdresL2></Adres><JST>2</JST><GV>2</GV></Podmiot2>
+<Fa>
+<KodWaluty>EUR</KodWaluty>
+<P_1>2026-08-17</P_1>
+<P_1M>Poznań</P_1M>
+<P_2>FVE/004/08/2026</P_2>
+<OkresFa><P_6_Od>2026-08-01</P_6_Od><P_6_Do>2026-08-14</P_6_Do></OkresFa>
+<P_13_6_1>47956.11</P_13_6_1>
+<P_15>47956.11</P_15>
+<Adnotacje><P_16>2</P_16><P_17>2</P_17><P_18>2</P_18><P_18A>2</P_18A><Zwolnienie><P_19N>1</P_19N></Zwolnienie><NoweSrodkiTransportu><P_22N>1</P_22N></NoweSrodkiTransportu><P_23>2</P_23><PMarzy><P_PMarzyN>1</P_PMarzyN></PMarzy></Adnotacje>
+<RodzajFaktury>VAT</RodzajFaktury>
+<DodatkowyOpis><Klucz>Kurs waluty</Klucz><Wartosc>Średni kurs NBP z dnia 14.08.2026, tabela nr 157/A/NBP/2026: 1 EUR = 4,1748 PLN</Wartosc></DodatkowyOpis>
+<DodatkowyOpis><Klucz>Podstawa stawki 0%</Klucz><Wartosc>Art. 83 ust. 1 pkt 23 ustawy o VAT – międzynarodowy transport towarów</Wartosc></DodatkowyOpis>
+<FaWiersz>
+<NrWierszaFa>1</NrWierszaFa>
+<P_6A>2026-08-01</P_6A>
+<P_7>Usługa transportowa Września (PL) – Herford (DE), zlec. ZL/26/07/0874, zlec. klienta ZT-28868/26, CMR 859567, nr rej. PO 7KC51, załadunek 31.07.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1190.00</P_9A><P_11>1190.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>2</NrWierszaFa>
+<P_6A>2026-08-01</P_6A>
+<P_7>Usługa transportowa Września (PL) – Tilburg (NL), zlec. ZL/26/07/0875, zlec. klienta ZT-21336/26, CMR 961746, nr rej. PO 2PJ63, załadunek 31.07.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1685.00</P_9A><P_11>1685.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>3</NrWierszaFa>
+<P_6A>2026-08-01</P_6A>
+<P_7>Usługa transportowa Września (PL) – Herford (DE), zlec. ZL/26/07/0876, zlec. klienta ZT-25472/26, CMR 134944, nr rej. PO 5WC91, załadunek 31.07.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1190.00</P_9A><P_11>1190.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>4</NrWierszaFa>
+<P_6A>2026-08-04</P_6A>
+<P_7>Usługa transportowa Września (PL) – Herford (DE), zlec. ZL/26/08/0003, zlec. klienta ZT-29998/26, CMR 871450, nr rej. PO 1JU71, załadunek 03.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1190.00</P_9A><P_11>1190.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>5</NrWierszaFa>
+<P_6A>2026-08-04</P_6A>
+<P_7>Usługa transportowa Września (PL) – Bielefeld (DE), zlec. ZL/26/08/0009, zlec. klienta ZT-22111/26, CMR 234079, nr rej. PO 9CX83, załadunek 03.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1140.00</P_9A><P_11>1140.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>6</NrWierszaFa>
+<P_6A>2026-08-04</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Bielefeld) – 4 h, zlec. ZL/26/08/0009</P_7><P_8A>h</P_8A><P_8B>4</P_8B><P_9A>40.00</P_9A><P_11>160.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>7</NrWierszaFa>
+<P_6A>2026-08-04</P_6A>
+<P_7>Usługa transportowa Września (PL) – Bielefeld (DE), zlec. ZL/26/08/0012, zlec. klienta ZT-23582/26, CMR 693118, nr rej. PO 5HG27, załadunek 03.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1140.00</P_9A><P_11>1140.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>8</NrWierszaFa>
+<P_6A>2026-08-05</P_6A>
+<P_7>Usługa transportowa Września (PL) – Saint-Priest (FR), zlec. ZL/26/08/0006, zlec. klienta ZT-24891/26, CMR 826213, nr rej. PO 2EN90, załadunek 03.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2380.00</P_9A><P_11>2380.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>9</NrWierszaFa>
+<P_6A>2026-08-05</P_6A>
+<P_7>Usługa transportowa Września (PL) – Herford (DE), zlec. ZL/26/08/0045, zlec. klienta ZT-27233/26, CMR 124761, nr rej. PO 3TW28, załadunek 04.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1190.00</P_9A><P_11>1190.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>10</NrWierszaFa>
+<P_6A>2026-08-05</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Września) – 1 h, zlec. ZL/26/08/0045</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>40.00</P_9A><P_11>40.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>11</NrWierszaFa>
+<P_6A>2026-08-05</P_6A>
+<P_7>Usługa transportowa Września (PL) – Herford (DE), zlec. ZL/26/08/0048, zlec. klienta ZT-21788/26, CMR 429852, nr rej. PO 3XR18, załadunek 04.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1190.00</P_9A><P_11>1190.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>12</NrWierszaFa>
+<P_6A>2026-08-05</P_6A>
+<P_7>Usługa transportowa Września (PL) – Herford (DE), zlec. ZL/26/08/0049, zlec. klienta ZT-29317/26, CMR 439727, nr rej. PGN 26096, załadunek 04.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1190.00</P_9A><P_11>1190.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>13</NrWierszaFa>
+<P_6A>2026-08-05</P_6A>
+<P_7>Usługa transportowa Września (PL) – Herford (DE), zlec. ZL/26/08/0050, zlec. klienta ZT-22183/26, CMR 601682, nr rej. PO 7VA77, załadunek 04.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1190.00</P_9A><P_11>1190.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>14</NrWierszaFa>
+<P_6A>2026-08-05</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Bielefeld (DE), zlec. ZL/26/08/0051, zlec. klienta ZT-21858/26, CMR 654009, nr rej. PO 4EK51, załadunek 04.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1160.00</P_9A><P_11>1160.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>15</NrWierszaFa>
+<P_6A>2026-08-06</P_6A>
+<P_7>Usługa transportowa Września (PL) – Bielefeld (DE), zlec. ZL/26/08/0087, zlec. klienta ZT-20686/26, CMR 623961, nr rej. PO 3VU37, załadunek 05.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1140.00</P_9A><P_11>1140.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>16</NrWierszaFa>
+<P_6A>2026-08-06</P_6A>
+<P_7>Usługa transportowa Września (PL) – Duisburg (DE), zlec. ZL/26/08/0088, zlec. klienta ZT-22876/26, CMR 404587, nr rej. PO 5JC32, załadunek 05.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1520.00</P_9A><P_11>1520.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>17</NrWierszaFa>
+<P_6A>2026-08-07</P_6A>
+<P_7>Usługa transportowa Września (PL) – Bielefeld (DE), zlec. ZL/26/08/0114, zlec. klienta ZT-27489/26, CMR 126606, nr rej. PO 1GT25, załadunek 06.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1140.00</P_9A><P_11>1140.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>18</NrWierszaFa>
+<P_6A>2026-08-07</P_6A>
+<P_7>Usługa transportowa Września (PL) – Bielefeld (DE), zlec. ZL/26/08/0115, zlec. klienta ZT-29061/26, CMR 901877, nr rej. PO 8ML97, załadunek 06.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1140.00</P_9A><P_11>1140.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>19</NrWierszaFa>
+<P_6A>2026-08-07</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Bielefeld) – 1 h, zlec. ZL/26/08/0115</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>40.00</P_9A><P_11>40.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>20</NrWierszaFa>
+<P_6A>2026-08-07</P_6A>
+<P_7>Usługa transportowa Września (PL) – Bielefeld (DE), zlec. ZL/26/08/0116, zlec. klienta ZT-20455/26, CMR 318199, nr rej. PO 9SF60, załadunek 06.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1140.00</P_9A><P_11>1140.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>21</NrWierszaFa>
+<P_6A>2026-08-07</P_6A>
+<P_7>Usługa transportowa Września (PL) – Tilburg (NL), zlec. ZL/26/08/0119, zlec. klienta ZT-22588/26, CMR 885672, nr rej. PO 6NL43, załadunek 06.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1685.00</P_9A><P_11>1685.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>22</NrWierszaFa>
+<P_6A>2026-08-07</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Tilburg) – 1 h, zlec. ZL/26/08/0119</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>40.00</P_9A><P_11>40.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>23</NrWierszaFa>
+<P_6A>2026-08-07</P_6A>
+<P_7>Usługa transportowa Września (PL) – Herford (DE), zlec. ZL/26/08/0120, zlec. klienta ZT-25649/26, CMR 234343, nr rej. PKN 2WJ36, załadunek 06.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1190.00</P_9A><P_11>1190.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>24</NrWierszaFa>
+<P_6A>2026-08-08</P_6A>
+<P_7>Usługa transportowa Września (PL) – Duisburg (DE), zlec. ZL/26/08/0121, zlec. klienta ZT-23692/26, CMR 579471, nr rej. POS 68613, załadunek 06.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1520.00</P_9A><P_11>1520.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>25</NrWierszaFa>
+<P_6A>2026-08-08</P_6A>
+<P_7>Usługa transportowa Września (PL) – Bielefeld (DE), zlec. ZL/26/08/0150, zlec. klienta ZT-24464/26, CMR 964005, nr rej. PO 2ET93, załadunek 07.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1140.00</P_9A><P_11>1140.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>26</NrWierszaFa>
+<P_6A>2026-08-08</P_6A>
+<P_7>Usługa transportowa Września (PL) – Herford (DE), zlec. ZL/26/08/0152, zlec. klienta ZT-25100/26, CMR 353143, nr rej. PO 3JA15, załadunek 07.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1190.00</P_9A><P_11>1190.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>27</NrWierszaFa>
+<P_6A>2026-08-10</P_6A>
+<P_7>Usługa transportowa Września (PL) – Herford (DE), zlec. ZL/26/08/0149, zlec. klienta ZT-23342/26, CMR 798407, nr rej. PO 2SC68, załadunek 07.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1190.00</P_9A><P_11>1190.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>28</NrWierszaFa>
+<P_6A>2026-08-10</P_6A>
+<P_7>Usługa transportowa Września (PL) – Duisburg (DE), zlec. ZL/26/08/0151, zlec. klienta ZT-24140/26, CMR 796399, nr rej. PO 8NG96, załadunek 07.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1520.00</P_9A><P_11>1520.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>29</NrWierszaFa>
+<P_6A>2026-08-10</P_6A>
+<P_7>Usługa transportowa Września (PL) – Tilburg (NL), zlec. ZL/26/08/0183, zlec. klienta ZT-22601/26, CMR 792504, nr rej. PO 2VW46, załadunek 08.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1685.00</P_9A><P_11>1685.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>30</NrWierszaFa>
+<P_6A>2026-08-10</P_6A>
+<P_7>Usługa transportowa Września (PL) – Bielefeld (DE), zlec. ZL/26/08/0184, zlec. klienta ZT-20302/26, CMR 491482, nr rej. PO 9SF60, załadunek 08.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1140.00</P_9A><P_11>1140.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>31</NrWierszaFa>
+<P_6A>2026-08-11</P_6A>
+<P_7>Usługa transportowa Września (PL) – Herford (DE), zlec. ZL/26/08/0189, zlec. klienta ZT-26659/26, CMR 723881, nr rej. PO 1JU71, załadunek 10.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1190.00</P_9A><P_11>1190.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>32</NrWierszaFa>
+<P_6A>2026-08-11</P_6A>
+<P_7>Usługa transportowa Września (PL) – Bielefeld (DE), zlec. ZL/26/08/0191, zlec. klienta ZT-21124/26, CMR 852412, nr rej. PO 3TW28, załadunek 10.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1140.00</P_9A><P_11>1140.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>33</NrWierszaFa>
+<P_6A>2026-08-12</P_6A>
+<P_7>Usługa transportowa Września (PL) – Saint-Priest (FR), zlec. ZL/26/08/0190, zlec. klienta ZT-26818/26, CMR 945219, nr rej. PO 3VU37, załadunek 10.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2380.00</P_9A><P_11>2380.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>34</NrWierszaFa>
+<P_6A>2026-08-12</P_6A>
+<P_7>Usługa transportowa Września (PL) – Bielefeld (DE), zlec. ZL/26/08/0228, zlec. klienta ZT-26866/26, CMR 737884, nr rej. PKN 2PG29, załadunek 11.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1140.00</P_9A><P_11>1140.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>35</NrWierszaFa>
+<P_6A>2026-08-13</P_6A>
+<P_7>Usługa transportowa Września (PL) – Tilburg (NL), zlec. ZL/26/08/0225, zlec. klienta ZT-28028/26, CMR 829566, nr rej. PO 3JA15, załadunek 11.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1685.00</P_9A><P_11>1685.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>36</NrWierszaFa>
+<P_6A>2026-08-13</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Bielefeld (DE), zlec. ZL/26/08/0254, zlec. klienta ZT-22365/26, CMR 173195, nr rej. PO 8GC94, załadunek 12.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1160.00</P_9A><P_11>1160.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>37</NrWierszaFa>
+<P_6A>2026-08-13</P_6A>
+<P_7>Usługa transportowa Września (PL) – Duisburg (DE), zlec. ZL/26/08/0256, zlec. klienta ZT-24146/26, CMR 885516, nr rej. PO 5PN67, załadunek 12.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1520.00</P_9A><P_11>1520.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>38</NrWierszaFa>
+<P_6A>2026-08-14</P_6A>
+<P_7>Usługa transportowa Września (PL) – Duisburg (DE), zlec. ZL/26/08/0257, zlec. klienta ZT-21265/26, CMR 621880, nr rej. PO 5MV17, załadunek 12.08.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1520.00</P_9A><P_11>1520.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>39</NrWierszaFa>
+<P_7>Dopłata paliwowa 3,3% do frachtów z załadunkiem w 07/2026 (indeks ON 06/2026: 6,10 zł/l) od kwoty 4 065,00 EUR</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>134.15</P_9A><P_11>134.15</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>40</NrWierszaFa>
+<P_7>Dopłata paliwowa 3,9% do frachtów z załadunkiem w 08/2026 (indeks ON 07/2026: 6,21 zł/l) od kwoty 41 845,00 EUR</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1631.96</P_9A><P_11>1631.96</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1748</KursWaluty>
+</FaWiersz>
+<Platnosc><TerminPlatnosci><Termin>2026-10-01</Termin></TerminPlatnosci><FormaPlatnosci>6</FormaPlatnosci><RachunekBankowy><NrRB>PL58187333104182338465995429</NrRB><SWIFT>WBKUPLP1XXX</SWIFT><NazwaBanku>Wielkopolski Bank Kupiecki S.A.</NazwaBanku></RachunekBankowy></Platnosc>
+<WarunkiTransakcji>
+<Zamowienia><DataZamowienia>2026-07-30</DataZamowienia><NrZamowienia>ZT-28868/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-07-28</DataZamowienia><NrZamowienia>ZT-21336/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-07-28</DataZamowienia><NrZamowienia>ZT-25472/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-01</DataZamowienia><NrZamowienia>ZT-29998/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-07-31</DataZamowienia><NrZamowienia>ZT-22111/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-07-30</DataZamowienia><NrZamowienia>ZT-23582/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-02</DataZamowienia><NrZamowienia>ZT-24891/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-02</DataZamowienia><NrZamowienia>ZT-27233/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-03</DataZamowienia><NrZamowienia>ZT-21788/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-03</DataZamowienia><NrZamowienia>ZT-29317/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-03</DataZamowienia><NrZamowienia>ZT-22183/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-01</DataZamowienia><NrZamowienia>ZT-21858/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-04</DataZamowienia><NrZamowienia>ZT-20686/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-04</DataZamowienia><NrZamowienia>ZT-22876/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-05</DataZamowienia><NrZamowienia>ZT-27489/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-04</DataZamowienia><NrZamowienia>ZT-29061/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-04</DataZamowienia><NrZamowienia>ZT-20455/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-03</DataZamowienia><NrZamowienia>ZT-22588/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-02</DataZamowienia><NrZamowienia>ZT-25649/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-05</DataZamowienia><NrZamowienia>ZT-23692/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-05</DataZamowienia><NrZamowienia>ZT-24464/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-05</DataZamowienia><NrZamowienia>ZT-25100/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-05</DataZamowienia><NrZamowienia>ZT-23342/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-05</DataZamowienia><NrZamowienia>ZT-24140/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-06</DataZamowienia><NrZamowienia>ZT-22601/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-06</DataZamowienia><NrZamowienia>ZT-20302/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-08</DataZamowienia><NrZamowienia>ZT-26659/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-09</DataZamowienia><NrZamowienia>ZT-21124/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-07</DataZamowienia><NrZamowienia>ZT-26818/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-07</DataZamowienia><NrZamowienia>ZT-26866/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-09</DataZamowienia><NrZamowienia>ZT-28028/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-08</DataZamowienia><NrZamowienia>ZT-22365/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-10</DataZamowienia><NrZamowienia>ZT-24146/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-08-10</DataZamowienia><NrZamowienia>ZT-21265/26</NrZamowienia></Zamowienia>
+</WarunkiTransakcji>
+</Fa>
+<Stopka><Informacje><StopkaFaktury>Wisłotrans Logistyka Sp. z o.o., Sąd Rejonowy Poznań – Nowe Miasto i Wilda w Poznaniu, VIII Wydział Gospodarczy KRS, KRS 0000214877, kapitał zakładowy 2 500 000,00 zł. Licencja wspólnotowa nr PL 0118742/2014, ważna do 15.04.2029.</StopkaFaktury></Informacje><Rejestry><KRS>0000214877</KRS><REGON>632505357</REGON></Rejestry></Stopka>
+</Faktura>

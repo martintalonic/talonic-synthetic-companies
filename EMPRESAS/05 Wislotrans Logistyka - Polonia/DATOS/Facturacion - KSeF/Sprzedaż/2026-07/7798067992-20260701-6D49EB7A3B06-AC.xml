@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Faktura xmlns:etd="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2022/01/05/eD/DefinicjeTypy/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://crd.gov.pl/wzor/2025/06/25/13775/">
+<Naglowek><KodFormularza kodSystemowy="FA (3)" wersjaSchemy="1-0E">FA</KodFormularza><WariantFormularza>3</WariantFormularza><DataWytworzeniaFa>2026-07-01T16:45:00Z</DataWytworzeniaFa><SystemInfo>KursPlan TMS 7.2 – moduł KSeF</SystemInfo></Naglowek>
+<Podmiot1><DaneIdentyfikacyjne><NIP>7798067992</NIP><Nazwa>Wisłotrans Logistyka Sp. z o.o.</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Starołęcka 214</AdresL1><AdresL2>61-361 Poznań</AdresL2></Adres><DaneKontaktowe><Email>rozliczenia@wislotrans-poznan.pl</Email><Telefon>+48 61 874 22 10</Telefon></DaneKontaktowe></Podmiot1>
+<Podmiot2><DaneIdentyfikacyjne><KodUE>NL</KodUE><NrVatUE>030929088B01</NrVatUE><Nazwa>Van der Meulen Distributie B.V.</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>NL</KodKraju><AdresL1>Celsiusweg 12</AdresL1><AdresL2>5928 PR Venlo</AdresL2></Adres><JST>2</JST><GV>2</GV></Podmiot2>
+<Fa>
+<KodWaluty>EUR</KodWaluty>
+<P_1>2026-07-01</P_1>
+<P_1M>Poznań</P_1M>
+<P_2>FVE/049/07/2026</P_2>
+<OkresFa><P_6_Od>2026-06-03</P_6_Od><P_6_Do>2026-06-30</P_6_Do></OkresFa>
+<P_13_9>67542.36</P_13_9>
+<P_15>67542.36</P_15>
+<Adnotacje><P_16>2</P_16><P_17>2</P_17><P_18>1</P_18><P_18A>2</P_18A><Zwolnienie><P_19N>1</P_19N></Zwolnienie><NoweSrodkiTransportu><P_22N>1</P_22N></NoweSrodkiTransportu><P_23>2</P_23><PMarzy><P_PMarzyN>1</P_PMarzyN></PMarzy></Adnotacje>
+<RodzajFaktury>VAT</RodzajFaktury>
+<DodatkowyOpis><Klucz>Kurs waluty</Klucz><Wartosc>Średni kurs NBP z dnia 30.06.2026, tabela nr 124/A/NBP/2026: 1 EUR = 4,1959 PLN</Wartosc></DodatkowyOpis>
+<DodatkowyOpis><Klucz>Uwagi</Klucz><Wartosc>Odwrotne obciążenie – reverse charge (art. 28b ustawy o VAT, art. 196 dyrektywy 2006/112/WE)</Wartosc></DodatkowyOpis>
+<FaWiersz>
+<NrWierszaFa>1</NrWierszaFa>
+<P_6A>2026-06-03</P_6A>
+<P_7>Usługa transportowa Venlo (NL) – Stryków (PL), zlec. ZL/26/06/0014, zlec. klienta VDM-258272, CMR 908759, nr rej. PO 5PF37, załadunek 01.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1840.00</P_9A><P_11>1840.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>2</NrWierszaFa>
+<P_6A>2026-06-05</P_6A>
+<P_7>Usługa transportowa Bielany Wrocławskie (PL) – Venlo (NL), zlec. ZL/26/06/0092, zlec. klienta VDM-251105, CMR 466734, nr rej. PO 7CF67, załadunek 03.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1645.00</P_9A><P_11>1645.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>3</NrWierszaFa>
+<P_6A>2026-06-06</P_6A>
+<P_7>Usługa transportowa Bielany Wrocławskie (PL) – Venlo (NL), zlec. ZL/26/06/0127, zlec. klienta VDM-253175, CMR 232547, nr rej. PO 4XH46, załadunek 05.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1645.00</P_9A><P_11>1645.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>4</NrWierszaFa>
+<P_6A>2026-06-06</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Venlo) – 4 h, zlec. ZL/26/06/0127</P_7><P_8A>h</P_8A><P_8B>4</P_8B><P_9A>40.00</P_9A><P_11>160.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>5</NrWierszaFa>
+<P_6A>2026-06-08</P_6A>
+<P_7>Usługa transportowa Bielany Wrocławskie (PL) – Venlo (NL), zlec. ZL/26/06/0145, zlec. klienta VDM-258650, CMR 601120, nr rej. PO 9CM81, załadunek 06.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1645.00</P_9A><P_11>1645.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>6</NrWierszaFa>
+<P_6A>2026-06-09</P_6A>
+<P_7>Usługa transportowa Venlo (NL) – Stryków (PL), zlec. ZL/26/06/0165, zlec. klienta VDM-250995, CMR 156996, nr rej. PO 4XH46, załadunek 08.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1840.00</P_9A><P_11>1840.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>7</NrWierszaFa>
+<P_6A>2026-06-09</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Stryków) – 3 h, zlec. ZL/26/06/0165</P_7><P_8A>h</P_8A><P_8B>3</P_8B><P_9A>40.00</P_9A><P_11>120.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>8</NrWierszaFa>
+<P_6A>2026-06-09</P_6A>
+<P_7>Usługa transportowa Venlo (NL) – Stryków (PL), zlec. ZL/26/06/0166, zlec. klienta VDM-256339, CMR 789432, nr rej. PO 7CF67, załadunek 08.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1840.00</P_9A><P_11>1840.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>9</NrWierszaFa>
+<P_6A>2026-06-10</P_6A>
+<P_7>Usługa transportowa Gądki (PL) – Venlo (NL), zlec. ZL/26/06/0167, zlec. klienta VDM-257156, CMR 551147, nr rej. PGN 16004, załadunek 08.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1415.00</P_9A><P_11>1415.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>10</NrWierszaFa>
+<P_6A>2026-06-10</P_6A>
+<P_7>Usługa transportowa Bielany Wrocławskie (PL) – Venlo (NL), zlec. ZL/26/06/0215, zlec. klienta VDM-253273, CMR 911998, nr rej. PO 3JA15, załadunek 09.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1645.00</P_9A><P_11>1645.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>11</NrWierszaFa>
+<P_6A>2026-06-10</P_6A>
+<P_7>Usługa transportowa Stryków (PL) – Venlo (NL), zlec. ZL/26/06/0216, zlec. klienta VDM-254955, CMR 959762, nr rej. PO 8ME61, załadunek 09.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1680.00</P_9A><P_11>1680.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>12</NrWierszaFa>
+<P_6A>2026-06-11</P_6A>
+<P_7>Usługa transportowa Venlo (NL) – Stryków (PL), zlec. ZL/26/06/0217, zlec. klienta VDM-255933, CMR 257776, nr rej. PO 9CM81, załadunek 09.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1840.00</P_9A><P_11>1840.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>13</NrWierszaFa>
+<P_6A>2026-06-11</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Venlo) – 1 h, zlec. ZL/26/06/0217</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>40.00</P_9A><P_11>40.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>14</NrWierszaFa>
+<P_6A>2026-06-12</P_6A>
+<P_7>Usługa transportowa Bielany Wrocławskie (PL) – Venlo (NL), zlec. ZL/26/06/0255, zlec. klienta VDM-250037, CMR 141285, nr rej. PO 9EE71, załadunek 10.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1645.00</P_9A><P_11>1645.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>15</NrWierszaFa>
+<P_6A>2026-06-13</P_6A>
+<P_7>Usługa transportowa Venlo (NL) – Stryków (PL), zlec. ZL/26/06/0287, zlec. klienta VDM-257007, CMR 680842, nr rej. PO 3JA15, załadunek 11.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1840.00</P_9A><P_11>1840.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>16</NrWierszaFa>
+<P_6A>2026-06-15</P_6A>
+<P_7>Usługa transportowa Gądki (PL) – Venlo (NL), zlec. ZL/26/06/0338, zlec. klienta VDM-259027, CMR 486678, nr rej. PO 5PF37, załadunek 12.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1415.00</P_9A><P_11>1415.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>17</NrWierszaFa>
+<P_6A>2026-06-16</P_6A>
+<P_7>Usługa transportowa Venlo (NL) – Tarnowo Podgórne (PL), zlec. ZL/26/06/0392, zlec. klienta VDM-250643, CMR 442727, nr rej. PO 5PF37, załadunek 15.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1385.00</P_9A><P_11>1385.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>18</NrWierszaFa>
+<P_6A>2026-06-16</P_6A>
+<P_7>Usługa transportowa Stryków (PL) – Venlo (NL), zlec. ZL/26/06/0394, zlec. klienta VDM-259016, CMR 875061, nr rej. PO 9LU14, załadunek 15.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1680.00</P_9A><P_11>1680.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>19</NrWierszaFa>
+<P_6A>2026-06-17</P_6A>
+<P_7>Usługa transportowa Venlo (NL) – Stryków (PL), zlec. ZL/26/06/0391, zlec. klienta VDM-259951, CMR 428969, nr rej. PO 8ME61, załadunek 15.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1840.00</P_9A><P_11>1840.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>20</NrWierszaFa>
+<P_6A>2026-06-17</P_6A>
+<P_7>Usługa transportowa Gądki (PL) – Venlo (NL), zlec. ZL/26/06/0393, zlec. klienta VDM-252971, CMR 810697, nr rej. PO 2CM43, załadunek 15.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1415.00</P_9A><P_11>1415.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>21</NrWierszaFa>
+<P_6A>2026-06-17</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Venlo) – 1 h, zlec. ZL/26/06/0393</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>40.00</P_9A><P_11>40.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>22</NrWierszaFa>
+<P_6A>2026-06-18</P_6A>
+<P_7>Usługa transportowa Venlo (NL) – Stryków (PL), zlec. ZL/26/06/0432, zlec. klienta VDM-256279, CMR 667436, nr rej. PO 9EE71, załadunek 16.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1840.00</P_9A><P_11>1840.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>23</NrWierszaFa>
+<P_6A>2026-06-18</P_6A>
+<P_7>Usługa transportowa Gądki (PL) – Venlo (NL), zlec. ZL/26/06/0433, zlec. klienta VDM-253338, CMR 552917, nr rej. PO 5JC32, załadunek 16.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1415.00</P_9A><P_11>1415.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>24</NrWierszaFa>
+<P_6A>2026-06-18</P_6A>
+<P_7>Usługa transportowa Gądki (PL) – Venlo (NL), zlec. ZL/26/06/0475, zlec. klienta VDM-254320, CMR 236207, nr rej. PO 4EK51, załadunek 17.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1415.00</P_9A><P_11>1415.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>25</NrWierszaFa>
+<P_6A>2026-06-19</P_6A>
+<P_7>Usługa transportowa Stryków (PL) – Venlo (NL), zlec. ZL/26/06/0474, zlec. klienta VDM-250666, CMR 445457, nr rej. PO 8ME61, załadunek 17.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1680.00</P_9A><P_11>1680.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>26</NrWierszaFa>
+<P_6A>2026-06-19</P_6A>
+<P_7>Usługa transportowa Gądki (PL) – Venlo (NL), zlec. ZL/26/06/0476, zlec. klienta VDM-254163, CMR 978957, nr rej. PO 6FX78, załadunek 17.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1415.00</P_9A><P_11>1415.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>27</NrWierszaFa>
+<P_6A>2026-06-19</P_6A>
+<P_7>Usługa transportowa Stryków (PL) – Venlo (NL), zlec. ZL/26/06/0509, zlec. klienta VDM-256951, CMR 912634, nr rej. PO 8AE94, załadunek 18.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1680.00</P_9A><P_11>1680.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>28</NrWierszaFa>
+<P_6A>2026-06-20</P_6A>
+<P_7>Usługa transportowa Venlo (NL) – Stryków (PL), zlec. ZL/26/06/0556, zlec. klienta VDM-252133, CMR 946096, nr rej. PO 5JC32, załadunek 19.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1840.00</P_9A><P_11>1840.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>29</NrWierszaFa>
+<P_6A>2026-06-20</P_6A>
+<P_7>Usługa transportowa Stryków (PL) – Venlo (NL), zlec. ZL/26/06/0557, zlec. klienta VDM-258946, CMR 803920, nr rej. PO 2RH92, załadunek 19.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1680.00</P_9A><P_11>1680.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>30</NrWierszaFa>
+<P_6A>2026-06-20</P_6A>
+<P_7>Usługa transportowa Venlo (NL) – Tarnowo Podgórne (PL), zlec. ZL/26/06/0558, zlec. klienta VDM-257507, CMR 569333, nr rej. PO 2CM43, załadunek 19.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1385.00</P_9A><P_11>1385.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>31</NrWierszaFa>
+<P_6A>2026-06-22</P_6A>
+<P_7>Usługa transportowa Stryków (PL) – Venlo (NL), zlec. ZL/26/06/0585, zlec. klienta VDM-250442, CMR 169419, nr rej. PO 7VA77, załadunek 20.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1680.00</P_9A><P_11>1680.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>32</NrWierszaFa>
+<P_6A>2026-06-23</P_6A>
+<P_7>Usługa transportowa Gądki (PL) – Venlo (NL), zlec. ZL/26/06/0604, zlec. klienta VDM-258098, CMR 189693, nr rej. PO 2CM43, załadunek 22.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1415.00</P_9A><P_11>1415.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>33</NrWierszaFa>
+<P_6A>2026-06-23</P_6A>
+<P_7>Usługa transportowa Gądki (PL) – Venlo (NL), zlec. ZL/26/06/0605, zlec. klienta VDM-254849, CMR 417067, nr rej. PO 2ET93, załadunek 22.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1415.00</P_9A><P_11>1415.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>34</NrWierszaFa>
+<P_6A>2026-06-24</P_6A>
+<P_7>Usługa transportowa Stryków (PL) – Venlo (NL), zlec. ZL/26/06/0603, zlec. klienta VDM-258415, CMR 272429, nr rej. PO 5JC32, załadunek 22.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1680.00</P_9A><P_11>1680.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>35</NrWierszaFa>
+<P_6A>2026-06-24</P_6A>
+<P_7>Usługa transportowa Venlo (NL) – Stryków (PL), zlec. ZL/26/06/0645, zlec. klienta VDM-253378, CMR 773329, nr rej. PO 6FX78, załadunek 23.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1840.00</P_9A><P_11>1840.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>36</NrWierszaFa>
+<P_6A>2026-06-25</P_6A>
+<P_7>Usługa transportowa Venlo (NL) – Stryków (PL), zlec. ZL/26/06/0643, zlec. klienta VDM-259958, CMR 419398, nr rej. PO 8ME61, załadunek 23.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1840.00</P_9A><P_11>1840.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>37</NrWierszaFa>
+<P_6A>2026-06-25</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Venlo) – 4 h, zlec. ZL/26/06/0643</P_7><P_8A>h</P_8A><P_8B>4</P_8B><P_9A>40.00</P_9A><P_11>160.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>38</NrWierszaFa>
+<P_6A>2026-06-25</P_6A>
+<P_7>Usługa transportowa Stryków (PL) – Venlo (NL), zlec. ZL/26/06/0644, zlec. klienta VDM-250492, CMR 911166, nr rej. PO 2VW46, załadunek 23.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1680.00</P_9A><P_11>1680.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>39</NrWierszaFa>
+<P_6A>2026-06-26</P_6A>
+<P_7>Usługa transportowa Stryków (PL) – Venlo (NL), zlec. ZL/26/06/0670, zlec. klienta VDM-258089, CMR 597232, nr rej. PO 7FK41, załadunek 24.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1680.00</P_9A><P_11>1680.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>40</NrWierszaFa>
+<P_6A>2026-06-26</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Venlo) – 1 h, zlec. ZL/26/06/0670</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>40.00</P_9A><P_11>40.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>41</NrWierszaFa>
+<P_6A>2026-06-26</P_6A>
+<P_7>Usługa transportowa Stryków (PL) – Venlo (NL), zlec. ZL/26/06/0701, zlec. klienta VDM-253366, CMR 556171, nr rej. PO 6FX78, załadunek 25.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1680.00</P_9A><P_11>1680.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>42</NrWierszaFa>
+<P_6A>2026-06-27</P_6A>
+<P_7>Usługa transportowa Stryków (PL) – Venlo (NL), zlec. ZL/26/06/0699, zlec. klienta VDM-255891, CMR 623307, nr rej. PO 8FJ88, załadunek 25.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1680.00</P_9A><P_11>1680.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>43</NrWierszaFa>
+<P_6A>2026-06-27</P_6A>
+<P_7>Usługa transportowa Venlo (NL) – Tarnowo Podgórne (PL), zlec. ZL/26/06/0700, zlec. klienta VDM-253003, CMR 690636, nr rej. PO 4EK51, załadunek 25.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1385.00</P_9A><P_11>1385.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>44</NrWierszaFa>
+<P_6A>2026-06-27</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Tarnowo Podgórne) – 2 h, zlec. ZL/26/06/0700</P_7><P_8A>h</P_8A><P_8B>2</P_8B><P_9A>40.00</P_9A><P_11>80.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>45</NrWierszaFa>
+<P_6A>2026-06-27</P_6A>
+<P_7>Usługa transportowa Stryków (PL) – Venlo (NL), zlec. ZL/26/06/0702, zlec. klienta VDM-259577, CMR 863302, nr rej. PO 8ME61, załadunek 25.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1680.00</P_9A><P_11>1680.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>46</NrWierszaFa>
+<P_6A>2026-06-27</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Stryków) – 1 h, zlec. ZL/26/06/0702</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>40.00</P_9A><P_11>40.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>47</NrWierszaFa>
+<P_6A>2026-06-27</P_6A>
+<P_7>Usługa transportowa Gądki (PL) – Venlo (NL), zlec. ZL/26/06/0745, zlec. klienta VDM-252124, CMR 846337, nr rej. PO 3YJ57, załadunek 26.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1415.00</P_9A><P_11>1415.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>48</NrWierszaFa>
+<P_6A>2026-06-30</P_6A>
+<P_7>Usługa transportowa Bielany Wrocławskie (PL) – Venlo (NL), zlec. ZL/26/06/0782, zlec. klienta VDM-257947, CMR 296819, nr rej. PO 5PN67, załadunek 29.06.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1645.00</P_9A><P_11>1645.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>49</NrWierszaFa>
+<P_6A>2026-06-30</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Venlo) – 1 h, zlec. ZL/26/06/0782</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>40.00</P_9A><P_11>40.00</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>50</NrWierszaFa>
+<P_7>Dopłata paliwowa 2,3% do frachtów z załadunkiem w 06/2026 (indeks ON 05/2026: 6,02 zł/l) od kwoty 65 320,00 EUR</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1502.36</P_9A><P_11>1502.36</P_11><P_12>np II</P_12>
+<KursWaluty>4.1959</KursWaluty>
+</FaWiersz>
+<Platnosc><TerminPlatnosci><Termin>2026-07-31</Termin></TerminPlatnosci><FormaPlatnosci>6</FormaPlatnosci><RachunekBankowy><NrRB>PL58187333104182338465995429</NrRB><SWIFT>WBKUPLP1XXX</SWIFT><NazwaBanku>Wielkopolski Bank Kupiecki S.A.</NazwaBanku></RachunekBankowy></Platnosc>
+<WarunkiTransakcji>
+<Zamowienia><DataZamowienia>2026-05-30</DataZamowienia><NrZamowienia>VDM-258272</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-05-30</DataZamowienia><NrZamowienia>VDM-251105</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-02</DataZamowienia><NrZamowienia>VDM-253175</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-05</DataZamowienia><NrZamowienia>VDM-258650</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-07</DataZamowienia><NrZamowienia>VDM-250995</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-07</DataZamowienia><NrZamowienia>VDM-256339</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-07</DataZamowienia><NrZamowienia>VDM-257156</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-08</DataZamowienia><NrZamowienia>VDM-253273</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-07</DataZamowienia><NrZamowienia>VDM-254955</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-07</DataZamowienia><NrZamowienia>VDM-255933</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-09</DataZamowienia><NrZamowienia>VDM-250037</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-08</DataZamowienia><NrZamowienia>VDM-257007</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-11</DataZamowienia><NrZamowienia>VDM-259027</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-11</DataZamowienia><NrZamowienia>VDM-250643</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-14</DataZamowienia><NrZamowienia>VDM-259016</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-14</DataZamowienia><NrZamowienia>VDM-259951</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-12</DataZamowienia><NrZamowienia>VDM-252971</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-15</DataZamowienia><NrZamowienia>VDM-256279</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-15</DataZamowienia><NrZamowienia>VDM-253338</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-14</DataZamowienia><NrZamowienia>VDM-254320</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-14</DataZamowienia><NrZamowienia>VDM-250666</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-16</DataZamowienia><NrZamowienia>VDM-254163</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-16</DataZamowienia><NrZamowienia>VDM-256951</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-17</DataZamowienia><NrZamowienia>VDM-252133</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-15</DataZamowienia><NrZamowienia>VDM-258946</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-18</DataZamowienia><NrZamowienia>VDM-257507</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-18</DataZamowienia><NrZamowienia>VDM-250442</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-21</DataZamowienia><NrZamowienia>VDM-258098</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-18</DataZamowienia><NrZamowienia>VDM-254849</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-18</DataZamowienia><NrZamowienia>VDM-258415</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-22</DataZamowienia><NrZamowienia>VDM-253378</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-22</DataZamowienia><NrZamowienia>VDM-259958</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-22</DataZamowienia><NrZamowienia>VDM-250492</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-22</DataZamowienia><NrZamowienia>VDM-258089</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-21</DataZamowienia><NrZamowienia>VDM-253366</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-23</DataZamowienia><NrZamowienia>VDM-255891</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-23</DataZamowienia><NrZamowienia>VDM-253003</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-24</DataZamowienia><NrZamowienia>VDM-259577</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-24</DataZamowienia><NrZamowienia>VDM-252124</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-06-28</DataZamowienia><NrZamowienia>VDM-257947</NrZamowienia></Zamowienia>
+</WarunkiTransakcji>
+</Fa>
+<Stopka><Informacje><StopkaFaktury>Wisłotrans Logistyka Sp. z o.o., Sąd Rejonowy Poznań – Nowe Miasto i Wilda w Poznaniu, VIII Wydział Gospodarczy KRS, KRS 0000214877, kapitał zakładowy 2 500 000,00 zł. Licencja wspólnotowa nr PL 0118742/2014, ważna do 15.04.2029.</StopkaFaktury></Informacje><Rejestry><KRS>0000214877</KRS><REGON>632505357</REGON></Rejestry></Stopka>
+</Faktura>

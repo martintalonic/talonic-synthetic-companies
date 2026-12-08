@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Faktura xmlns:etd="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2022/01/05/eD/DefinicjeTypy/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://crd.gov.pl/wzor/2025/06/25/13775/">
+<Naglowek><KodFormularza kodSystemowy="FA (3)" wersjaSchemy="1-0E">FA</KodFormularza><WariantFormularza>3</WariantFormularza><DataWytworzeniaFa>2026-11-02T17:14:00Z</DataWytworzeniaFa><SystemInfo>KursPlan TMS 7.2 – moduł KSeF</SystemInfo></Naglowek>
+<Podmiot1><DaneIdentyfikacyjne><NIP>7798067992</NIP><Nazwa>Wisłotrans Logistyka Sp. z o.o.</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Starołęcka 214</AdresL1><AdresL2>61-361 Poznań</AdresL2></Adres><DaneKontaktowe><Email>rozliczenia@wislotrans-poznan.pl</Email><Telefon>+48 61 874 22 10</Telefon></DaneKontaktowe></Podmiot1>
+<Podmiot2><DaneIdentyfikacyjne><NIP>6180786990</NIP><Nazwa>MEBLE WARTA SPÓŁKA AKCYJNA</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Fabryczna 18</AdresL1><AdresL2>62-300 Września</AdresL2></Adres><JST>2</JST><GV>2</GV></Podmiot2>
+<Fa>
+<KodWaluty>PLN</KodWaluty>
+<P_1>2026-11-02</P_1>
+<P_1M>Poznań</P_1M>
+<P_2>FV/0003/11/2026</P_2>
+<OkresFa><P_6_Od>2026-10-16</P_6_Od><P_6_Do>2026-10-31</P_6_Do></OkresFa>
+<P_13_1>77011.80</P_13_1><P_14_1>17712.71</P_14_1>
+<P_15>94724.51</P_15>
+<Adnotacje><P_16>2</P_16><P_17>2</P_17><P_18>2</P_18><P_18A>2</P_18A><Zwolnienie><P_19N>1</P_19N></Zwolnienie><NoweSrodkiTransportu><P_22N>1</P_22N></NoweSrodkiTransportu><P_23>2</P_23><PMarzy><P_PMarzyN>1</P_PMarzyN></PMarzy></Adnotacje>
+<RodzajFaktury>VAT</RodzajFaktury>
+<FaWiersz>
+<NrWierszaFa>1</NrWierszaFa>
+<P_6A>2026-10-16</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Stryków (PL), zlec. ZL/26/10/0480, zlec. klienta ZT-27867/26, nr rej. PO 1JU71, załadunek 15.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1700.00</P_9A><P_11>1700.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>2</NrWierszaFa>
+<P_6A>2026-10-16</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Swarzędz) – 1 h, zlec. ZL/26/10/0480</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>90.00</P_9A><P_11>90.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>3</NrWierszaFa>
+<P_6A>2026-10-16</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Stryków) – 1 h, zlec. ZL/26/10/0480</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>90.00</P_9A><P_11>90.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>4</NrWierszaFa>
+<P_6A>2026-10-16</P_6A>
+<P_7>Usługa transportowa Września (PL) – Błonie (PL), zlec. ZL/26/10/0484, zlec. klienta ZT-25010/26, nr rej. PO 9LU14, załadunek 15.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2020.00</P_9A><P_11>2020.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>5</NrWierszaFa>
+<P_6A>2026-10-16</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Września) – 6 h, zlec. ZL/26/10/0484</P_7><P_8A>h</P_8A><P_8B>6</P_8B><P_9A>90.00</P_9A><P_11>540.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>6</NrWierszaFa>
+<P_6A>2026-10-16</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Błonie) – 6 h, zlec. ZL/26/10/0484</P_7><P_8A>h</P_8A><P_8B>6</P_8B><P_9A>90.00</P_9A><P_11>540.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>7</NrWierszaFa>
+<P_6A>2026-10-17</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Kraków (PL), zlec. ZL/26/10/0476, zlec. klienta ZT-25581/26, nr rej. PO 3GX48, załadunek 15.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2670.00</P_9A><P_11>2670.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>8</NrWierszaFa>
+<P_6A>2026-10-17</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Kraków (PL), zlec. ZL/26/10/0529, zlec. klienta ZT-29136/26, nr rej. PO 9CM81, załadunek 16.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2670.00</P_9A><P_11>2670.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>9</NrWierszaFa>
+<P_6A>2026-10-17</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Stryków (PL), zlec. ZL/26/10/0531, zlec. klienta ZT-24359/26, nr rej. PO 9CP49, załadunek 16.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1700.00</P_9A><P_11>1700.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>10</NrWierszaFa>
+<P_6A>2026-10-17</P_6A>
+<P_7>Usługa transportowa Września (PL) – Błonie (PL), zlec. ZL/26/10/0533, zlec. klienta ZT-28855/26, nr rej. PO 3XR18, załadunek 16.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2020.00</P_9A><P_11>2020.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>11</NrWierszaFa>
+<P_6A>2026-10-17</P_6A>
+<P_7>Usługa transportowa Września (PL) – Błonie (PL), zlec. ZL/26/10/0535, zlec. klienta ZT-25521/26, nr rej. PO 6XE41, załadunek 16.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2020.00</P_9A><P_11>2020.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>12</NrWierszaFa>
+<P_6A>2026-10-17</P_6A>
+<P_7>Usługa transportowa Września (PL) – Gdańsk (PL), zlec. ZL/26/10/0582, zlec. klienta ZT-27963/26, nr rej. PO 8VJ40, załadunek 17.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1870.00</P_9A><P_11>1870.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>13</NrWierszaFa>
+<P_6A>2026-10-20</P_6A>
+<P_7>Usługa transportowa Września (PL) – Gdańsk (PL), zlec. ZL/26/10/0594, zlec. klienta ZT-29481/26, nr rej. PO 5KG66, załadunek 19.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1870.00</P_9A><P_11>1870.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>14</NrWierszaFa>
+<P_6A>2026-10-20</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Gdańsk) – 2 h, zlec. ZL/26/10/0594</P_7><P_8A>h</P_8A><P_8B>2</P_8B><P_9A>90.00</P_9A><P_11>180.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>15</NrWierszaFa>
+<P_6A>2026-10-20</P_6A>
+<P_7>Usługa transportowa Września (PL) – Gdańsk (PL), zlec. ZL/26/10/0633, zlec. klienta ZT-23437/26, nr rej. PO 9YE52, załadunek 20.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1870.00</P_9A><P_11>1870.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>16</NrWierszaFa>
+<P_6A>2026-10-20</P_6A>
+<P_7>Usługa transportowa Września (PL) – Błonie (PL), zlec. ZL/26/10/0637, zlec. klienta ZT-24068/26, nr rej. PO 9CM81, załadunek 20.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2020.00</P_9A><P_11>2020.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>17</NrWierszaFa>
+<P_6A>2026-10-20</P_6A>
+<P_7>Usługa transportowa Września (PL) – Gdańsk (PL), zlec. ZL/26/10/0639, zlec. klienta ZT-22381/26, nr rej. PO 2VA81, załadunek 20.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1870.00</P_9A><P_11>1870.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>18</NrWierszaFa>
+<P_6A>2026-10-20</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Gdańsk) – 1 h, zlec. ZL/26/10/0639</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>90.00</P_9A><P_11>90.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>19</NrWierszaFa>
+<P_6A>2026-10-21</P_6A>
+<P_7>Usługa transportowa Września (PL) – Błonie (PL), zlec. ZL/26/10/0635, zlec. klienta ZT-26423/26, nr rej. PO 3XR18, załadunek 20.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2020.00</P_9A><P_11>2020.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>20</NrWierszaFa>
+<P_6A>2026-10-21</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Stryków (PL), zlec. ZL/26/10/0636, zlec. klienta ZT-21082/26, nr rej. PO 6AF75, załadunek 20.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1700.00</P_9A><P_11>1700.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>21</NrWierszaFa>
+<P_6A>2026-10-21</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Stryków) – 1 h, zlec. ZL/26/10/0636</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>90.00</P_9A><P_11>90.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>22</NrWierszaFa>
+<P_6A>2026-10-22</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Stryków (PL), zlec. ZL/26/10/0720, zlec. klienta ZT-21963/26, nr rej. PO 3GX48, załadunek 22.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1700.00</P_9A><P_11>1700.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>23</NrWierszaFa>
+<P_6A>2026-10-22</P_6A>
+<P_7>Usługa transportowa Września (PL) – Błonie (PL), zlec. ZL/26/10/0722, zlec. klienta ZT-23760/26, nr rej. PO 2CF96, załadunek 22.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2020.00</P_9A><P_11>2020.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>24</NrWierszaFa>
+<P_6A>2026-10-23</P_6A>
+<P_7>Usługa transportowa Września (PL) – Błonie (PL), zlec. ZL/26/10/0713, zlec. klienta ZT-26801/26, nr rej. PO 8AE94, załadunek 22.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2020.00</P_9A><P_11>2020.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>25</NrWierszaFa>
+<P_6A>2026-10-23</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Błonie) – 2 h, zlec. ZL/26/10/0713</P_7><P_8A>h</P_8A><P_8B>2</P_8B><P_9A>90.00</P_9A><P_11>180.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>26</NrWierszaFa>
+<P_6A>2026-10-23</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Stryków (PL), zlec. ZL/26/10/0714, zlec. klienta ZT-28841/26, nr rej. PO 4KV87, załadunek 22.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1700.00</P_9A><P_11>1700.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>27</NrWierszaFa>
+<P_6A>2026-10-23</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Swarzędz) – 3 h, zlec. ZL/26/10/0714</P_7><P_8A>h</P_8A><P_8B>3</P_8B><P_9A>90.00</P_9A><P_11>270.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>28</NrWierszaFa>
+<P_6A>2026-10-23</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Kraków (PL), zlec. ZL/26/10/0715, zlec. klienta ZT-22798/26, nr rej. PO 8NG96, załadunek 22.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2670.00</P_9A><P_11>2670.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>29</NrWierszaFa>
+<P_6A>2026-10-23</P_6A>
+<P_7>Usługa transportowa Września (PL) – Błonie (PL), zlec. ZL/26/10/0723, zlec. klienta ZT-27938/26, nr rej. PO 6XE41, załadunek 22.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2020.00</P_9A><P_11>2020.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>30</NrWierszaFa>
+<P_6A>2026-10-23</P_6A>
+<P_7>Usługa transportowa Września (PL) – Błonie (PL), zlec. ZL/26/10/0757, zlec. klienta ZT-25780/26, nr rej. PO 3YJ57, załadunek 23.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2020.00</P_9A><P_11>2020.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>31</NrWierszaFa>
+<P_6A>2026-10-23</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Września) – 1 h, zlec. ZL/26/10/0757</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>90.00</P_9A><P_11>90.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>32</NrWierszaFa>
+<P_6A>2026-10-24</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Stryków (PL), zlec. ZL/26/10/0754, zlec. klienta ZT-29631/26, nr rej. PO 6JC90, załadunek 23.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1700.00</P_9A><P_11>1700.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>33</NrWierszaFa>
+<P_6A>2026-10-24</P_6A>
+<P_7>Usługa transportowa Września (PL) – Gdańsk (PL), zlec. ZL/26/10/0759, zlec. klienta ZT-25574/26, nr rej. PO 4EK51, załadunek 23.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1870.00</P_9A><P_11>1870.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>34</NrWierszaFa>
+<P_6A>2026-10-24</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Września) – 2 h, zlec. ZL/26/10/0759</P_7><P_8A>h</P_8A><P_8B>2</P_8B><P_9A>90.00</P_9A><P_11>180.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>35</NrWierszaFa>
+<P_6A>2026-10-24</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Kraków (PL), zlec. ZL/26/10/0760, zlec. klienta ZT-22283/26, nr rej. PO 9XE20, załadunek 23.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2670.00</P_9A><P_11>2670.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>36</NrWierszaFa>
+<P_6A>2026-10-24</P_6A>
+<P_7>Usługa transportowa Września (PL) – Błonie (PL), zlec. ZL/26/10/0797, zlec. klienta ZT-25769/26, nr rej. PO 2CF96, załadunek 24.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2020.00</P_9A><P_11>2020.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>37</NrWierszaFa>
+<P_6A>2026-10-26</P_6A>
+<P_7>Usługa transportowa Września (PL) – Błonie (PL), zlec. ZL/26/10/0819, zlec. klienta ZT-26021/26, nr rej. PO 8NG96, załadunek 26.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2020.00</P_9A><P_11>2020.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>38</NrWierszaFa>
+<P_6A>2026-10-27</P_6A>
+<P_7>Usługa transportowa Września (PL) – Gdańsk (PL), zlec. ZL/26/10/0813, zlec. klienta ZT-26637/26, nr rej. PO 4AN15, załadunek 26.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1870.00</P_9A><P_11>1870.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>39</NrWierszaFa>
+<P_6A>2026-10-27</P_6A>
+<P_7>Usługa transportowa Września (PL) – Gdańsk (PL), zlec. ZL/26/10/0814, zlec. klienta ZT-25091/26, nr rej. PO 3YJ57, załadunek 26.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1870.00</P_9A><P_11>1870.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>40</NrWierszaFa>
+<P_6A>2026-10-27</P_6A>
+<P_7>Usługa transportowa Września (PL) – Gdańsk (PL), zlec. ZL/26/10/0821, zlec. klienta ZT-21510/26, nr rej. PO 3JA15, załadunek 26.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1870.00</P_9A><P_11>1870.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>41</NrWierszaFa>
+<P_6A>2026-10-27</P_6A>
+<P_7>Usługa transportowa Września (PL) – Błonie (PL), zlec. ZL/26/10/0873, zlec. klienta ZT-23224/26, nr rej. PO 6XE41, załadunek 27.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2020.00</P_9A><P_11>2020.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>42</NrWierszaFa>
+<P_6A>2026-10-28</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Stryków (PL), zlec. ZL/26/10/0871, zlec. klienta ZT-25054/26, nr rej. PO 7FK41, załadunek 27.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1700.00</P_9A><P_11>1700.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>43</NrWierszaFa>
+<P_6A>2026-10-28</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Stryków) – 1 h, zlec. ZL/26/10/0871</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>90.00</P_9A><P_11>90.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>44</NrWierszaFa>
+<P_6A>2026-10-29</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Kraków (PL), zlec. ZL/26/10/0915, zlec. klienta ZT-27724/26, nr rej. PO 9CX83, załadunek 28.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2670.00</P_9A><P_11>2670.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>45</NrWierszaFa>
+<P_6A>2026-10-30</P_6A>
+<P_7>Usługa transportowa Września (PL) – Błonie (PL), zlec. ZL/26/10/0952, zlec. klienta ZT-26321/26, nr rej. PO 1FS88, załadunek 29.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2020.00</P_9A><P_11>2020.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>46</NrWierszaFa>
+<P_6A>2026-10-30</P_6A>
+<P_7>Usługa transportowa Września (PL) – Gdańsk (PL), zlec. ZL/26/10/0953, zlec. klienta ZT-24403/26, nr rej. PO 5PF37, załadunek 29.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1870.00</P_9A><P_11>1870.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>47</NrWierszaFa>
+<P_6A>2026-10-30</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Września) – 4 h, zlec. ZL/26/10/0953</P_7><P_8A>h</P_8A><P_8B>4</P_8B><P_9A>90.00</P_9A><P_11>360.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>48</NrWierszaFa>
+<P_6A>2026-10-31</P_6A>
+<P_7>Usługa transportowa Września (PL) – Błonie (PL), zlec. ZL/26/10/0996, zlec. klienta ZT-21723/26, nr rej. PO 9EE71, załadunek 30.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2020.00</P_9A><P_11>2020.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>49</NrWierszaFa>
+<P_6A>2026-10-31</P_6A>
+<P_7>Usługa transportowa Swarzędz (PL) – Stryków (PL), zlec. ZL/26/10/0997, zlec. klienta ZT-22807/26, nr rej. PO 2FM53, załadunek 30.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1700.00</P_9A><P_11>1700.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>50</NrWierszaFa>
+<P_7>Dopłata paliwowa 3,0% do frachtów z załadunkiem w 10/2026 (indeks ON 09/2026: 6,05 zł/l) od kwoty 72 060,00 PLN</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2161.80</P_9A><P_11>2161.80</P_11><P_12>23</P_12>
+</FaWiersz>
+<Platnosc><TerminPlatnosci><Termin>2026-12-17</Termin></TerminPlatnosci><FormaPlatnosci>6</FormaPlatnosci><RachunekBankowy><NrRB>PL67187491226324548780188125</NrRB><SWIFT>WBKUPLP1XXX</SWIFT><NazwaBanku>Wielkopolski Bank Kupiecki S.A.</NazwaBanku></RachunekBankowy></Platnosc>
+<WarunkiTransakcji>
+<Zamowienia><DataZamowienia>2026-10-11</DataZamowienia><NrZamowienia>ZT-27867/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-13</DataZamowienia><NrZamowienia>ZT-25010/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-12</DataZamowienia><NrZamowienia>ZT-25581/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-14</DataZamowienia><NrZamowienia>ZT-29136/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-12</DataZamowienia><NrZamowienia>ZT-24359/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-15</DataZamowienia><NrZamowienia>ZT-28855/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-15</DataZamowienia><NrZamowienia>ZT-25521/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-16</DataZamowienia><NrZamowienia>ZT-27963/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-18</DataZamowienia><NrZamowienia>ZT-29481/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-16</DataZamowienia><NrZamowienia>ZT-23437/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-18</DataZamowienia><NrZamowienia>ZT-24068/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-19</DataZamowienia><NrZamowienia>ZT-22381/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-18</DataZamowienia><NrZamowienia>ZT-26423/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-16</DataZamowienia><NrZamowienia>ZT-21082/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-21</DataZamowienia><NrZamowienia>ZT-21963/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-19</DataZamowienia><NrZamowienia>ZT-23760/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-20</DataZamowienia><NrZamowienia>ZT-26801/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-21</DataZamowienia><NrZamowienia>ZT-28841/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-20</DataZamowienia><NrZamowienia>ZT-22798/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-19</DataZamowienia><NrZamowienia>ZT-27938/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-21</DataZamowienia><NrZamowienia>ZT-25780/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-20</DataZamowienia><NrZamowienia>ZT-29631/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-22</DataZamowienia><NrZamowienia>ZT-25574/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-20</DataZamowienia><NrZamowienia>ZT-22283/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-22</DataZamowienia><NrZamowienia>ZT-25769/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-25</DataZamowienia><NrZamowienia>ZT-26021/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-25</DataZamowienia><NrZamowienia>ZT-26637/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-22</DataZamowienia><NrZamowienia>ZT-25091/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-25</DataZamowienia><NrZamowienia>ZT-21510/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-26</DataZamowienia><NrZamowienia>ZT-23224/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-24</DataZamowienia><NrZamowienia>ZT-25054/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-26</DataZamowienia><NrZamowienia>ZT-27724/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-28</DataZamowienia><NrZamowienia>ZT-26321/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-26</DataZamowienia><NrZamowienia>ZT-24403/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-29</DataZamowienia><NrZamowienia>ZT-21723/26</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-29</DataZamowienia><NrZamowienia>ZT-22807/26</NrZamowienia></Zamowienia>
+</WarunkiTransakcji>
+</Fa>
+<Stopka><Informacje><StopkaFaktury>Wisłotrans Logistyka Sp. z o.o., Sąd Rejonowy Poznań – Nowe Miasto i Wilda w Poznaniu, VIII Wydział Gospodarczy KRS, KRS 0000214877, kapitał zakładowy 2 500 000,00 zł. Licencja wspólnotowa nr PL 0118742/2014, ważna do 15.04.2029.</StopkaFaktury></Informacje><Rejestry><KRS>0000214877</KRS><REGON>632505357</REGON></Rejestry></Stopka>
+</Faktura>

@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Faktura xmlns:etd="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2022/01/05/eD/DefinicjeTypy/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://crd.gov.pl/wzor/2025/06/25/13775/">
+<Naglowek><KodFormularza kodSystemowy="FA (3)" wersjaSchemy="1-0E">FA</KodFormularza><WariantFormularza>3</WariantFormularza><DataWytworzeniaFa>2026-11-02T17:05:00Z</DataWytworzeniaFa><SystemInfo>KursPlan TMS 7.2 – moduł KSeF</SystemInfo></Naglowek>
+<Podmiot1><DaneIdentyfikacyjne><NIP>7798067992</NIP><Nazwa>Wisłotrans Logistyka Sp. z o.o.</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Starołęcka 214</AdresL1><AdresL2>61-361 Poznań</AdresL2></Adres><DaneKontaktowe><Email>rozliczenia@wislotrans-poznan.pl</Email><Telefon>+48 61 874 22 10</Telefon></DaneKontaktowe></Podmiot1>
+<Podmiot2><DaneIdentyfikacyjne><NIP>7831782925</NIP><Nazwa>CERAMIKA BYSTRZYCA SPÓŁKA AKCYJNA</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Przemysłowa 22</AdresL1><AdresL2>26-300 Opoczno</AdresL2></Adres><JST>2</JST><GV>2</GV></Podmiot2>
+<Fa>
+<KodWaluty>PLN</KodWaluty>
+<P_1>2026-11-02</P_1>
+<P_1M>Poznań</P_1M>
+<P_2>FV/0011/11/2026</P_2>
+<OkresFa><P_6_Od>2026-10-01</P_6_Od><P_6_Do>2026-10-31</P_6_Do></OkresFa>
+<P_13_1>120983.86</P_13_1><P_14_1>27826.29</P_14_1>
+<P_15>148810.15</P_15>
+<Adnotacje><P_16>2</P_16><P_17>2</P_17><P_18>2</P_18><P_18A>2</P_18A><Zwolnienie><P_19N>1</P_19N></Zwolnienie><NoweSrodkiTransportu><P_22N>1</P_22N></NoweSrodkiTransportu><P_23>2</P_23><PMarzy><P_PMarzyN>1</P_PMarzyN></PMarzy></Adnotacje>
+<RodzajFaktury>VAT</RodzajFaktury>
+<FaWiersz>
+<NrWierszaFa>1</NrWierszaFa>
+<P_6A>2026-10-01</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Gdańsk (PL), zlec. ZL/26/09/0930, zlec. klienta CB-7949, nr rej. PO 2SC68, załadunek 30.09.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2910.00</P_9A><P_11>2910.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>2</NrWierszaFa>
+<P_6A>2026-10-01</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Tarnowo Podgórne (PL), zlec. ZL/26/09/0931, zlec. klienta CB-7793, nr rej. PO 8GC94, załadunek 30.09.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2570.00</P_9A><P_11>2570.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>3</NrWierszaFa>
+<P_6A>2026-10-01</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Tarnowo Podgórne) – 1 h, zlec. ZL/26/09/0931</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>90.00</P_9A><P_11>90.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>4</NrWierszaFa>
+<P_6A>2026-10-01</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Tarnowo Podgórne (PL), zlec. ZL/26/10/0049, zlec. klienta CB-7447, nr rej. PO 3VU37, załadunek 01.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2570.00</P_9A><P_11>2570.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>5</NrWierszaFa>
+<P_6A>2026-10-02</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Szczecin (PL), zlec. ZL/26/10/0048, zlec. klienta CB-5501, nr rej. PO 7EE94, załadunek 01.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>3760.00</P_9A><P_11>3760.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>6</NrWierszaFa>
+<P_6A>2026-10-02</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Tarnowo Podgórne (PL), zlec. ZL/26/10/0093, zlec. klienta CB-6248, nr rej. PO 2PJ63, załadunek 02.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2570.00</P_9A><P_11>2570.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>7</NrWierszaFa>
+<P_6A>2026-10-02</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Gdańsk (PL), zlec. ZL/26/10/0095, zlec. klienta CB-6284, nr rej. PO 2LN31, załadunek 02.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2910.00</P_9A><P_11>2910.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>8</NrWierszaFa>
+<P_6A>2026-10-03</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Szczecin (PL), zlec. ZL/26/10/0094, zlec. klienta CB-7239, nr rej. PO 1FS88, załadunek 02.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>3760.00</P_9A><P_11>3760.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>9</NrWierszaFa>
+<P_6A>2026-10-03</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Tarnowo Podgórne (PL), zlec. ZL/26/10/0096, zlec. klienta CB-7477, nr rej. PO 3TN75, załadunek 02.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2570.00</P_9A><P_11>2570.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>10</NrWierszaFa>
+<P_6A>2026-10-03</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Gdańsk (PL), zlec. ZL/26/10/0097, zlec. klienta CB-5166, nr rej. PO 3TW28, załadunek 02.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2910.00</P_9A><P_11>2910.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>11</NrWierszaFa>
+<P_6A>2026-10-05</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Lublin (PL), zlec. ZL/26/10/0150, zlec. klienta CB-5584, nr rej. PO 4XH46, załadunek 05.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1540.00</P_9A><P_11>1540.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>12</NrWierszaFa>
+<P_6A>2026-10-06</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Szczecin (PL), zlec. ZL/26/10/0151, zlec. klienta CB-7395, nr rej. PO 5KG66, załadunek 05.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>3760.00</P_9A><P_11>3760.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>13</NrWierszaFa>
+<P_6A>2026-10-07</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Tarnowo Podgórne (PL), zlec. ZL/26/10/0212, zlec. klienta CB-6169, nr rej. PO 2SC68, załadunek 06.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2570.00</P_9A><P_11>2570.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>14</NrWierszaFa>
+<P_6A>2026-10-07</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Lublin (PL), zlec. ZL/26/10/0213, zlec. klienta CB-6112, nr rej. PO 2PJ63, załadunek 06.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1540.00</P_9A><P_11>1540.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>15</NrWierszaFa>
+<P_6A>2026-10-07</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Lublin) – 1 h, zlec. ZL/26/10/0213</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>90.00</P_9A><P_11>90.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>16</NrWierszaFa>
+<P_6A>2026-10-08</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Szczecin (PL), zlec. ZL/26/10/0252, zlec. klienta CB-5959, nr rej. EL 4PU61, załadunek 07.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>3760.00</P_9A><P_11>3760.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>17</NrWierszaFa>
+<P_6A>2026-10-09</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Szczecin (PL), zlec. ZL/26/10/0308, zlec. klienta CB-7662, nr rej. PO 6JC90, załadunek 08.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>3760.00</P_9A><P_11>3760.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>18</NrWierszaFa>
+<P_6A>2026-10-10</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Tarnowo Podgórne (PL), zlec. ZL/26/10/0338, zlec. klienta CB-7333, nr rej. PO 8ML97, załadunek 09.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2570.00</P_9A><P_11>2570.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>19</NrWierszaFa>
+<P_6A>2026-10-10</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Szczecin (PL), zlec. ZL/26/10/0339, zlec. klienta CB-6428, nr rej. PO 2CF96, załadunek 09.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>3760.00</P_9A><P_11>3760.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>20</NrWierszaFa>
+<P_6A>2026-10-10</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Opoczno) – 5 h, zlec. ZL/26/10/0339</P_7><P_8A>h</P_8A><P_8B>5</P_8B><P_9A>90.00</P_9A><P_11>450.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>21</NrWierszaFa>
+<P_6A>2026-10-13</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Gdańsk (PL), zlec. ZL/26/10/0396, zlec. klienta CB-5222, nr rej. PO 9FP27, załadunek 12.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2910.00</P_9A><P_11>2910.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>22</NrWierszaFa>
+<P_6A>2026-10-13</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Szczecin (PL), zlec. ZL/26/10/0397, zlec. klienta CB-7508, nr rej. PO 6VX81, załadunek 12.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>3760.00</P_9A><P_11>3760.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>23</NrWierszaFa>
+<P_6A>2026-10-13</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Gdańsk (PL), zlec. ZL/26/10/0438, zlec. klienta CB-5256, nr rej. PO 3JA15, załadunek 13.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2910.00</P_9A><P_11>2910.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>24</NrWierszaFa>
+<P_6A>2026-10-14</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Lublin (PL), zlec. ZL/26/10/0435, zlec. klienta CB-6153, nr rej. PO 6NL43, załadunek 13.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1540.00</P_9A><P_11>1540.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>25</NrWierszaFa>
+<P_6A>2026-10-14</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Tarnowo Podgórne (PL), zlec. ZL/26/10/0436, zlec. klienta CB-5849, nr rej. PO 1XR72, załadunek 13.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2570.00</P_9A><P_11>2570.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>26</NrWierszaFa>
+<P_6A>2026-10-14</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Tarnowo Podgórne) – 1 h, zlec. ZL/26/10/0436</P_7><P_8A>h</P_8A><P_8B>1</P_8B><P_9A>90.00</P_9A><P_11>90.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>27</NrWierszaFa>
+<P_6A>2026-10-15</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Gdańsk (PL), zlec. ZL/26/10/0516, zlec. klienta CB-5910, nr rej. PO 9CP49, załadunek 15.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2910.00</P_9A><P_11>2910.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>28</NrWierszaFa>
+<P_6A>2026-10-15</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Gdańsk) – 3 h, zlec. ZL/26/10/0516</P_7><P_8A>h</P_8A><P_8B>3</P_8B><P_9A>90.00</P_9A><P_11>270.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>29</NrWierszaFa>
+<P_6A>2026-10-15</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Lublin (PL), zlec. ZL/26/10/0517, zlec. klienta CB-5464, nr rej. PO 6AF75, załadunek 15.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1540.00</P_9A><P_11>1540.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>30</NrWierszaFa>
+<P_6A>2026-10-15</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Lublin (PL), zlec. ZL/26/10/0518, zlec. klienta CB-7315, nr rej. PO 6NL43, załadunek 15.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1540.00</P_9A><P_11>1540.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>31</NrWierszaFa>
+<P_6A>2026-10-20</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Szczecin (PL), zlec. ZL/26/10/0621, zlec. klienta CB-5191, nr rej. PO 5LT27, załadunek 19.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>3760.00</P_9A><P_11>3760.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>32</NrWierszaFa>
+<P_6A>2026-10-20</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Opoczno) – 3 h, zlec. ZL/26/10/0621</P_7><P_8A>h</P_8A><P_8B>3</P_8B><P_9A>90.00</P_9A><P_11>270.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>33</NrWierszaFa>
+<P_6A>2026-10-21</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Lublin (PL), zlec. ZL/26/10/0669, zlec. klienta CB-5685, nr rej. PO 1FS88, załadunek 20.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1540.00</P_9A><P_11>1540.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>34</NrWierszaFa>
+<P_6A>2026-10-22</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Szczecin (PL), zlec. ZL/26/10/0699, zlec. klienta CB-6744, nr rej. EL 9AF51, załadunek 21.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>3760.00</P_9A><P_11>3760.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>35</NrWierszaFa>
+<P_6A>2026-10-22</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Tarnowo Podgórne (PL), zlec. ZL/26/10/0700, zlec. klienta CB-7712, nr rej. PO 3XR18, załadunek 21.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2570.00</P_9A><P_11>2570.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>36</NrWierszaFa>
+<P_6A>2026-10-22</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Szczecin (PL), zlec. ZL/26/10/0701, zlec. klienta CB-5237, nr rej. PO 5MV17, załadunek 21.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>3760.00</P_9A><P_11>3760.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>37</NrWierszaFa>
+<P_6A>2026-10-23</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Tarnowo Podgórne (PL), zlec. ZL/26/10/0791, zlec. klienta CB-5188, nr rej. PO 2LN31, załadunek 23.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2570.00</P_9A><P_11>2570.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>38</NrWierszaFa>
+<P_6A>2026-10-24</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Tarnowo Podgórne (PL), zlec. ZL/26/10/0792, zlec. klienta CB-5851, nr rej. PO 4KV87, załadunek 23.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2570.00</P_9A><P_11>2570.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>39</NrWierszaFa>
+<P_6A>2026-10-24</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Tarnowo Podgórne (PL), zlec. ZL/26/10/0794, zlec. klienta CB-6501, nr rej. PO 6XE41, załadunek 23.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2570.00</P_9A><P_11>2570.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>40</NrWierszaFa>
+<P_6A>2026-10-24</P_6A>
+<P_7>Postój ponad czas wolny (załadunek Opoczno) – 4 h, zlec. ZL/26/10/0794</P_7><P_8A>h</P_8A><P_8B>4</P_8B><P_9A>90.00</P_9A><P_11>360.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>41</NrWierszaFa>
+<P_6A>2026-10-27</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Gdańsk (PL), zlec. ZL/26/10/0853, zlec. klienta CB-7818, nr rej. PGN 58636, załadunek 26.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2910.00</P_9A><P_11>2910.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>42</NrWierszaFa>
+<P_6A>2026-10-27</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Gdańsk (PL), zlec. ZL/26/10/0854, zlec. klienta CB-5807, nr rej. PO 2VA81, załadunek 26.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2910.00</P_9A><P_11>2910.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>43</NrWierszaFa>
+<P_6A>2026-10-28</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Szczecin (PL), zlec. ZL/26/10/0901, zlec. klienta CB-6108, nr rej. PO 3VU37, załadunek 27.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>3760.00</P_9A><P_11>3760.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>44</NrWierszaFa>
+<P_6A>2026-10-29</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Tarnowo Podgórne (PL), zlec. ZL/26/10/0939, zlec. klienta CB-5095, nr rej. PO 3AW36, załadunek 28.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2570.00</P_9A><P_11>2570.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>45</NrWierszaFa>
+<P_6A>2026-10-29</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Tarnowo Podgórne (PL), zlec. ZL/26/10/0941, zlec. klienta CB-5801, nr rej. PO 9UG10, załadunek 28.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2570.00</P_9A><P_11>2570.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>46</NrWierszaFa>
+<P_6A>2026-10-29</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Lublin (PL), zlec. ZL/26/10/0986, zlec. klienta CB-6002, nr rej. PO 4XH46, załadunek 29.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1540.00</P_9A><P_11>1540.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>47</NrWierszaFa>
+<P_6A>2026-10-30</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Gdańsk (PL), zlec. ZL/26/10/0987, zlec. klienta CB-5196, nr rej. PO 3TN75, załadunek 29.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2910.00</P_9A><P_11>2910.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>48</NrWierszaFa>
+<P_6A>2026-10-30</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Lublin (PL), zlec. ZL/26/10/1027, zlec. klienta CB-7211, nr rej. PO 2ET93, załadunek 30.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1540.00</P_9A><P_11>1540.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>49</NrWierszaFa>
+<P_6A>2026-10-31</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Tarnowo Podgórne (PL), zlec. ZL/26/10/1028, zlec. klienta CB-6998, nr rej. PO 8AE94, załadunek 30.10.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2570.00</P_9A><P_11>2570.00</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>50</NrWierszaFa>
+<P_7>Dopłata paliwowa 3,0% do frachtów z załadunkiem w 10/2026 (indeks ON 09/2026: 6,05 zł/l) od kwoty 110 370,00 PLN</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>3311.10</P_9A><P_11>3311.10</P_11><P_12>23</P_12>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>51</NrWierszaFa>
+<P_7>Dopłata paliwowa 3,7% do frachtów z załadunkiem w 09/2026 (indeks ON 08/2026: 6,18 zł/l) od kwoty 5 480,00 PLN</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>202.76</P_9A><P_11>202.76</P_11><P_12>23</P_12>
+</FaWiersz>
+<Platnosc><TerminPlatnosci><Termin>2027-01-01</Termin></TerminPlatnosci><FormaPlatnosci>6</FormaPlatnosci><RachunekBankowy><NrRB>PL67187491226324548780188125</NrRB><SWIFT>WBKUPLP1XXX</SWIFT><NazwaBanku>Wielkopolski Bank Kupiecki S.A.</NazwaBanku></RachunekBankowy></Platnosc>
+<WarunkiTransakcji>
+<Zamowienia><DataZamowienia>2026-09-26</DataZamowienia><NrZamowienia>CB-7949</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-09-28</DataZamowienia><NrZamowienia>CB-7793</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-09-30</DataZamowienia><NrZamowienia>CB-7447</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-09-28</DataZamowienia><NrZamowienia>CB-5501</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-01</DataZamowienia><NrZamowienia>CB-6248</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-09-29</DataZamowienia><NrZamowienia>CB-6284</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-09-29</DataZamowienia><NrZamowienia>CB-7239</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-09-30</DataZamowienia><NrZamowienia>CB-7477</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-01</DataZamowienia><NrZamowienia>CB-5166</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-02</DataZamowienia><NrZamowienia>CB-5584</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-03</DataZamowienia><NrZamowienia>CB-7395</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-03</DataZamowienia><NrZamowienia>CB-6169</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-04</DataZamowienia><NrZamowienia>CB-6112</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-06</DataZamowienia><NrZamowienia>CB-5959</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-06</DataZamowienia><NrZamowienia>CB-7662</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-06</DataZamowienia><NrZamowienia>CB-7333</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-07</DataZamowienia><NrZamowienia>CB-6428</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-08</DataZamowienia><NrZamowienia>CB-5222</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-10</DataZamowienia><NrZamowienia>CB-7508</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-11</DataZamowienia><NrZamowienia>CB-5256</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-12</DataZamowienia><NrZamowienia>CB-6153</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-12</DataZamowienia><NrZamowienia>CB-5849</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-13</DataZamowienia><NrZamowienia>CB-5910</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-11</DataZamowienia><NrZamowienia>CB-5464</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-13</DataZamowienia><NrZamowienia>CB-7315</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-16</DataZamowienia><NrZamowienia>CB-5191</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-19</DataZamowienia><NrZamowienia>CB-5685</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-20</DataZamowienia><NrZamowienia>CB-6744</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-17</DataZamowienia><NrZamowienia>CB-7712</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-19</DataZamowienia><NrZamowienia>CB-5237</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-22</DataZamowienia><NrZamowienia>CB-5188</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-22</DataZamowienia><NrZamowienia>CB-5851</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-21</DataZamowienia><NrZamowienia>CB-6501</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-25</DataZamowienia><NrZamowienia>CB-7818</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-25</DataZamowienia><NrZamowienia>CB-5807</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-23</DataZamowienia><NrZamowienia>CB-6108</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-24</DataZamowienia><NrZamowienia>CB-5095</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-24</DataZamowienia><NrZamowienia>CB-5801</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-28</DataZamowienia><NrZamowienia>CB-6002</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-28</DataZamowienia><NrZamowienia>CB-5196</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-28</DataZamowienia><NrZamowienia>CB-7211</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-10-29</DataZamowienia><NrZamowienia>CB-6998</NrZamowienia></Zamowienia>
+</WarunkiTransakcji>
+</Fa>
+<Stopka><Informacje><StopkaFaktury>Wisłotrans Logistyka Sp. z o.o., Sąd Rejonowy Poznań – Nowe Miasto i Wilda w Poznaniu, VIII Wydział Gospodarczy KRS, KRS 0000214877, kapitał zakładowy 2 500 000,00 zł. Licencja wspólnotowa nr PL 0118742/2014, ważna do 15.04.2029.</StopkaFaktury></Informacje><Rejestry><KRS>0000214877</KRS><REGON>632505357</REGON></Rejestry></Stopka>
+</Faktura>

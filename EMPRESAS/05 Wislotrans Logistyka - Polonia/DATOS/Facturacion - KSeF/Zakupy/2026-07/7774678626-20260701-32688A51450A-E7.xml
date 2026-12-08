@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Faktura xmlns:etd="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2022/01/05/eD/DefinicjeTypy/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://crd.gov.pl/wzor/2025/06/25/13775/">
+<Naglowek><KodFormularza kodSystemowy="FA (3)" wersjaSchemy="1-0E">FA</KodFormularza><WariantFormularza>3</WariantFormularza><DataWytworzeniaFa>2026-07-01T07:20:00Z</DataWytworzeniaFa><SystemInfo>SAP S/4HANA</SystemInfo></Naglowek>
+<Podmiot1><DaneIdentyfikacyjne><NIP>7774678626</NIP><Nazwa>Prime Truck Leasing Sp. z o.o.</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Postępu 21</AdresL1><AdresL2>02-676 Warszawa</AdresL2></Adres><DaneKontaktowe><Email>faktury@primetruckleasing.pl</Email></DaneKontaktowe></Podmiot1>
+<Podmiot2><DaneIdentyfikacyjne><NIP>7798067992</NIP><Nazwa>Wisłotrans Logistyka Sp. z o.o.</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Starołęcka 214</AdresL1><AdresL2>61-361 Poznań</AdresL2></Adres><JST>2</JST><GV>2</GV></Podmiot2>
+<Fa>
+<KodWaluty>PLN</KodWaluty>
+<P_1>2026-07-01</P_1>
+<P_1M>Warszawa</P_1M>
+<P_2>PTL-2026-77942</P_2>
+<P_13_1>344800.00</P_13_1><P_14_1>79304.00</P_14_1>
+<P_15>424104.00</P_15>
+<Adnotacje><P_16>2</P_16><P_17>2</P_17><P_18>2</P_18><P_18A>2</P_18A><Zwolnienie><P_19N>1</P_19N></Zwolnienie><NoweSrodkiTransportu><P_22N>1</P_22N></NoweSrodkiTransportu><P_23>2</P_23><PMarzy><P_PMarzyN>1</P_PMarzyN></PMarzy></Adnotacje><RodzajFaktury>VAT</RodzajFaktury>
+<FaWiersz><NrWierszaFa>1</NrWierszaFa><P_7>Rata leasingowa nr 43 – Scania R 450 A4x2NA PO 8GY22 (VIN YS2REH9L83LH6XZJ8)</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>10400.00</P_9A><P_11>10400.00</P_11><P_12>23</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>2</NrWierszaFa><P_7>Rata leasingowa nr 43 – Mercedes-Benz Actros 1848 LS PO 7JC94 (VIN WDBSUD3GS2GJD6AXV)</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>10400.00</P_9A><P_11>10400.00</P_11><P_12>23</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>3</NrWierszaFa><P_7>Rata leasingowa nr 43 – Scania R 450 A4x2NA PO 2HE54 (VIN YS2PKKHMN1HKH9SET)</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>11200.00</P_9A><P_11>11200.00</P_11><P_12>23</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>4</NrWierszaFa><P_7>Rata leasingowa nr 43 – MAN TGX 18.510 4x2 BLS PO 8AS47 (VIN WMANFD7F0760MDPPX)</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>8900.00</P_9A><P_11>8900.00</P_11><P_12>23</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>5</NrWierszaFa><P_7>Rata leasingowa nr 43 – Volvo FH 500 4x2T PO 7MY24 (VIN YV2T46G3R9NWCEZSJ)</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>9450.00</P_9A><P_11>9450.00</P_11><P_12>23</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>6</NrWierszaFa><P_7>Rata leasingowa nr 43 – Scania R 450 A4x2NA PO 9SF60 (VIN YS2DMZXFW2YA3XCE6)</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>11200.00</P_9A><P_11>11200.00</P_11><P_12>23</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>7</NrWierszaFa><P_7>Rata leasingowa nr 43 – Mercedes-Benz Actros 1848 LS PO 8NG96 (VIN WDB0CE0CY57N2A467)</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>9800.00</P_9A><P_11>9800.00</P_11><P_12>23</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>8</NrWierszaFa><P_7>Rata leasingowa nr 43 – DAF XF 480 FT PO 8EK29 (VIN XLRTU64BP273A08LZ)</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>9450.00</P_9A><P_11>9450.00</P_11><P_12>23</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>9</NrWierszaFa><P_7>Rata leasingowa nr 43 – MAN TGX 18.510 4x2 BLS PO 2VW46 (VIN WMA0309CA1JJZPLVG)</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>9800.00</P_9A><P_11>9800.00</P_11><P_12>23</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>10</NrWierszaFa><P_7>Rata leasingowa nr 43 – Mercedes-Benz Actros 1848 LS PO 3XR18 (VIN WDB84LMA497WAMTTU)</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>10400.00</P_9A><P_11>10400.00</P_11><P_12>23</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>11</NrWierszaFa><P_7>Rata leasingowa nr 43 – Scania R 450 A4x2NA PO 7RC99 (VIN YS2BR6A1809HABLK4)</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>9800.00</P_9A><P_11>9800.00</P_11><P_12>23</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>12</NrWierszaFa><P_7>Rata leasingowa nr 43 – Mercedes-Benz Actros 1848 LS PO 8ML97 (VIN WDBE44MXR45XDG3SF)</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>11200.00</P_9A><P_11>11200.00</P_11><P_12>23</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>13</NrWierszaFa><P_7>Rata leasingowa nr 43 – DAF XF 480 FT PO 5PN67 (VIN XLRB1G5L63UMMC0M4)</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>9450.00</P_9A><P_11>9450.00</P_11><P_12>23</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>14</NrWierszaFa><P_7>Rata leasingowa nr 43 – MAN TGX 18.510 4x2 BLS PO 8KC20 (VIN WMAAGTMRR3V69PBXU)</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>11200.00</P_9A><P_11>11200.00</P_11><P_12>23</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>15</NrWierszaFa><P_7>Rata leasingowa nr 43 – Volvo FH 500 4x2T PO 2SC68 (VIN YV2EK4VXY29F3CD0Z)</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>9800.00</P_9A><P_11>9800.00</P_11><P_12>23</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>16</NrWierszaFa><P_7>Rata leasingowa nr 43 – Scania R 450 A4x2NA PO 9VM13 (VIN YS2RWSPLZ8KWN9KNT)</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>9800.00</P_9A><P_11>9800.00</P_11><P_12>23</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>17</NrWierszaFa><P_7>Rata leasingowa nr 43 – DAF XF 480 FT PO 4LU78 (VIN XLRVSMC6L76CYNZ33)</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>8900.00</P_9A><P_11>8900.00</P_11><P_12>23</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>18</NrWierszaFa><P_7>Rata leasingowa nr 43 – DAF XF 480 FT PO 2RH92 (VIN XLRSWC3E81YZG7RHA)</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>9800.00</P_9A><P_11>9800.00</P_11><P_12>23</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>19</NrWierszaFa><P_7>Rata leasingowa nr 43 – MAN TGX 18.510 4x2 BLS PO 6JA32 (VIN WMAHDYS033YF36LWR)</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>8900.00</P_9A><P_11>8900.00</P_11><P_12>23</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>20</NrWierszaFa><P_7>Rata leasingowa nr 43 – Volvo FH 500 4x2T PO 2EU19 (VIN YV22LJ3542PBAZH07)</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>9450.00</P_9A><P_11>9450.00</P_11><P_12>23</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>21</NrWierszaFa><P_7>Rata leasingowa nr 43 – Scania R 450 A4x2NA PO 1XR72 (VIN YS2KLUP8B9GNACYD0)</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>8900.00</P_9A><P_11>8900.00</P_11><P_12>23</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>22</NrWierszaFa><P_7>Rata leasingowa nr 43 – Mercedes-Benz Actros 1848 LS PO 5HG27 (VIN WDBPH11WM0FF55H4P)</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>9450.00</P_9A><P_11>9450.00</P_11><P_12>23</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>23</NrWierszaFa><P_7>Rata leasingowa nr 43 – DAF XF 480 FT PO 7FK41 (VIN XLR4FFS9250FDGBPJ)</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>10400.00</P_9A><P_11>10400.00</P_11><P_12>23</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>24</NrWierszaFa><P_7>Rata leasingowa nr 43 – MAN TGX 18.510 4x2 BLS PO 7CF67 (VIN WMA9EY8LX52J7H4SY)</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>11200.00</P_9A><P_11>11200.00</P_11><P_12>23</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>25</NrWierszaFa><P_7>Rata leasingowa nr 43 – Volvo FH 500 4x2T PO 3JA15 (VIN YV2UF1JAV4SJ0HXBS)</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>9800.00</P_9A><P_11>9800.00</P_11><P_12>23</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>26</NrWierszaFa><P_7>Rata leasingowa nr 43 – Scania R 450 A4x2NA PO 9CP49 (VIN YS2W2EZBW2KHVK5LL)</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>8900.00</P_9A><P_11>8900.00</P_11><P_12>23</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>27</NrWierszaFa><P_7>Rata leasingowa nr 43 – Mercedes-Benz Actros 1848 LS PO 3TN75 (VIN WDBZKBYHC5LDYE8NP)</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>8900.00</P_9A><P_11>8900.00</P_11><P_12>23</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>28</NrWierszaFa><P_7>Rata leasingowa nr 43 – DAF XF 480 FT PO 2ET93 (VIN XLRZDVU776F0YM4JR)</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>9800.00</P_9A><P_11>9800.00</P_11><P_12>23</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>29</NrWierszaFa><P_7>Rata leasingowa nr 43 – MAN TGX 18.510 4x2 BLS PO 2CM43 (VIN WMAWT8PZU4V2MLZL5)</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>8900.00</P_9A><P_11>8900.00</P_11><P_12>23</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>30</NrWierszaFa><P_7>Rata leasingowa nr 43 – Volvo FH 500 4x2T PO 9TA73 (VIN YV2XKNUX99S64GRX5)</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>8900.00</P_9A><P_11>8900.00</P_11><P_12>23</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>31</NrWierszaFa><P_7>Rata leasingowa nr 43 – Volvo FH 500 4x2T PO 4TH23 (VIN YV233525X2TWGSMTV)</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>11200.00</P_9A><P_11>11200.00</P_11><P_12>23</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>32</NrWierszaFa><P_7>Rata leasingowa nr 43 – Mercedes-Benz Actros 1848 LS PO 4KV87 (VIN WDB0EGDWL2ZBUTV1W)</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>9450.00</P_9A><P_11>9450.00</P_11><P_12>23</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>33</NrWierszaFa><P_7>Rata leasingowa nr 43 – DAF XF 480 FT PO 4HJ99 (VIN XLRT7T2278A8R5NS3)</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>8900.00</P_9A><P_11>8900.00</P_11><P_12>23</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>34</NrWierszaFa><P_7>Rata leasingowa nr 43 – MAN TGX 18.510 4x2 BLS PO 3TC41 (VIN WMAB1L3PT56K17EBF)</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>10400.00</P_9A><P_11>10400.00</P_11><P_12>23</P_12></FaWiersz>
+<FaWiersz><NrWierszaFa>35</NrWierszaFa><P_7>Rata leasingowa nr 43 – Volvo FH 500 4x2T PO 9LU14 (VIN YV24MNRCY3BYTEHWM)</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>10400.00</P_9A><P_11>10400.00</P_11><P_12>23</P_12></FaWiersz>
+<Platnosc><TerminPlatnosci><Termin>2026-07-11</Termin></TerminPlatnosci><FormaPlatnosci>6</FormaPlatnosci><RachunekBankowy><NrRB>PL54109034123956075983520353</NrRB></RachunekBankowy></Platnosc>
+</Fa></Faktura>

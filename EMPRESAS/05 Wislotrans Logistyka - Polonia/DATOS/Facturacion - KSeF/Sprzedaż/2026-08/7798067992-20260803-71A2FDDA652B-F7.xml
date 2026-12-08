@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Faktura xmlns:etd="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2022/01/05/eD/DefinicjeTypy/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://crd.gov.pl/wzor/2025/06/25/13775/">
+<Naglowek><KodFormularza kodSystemowy="FA (3)" wersjaSchemy="1-0E">FA</KodFormularza><WariantFormularza>3</WariantFormularza><DataWytworzeniaFa>2026-08-03T16:25:00Z</DataWytworzeniaFa><SystemInfo>KursPlan TMS 7.2 – moduł KSeF</SystemInfo></Naglowek>
+<Podmiot1><DaneIdentyfikacyjne><NIP>7798067992</NIP><Nazwa>Wisłotrans Logistyka Sp. z o.o.</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Starołęcka 214</AdresL1><AdresL2>61-361 Poznań</AdresL2></Adres><DaneKontaktowe><Email>rozliczenia@wislotrans-poznan.pl</Email><Telefon>+48 61 874 22 10</Telefon></DaneKontaktowe></Podmiot1>
+<Podmiot2><DaneIdentyfikacyjne><NIP>7831782925</NIP><Nazwa>CERAMIKA BYSTRZYCA SPÓŁKA AKCYJNA</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Przemysłowa 22</AdresL1><AdresL2>26-300 Opoczno</AdresL2></Adres><JST>2</JST><GV>2</GV></Podmiot2>
+<Fa>
+<KodWaluty>EUR</KodWaluty>
+<P_1>2026-08-03</P_1>
+<P_1M>Poznań</P_1M>
+<P_2>FVE/046/08/2026</P_2>
+<OkresFa><P_6_Od>2026-07-02</P_6_Od><P_6_Do>2026-07-30</P_6_Do></OkresFa>
+<P_13_6_1>18749.93</P_13_6_1>
+<P_15>18749.93</P_15>
+<Adnotacje><P_16>2</P_16><P_17>2</P_17><P_18>2</P_18><P_18A>2</P_18A><Zwolnienie><P_19N>1</P_19N></Zwolnienie><NoweSrodkiTransportu><P_22N>1</P_22N></NoweSrodkiTransportu><P_23>2</P_23><PMarzy><P_PMarzyN>1</P_PMarzyN></PMarzy></Adnotacje>
+<RodzajFaktury>VAT</RodzajFaktury>
+<DodatkowyOpis><Klucz>Kurs waluty</Klucz><Wartosc>Średni kurs NBP z dnia 31.07.2026, tabela nr 147/A/NBP/2026: 1 EUR = 4,1752 PLN</Wartosc></DodatkowyOpis>
+<DodatkowyOpis><Klucz>Podstawa stawki 0%</Klucz><Wartosc>Art. 83 ust. 1 pkt 23 ustawy o VAT – międzynarodowy transport towarów</Wartosc></DodatkowyOpis>
+<FaWiersz>
+<NrWierszaFa>1</NrWierszaFa>
+<P_6A>2026-07-02</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Praha (CZ), zlec. ZL/26/07/0038, zlec. klienta CB-5644, CMR 164555, nr rej. PO 5PF37, załadunek 01.07.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>905.00</P_9A><P_11>905.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1752</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>2</NrWierszaFa>
+<P_6A>2026-07-03</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Praha (CZ), zlec. ZL/26/07/0074, zlec. klienta CB-7141, CMR 807625, nr rej. PO 4TH23, załadunek 02.07.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>905.00</P_9A><P_11>905.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1752</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>3</NrWierszaFa>
+<P_6A>2026-07-03</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Leipzig (DE), zlec. ZL/26/07/0078, zlec. klienta CB-6661, CMR 627072, nr rej. PO 3AW36, załadunek 02.07.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1165.00</P_9A><P_11>1165.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1752</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>4</NrWierszaFa>
+<P_6A>2026-07-10</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Leipzig (DE), zlec. ZL/26/07/0267, zlec. klienta CB-5398, CMR 744128, nr rej. PO 4KV87, załadunek 09.07.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1165.00</P_9A><P_11>1165.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1752</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>5</NrWierszaFa>
+<P_6A>2026-07-11</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Praha (CZ), zlec. ZL/26/07/0286, zlec. klienta CB-6365, CMR 873162, nr rej. PO 6VX81, załadunek 10.07.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>905.00</P_9A><P_11>905.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1752</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>6</NrWierszaFa>
+<P_6A>2026-07-11</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Leipzig (DE), zlec. ZL/26/07/0288, zlec. klienta CB-7869, CMR 373602, nr rej. PO 9LU14, załadunek 10.07.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1165.00</P_9A><P_11>1165.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1752</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>7</NrWierszaFa>
+<P_6A>2026-07-11</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Leipzig) – 3 h, zlec. ZL/26/07/0288</P_7><P_8A>h</P_8A><P_8B>3</P_8B><P_9A>40.00</P_9A><P_11>120.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1752</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>8</NrWierszaFa>
+<P_6A>2026-07-15</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Praha (CZ), zlec. ZL/26/07/0384, zlec. klienta CB-5165, CMR 545792, nr rej. PO 6NL43, załadunek 14.07.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>905.00</P_9A><P_11>905.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1752</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>9</NrWierszaFa>
+<P_6A>2026-07-16</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Leipzig (DE), zlec. ZL/26/07/0381, zlec. klienta CB-6602, CMR 313607, nr rej. PO 8ML97, załadunek 14.07.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1165.00</P_9A><P_11>1165.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1752</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>10</NrWierszaFa>
+<P_6A>2026-07-16</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Leipzig) – 3 h, zlec. ZL/26/07/0381</P_7><P_8A>h</P_8A><P_8B>3</P_8B><P_9A>40.00</P_9A><P_11>120.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1752</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>11</NrWierszaFa>
+<P_6A>2026-07-16</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Leipzig (DE), zlec. ZL/26/07/0426, zlec. klienta CB-6121, CMR 234086, nr rej. PO 2RH92, załadunek 15.07.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1165.00</P_9A><P_11>1165.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1752</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>12</NrWierszaFa>
+<P_6A>2026-07-21</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Praha (CZ), zlec. ZL/26/07/0547, zlec. klienta CB-7463, CMR 978582, nr rej. PO 6JA32, załadunek 20.07.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>905.00</P_9A><P_11>905.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1752</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>13</NrWierszaFa>
+<P_6A>2026-07-22</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Leipzig (DE), zlec. ZL/26/07/0577, zlec. klienta CB-6414, CMR 888153, nr rej. PO 2PJ63, załadunek 21.07.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1165.00</P_9A><P_11>1165.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1752</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>14</NrWierszaFa>
+<P_6A>2026-07-22</P_6A>
+<P_7>Postój ponad czas wolny (rozładunek Leipzig) – 5 h, zlec. ZL/26/07/0577</P_7><P_8A>h</P_8A><P_8B>5</P_8B><P_9A>40.00</P_9A><P_11>200.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1752</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>15</NrWierszaFa>
+<P_6A>2026-07-25</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Leipzig (DE), zlec. ZL/26/07/0644, zlec. klienta CB-6004, CMR 123483, nr rej. PO 6NL43, załadunek 23.07.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1165.00</P_9A><P_11>1165.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1752</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>16</NrWierszaFa>
+<P_6A>2026-07-28</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Praha (CZ), zlec. ZL/26/07/0753, zlec. klienta CB-7290, CMR 464452, nr rej. PO 3GX48, załadunek 27.07.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>905.00</P_9A><P_11>905.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1752</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>17</NrWierszaFa>
+<P_6A>2026-07-28</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Praha (CZ), zlec. ZL/26/07/0754, zlec. klienta CB-6475, CMR 300251, nr rej. PO 4KV87, załadunek 27.07.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>905.00</P_9A><P_11>905.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1752</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>18</NrWierszaFa>
+<P_6A>2026-07-30</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Leipzig (DE), zlec. ZL/26/07/0824, zlec. klienta CB-5287, CMR 251400, nr rej. PO 4AG10, załadunek 29.07.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1165.00</P_9A><P_11>1165.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1752</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>19</NrWierszaFa>
+<P_6A>2026-07-30</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Praha (CZ), zlec. ZL/26/07/0826, zlec. klienta CB-7844, CMR 104721, nr rej. PO 5JC32, załadunek 29.07.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>905.00</P_9A><P_11>905.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1752</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>20</NrWierszaFa>
+<P_6A>2026-07-30</P_6A>
+<P_7>Usługa transportowa Opoczno (PL) – Leipzig (DE), zlec. ZL/26/07/0827, zlec. klienta CB-7064, CMR 238440, nr rej. PO 1JU71, załadunek 29.07.2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1165.00</P_9A><P_11>1165.00</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1752</KursWaluty>
+</FaWiersz>
+<FaWiersz>
+<NrWierszaFa>21</NrWierszaFa>
+<P_7>Dopłata paliwowa 3,3% do frachtów z załadunkiem w 07/2026 (indeks ON 06/2026: 6,10 zł/l) od kwoty 17 725,00 EUR</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>584.93</P_9A><P_11>584.93</P_11><P_12>0 KR</P_12>
+<KursWaluty>4.1752</KursWaluty>
+</FaWiersz>
+<Platnosc><TerminPlatnosci><Termin>2026-10-02</Termin></TerminPlatnosci><FormaPlatnosci>6</FormaPlatnosci><RachunekBankowy><NrRB>PL58187333104182338465995429</NrRB><SWIFT>WBKUPLP1XXX</SWIFT><NazwaBanku>Wielkopolski Bank Kupiecki S.A.</NazwaBanku></RachunekBankowy></Platnosc>
+<WarunkiTransakcji>
+<Zamowienia><DataZamowienia>2026-06-29</DataZamowienia><NrZamowienia>CB-5644</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-07-01</DataZamowienia><NrZamowienia>CB-7141</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-07-01</DataZamowienia><NrZamowienia>CB-6661</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-07-08</DataZamowienia><NrZamowienia>CB-5398</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-07-06</DataZamowienia><NrZamowienia>CB-6365</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-07-07</DataZamowienia><NrZamowienia>CB-7869</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-07-12</DataZamowienia><NrZamowienia>CB-5165</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-07-13</DataZamowienia><NrZamowienia>CB-6602</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-07-12</DataZamowienia><NrZamowienia>CB-6121</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-07-18</DataZamowienia><NrZamowienia>CB-7463</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-07-18</DataZamowienia><NrZamowienia>CB-6414</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-07-21</DataZamowienia><NrZamowienia>CB-6004</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-07-26</DataZamowienia><NrZamowienia>CB-7290</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-07-24</DataZamowienia><NrZamowienia>CB-6475</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-07-27</DataZamowienia><NrZamowienia>CB-5287</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-07-27</DataZamowienia><NrZamowienia>CB-7844</NrZamowienia></Zamowienia>
+<Zamowienia><DataZamowienia>2026-07-28</DataZamowienia><NrZamowienia>CB-7064</NrZamowienia></Zamowienia>
+</WarunkiTransakcji>
+</Fa>
+<Stopka><Informacje><StopkaFaktury>Wisłotrans Logistyka Sp. z o.o., Sąd Rejonowy Poznań – Nowe Miasto i Wilda w Poznaniu, VIII Wydział Gospodarczy KRS, KRS 0000214877, kapitał zakładowy 2 500 000,00 zł. Licencja wspólnotowa nr PL 0118742/2014, ważna do 15.04.2029.</StopkaFaktury></Informacje><Rejestry><KRS>0000214877</KRS><REGON>632505357</REGON></Rejestry></Stopka>
+</Faktura>

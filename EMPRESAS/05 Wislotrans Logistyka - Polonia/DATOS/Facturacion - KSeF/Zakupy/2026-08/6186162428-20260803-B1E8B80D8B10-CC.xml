@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Faktura xmlns:etd="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2022/01/05/eD/DefinicjeTypy/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://crd.gov.pl/wzor/2025/06/25/13775/">
+<Naglowek><KodFormularza kodSystemowy="FA (3)" wersjaSchemy="1-0E">FA</KodFormularza><WariantFormularza>3</WariantFormularza><DataWytworzeniaFa>2026-08-03T06:30:00Z</DataWytworzeniaFa><SystemInfo>inFakt</SystemInfo></Naglowek>
+<Podmiot1><DaneIdentyfikacyjne><NIP>6186162428</NIP><Nazwa>KRAM-TRANS Sp. z o.o.</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Częstochowska 140</AdresL1><AdresL2>62-800 Kalisz</AdresL2></Adres><DaneKontaktowe><Email>biuro@kramtrans-transport.pl</Email></DaneKontaktowe></Podmiot1>
+<Podmiot2><DaneIdentyfikacyjne><NIP>7798067992</NIP><Nazwa>Wisłotrans Logistyka Sp. z o.o.</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Starołęcka 214</AdresL1><AdresL2>61-361 Poznań</AdresL2></Adres><JST>2</JST><GV>2</GV></Podmiot2>
+<Fa>
+<KodWaluty>EUR</KodWaluty>
+<P_1>2026-08-03</P_1>
+<P_1M>Kalisz</P_1M>
+<P_2>FV/004/08/2026</P_2>
+<P_13_6_1>9772.00</P_13_6_1>
+<P_15>9772.00</P_15>
+<Adnotacje><P_16>2</P_16><P_17>2</P_17><P_18>2</P_18><P_18A>2</P_18A><Zwolnienie><P_19N>1</P_19N></Zwolnienie><NoweSrodkiTransportu><P_22N>1</P_22N></NoweSrodkiTransportu><P_23>2</P_23><PMarzy><P_PMarzyN>1</P_PMarzyN></PMarzy></Adnotacje><RodzajFaktury>VAT</RodzajFaktury>
+<DodatkowyOpis><Klucz>Kurs</Klucz><Wartosc>NBP 147/A/NBP/2026 z 31.07.2026: 4,1752</Wartosc></DodatkowyOpis>
+<FaWiersz><NrWierszaFa>1</NrWierszaFa><P_7>Transport Wronki – Ludwigsfelde, zlec. PZ-2607-0039</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>425.00</P_9A><P_11>425.00</P_11><P_12>0 KR</P_12><KursWaluty>4.1752</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>2</NrWierszaFa><P_7>Transport Wronki – Praha, zlec. PZ-2607-0071</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>678.00</P_9A><P_11>678.00</P_11><P_12>0 KR</P_12><KursWaluty>4.1752</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>3</NrWierszaFa><P_7>Transport Września – Herford, zlec. PZ-2607-0214</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>996.00</P_9A><P_11>996.00</P_11><P_12>0 KR</P_12><KursWaluty>4.1752</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>4</NrWierszaFa><P_7>Transport Września – Herford, zlec. PZ-2607-0220</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1042.00</P_9A><P_11>1042.00</P_11><P_12>0 KR</P_12><KursWaluty>4.1752</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>5</NrWierszaFa><P_7>Transport Swarzędz – Herford, zlec. PZ-2607-0223</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1024.00</P_9A><P_11>1024.00</P_11><P_12>0 KR</P_12><KursWaluty>4.1752</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>6</NrWierszaFa><P_7>Transport Tarnowo Podgórne – Lesquin, zlec. PZ-2607-0389</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1574.00</P_9A><P_11>1574.00</P_11><P_12>0 KR</P_12><KursWaluty>4.1752</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>7</NrWierszaFa><P_7>Transport Gądki – Venlo, zlec. PZ-2607-0661</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1227.00</P_9A><P_11>1227.00</P_11><P_12>0 KR</P_12><KursWaluty>4.1752</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>8</NrWierszaFa><P_7>Transport Wronki – Herford, zlec. PZ-2607-0670</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>906.00</P_9A><P_11>906.00</P_11><P_12>0 KR</P_12><KursWaluty>4.1752</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>9</NrWierszaFa><P_7>Transport Herford – Września, zlec. PZ-2607-0730</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>986.00</P_9A><P_11>986.00</P_11><P_12>0 KR</P_12><KursWaluty>4.1752</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>10</NrWierszaFa><P_7>Transport Września – Bielefeld, zlec. PZ-2607-0743</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>914.00</P_9A><P_11>914.00</P_11><P_12>0 KR</P_12><KursWaluty>4.1752</KursWaluty></FaWiersz>
+<Platnosc><TerminPlatnosci><Termin>2026-09-17</Termin></TerminPlatnosci><FormaPlatnosci>6</FormaPlatnosci><RachunekBankowy><NrRB>PL44124688547033235251273745</NrRB></RachunekBankowy></Platnosc>
+</Fa></Faktura>

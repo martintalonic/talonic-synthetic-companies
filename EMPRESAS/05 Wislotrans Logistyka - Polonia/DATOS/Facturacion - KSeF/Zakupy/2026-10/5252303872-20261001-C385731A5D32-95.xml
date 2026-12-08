@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Faktura xmlns:etd="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2022/01/05/eD/DefinicjeTypy/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://crd.gov.pl/wzor/2025/06/25/13775/">
+<Naglowek><KodFormularza kodSystemowy="FA (3)" wersjaSchemy="1-0E">FA</KodFormularza><WariantFormularza>3</WariantFormularza><DataWytworzeniaFa>2026-10-01T10:05:00Z</DataWytworzeniaFa><SystemInfo>Lokator Billing</SystemInfo></Naglowek>
+<Podmiot1><DaneIdentyfikacyjne><NIP>5252303872</NIP><Nazwa>Lokator GPS Sp. z o.o.</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Trzy Lipy 3</AdresL1><AdresL2>80-172 Gdańsk</AdresL2></Adres><DaneKontaktowe><Email>faktury@lokatorgps.pl</Email></DaneKontaktowe></Podmiot1>
+<Podmiot2><DaneIdentyfikacyjne><NIP>7798067992</NIP><Nazwa>Wisłotrans Logistyka Sp. z o.o.</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Starołęcka 214</AdresL1><AdresL2>61-361 Poznań</AdresL2></Adres><JST>2</JST><GV>2</GV></Podmiot2>
+<Fa>
+<KodWaluty>PLN</KodWaluty>
+<P_1>2026-10-01</P_1>
+<P_1M>Gdańsk</P_1M>
+<P_2>FV/004/10/2026</P_2>
+<P_13_1>8320.00</P_13_1><P_14_1>1913.60</P_14_1>
+<P_15>10233.60</P_15>
+<Adnotacje><P_16>2</P_16><P_17>2</P_17><P_18>2</P_18><P_18A>2</P_18A><Zwolnienie><P_19N>1</P_19N></Zwolnienie><NoweSrodkiTransportu><P_22N>1</P_22N></NoweSrodkiTransportu><P_23>2</P_23><PMarzy><P_PMarzyN>1</P_PMarzyN></PMarzy></Adnotacje><RodzajFaktury>VAT</RodzajFaktury>
+<FaWiersz><NrWierszaFa>1</NrWierszaFa><P_7>Abonament telematyczny Lokator GPS – 104 urządzenia + 16 sond temp. – 09/2026</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>8320.00</P_9A><P_11>8320.00</P_11><P_12>23</P_12></FaWiersz>
+<Platnosc><TerminPlatnosci><Termin>2026-10-15</Termin></TerminPlatnosci><FormaPlatnosci>6</FormaPlatnosci><RachunekBankowy><NrRB>PL14114742746617091319242072</NrRB></RachunekBankowy></Platnosc>
+</Fa></Faktura>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Faktura xmlns:etd="http://crd.gov.pl/xml/schematy/dziedzinowe/mf/2022/01/05/eD/DefinicjeTypy/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://crd.gov.pl/wzor/2025/06/25/13775/">
+<Naglowek><KodFormularza kodSystemowy="FA (3)" wersjaSchemy="1-0E">FA</KodFormularza><WariantFormularza>3</WariantFormularza><DataWytworzeniaFa>2026-11-02T10:23:00Z</DataWytworzeniaFa><SystemInfo>inFakt</SystemInfo></Naglowek>
+<Podmiot1><DaneIdentyfikacyjne><NIP>6185423140</NIP><Nazwa>Fenix Logistic Sp. z o.o.</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Rokicińska 156</AdresL1><AdresL2>92-412 Łódź</AdresL2></Adres><DaneKontaktowe><Email>biuro@fenix-transport.pl</Email></DaneKontaktowe></Podmiot1>
+<Podmiot2><DaneIdentyfikacyjne><NIP>7798067992</NIP><Nazwa>Wisłotrans Logistyka Sp. z o.o.</Nazwa></DaneIdentyfikacyjne><Adres><KodKraju>PL</KodKraju><AdresL1>ul. Starołęcka 214</AdresL1><AdresL2>61-361 Poznań</AdresL2></Adres><JST>2</JST><GV>2</GV></Podmiot2>
+<Fa>
+<KodWaluty>EUR</KodWaluty>
+<P_1>2026-11-02</P_1>
+<P_1M>Łódź</P_1M>
+<P_2>FV/009/11/2026</P_2>
+<P_13_6_1>19938.00</P_13_6_1>
+<P_15>19938.00</P_15>
+<Adnotacje><P_16>2</P_16><P_17>2</P_17><P_18>2</P_18><P_18A>2</P_18A><Zwolnienie><P_19N>1</P_19N></Zwolnienie><NoweSrodkiTransportu><P_22N>1</P_22N></NoweSrodkiTransportu><P_23>2</P_23><PMarzy><P_PMarzyN>1</P_PMarzyN></PMarzy></Adnotacje><RodzajFaktury>VAT</RodzajFaktury>
+<DodatkowyOpis><Klucz>Kurs</Klucz><Wartosc>NBP 212/A/NBP/2026 z 30.10.2026: 4,2567</Wartosc></DodatkowyOpis>
+<FaWiersz><NrWierszaFa>1</NrWierszaFa><P_7>Transport Tarnowo Podgórne – Herford, zlec. PZ-2610-0064</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>916.00</P_9A><P_11>916.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2567</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>2</NrWierszaFa><P_7>Transport Herford – Września, zlec. PZ-2610-0068</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>996.00</P_9A><P_11>996.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2567</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>3</NrWierszaFa><P_7>Transport Swarzędz – Bielefeld, zlec. PZ-2610-0158</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>928.00</P_9A><P_11>928.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2567</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>4</NrWierszaFa><P_7>Transport Września – Duisburg, zlec. PZ-2610-0216</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1277.00</P_9A><P_11>1277.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2567</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>5</NrWierszaFa><P_7>Transport Tarnowo Podgórne – Herford, zlec. PZ-2610-0273</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>849.00</P_9A><P_11>849.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2567</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>6</NrWierszaFa><P_7>Transport Września – Bielefeld, zlec. PZ-2610-0497</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>988.00</P_9A><P_11>988.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2567</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>7</NrWierszaFa><P_7>Transport Tarnowo Podgórne – Leipzig, zlec. PZ-2610-0513</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>564.00</P_9A><P_11>564.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2567</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>8</NrWierszaFa><P_7>Transport Września – Saint-Priest, zlec. PZ-2610-0535</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2053.00</P_9A><P_11>2053.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2567</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>9</NrWierszaFa><P_7>Transport Września – Duisburg, zlec. PZ-2610-0590</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1328.00</P_9A><P_11>1328.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2567</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>10</NrWierszaFa><P_7>Transport Swarzędz – München, zlec. PZ-2610-0600</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1117.00</P_9A><P_11>1117.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2567</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>11</NrWierszaFa><P_7>Transport Swarzędz – Bielefeld, zlec. PZ-2610-0628</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>974.00</P_9A><P_11>974.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2567</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>12</NrWierszaFa><P_7>Transport Gdynia – Hamburg, zlec. PZ-2610-0660</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1138.00</P_9A><P_11>1138.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2567</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>13</NrWierszaFa><P_7>Transport Września – Duisburg, zlec. PZ-2610-0673</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1233.00</P_9A><P_11>1233.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2567</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>14</NrWierszaFa><P_7>Transport Września – Saint-Priest, zlec. PZ-2610-0835</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>2002.00</P_9A><P_11>2002.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2567</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>15</NrWierszaFa><P_7>Transport Wronki – Herford, zlec. PZ-2610-0859</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>885.00</P_9A><P_11>885.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2567</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>16</NrWierszaFa><P_7>Transport Swarzędz – Stuttgart, zlec. PZ-2610-0872</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>1132.00</P_9A><P_11>1132.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2567</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>17</NrWierszaFa><P_7>Transport Swarzędz – Brno, zlec. PZ-2610-0951</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>745.00</P_9A><P_11>745.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2567</KursWaluty></FaWiersz>
+<FaWiersz><NrWierszaFa>18</NrWierszaFa><P_7>Transport Tarnowo Podgórne – Hannover, zlec. PZ-2610-0959</P_7><P_8A>usł.</P_8A><P_8B>1</P_8B><P_9A>813.00</P_9A><P_11>813.00</P_11><P_12>0 KR</P_12><KursWaluty>4.2567</KursWaluty></FaWiersz>
+<Platnosc><TerminPlatnosci><Termin>2026-12-17</Termin></TerminPlatnosci><FormaPlatnosci>6</FormaPlatnosci><RachunekBankowy><NrRB>PL34102636046442252214927629</NrRB></RachunekBankowy></Platnosc>
+</Fa></Faktura>
