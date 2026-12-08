@@ -1,0 +1,108 @@
+{
+  "legal_name": "Medivalle Forniture Medicali S.r.l.",
+  "short_name": "Medivalle",
+  "piva": "04182730376",
+  "codice_fiscale": "04182730376",
+  "rea": "BO-361204",
+  "rea_ufficio": "BO",
+  "rea_numero": "361204",
+  "capitale_sociale": "520000.00",
+  "socio_unico": "Bianchi Holding S.r.l.",
+  "sede": {
+    "indirizzo": "Via Ferruccio Parri 14",
+    "cap": "40128",
+    "comune": "Bologna",
+    "provincia": "BO"
+  },
+  "magazzino": {
+    "indirizzo": "Via dell'Artigianato 22",
+    "cap": "40057",
+    "comune": "Granarolo dell'Emilia",
+    "provincia": "BO"
+  },
+  "founded": 1996,
+  "employees": 90,
+  "domain": "medivalle-forniture.it",
+  "pec": "medivalle@pec.medivalle-forniture.it",
+  "telefono": "+39 051 638 4410",
+  "fax": "+39 051 638 4499",
+  "web": "www.medivalle-forniture.it",
+  "regime_fiscale": "RF01",
+  "codice_destinatario_ricezione": "T04ZHR3",
+  "banche": [
+    {
+      "id": "B1",
+      "nome": "Credito Felsineo S.p.A.",
+      "filiale": "Filiale di Bologna Fiera",
+      "abi": "03318",
+      "cab": "02411",
+      "conto": "000010472815",
+      "bic": "CFELITB1XXX",
+      "uso": "incassi PA e bonifici clienti, pagamenti fornitori",
+      "iban": "IT71Z0331802411000010472815"
+    },
+    {
+      "id": "B2",
+      "nome": "Banca Agricola del Reno Soc. Coop.",
+      "filiale": "Agenzia di Granarolo dell'Emilia",
+      "abi": "08697",
+      "cab": "36870",
+      "conto": "000000071093",
+      "bic": "BARNIT21XXX",
+      "uso": "portafoglio Ri.Ba.",
+      "iban": "IT92Y0869736870000000071093"
+    }
+  ],
+  "certificazioni_qualita": [
+    {
+      "norma": "ISO 9001:2015",
+      "ente": "CertiMed Europa S.r.l.",
+      "numero": "CME-QMS-11873",
+      "scadenza": "2027-04-17"
+    },
+    {
+      "norma": "ISO 13485:2016",
+      "ente": "CertiMed Europa S.r.l.",
+      "numero": "CME-MD-04412",
+      "scadenza": "2027-04-17"
+    }
+  ],
+  "legale_rappresentante": "mv01",
+  "outlook_mailboxes": {
+    "commerciale": "commerciale@medivalle-forniture.it",
+    "qualita": "qualita@medivalle-forniture.it",
+    "amministrazione": "amministrazione@medivalle-forniture.it",
+    "gare": "gare@medivalle-forniture.it"
+  },
+  "period": [
+    "2026-06-01",
+    "2026-11-30"
+  ],
+  "export_date": "2026-12-07",
+  "sdi": {
+    "canale": "intermediario TeamSystem (hub fatturazione elettronica)",
+    "id_trasmittente": "IT04182730376",
+    "sezionali": {
+      "PA": "fatture a enti pubblici (FPA12)",
+      "FV": "fatture a privati (FPR12)",
+      "NC": "note di credito",
+      "AF": "autofatture e integrazioni (TD18)"
+    }
+  },
+  "people_email": {
+    "mv01": "a.bianchi@medivalle-forniture.it",
+    "mv02": "g.romano@medivalle-forniture.it",
+    "mv03": "f.colombo@medivalle-forniture.it",
+    "mv04": "l.ricci@medivalle-forniture.it",
+    "mv05": "m.esposito@medivalle-forniture.it",
+    "mv06": "c.greco@medivalle-forniture.it",
+    "mv07": "e.marino@medivalle-forniture.it",
+    "mv08": "d.bruno@medivalle-forniture.it",
+    "mv09": "s.gallo@medivalle-forniture.it",
+    "mv10": "r.conti@medivalle-forniture.it",
+    "mv11": "v.deluca@medivalle-forniture.it",
+    "mv12": "s.mancini@medivalle-forniture.it"
+  },
+  "legale_rappresentante_cf": "BNCLSN71C14A944R",
+  "revenue_2025": "16406257"
+}

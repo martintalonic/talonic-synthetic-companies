@@ -1,0 +1,6 @@
+﻿fornitore,articolo,carico,ddt_fornitore,qta_fatturata,qta_ricevuta,prezzo_fatturato,prezzo_concordato,differenza,tipo
+M01,MV-AGC-2025,CAR26/M01-07,6254/26,30850,30350,0.3712,0.3712,185.60,quantità fatturata > quantità consegnata
+M03,MV-SIR-1000,CAR26/M03-09,4038/26,249800,249800,0.0518,0.0475,1074.14,prezzo fatturato > prezzo del listino acquisti 2026
+M02,MV-PLC-3508,CAR26/M02-11,DDT 1299,10,0,141.3600,141.3600,1413.60,riga fatturata con un DDT mai ricevuto (merce non consegnata)
+M02,MV-VSP-6545,CAR26/M02-11,DDT 1299,20,0,35.8400,35.8400,716.80,riga fatturata con un DDT mai ricevuto (merce non consegnata)
+M04,MV-TEL-KIT2,CAR26/M04-04,LS-2026-47557,30,0,18.4440,18.4440,553.32,"riga fatturata ma non presente nel DDT (back-order, consegnata e fatturata di nuovo a ottobre)"
