@@ -1,0 +1,556 @@
+﻿id,date,person,mission,client,category,notes,amount_ttc,vat_rate,ht,vat,via,billable,invoice,invoice_again,invoiced
+EX00001,2026-04-14,dv13,STR-2604,C04,Transport - Train,Train A/R visite d'hôtel (Chambéry),44.00,0.10,40.00,4.00,agence,true,FAC-2026-0170,,true
+EX00002,2026-04-14,dv18,STR-2604,C04,Repas,Déjeuner,26.40,0.10,24.00,2.40,ndf,true,FAC-2026-0170,,true
+EX00003,2026-04-14,dv18,STR-2604,C04,Transport - Train,Train A/R visite d'hôtel (Valence),67.20,0.10,61.09,6.11,agence,true,FAC-2026-0170,,true
+EX00004,2026-04-15,dv15,STR-2604,C04,Transport - Train,Train A/R visite d'hôtel (Beaune),44.00,0.10,40.00,4.00,agence,true,FAC-2026-0170,,true
+EX00005,2026-04-17,dv15,STR-2604,C04,Repas,Déjeuner,18.50,0.10,16.82,1.68,ndf,true,FAC-2026-0170,,true
+EX00006,2026-04-17,dv15,STR-2604,C04,Transport - Train,Train A/R visite d'hôtel (Beaune),67.20,0.10,61.09,6.11,agence,true,FAC-2026-0170,,true
+EX00007,2026-04-17,dv18,STR-2604,C04,Transport - Train,Train A/R visite d'hôtel (Chambéry),58.60,0.10,53.27,5.33,agence,true,FAC-2026-0170,,true
+EX00008,2026-04-21,dv13,STR-2604,C04,Transport - Train,Train A/R visite d'hôtel (Beaune),44.00,0.10,40.00,4.00,agence,true,FAC-2026-0170,,true
+EX00009,2026-04-21,dv23,STR-2604,C04,Transport - Train,Train A/R visite d'hôtel (Annecy),67.20,0.10,61.09,6.11,agence,true,FAC-2026-0170,,true
+EX00010,2026-04-22,dv13,STR-2604,C04,Repas,Déjeuner,26.40,0.10,24.00,2.40,ndf,true,FAC-2026-0170,,true
+EX00011,2026-04-22,dv13,STR-2604,C04,Transport - Train,Train A/R visite d'hôtel (Valence),67.20,0.10,61.09,6.11,agence,true,FAC-2026-0170,,true
+EX00012,2026-04-22,dv23,STR-2604,C04,Transport - Train,Train A/R visite d'hôtel (Chambéry),44.00,0.10,40.00,4.00,agence,true,FAC-2026-0170,,true
+EX00013,2026-04-24,dv38,TRF-2604,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0181,,true
+EX00014,2026-04-28,dv13,STR-2604,C04,Transport - Train,Train A/R visite d'hôtel (Valence),44.00,0.10,40.00,4.00,agence,true,FAC-2026-0170,,true
+EX00015,2026-05-04,dv47,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0179,,true
+EX00016,2026-05-05,dv05,TRF-2604,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0181,,true
+EX00017,2026-05-05,dv06,TRF-2605,C11,Repas,Déjeuner,19.80,0.10,18.00,1.80,ndf,true,FAC-2026-0179,,true
+EX00018,2026-05-05,dv06,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0179,,true
+EX00019,2026-05-05,dv13,STR-2604,C04,Transport - Train,Train A/R visite d'hôtel (Chambéry),58.60,0.10,53.27,5.33,agence,true,FAC-2026-0176,,true
+EX00020,2026-05-05,dv15,STR-2604,C04,Repas,Déjeuner,18.50,0.10,16.82,1.68,ndf,true,FAC-2026-0176,,true
+EX00021,2026-05-05,dv15,STR-2604,C04,Transport - Train,Train A/R visite d'hôtel (Beaune),67.20,0.10,61.09,6.11,agence,true,FAC-2026-0176,,true
+EX00022,2026-05-05,dv47,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0179,,true
+EX00023,2026-05-07,dv06,TRF-2605,C11,Repas,Déjeuner,15.90,0.10,14.45,1.45,ndf,true,FAC-2026-0179,,true
+EX00024,2026-05-07,dv06,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0179,,true
+EX00025,2026-05-07,dv38,TRF-2604,C03,Repas,Déjeuner,15.90,0.10,14.45,1.45,ndf,true,FAC-2026-0181,,true
+EX00026,2026-05-07,dv38,TRF-2604,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0181,,true
+EX00027,2026-05-11,dv13,STR-2604,C04,Transport - Train,Train A/R visite d'hôtel (Chambéry),44.00,0.10,40.00,4.00,agence,true,FAC-2026-0176,,true
+EX00028,2026-05-11,dv15,STR-2604,C04,Transport - Train,Train A/R visite d'hôtel (Beaune),67.20,0.10,61.09,6.11,agence,true,FAC-2026-0176,,true
+EX00029,2026-05-12,dv02,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0179,,true
+EX00030,2026-05-13,dv06,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0179,,true
+EX00031,2026-05-13,dv13,STR-2604,C04,Repas,Déjeuner,18.50,0.10,16.82,1.68,ndf,true,FAC-2026-0176,,true
+EX00032,2026-05-13,dv13,STR-2604,C04,Transport - Train,Train A/R visite d'hôtel (Chambéry),44.00,0.10,40.00,4.00,agence,true,FAC-2026-0176,,true
+EX00033,2026-05-13,dv47,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0179,,true
+EX00034,2026-05-18,dv33,TRF-2604,C03,Repas,Déjeuner,22.30,0.10,20.27,2.03,ndf,true,FAC-2026-0181,,true
+EX00035,2026-05-18,dv33,TRF-2604,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0181,,true
+EX00036,2026-05-18,dv35,TRF-2604,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0181,,true
+EX00037,2026-05-19,dv13,STR-2604,C04,Transport - Train,Train A/R visite d'hôtel (Beaune),67.20,0.10,61.09,6.11,agence,true,FAC-2026-0176,,true
+EX00038,2026-05-19,dv15,STR-2604,C04,Transport - Train,Train A/R visite d'hôtel (Annecy),44.00,0.10,40.00,4.00,agence,true,FAC-2026-0176,,true
+EX00039,2026-05-19,dv33,TRF-2604,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0181,,true
+EX00040,2026-05-19,dv35,TRF-2604,C03,Repas,Déjeuner,19.80,0.10,18.00,1.80,ndf,true,FAC-2026-0181,,true
+EX00041,2026-05-19,dv35,TRF-2604,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0181,,true
+EX00042,2026-05-26,dv33,TRF-2604,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0181,,true
+EX00043,2026-05-26,dv35,TRF-2604,C03,Repas,Déjeuner,15.90,0.10,14.45,1.45,ndf,true,FAC-2026-0181,,true
+EX00044,2026-05-26,dv35,TRF-2604,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0181,,true
+EX00045,2026-05-28,dv13,STR-2604,C04,Transport - Train,Train A/R visite d'hôtel (Chambéry),58.60,0.10,53.27,5.33,agence,true,FAC-2026-0176,,true
+EX00046,2026-06-01,dv13,STR-2604,C04,Transport - Train,Train A/R visite d'hôtel (Annecy),58.60,0.10,53.27,5.33,agence,true,FAC-2026-0183,,true
+EX00047,2026-06-01,dv15,STR-2604,C04,Transport - Train,Train A/R visite d'hôtel (Beaune),58.60,0.10,53.27,5.33,agence,true,FAC-2026-0183,,true
+EX00048,2026-06-02,dv02,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0186,,true
+EX00049,2026-06-02,dv06,TRF-2605,C11,Repas,Déjeuner,19.80,0.10,18.00,1.80,ndf,true,FAC-2026-0186,,true
+EX00050,2026-06-02,dv06,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0186,,true
+EX00051,2026-06-02,dv35,TRF-2604,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0181,,true
+EX00052,2026-06-02,dv38,TRF-2604,C03,Repas,Déjeuner,17.50,0.10,15.91,1.59,ndf,true,FAC-2026-0181,,true
+EX00053,2026-06-02,dv38,TRF-2604,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0181,,true
+EX00054,2026-06-03,dv06,TRF-2605,C11,Repas,Déjeuner,17.50,0.10,15.91,1.59,ndf,true,FAC-2026-0186,,true
+EX00055,2026-06-03,dv06,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0186,,true
+EX00056,2026-06-03,dv47,TRF-2605,C11,Repas,Déjeuner,17.50,0.10,15.91,1.59,ndf,true,FAC-2026-0186,,true
+EX00057,2026-06-03,dv47,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0186,,true
+EX00058,2026-06-04,dv06,TRF-2605,C11,Repas,Déjeuner,19.80,0.10,18.00,1.80,ndf,true,FAC-2026-0186,,true
+EX00059,2026-06-04,dv06,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0186,,true
+EX00060,2026-06-04,dv15,STR-2604,C04,Transport - Train,Train A/R visite d'hôtel (Chambéry),44.00,0.10,40.00,4.00,agence,true,FAC-2026-0183,,true
+EX00061,2026-06-04,dv18,STR-2604,C04,Transport - Train,Train A/R visite d'hôtel (Chambéry),58.60,0.10,53.27,5.33,agence,true,FAC-2026-0183,,true
+EX00062,2026-06-04,dv38,TRF-2604,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0181,,true
+EX00063,2026-06-10,dv33,TRF-2604,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0181,,true
+EX00064,2026-06-12,dv15,STR-2604,C04,Repas,Déjeuner,18.50,0.10,16.82,1.68,ndf,true,FAC-2026-0183,,true
+EX00065,2026-06-12,dv15,STR-2604,C04,Transport - Train,Train A/R visite d'hôtel (Chambéry),44.00,0.10,40.00,4.00,agence,true,FAC-2026-0183,,true
+EX00066,2026-06-12,dv35,TRF-2604,C03,Repas,Déjeuner,22.30,0.10,20.27,2.03,ndf,true,FAC-2026-0181,,true
+EX00067,2026-06-12,dv35,TRF-2604,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0181,,true
+EX00068,2026-06-12,dv38,TRF-2604,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0181,,true
+EX00069,2026-06-16,dv03,STR-2604,C04,Repas,Déjeuner,22.00,0.10,20.00,2.00,ndf,true,FAC-2026-0183,,true
+EX00070,2026-06-16,dv03,STR-2604,C04,Transport - Train,Train A/R visite d'hôtel (Chambéry),67.20,0.10,61.09,6.11,agence,true,FAC-2026-0183,,true
+EX00071,2026-06-16,dv13,STR-2604,C04,Repas,Déjeuner,18.50,0.10,16.82,1.68,ndf,true,FAC-2026-0183,,true
+EX00072,2026-06-16,dv13,STR-2604,C04,Transport - Train,Train A/R visite d'hôtel (Annecy),44.00,0.10,40.00,4.00,agence,true,FAC-2026-0183,,true
+EX00073,2026-06-18,dv15,STR-2604,C04,Transport - Train,Train A/R visite d'hôtel (Valence),67.20,0.10,61.09,6.11,agence,true,FAC-2026-0183,,true
+EX00074,2026-06-18,dv35,TRF-2604,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0181,,true
+EX00075,2026-06-18,dv38,TRF-2604,C03,Repas,Déjeuner,17.50,0.10,15.91,1.59,ndf,true,FAC-2026-0181,,true
+EX00076,2026-06-18,dv38,TRF-2604,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0181,,true
+EX00077,2026-06-22,dv02,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0186,,true
+EX00078,2026-06-25,dv06,TRF-2605,C11,Repas,Déjeuner,22.30,0.10,20.27,2.03,ndf,true,FAC-2026-0186,,true
+EX00079,2026-06-25,dv06,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0186,,true
+EX00080,2026-06-29,dv03,STR-2604,C04,Repas,Déjeuner,18.50,0.10,16.82,1.68,ndf,true,FAC-2026-0183,,true
+EX00081,2026-06-29,dv03,STR-2604,C04,Transport - Train,Train A/R visite d'hôtel (Annecy),67.20,0.10,61.09,6.11,agence,true,FAC-2026-0183,,true
+EX00082,2026-06-29,dv13,STR-2604,C04,Transport - Train,Train A/R visite d'hôtel (Valence),44.00,0.10,40.00,4.00,agence,true,FAC-2026-0183,,true
+EX00083,2026-06-29,dv33,TRF-2604,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0214,,true
+EX00084,2026-06-29,dv44,TRF-2604,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0214,,true
+EX00085,2026-06-30,dv13,STR-2604,C04,Repas,Déjeuner,22.00,0.10,20.00,2.00,ndf,true,FAC-2026-0183,,true
+EX00086,2026-06-30,dv13,STR-2604,C04,Transport - Train,Train A/R visite d'hôtel (Beaune),58.60,0.10,53.27,5.33,agence,true,FAC-2026-0183,,true
+EX00087,2026-06-30,dv15,STR-2604,C04,Repas,Déjeuner,18.50,0.10,16.82,1.68,ndf,true,FAC-2026-0183,,true
+EX00088,2026-06-30,dv15,STR-2604,C04,Transport - Train,Train A/R visite d'hôtel (Annecy),67.20,0.10,61.09,6.11,agence,true,FAC-2026-0183,,true
+EX00089,2026-06-30,dv33,TRF-2604,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0214,,true
+EX00090,2026-07-01,dv06,TRF-2605,C11,Repas,Déjeuner,15.90,0.10,14.45,1.45,ndf,true,FAC-2026-0198,,true
+EX00091,2026-07-01,dv06,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0198,,true
+EX00092,2026-07-01,dv13,STR-2604,C04,Repas,Déjeuner,18.50,0.10,16.82,1.68,ndf,true,FAC-2026-0194,,true
+EX00093,2026-07-01,dv13,STR-2604,C04,Transport - Train,Train A/R visite d'hôtel (Valence),67.20,0.10,61.09,6.11,agence,true,FAC-2026-0194,,true
+EX00094,2026-07-01,dv15,STR-2604,C04,Repas,Déjeuner,18.50,0.10,16.82,1.68,ndf,true,FAC-2026-0194,,true
+EX00095,2026-07-01,dv15,STR-2604,C04,Transport - Train,Train A/R visite d'hôtel (Valence),67.20,0.10,61.09,6.11,agence,true,FAC-2026-0194,,true
+EX00096,2026-07-01,dv35,TRF-2604,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0214,,true
+EX00097,2026-07-01,dv47,TRF-2605,C11,Repas,Déjeuner,17.50,0.10,15.91,1.59,ndf,true,FAC-2026-0198,,true
+EX00098,2026-07-01,dv47,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0198,,true
+EX00099,2026-07-02,dv13,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,FAC-2026-0195,,true
+EX00100,2026-07-02,dv13,STR-2607,C10,Repas,Déjeuner sur site,26.80,0.10,24.36,2.44,ndf,true,FAC-2026-0195,,true
+EX00101,2026-07-06,dv33,TRF-2604,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0214,,true
+EX00102,2026-07-06,dv52,TRF-2611,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0210,,true
+EX00103,2026-07-07,dv03,STR-2604,C04,Transport - Train,Train A/R visite d'hôtel (Beaune),44.00,0.10,40.00,4.00,agence,true,FAC-2026-0194,,true
+EX00104,2026-07-07,dv13,STR-2604,C04,Transport - Train,Train A/R visite d'hôtel (Annecy),58.60,0.10,53.27,5.33,agence,true,FAC-2026-0194,,true
+EX00105,2026-07-08,dv06,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0198,,true
+EX00106,2026-07-08,dv13,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,FAC-2026-0195,,true
+EX00107,2026-07-08,dv17,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,FAC-2026-0195,,true
+EX00108,2026-07-08,dv17,STR-2607,C10,Repas,Déjeuner sur site,18.90,0.10,17.18,1.72,ndf,true,FAC-2026-0195,,true
+EX00109,2026-07-08,dv47,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0198,,true
+EX00110,2026-07-09,dv13,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,FAC-2026-0195,,true
+EX00111,2026-07-10,dv15,STR-2604,C04,Repas,Déjeuner,18.50,0.10,16.82,1.68,ndf,true,FAC-2026-0194,,true
+EX00112,2026-07-10,dv15,STR-2604,C04,Transport - Train,Train A/R visite d'hôtel (Annecy),58.60,0.10,53.27,5.33,agence,true,FAC-2026-0194,,true
+EX00113,2026-07-13,dv33,TRF-2604,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0214,,true
+EX00114,2026-07-13,dv50,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0198,,true
+EX00115,2026-07-15,dv02,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0198,,true
+EX00116,2026-07-16,dv15,STR-2604,C04,Transport - Train,Train A/R visite d'hôtel (Chambéry),67.20,0.10,61.09,6.11,agence,true,FAC-2026-0194,,true
+EX00117,2026-07-16,dv18,STR-2604,C04,Repas,Déjeuner,22.00,0.10,20.00,2.00,ndf,true,FAC-2026-0194,,true
+EX00118,2026-07-16,dv18,STR-2604,C04,Transport - Train,Train A/R visite d'hôtel (Chambéry),44.00,0.10,40.00,4.00,agence,true,FAC-2026-0194,,true
+EX00119,2026-07-16,dv33,TRF-2604,C03,Repas,Déjeuner,22.30,0.10,20.27,2.03,ndf,true,FAC-2026-0214,,true
+EX00120,2026-07-16,dv33,TRF-2604,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0214,,true
+EX00121,2026-07-17,dv03,STR-2604,C04,Transport - Train,Train A/R visite d'hôtel (Chambéry),44.00,0.10,40.00,4.00,agence,true,FAC-2026-0194,,true
+EX00122,2026-07-17,dv53,TRF-2611,C11,Repas,Déjeuner,15.90,0.10,14.45,1.45,ndf,true,FAC-2026-0210,,true
+EX00123,2026-07-17,dv53,TRF-2611,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0210,,true
+EX00124,2026-07-20,dv47,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0198,,true
+EX00125,2026-07-20,dv55,TRF-2611,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0210,,true
+EX00126,2026-07-21,dv05,TRF-2608,C12,Hébergement,Hôtel Annecy (1 nuit),139.00,0.10,126.36,12.64,agence,true,FAC-2026-0200,,true
+EX00127,2026-07-21,dv05,TRF-2608,C12,Repas,Dîner / déjeuner,24.00,0.10,21.82,2.18,ndf,true,FAC-2026-0200,,true
+EX00128,2026-07-21,dv05,TRF-2608,C12,Transport - Train,TER A/R Lyon Part-Dieu - Annecy,67.20,0.10,61.09,6.11,agence,true,FAC-2026-0200,,true
+EX00129,2026-07-21,dv13,STR-2604,C04,Transport - Train,Train A/R visite d'hôtel (Valence),58.60,0.10,53.27,5.33,agence,true,FAC-2026-0194,,true
+EX00130,2026-07-21,dv13,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,FAC-2026-0195,,true
+EX00131,2026-07-21,dv15,STR-2604,C04,Repas,Déjeuner,22.00,0.10,20.00,2.00,ndf,true,FAC-2026-0194,,true
+EX00132,2026-07-21,dv15,STR-2604,C04,Transport - Train,Train A/R visite d'hôtel (Annecy),58.60,0.10,53.27,5.33,agence,true,FAC-2026-0194,,true
+EX00133,2026-07-21,dv17,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,FAC-2026-0195,,true
+EX00134,2026-07-21,dv34,TRF-2611,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0210,,true
+EX00135,2026-07-22,dv05,TRF-2604,C03,Repas,Déjeuner,15.90,0.10,14.45,1.45,ndf,true,FAC-2026-0214,,true
+EX00136,2026-07-22,dv05,TRF-2604,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0214,,true
+EX00137,2026-07-23,dv37,TRF-2608,C12,Repas,Dîner / déjeuner,28.50,0.10,25.91,2.59,ndf,true,FAC-2026-0200,,true
+EX00138,2026-07-23,dv37,TRF-2608,C12,Transport - Train,TER A/R Lyon Part-Dieu - Annecy,67.20,0.10,61.09,6.11,agence,true,FAC-2026-0200,,true
+EX00139,2026-07-23,dv42,TRF-2608,C12,Repas,Dîner / déjeuner,28.50,0.10,25.91,2.59,ndf,true,FAC-2026-0200,,true
+EX00140,2026-07-23,dv42,TRF-2608,C12,Transport - Train,TER A/R Lyon Part-Dieu - Annecy,67.20,0.10,61.09,6.11,agence,true,FAC-2026-0200,,true
+EX00141,2026-07-24,dv05,TRF-2605,C11,Repas,Déjeuner,17.50,0.10,15.91,1.59,ndf,true,FAC-2026-0198,,true
+EX00142,2026-07-24,dv05,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0198,,true
+EX00143,2026-07-24,dv47,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0198,,true
+EX00144,2026-07-27,dv06,TRF-2605,C11,Repas,Déjeuner,19.80,0.10,18.00,1.80,ndf,true,FAC-2026-0198,,true
+EX00145,2026-07-27,dv06,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0198,,true
+EX00146,2026-07-27,dv47,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0198,,true
+EX00147,2026-07-28,dv17,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,FAC-2026-0195,,true
+EX00148,2026-07-28,dv17,STR-2607,C10,Repas,Déjeuner sur site,18.90,0.10,17.18,1.72,ndf,true,FAC-2026-0195,,true
+EX00149,2026-07-30,dv37,TRF-2608,C12,Hébergement,Hôtel Annecy (1 nuit),139.00,0.10,126.36,12.64,agence,true,FAC-2026-0200,,true
+EX00150,2026-07-30,dv37,TRF-2608,C12,Repas,Dîner / déjeuner,19.50,0.10,17.73,1.77,ndf,true,FAC-2026-0200,,true
+EX00151,2026-07-30,dv37,TRF-2608,C12,Transport - Train,TER A/R Lyon Part-Dieu - Annecy,67.20,0.10,61.09,6.11,agence,true,FAC-2026-0200,,true
+EX00152,2026-07-30,dv42,TRF-2608,C12,Hébergement,Hôtel Annecy (1 nuit),128.00,0.10,116.36,11.64,agence,true,FAC-2026-0200,,true
+EX00153,2026-07-30,dv42,TRF-2608,C12,Repas,Dîner / déjeuner,28.50,0.10,25.91,2.59,ndf,true,FAC-2026-0200,,true
+EX00154,2026-07-30,dv42,TRF-2608,C12,Transport - Train,TER A/R Lyon Part-Dieu - Annecy,67.20,0.10,61.09,6.11,agence,true,FAC-2026-0200,,true
+EX00155,2026-07-31,dv37,TRF-2608,C12,Repas,Dîner / déjeuner,24.00,0.10,21.82,2.18,ndf,true,FAC-2026-0200,,true
+EX00156,2026-07-31,dv37,TRF-2608,C12,Transport - Train,TER A/R Lyon Part-Dieu - Annecy,67.20,0.10,61.09,6.11,agence,true,FAC-2026-0200,,true
+EX00157,2026-07-31,dv42,TRF-2608,C12,Repas,Dîner / déjeuner,19.50,0.10,17.73,1.77,ndf,true,FAC-2026-0200,,true
+EX00158,2026-07-31,dv42,TRF-2608,C12,Transport - Train,TER A/R Lyon Part-Dieu - Annecy,67.20,0.10,61.09,6.11,agence,true,FAC-2026-0200,,true
+EX00159,2026-08-04,dv38,TRF-2604,C03,Repas,Déjeuner,22.30,0.10,20.27,2.03,ndf,true,FAC-2026-0214,,true
+EX00160,2026-08-04,dv38,TRF-2604,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0214,,true
+EX00161,2026-08-04,dv52,TRF-2611,C11,Repas,Déjeuner,19.80,0.10,18.00,1.80,ndf,true,FAC-2026-0210,,true
+EX00162,2026-08-04,dv52,TRF-2611,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0210,,true
+EX00163,2026-08-04,dv61,TRF-2611,C11,Repas,Déjeuner,19.80,0.10,18.00,1.80,ndf,true,FAC-2026-0210,,true
+EX00164,2026-08-04,dv61,TRF-2611,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0210,,true
+EX00165,2026-08-05,dv52,TRF-2611,C11,Repas,Déjeuner,17.50,0.10,15.91,1.59,ndf,true,FAC-2026-0210,,true
+EX00166,2026-08-05,dv52,TRF-2611,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0210,,true
+EX00167,2026-08-07,dv17,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,FAC-2026-0203,,true
+EX00168,2026-08-07,dv46,TRF-2608,C12,Repas,Dîner / déjeuner,19.50,0.10,17.73,1.77,ndf,true,FAC-2026-0208,,true
+EX00169,2026-08-07,dv46,TRF-2608,C12,Transport - Train,TER A/R Lyon Part-Dieu - Annecy,67.20,0.10,61.09,6.11,agence,true,FAC-2026-0208,,true
+EX00170,2026-08-10,dv21,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,FAC-2026-0203,,true
+EX00171,2026-08-10,dv46,TRF-2608,C12,Repas,Dîner / déjeuner,19.50,0.10,17.73,1.77,ndf,true,FAC-2026-0208,,true
+EX00172,2026-08-10,dv46,TRF-2608,C12,Transport - Train,TER A/R Lyon Part-Dieu - Annecy,67.20,0.10,61.09,6.11,agence,true,FAC-2026-0208,,true
+EX00173,2026-08-10,dv52,TRF-2611,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0210,,true
+EX00174,2026-08-10,dv54,TRF-2605,C11,Repas,Déjeuner,17.50,0.10,15.91,1.59,ndf,true,FAC-2026-0206,,true
+EX00175,2026-08-10,dv54,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0206,,true
+EX00176,2026-08-10,dv56,TRF-2605,C11,Repas,Déjeuner,17.50,0.10,15.91,1.59,ndf,true,FAC-2026-0206,,true
+EX00177,2026-08-10,dv56,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0206,,true
+EX00178,2026-08-11,dv46,TRF-2608,C12,Hébergement,Hôtel Annecy (1 nuit),128.00,0.10,116.36,11.64,agence,true,FAC-2026-0208,,true
+EX00179,2026-08-11,dv46,TRF-2608,C12,Repas,Dîner / déjeuner,19.50,0.10,17.73,1.77,ndf,true,FAC-2026-0208,,true
+EX00180,2026-08-11,dv46,TRF-2608,C12,Transport - Train,TER A/R Lyon Part-Dieu - Annecy,67.20,0.10,61.09,6.11,agence,true,FAC-2026-0208,,true
+EX00181,2026-08-11,dv52,TRF-2611,C11,Repas,Déjeuner,15.90,0.10,14.45,1.45,ndf,true,FAC-2026-0210,,true
+EX00182,2026-08-11,dv52,TRF-2611,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0210,,true
+EX00183,2026-08-11,dv53,TRF-2611,C11,Repas,Déjeuner,19.80,0.10,18.00,1.80,ndf,true,FAC-2026-0210,,true
+EX00184,2026-08-11,dv53,TRF-2611,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0210,,true
+EX00185,2026-08-11,dv54,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0206,,true
+EX00186,2026-08-11,dv56,TRF-2605,C11,Repas,Déjeuner,19.80,0.10,18.00,1.80,ndf,true,FAC-2026-0206,,true
+EX00187,2026-08-11,dv56,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0206,,true
+EX00188,2026-08-12,dv21,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,FAC-2026-0203,,true
+EX00189,2026-08-12,dv21,STR-2607,C10,Repas,Déjeuner sur site,18.90,0.10,17.18,1.72,ndf,true,FAC-2026-0203,,true
+EX00190,2026-08-12,dv23,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,FAC-2026-0203,,true
+EX00191,2026-08-12,dv38,TRF-2604,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0214,,true
+EX00192,2026-08-12,dv44,TRF-2604,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0214,,true
+EX00193,2026-08-12,dv46,TRF-2608,C12,Repas,Dîner / déjeuner,28.50,0.10,25.91,2.59,ndf,true,FAC-2026-0208,,true
+EX00194,2026-08-12,dv46,TRF-2608,C12,Transport - Train,TER A/R Lyon Part-Dieu - Annecy,67.20,0.10,61.09,6.11,agence,true,FAC-2026-0208,,true
+EX00195,2026-08-12,dv54,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0206,,true
+EX00196,2026-08-12,dv56,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0206,,true
+EX00197,2026-08-14,dv38,TRF-2604,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0214,,true
+EX00198,2026-08-18,dv13,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,FAC-2026-0203,,true
+EX00199,2026-08-18,dv13,STR-2607,C10,Repas,Déjeuner sur site,26.80,0.10,24.36,2.44,ndf,true,FAC-2026-0203,,true
+EX00200,2026-08-18,dv21,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,FAC-2026-0203,,true
+EX00201,2026-08-18,dv21,STR-2607,C10,Repas,Déjeuner sur site,21.00,0.10,19.09,1.91,ndf,true,FAC-2026-0203,,true
+EX00202,2026-08-18,dv50,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0206,,true
+EX00203,2026-08-18,dv52,TRF-2611,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0210,,true
+EX00204,2026-08-19,dv33,TRF-2604,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0214,,true
+EX00205,2026-08-19,dv46,TRF-2608,C12,Repas,Dîner / déjeuner,19.50,0.10,17.73,1.77,ndf,true,FAC-2026-0208,,true
+EX00206,2026-08-19,dv46,TRF-2608,C12,Transport - Train,TER A/R Lyon Part-Dieu - Annecy,67.20,0.10,61.09,6.11,agence,true,FAC-2026-0208,,true
+EX00207,2026-08-19,dv52,TRF-2611,C11,Repas,Déjeuner,15.90,0.10,14.45,1.45,ndf,true,FAC-2026-0210,,true
+EX00208,2026-08-19,dv52,TRF-2611,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0210,,true
+EX00209,2026-08-19,dv55,TRF-2611,C11,Repas,Déjeuner,15.90,0.10,14.45,1.45,ndf,true,FAC-2026-0210,,true
+EX00210,2026-08-19,dv55,TRF-2611,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0210,,true
+EX00211,2026-08-20,dv13,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,FAC-2026-0203,,true
+EX00212,2026-08-20,dv13,STR-2607,C10,Repas,Déjeuner sur site,16.50,0.10,15.00,1.50,ndf,true,FAC-2026-0203,,true
+EX00213,2026-08-20,dv21,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,FAC-2026-0203,,true
+EX00214,2026-08-20,dv21,STR-2607,C10,Repas,Déjeuner sur site,26.80,0.10,24.36,2.44,ndf,true,FAC-2026-0203,,true
+EX00215,2026-08-20,dv33,TRF-2608,C12,Hébergement,Hôtel Annecy (1 nuit),128.00,0.10,116.36,11.64,agence,true,FAC-2026-0208,,true
+EX00216,2026-08-20,dv33,TRF-2608,C12,Repas,Dîner / déjeuner,28.50,0.10,25.91,2.59,ndf,true,FAC-2026-0208,,true
+EX00217,2026-08-20,dv33,TRF-2608,C12,Transport - Train,TER A/R Lyon Part-Dieu - Annecy,67.20,0.10,61.09,6.11,agence,true,FAC-2026-0208,,true
+EX00218,2026-08-20,dv38,TRF-2604,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0214,,true
+EX00219,2026-08-20,dv46,TRF-2604,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0214,,true
+EX00220,2026-08-24,dv02,TRF-2605,C11,Repas,Déjeuner,15.90,0.10,14.45,1.45,ndf,true,FAC-2026-0206,,true
+EX00221,2026-08-24,dv02,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0206,,true
+EX00222,2026-08-24,dv52,TRF-2611,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0210,,true
+EX00223,2026-08-24,dv55,TRF-2611,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0210,,true
+EX00224,2026-08-25,dv16,STR-2608,C13,Indemnités kilométriques,A/R Lyon - Romans-sur-Isère (208 km),132.29,0,132.29,0.00,ndf,true,FAC-2026-0224,,true
+EX00225,2026-08-25,dv16,STR-2608,C13,Repas,Déjeuner sur site,23.40,0.10,21.27,2.13,ndf,true,FAC-2026-0224,,true
+EX00226,2026-08-25,dv19,STR-2608,C13,Indemnités kilométriques,A/R Lyon - Romans-sur-Isère (208 km),132.29,0,132.29,0.00,ndf,true,FAC-2026-0224,,true
+EX00227,2026-08-25,dv19,STR-2608,C13,Repas,Déjeuner sur site,23.40,0.10,21.27,2.13,ndf,true,FAC-2026-0224,,true
+EX00228,2026-08-25,dv33,TRF-2604,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0214,,true
+EX00229,2026-08-26,dv06,TRF-2605,C11,Taxi / VTC,Taxi gare - siège prestataire,38.90,0.10,35.36,3.54,ndf,true,FAC-2026-0206,FAC-2026-0220,true
+EX00230,2026-08-26,dv06,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0206,,true
+EX00231,2026-08-26,dv06,TRF-2605,C11,Transport - Train,"TGV A/R Lyon - Paris, réunion prestataire logistique",184.00,0.10,167.27,16.73,agence,true,FAC-2026-0206,FAC-2026-0220,true
+EX00232,2026-08-26,dv33,TRF-2608,C12,Repas,Dîner / déjeuner,24.00,0.10,21.82,2.18,ndf,true,FAC-2026-0208,,true
+EX00233,2026-08-26,dv33,TRF-2608,C12,Transport - Train,TER A/R Lyon Part-Dieu - Annecy,67.20,0.10,61.09,6.11,agence,true,FAC-2026-0208,,true
+EX00234,2026-08-26,dv47,TRF-2605,C11,Repas,Déjeuner Paris,21.40,0.10,19.45,1.95,ndf,true,FAC-2026-0206,FAC-2026-0220,true
+EX00235,2026-08-26,dv47,TRF-2605,C11,Transport - Train,"TGV A/R Lyon - Paris, réunion prestataire logistique",184.00,0.10,167.27,16.73,agence,true,FAC-2026-0206,FAC-2026-0220,true
+EX00236,2026-08-26,dv50,TRF-2605,C11,Repas,Déjeuner,17.50,0.10,15.91,1.59,ndf,true,FAC-2026-0206,,true
+EX00237,2026-08-26,dv50,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0206,,true
+EX00238,2026-08-27,dv52,TRF-2611,C11,Repas,Déjeuner,17.50,0.10,15.91,1.59,ndf,true,FAC-2026-0210,,true
+EX00239,2026-08-27,dv52,TRF-2611,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0210,,true
+EX00240,2026-08-27,dv53,TRF-2611,C11,Repas,Déjeuner,22.30,0.10,20.27,2.03,ndf,true,FAC-2026-0210,,true
+EX00241,2026-08-27,dv53,TRF-2611,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0210,,true
+EX00242,2026-08-31,dv03,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,FAC-2026-0203,,true
+EX00243,2026-08-31,dv17,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,FAC-2026-0203,,true
+EX00244,2026-08-31,dv17,STR-2607,C10,Repas,Déjeuner sur site,23.40,0.10,21.27,2.13,ndf,true,FAC-2026-0203,,true
+EX00245,2026-09-02,dv13,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,FAC-2026-0216,,true
+EX00246,2026-09-02,dv37,TRF-2608,C12,Hébergement,Hôtel Annecy (1 nuit),139.00,0.10,126.36,12.64,agence,true,,,false
+EX00247,2026-09-02,dv37,TRF-2608,C12,Repas,Dîner / déjeuner,24.00,0.10,21.82,2.18,ndf,true,,,false
+EX00248,2026-09-02,dv37,TRF-2608,C12,Transport - Train,TER A/R Lyon Part-Dieu - Annecy,67.20,0.10,61.09,6.11,agence,true,,,false
+EX00249,2026-09-02,dv47,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0220,,true
+EX00250,2026-09-03,dv15,STR-2608,C13,Indemnités kilométriques,A/R Lyon - Romans-sur-Isère (208 km),132.29,0,132.29,0.00,ndf,true,FAC-2026-0224,,true
+EX00251,2026-09-03,dv15,STR-2608,C13,Repas,Déjeuner sur site,21.00,0.10,19.09,1.91,ndf,true,FAC-2026-0224,,true
+EX00252,2026-09-03,dv33,TRF-2608,C12,Repas,Dîner / déjeuner,28.50,0.10,25.91,2.59,ndf,true,,,false
+EX00253,2026-09-03,dv33,TRF-2608,C12,Transport - Train,TER A/R Lyon Part-Dieu - Annecy,67.20,0.10,61.09,6.11,agence,true,,,false
+EX00254,2026-09-04,dv02,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0220,,true
+EX00255,2026-09-04,dv35,TRF-2604,C03,Repas,Déjeuner,15.90,0.10,14.45,1.45,ndf,true,FAC-2026-0214,,true
+EX00256,2026-09-04,dv35,TRF-2604,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0214,,true
+EX00257,2026-09-04,dv47,TRF-2605,C11,Repas,Déjeuner,15.90,0.10,14.45,1.45,ndf,true,FAC-2026-0220,,true
+EX00258,2026-09-04,dv47,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0220,,true
+EX00259,2026-09-07,dv13,STR-2608,C13,Indemnités kilométriques,A/R Lyon - Romans-sur-Isère (208 km),132.29,0,132.29,0.00,ndf,true,FAC-2026-0224,,true
+EX00260,2026-09-07,dv13,STR-2608,C13,Repas,Déjeuner sur site,23.40,0.10,21.27,2.13,ndf,true,FAC-2026-0224,,true
+EX00261,2026-09-07,dv15,STR-2608,C13,Indemnités kilométriques,A/R Lyon - Romans-sur-Isère (208 km),132.29,0,132.29,0.00,ndf,true,FAC-2026-0224,,true
+EX00262,2026-09-07,dv15,STR-2608,C13,Repas,Déjeuner sur site,18.90,0.10,17.18,1.72,ndf,true,FAC-2026-0224,,true
+EX00263,2026-09-08,dv02,TRF-2611,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0210,,true
+EX00264,2026-09-08,dv33,TRF-2608,C12,Hébergement,Hôtel Annecy (1 nuit),139.00,0.10,126.36,12.64,agence,true,,,false
+EX00265,2026-09-08,dv33,TRF-2608,C12,Repas,Dîner / déjeuner,24.00,0.10,21.82,2.18,ndf,true,,,false
+EX00266,2026-09-08,dv33,TRF-2608,C12,Transport - Train,TER A/R Lyon Part-Dieu - Annecy,67.20,0.10,61.09,6.11,agence,true,,,false
+EX00267,2026-09-08,dv52,TRF-2611,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0210,,true
+EX00268,2026-09-09,dv02,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0220,,true
+EX00269,2026-09-09,dv13,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,FAC-2026-0216,,true
+EX00270,2026-09-09,dv13,STR-2607,C10,Repas,Déjeuner sur site,23.40,0.10,21.27,2.13,ndf,true,FAC-2026-0216,,true
+EX00271,2026-09-09,dv17,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,FAC-2026-0216,,true
+EX00272,2026-09-09,dv52,TRF-2611,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0210,,true
+EX00273,2026-09-10,dv23,STR-2608,C13,Indemnités kilométriques,A/R Lyon - Romans-sur-Isère (208 km),132.29,0,132.29,0.00,ndf,true,FAC-2026-0224,,true
+EX00274,2026-09-10,dv23,STR-2608,C13,Repas,Déjeuner sur site,18.90,0.10,17.18,1.72,ndf,true,FAC-2026-0224,,true
+EX00275,2026-09-10,dv34,TRF-2611,C11,Repas,Déjeuner,17.50,0.10,15.91,1.59,ndf,true,FAC-2026-0210,,true
+EX00276,2026-09-10,dv34,TRF-2611,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0210,,true
+EX00277,2026-09-14,dv18,STR-2613,C04,Transport - Train,Train A/R visite d'hôtel (Chambéry),44.00,0.10,40.00,4.00,agence,true,FAC-2026-0238,,true
+EX00278,2026-09-14,dv27,STR-2613,C04,Transport - Train,Train A/R visite d'hôtel (Annecy),44.00,0.10,40.00,4.00,agence,true,FAC-2026-0238,,true
+EX00279,2026-09-14,dv33,TRF-2608,C12,Repas,Dîner / déjeuner,28.50,0.10,25.91,2.59,ndf,true,,,false
+EX00280,2026-09-14,dv33,TRF-2608,C12,Transport - Train,TER A/R Lyon Part-Dieu - Annecy,67.20,0.10,61.09,6.11,agence,true,,,false
+EX00281,2026-09-14,dv37,TRF-2608,C12,Repas,Dîner / déjeuner,24.00,0.10,21.82,2.18,ndf,true,,,false
+EX00282,2026-09-14,dv37,TRF-2608,C12,Transport - Train,TER A/R Lyon Part-Dieu - Annecy,67.20,0.10,61.09,6.11,agence,true,,,false
+EX00283,2026-09-15,dv15,STR-2608,C13,Indemnités kilométriques,A/R Lyon - Romans-sur-Isère (208 km),132.29,0,132.29,0.00,ndf,true,FAC-2026-0224,,true
+EX00284,2026-09-16,dv17,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,FAC-2026-0216,,true
+EX00285,2026-09-16,dv17,STR-2607,C10,Repas,Déjeuner sur site,18.90,0.10,17.18,1.72,ndf,true,FAC-2026-0216,,true
+EX00286,2026-09-16,dv47,TRF-2605,C11,Repas,Déjeuner,22.30,0.10,20.27,2.03,ndf,true,FAC-2026-0220,,true
+EX00287,2026-09-16,dv47,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0220,,true
+EX00288,2026-09-16,dv52,TRF-2611,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0228,,true
+EX00289,2026-09-17,dv23,STR-2608,C13,Indemnités kilométriques,A/R Lyon - Romans-sur-Isère (208 km),132.29,0,132.29,0.00,ndf,true,FAC-2026-0224,,true
+EX00290,2026-09-17,dv38,TRF-2604,C03,Repas,Déjeuner,15.90,0.10,14.45,1.45,ndf,true,FAC-2026-0214,,true
+EX00291,2026-09-17,dv38,TRF-2604,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0214,,true
+EX00292,2026-09-17,dv47,TRF-2605,C11,Repas,Déjeuner,15.90,0.10,14.45,1.45,ndf,true,FAC-2026-0220,,true
+EX00293,2026-09-17,dv47,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0220,,true
+EX00294,2026-09-17,dv50,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0220,,true
+EX00295,2026-09-18,dv15,STR-2608,C13,Indemnités kilométriques,A/R Lyon - Romans-sur-Isère (208 km),132.29,0,132.29,0.00,ndf,true,FAC-2026-0224,,true
+EX00296,2026-09-18,dv16,STR-2608,C13,Indemnités kilométriques,A/R Lyon - Romans-sur-Isère (208 km),132.29,0,132.29,0.00,ndf,true,FAC-2026-0224,,true
+EX00297,2026-09-21,dv02,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0220,,true
+EX00298,2026-09-21,dv03,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,FAC-2026-0216,,true
+EX00299,2026-09-21,dv03,STR-2607,C10,Repas,Déjeuner sur site,21.00,0.10,19.09,1.91,ndf,true,FAC-2026-0216,,true
+EX00300,2026-09-21,dv47,TRF-2605,C11,Repas,Déjeuner,15.90,0.10,14.45,1.45,ndf,true,FAC-2026-0220,,true
+EX00301,2026-09-21,dv47,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0220,,true
+EX00302,2026-09-21,dv52,TRF-2609,C14,Indemnités kilométriques,A/R Lyon - Oyonnax (192 km),122.11,0,122.11,0.00,ndf,true,,,false
+EX00303,2026-09-21,dv52,TRF-2609,C14,Repas,Déjeuner sur site,18.90,0.10,17.18,1.72,ndf,true,,,false
+EX00304,2026-09-22,dv05,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0220,,true
+EX00305,2026-09-22,dv06,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0220,,true
+EX00306,2026-09-22,dv52,TRF-2611,C11,Repas,Déjeuner,15.90,0.10,14.45,1.45,ndf,true,FAC-2026-0228,,true
+EX00307,2026-09-22,dv52,TRF-2611,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0228,,true
+EX00308,2026-09-24,dv47,TRF-2605,C11,Repas,Déjeuner,15.90,0.10,14.45,1.45,ndf,true,FAC-2026-0220,,true
+EX00309,2026-09-24,dv47,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0220,,true
+EX00310,2026-09-24,dv53,TRF-2609,C14,Indemnités kilométriques,A/R Lyon - Oyonnax (192 km),122.11,0,122.11,0.00,ndf,true,,,false
+EX00311,2026-09-25,dv06,TRF-2605,C11,Repas,Déjeuner,19.80,0.10,18.00,1.80,ndf,true,FAC-2026-0220,,true
+EX00312,2026-09-25,dv06,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0220,,true
+EX00313,2026-09-25,dv17,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,FAC-2026-0216,,true
+EX00314,2026-09-25,dv21,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,FAC-2026-0216,,true
+EX00315,2026-09-25,dv21,STR-2607,C10,Repas,Déjeuner sur site,16.50,0.10,15.00,1.50,ndf,true,FAC-2026-0216,,true
+EX00316,2026-09-29,dv33,TRF-2608,C12,Hébergement,Hôtel Annecy (1 nuit),139.00,0.10,126.36,12.64,agence,true,,,false
+EX00317,2026-09-29,dv33,TRF-2608,C12,Repas,Dîner / déjeuner,28.50,0.10,25.91,2.59,ndf,true,,,false
+EX00318,2026-09-29,dv33,TRF-2608,C12,Transport - Train,TER A/R Lyon Part-Dieu - Annecy,67.20,0.10,61.09,6.11,agence,true,,,false
+EX00319,2026-09-29,dv48,TRF-2609,C14,Indemnités kilométriques,A/R Lyon - Oyonnax (192 km),122.11,0,122.11,0.00,ndf,true,,,false
+EX00320,2026-09-30,dv13,STR-2613,C04,Transport - Train,Train A/R visite d'hôtel (Annecy),58.60,0.10,53.27,5.33,agence,true,FAC-2026-0238,,true
+EX00321,2026-10-01,dv02,TRF-2605,C11,Repas,Déjeuner,19.80,0.10,18.00,1.80,ndf,true,FAC-2026-0234,,true
+EX00322,2026-10-01,dv02,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0234,,true
+EX00323,2026-10-01,dv05,TRF-2609,C14,Indemnités kilométriques,A/R Lyon - Oyonnax (192 km),122.11,0,122.11,0.00,ndf,true,,,false
+EX00324,2026-10-01,dv05,TRF-2609,C14,Repas,Déjeuner sur site,23.40,0.10,21.27,2.13,ndf,true,,,false
+EX00325,2026-10-01,dv53,TRF-2611,C11,Repas,Déjeuner,15.90,0.10,14.45,1.45,ndf,true,FAC-2026-0228,,true
+EX00326,2026-10-01,dv53,TRF-2611,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0228,,true
+EX00327,2026-10-02,dv05,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0234,,true
+EX00328,2026-10-02,dv18,STR-2613,C04,Transport - Train,Train A/R visite d'hôtel (Annecy),44.00,0.10,40.00,4.00,agence,true,FAC-2026-0238,,true
+EX00329,2026-10-02,dv27,STR-2613,C04,Transport - Train,Train A/R visite d'hôtel (Beaune),67.20,0.10,61.09,6.11,agence,true,FAC-2026-0238,,true
+EX00330,2026-10-05,dv02,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0234,,true
+EX00331,2026-10-05,dv03,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,FAC-2026-0229,,true
+EX00332,2026-10-05,dv03,STR-2607,C10,Repas,Déjeuner sur site,23.40,0.10,21.27,2.13,ndf,true,FAC-2026-0229,,true
+EX00333,2026-10-05,dv13,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,FAC-2026-0229,,true
+EX00334,2026-10-05,dv15,STR-2608,C13,Indemnités kilométriques,A/R Lyon - Romans-sur-Isère (208 km),132.29,0,132.29,0.00,ndf,true,FAC-2026-0224,,true
+EX00335,2026-10-05,dv16,STR-2608,C13,Indemnités kilométriques,A/R Lyon - Romans-sur-Isère (208 km),132.29,0,132.29,0.00,ndf,true,FAC-2026-0224,,true
+EX00336,2026-10-05,dv18,STR-2613,C04,Transport - Train,Train A/R visite d'hôtel (Beaune),58.60,0.10,53.27,5.33,agence,true,FAC-2026-0238,,true
+EX00337,2026-10-05,dv47,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0234,,true
+EX00338,2026-10-06,dv27,STR-2613,C04,Repas,Déjeuner,18.50,0.10,16.82,1.68,ndf,true,FAC-2026-0238,,true
+EX00339,2026-10-06,dv27,STR-2613,C04,Transport - Train,Train A/R visite d'hôtel (Chambéry),44.00,0.10,40.00,4.00,agence,true,FAC-2026-0238,,true
+EX00340,2026-10-06,dv30,STR-2613,C04,Transport - Train,Train A/R visite d'hôtel (Annecy),58.60,0.10,53.27,5.33,agence,true,FAC-2026-0238,,true
+EX00341,2026-10-06,dv38,TRF-2612,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0237,,true
+EX00342,2026-10-06,dv44,TRF-2612,C03,Repas,Déjeuner,22.30,0.10,20.27,2.03,ndf,true,FAC-2026-0237,,true
+EX00343,2026-10-06,dv44,TRF-2612,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0237,,true
+EX00344,2026-10-07,dv06,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0234,,true
+EX00345,2026-10-07,dv38,TRF-2612,C03,Repas,Déjeuner,22.30,0.10,20.27,2.03,ndf,true,FAC-2026-0237,,true
+EX00346,2026-10-07,dv38,TRF-2612,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0237,,true
+EX00347,2026-10-07,dv47,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0234,,true
+EX00348,2026-10-08,dv06,TRF-2605,C11,Repas,Déjeuner,22.30,0.10,20.27,2.03,ndf,true,FAC-2026-0234,,true
+EX00349,2026-10-08,dv06,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0234,,true
+EX00350,2026-10-08,dv18,STR-2613,C04,Transport - Train,Train A/R visite d'hôtel (Annecy),44.00,0.10,40.00,4.00,agence,true,FAC-2026-0238,,true
+EX00351,2026-10-08,dv33,TRF-2608,C12,Repas,Dîner / déjeuner,19.50,0.10,17.73,1.77,ndf,true,,,false
+EX00352,2026-10-08,dv33,TRF-2608,C12,Transport - Train,TER A/R Lyon Part-Dieu - Annecy,67.20,0.10,61.09,6.11,agence,true,,,false
+EX00353,2026-10-08,dv38,TRF-2612,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0237,,true
+EX00354,2026-10-08,dv40,TRF-2612,C03,Repas,Déjeuner,22.30,0.10,20.27,2.03,ndf,true,FAC-2026-0237,,true
+EX00355,2026-10-08,dv40,TRF-2612,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0237,,true
+EX00356,2026-10-09,dv33,TRF-2608,C12,Repas,Dîner / déjeuner,24.00,0.10,21.82,2.18,ndf,true,,,false
+EX00357,2026-10-09,dv33,TRF-2608,C12,Transport - Train,TER A/R Lyon Part-Dieu - Annecy,67.20,0.10,61.09,6.11,agence,true,,,false
+EX00358,2026-10-09,dv37,TRF-2608,C12,Repas,Dîner / déjeuner,19.50,0.10,17.73,1.77,ndf,true,,,false
+EX00359,2026-10-09,dv37,TRF-2608,C12,Transport - Train,TER A/R Lyon Part-Dieu - Annecy,67.20,0.10,61.09,6.11,agence,true,,,false
+EX00360,2026-10-09,dv52,TRF-2611,C11,Repas,Déjeuner,22.30,0.10,20.27,2.03,ndf,true,FAC-2026-0228,,true
+EX00361,2026-10-09,dv52,TRF-2611,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0228,,true
+EX00362,2026-10-09,dv53,TRF-2611,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0228,,true
+EX00363,2026-10-12,dv03,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,FAC-2026-0229,,true
+EX00364,2026-10-12,dv03,STR-2607,C10,Repas,Déjeuner sur site,23.40,0.10,21.27,2.13,ndf,true,FAC-2026-0229,,true
+EX00365,2026-10-12,dv13,STR-2608,C13,Indemnités kilométriques,A/R Lyon - Romans-sur-Isère (208 km),132.29,0,132.29,0.00,ndf,true,FAC-2026-0243,,true
+EX00366,2026-10-12,dv13,STR-2608,C13,Repas,Déjeuner sur site,18.90,0.10,17.18,1.72,ndf,true,FAC-2026-0243,,true
+EX00367,2026-10-12,dv18,STR-2613,C04,Transport - Train,Train A/R visite d'hôtel (Annecy),67.20,0.10,61.09,6.11,agence,true,FAC-2026-0238,,true
+EX00368,2026-10-12,dv30,STR-2613,C04,Transport - Train,Train A/R visite d'hôtel (Beaune),44.00,0.10,40.00,4.00,agence,true,FAC-2026-0238,,true
+EX00369,2026-10-12,dv37,TRF-2608,C12,Repas,Dîner / déjeuner,28.50,0.10,25.91,2.59,ndf,true,,,false
+EX00370,2026-10-12,dv37,TRF-2608,C12,Transport - Train,TER A/R Lyon Part-Dieu - Annecy,67.20,0.10,61.09,6.11,agence,true,,,false
+EX00371,2026-10-12,dv42,TRF-2608,C12,Hébergement,Hôtel Annecy (1 nuit),146.00,0.10,132.73,13.27,agence,true,,,false
+EX00372,2026-10-12,dv42,TRF-2608,C12,Repas,Dîner / déjeuner,19.50,0.10,17.73,1.77,ndf,true,,,false
+EX00373,2026-10-12,dv42,TRF-2608,C12,Transport - Train,TER A/R Lyon Part-Dieu - Annecy,67.20,0.10,61.09,6.11,agence,true,,,false
+EX00374,2026-10-13,dv17,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,FAC-2026-0229,,true
+EX00375,2026-10-13,dv21,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,FAC-2026-0229,,true
+EX00376,2026-10-14,dv02,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0234,,true
+EX00377,2026-10-14,dv15,STR-2608,C13,Indemnités kilométriques,A/R Lyon - Romans-sur-Isère (208 km),132.29,0,132.29,0.00,ndf,true,FAC-2026-0243,,true
+EX00378,2026-10-14,dv15,STR-2608,C13,Repas,Déjeuner sur site,16.50,0.10,15.00,1.50,ndf,true,FAC-2026-0243,,true
+EX00379,2026-10-14,dv17,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,FAC-2026-0229,,true
+EX00380,2026-10-14,dv17,STR-2607,C10,Repas,Déjeuner sur site,18.90,0.10,17.18,1.72,ndf,true,FAC-2026-0229,,true
+EX00381,2026-10-14,dv18,STR-2613,C04,Transport - Train,Train A/R visite d'hôtel (Chambéry),58.60,0.10,53.27,5.33,agence,true,FAC-2026-0238,,true
+EX00382,2026-10-15,dv06,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0234,,true
+EX00383,2026-10-15,dv17,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,FAC-2026-0229,,true
+EX00384,2026-10-15,dv17,STR-2607,C10,Repas,Déjeuner sur site,21.00,0.10,19.09,1.91,ndf,true,FAC-2026-0229,,true
+EX00385,2026-10-15,dv21,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,FAC-2026-0229,,true
+EX00386,2026-10-15,dv33,TRF-2608,C12,Hébergement,Hôtel Annecy (1 nuit),128.00,0.10,116.36,11.64,agence,true,,,false
+EX00387,2026-10-15,dv33,TRF-2608,C12,Repas,Dîner / déjeuner,28.50,0.10,25.91,2.59,ndf,true,,,false
+EX00388,2026-10-15,dv33,TRF-2608,C12,Transport - Train,TER A/R Lyon Part-Dieu - Annecy,67.20,0.10,61.09,6.11,agence,true,,,false
+EX00389,2026-10-15,dv37,TRF-2608,C12,Hébergement,Hôtel Annecy (1 nuit),146.00,0.10,132.73,13.27,agence,true,,,false
+EX00390,2026-10-15,dv37,TRF-2608,C12,Repas,Dîner / déjeuner,28.50,0.10,25.91,2.59,ndf,true,,,false
+EX00391,2026-10-15,dv37,TRF-2608,C12,Transport - Train,TER A/R Lyon Part-Dieu - Annecy,67.20,0.10,61.09,6.11,agence,true,,,false
+EX00392,2026-10-15,dv47,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0234,,true
+EX00393,2026-10-16,dv06,TRF-2605,C11,Repas,Déjeuner,15.90,0.10,14.45,1.45,ndf,true,FAC-2026-0234,,true
+EX00394,2026-10-16,dv06,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0234,,true
+EX00395,2026-10-16,dv13,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,FAC-2026-0229,,true
+EX00396,2026-10-16,dv38,TRF-2612,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0237,,true
+EX00397,2026-10-19,dv18,STR-2613,C04,Transport - Train,Train A/R visite d'hôtel (Chambéry),44.00,0.10,40.00,4.00,agence,true,FAC-2026-0238,,true
+EX00398,2026-10-19,dv38,TRF-2612,C03,Repas,Déjeuner,15.90,0.10,14.45,1.45,ndf,true,FAC-2026-0237,,true
+EX00399,2026-10-19,dv38,TRF-2612,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0237,,true
+EX00400,2026-10-20,dv02,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0234,,true
+EX00401,2026-10-20,dv06,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0234,,true
+EX00402,2026-10-20,dv34,TRF-2611,C11,Repas,Déjeuner,15.90,0.10,14.45,1.45,ndf,true,FAC-2026-0228,,true
+EX00403,2026-10-20,dv34,TRF-2611,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0228,,true
+EX00404,2026-10-20,dv38,TRF-2612,C03,Repas,Déjeuner,17.50,0.10,15.91,1.59,ndf,true,FAC-2026-0237,,true
+EX00405,2026-10-20,dv38,TRF-2612,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0237,,true
+EX00406,2026-10-21,dv18,STR-2613,C04,Transport - Train,Train A/R visite d'hôtel (Beaune),58.60,0.10,53.27,5.33,agence,true,FAC-2026-0238,,true
+EX00407,2026-10-21,dv52,TRF-2611,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0228,,true
+EX00408,2026-10-22,dv03,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,FAC-2026-0229,,true
+EX00409,2026-10-22,dv06,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0234,,true
+EX00410,2026-10-22,dv13,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,FAC-2026-0229,,true
+EX00411,2026-10-23,dv17,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,FAC-2026-0229,,true
+EX00412,2026-10-23,dv52,TRF-2609,C14,Indemnités kilométriques,A/R Lyon - Oyonnax (192 km),122.11,0,122.11,0.00,ndf,true,,,false
+EX00413,2026-10-23,dv53,TRF-2609,C14,Indemnités kilométriques,A/R Lyon - Oyonnax (192 km),122.11,0,122.11,0.00,ndf,true,,,false
+EX00414,2026-10-23,dv53,TRF-2609,C14,Repas,Déjeuner sur site,23.40,0.10,21.27,2.13,ndf,true,,,false
+EX00415,2026-10-26,dv03,STR-2608,C13,Indemnités kilométriques,A/R Lyon - Romans-sur-Isère (208 km),132.29,0,132.29,0.00,ndf,true,FAC-2026-0243,,true
+EX00416,2026-10-26,dv03,STR-2608,C13,Repas,Déjeuner sur site,16.50,0.10,15.00,1.50,ndf,true,FAC-2026-0243,,true
+EX00417,2026-10-26,dv15,STR-2608,C13,Indemnités kilométriques,A/R Lyon - Romans-sur-Isère (208 km),132.29,0,132.29,0.00,ndf,true,FAC-2026-0243,,true
+EX00418,2026-10-26,dv33,TRF-2608,C12,Hébergement,Hôtel Annecy (1 nuit),139.00,0.10,126.36,12.64,agence,true,,,false
+EX00419,2026-10-26,dv33,TRF-2608,C12,Repas,Dîner / déjeuner,19.50,0.10,17.73,1.77,ndf,true,,,false
+EX00420,2026-10-26,dv33,TRF-2608,C12,Transport - Train,TER A/R Lyon Part-Dieu - Annecy,67.20,0.10,61.09,6.11,agence,true,,,false
+EX00421,2026-10-26,dv52,TRF-2609,C14,Indemnités kilométriques,A/R Lyon - Oyonnax (192 km),122.11,0,122.11,0.00,ndf,true,,,false
+EX00422,2026-10-26,dv52,TRF-2609,C14,Repas,Déjeuner sur site,16.50,0.10,15.00,1.50,ndf,true,,,false
+EX00423,2026-10-27,dv33,TRF-2612,C03,Repas,Déjeuner,22.30,0.10,20.27,2.03,ndf,true,FAC-2026-0237,,true
+EX00424,2026-10-27,dv33,TRF-2612,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0237,,true
+EX00425,2026-10-27,dv47,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0234,,true
+EX00426,2026-10-28,dv05,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0234,,true
+EX00427,2026-10-28,dv38,TRF-2612,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,FAC-2026-0237,,true
+EX00428,2026-10-29,dv13,STR-2608,C13,Indemnités kilométriques,A/R Lyon - Romans-sur-Isère (208 km),132.29,0,132.29,0.00,ndf,true,FAC-2026-0243,,true
+EX00429,2026-10-29,dv50,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0234,,true
+EX00430,2026-10-29,dv54,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0234,,true
+EX00431,2026-10-30,dv46,TRF-2608,C12,Repas,Dîner / déjeuner,19.50,0.10,17.73,1.77,ndf,true,,,false
+EX00432,2026-10-30,dv46,TRF-2608,C12,Transport - Train,TER A/R Lyon Part-Dieu - Annecy,67.20,0.10,61.09,6.11,agence,true,,,false
+EX00433,2026-10-30,dv50,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0234,,true
+EX00434,2026-10-30,dv52,TRF-2611,C11,Repas,Déjeuner,15.90,0.10,14.45,1.45,ndf,true,FAC-2026-0228,,true
+EX00435,2026-10-30,dv52,TRF-2611,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0228,,true
+EX00436,2026-10-30,dv54,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,FAC-2026-0234,,true
+EX00437,2026-11-02,dv13,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,,,false
+EX00438,2026-11-02,dv17,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,,,false
+EX00439,2026-11-02,dv17,STR-2607,C10,Repas,Déjeuner sur site,26.80,0.10,24.36,2.44,ndf,true,,,false
+EX00440,2026-11-02,dv33,TRF-2608,C12,Repas,Dîner / déjeuner,19.50,0.10,17.73,1.77,ndf,true,,,false
+EX00441,2026-11-02,dv33,TRF-2608,C12,Transport - Train,TER A/R Lyon Part-Dieu - Annecy,67.20,0.10,61.09,6.11,agence,true,,,false
+EX00442,2026-11-02,dv37,TRF-2608,C12,Repas,Dîner / déjeuner,24.00,0.10,21.82,2.18,ndf,true,,,false
+EX00443,2026-11-02,dv37,TRF-2608,C12,Transport - Train,TER A/R Lyon Part-Dieu - Annecy,67.20,0.10,61.09,6.11,agence,true,,,false
+EX00444,2026-11-02,dv48,TRF-2609,C14,Indemnités kilométriques,A/R Lyon - Oyonnax (192 km),122.11,0,122.11,0.00,ndf,true,,,false
+EX00445,2026-11-03,dv06,TRF-2605,C11,Repas,Déjeuner,15.90,0.10,14.45,1.45,ndf,true,,,false
+EX00446,2026-11-03,dv06,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,,,false
+EX00447,2026-11-03,dv15,STR-2608,C13,Indemnités kilométriques,A/R Lyon - Romans-sur-Isère (208 km),132.29,0,132.29,0.00,ndf,true,FAC-2026-0243,,true
+EX00448,2026-11-03,dv18,STR-2613,C04,Transport - Train,Train A/R visite d'hôtel (Chambéry),67.20,0.10,61.09,6.11,agence,true,FAC-2026-0238,,true
+EX00449,2026-11-03,dv27,STR-2613,C04,Transport - Train,Train A/R visite d'hôtel (Chambéry),44.00,0.10,40.00,4.00,agence,true,FAC-2026-0238,,true
+EX00450,2026-11-03,dv33,TRF-2612,C03,Repas,Déjeuner,22.30,0.10,20.27,2.03,ndf,true,,,false
+EX00451,2026-11-03,dv33,TRF-2612,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,,,false
+EX00452,2026-11-03,dv38,TRF-2612,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,,,false
+EX00453,2026-11-03,dv47,TRF-2605,C11,Repas,Déjeuner,15.90,0.10,14.45,1.45,ndf,true,,,false
+EX00454,2026-11-03,dv47,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,,,false
+EX00455,2026-11-04,dv33,TRF-2608,C12,Repas,Dîner / déjeuner,19.50,0.10,17.73,1.77,ndf,true,,,false
+EX00456,2026-11-04,dv33,TRF-2608,C12,Transport - Train,TER A/R Lyon Part-Dieu - Annecy,67.20,0.10,61.09,6.11,agence,true,,,false
+EX00457,2026-11-04,dv37,TRF-2608,C12,Repas,Dîner / déjeuner,24.00,0.10,21.82,2.18,ndf,true,,,false
+EX00458,2026-11-04,dv37,TRF-2608,C12,Transport - Train,TER A/R Lyon Part-Dieu - Annecy,67.20,0.10,61.09,6.11,agence,true,,,false
+EX00459,2026-11-05,dv13,STR-2608,C13,Indemnités kilométriques,A/R Lyon - Romans-sur-Isère (208 km),132.29,0,132.29,0.00,ndf,true,FAC-2026-0243,,true
+EX00460,2026-11-05,dv16,STR-2608,C13,Indemnités kilométriques,A/R Lyon - Romans-sur-Isère (208 km),132.29,0,132.29,0.00,ndf,true,FAC-2026-0243,,true
+EX00461,2026-11-06,dv06,TRF-2605,C11,Repas,Déjeuner,17.50,0.10,15.91,1.59,ndf,true,,,false
+EX00462,2026-11-06,dv06,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,,,false
+EX00463,2026-11-06,dv47,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,,,false
+EX00464,2026-11-06,dv48,TRF-2609,C14,Indemnités kilométriques,A/R Lyon - Oyonnax (192 km),122.11,0,122.11,0.00,ndf,true,,,false
+EX00465,2026-11-06,dv48,TRF-2609,C14,Repas,Déjeuner sur site,16.50,0.10,15.00,1.50,ndf,true,,,false
+EX00466,2026-11-09,dv04,STR-2610,C01,Taxi / VTC,Taxi Gare de Lyon - client,38.90,0.10,35.36,3.54,ndf,true,,,false
+EX00467,2026-11-09,dv04,STR-2610,C01,Transport - Train,TGV A/R Lyon Part-Dieu - Paris Gare de Lyon,162.00,0.10,147.27,14.73,agence,true,,,false
+EX00468,2026-11-09,dv05,TRF-2608,C12,Hébergement,Hôtel Annecy (1 nuit),128.00,0.10,116.36,11.64,agence,true,,,false
+EX00469,2026-11-09,dv05,TRF-2608,C12,Repas,Dîner / déjeuner,19.50,0.10,17.73,1.77,ndf,true,,,false
+EX00470,2026-11-09,dv05,TRF-2608,C12,Transport - Train,TER A/R Lyon Part-Dieu - Annecy,67.20,0.10,61.09,6.11,agence,true,,,false
+EX00471,2026-11-09,dv10,STR-2610,C01,Taxi / VTC,Taxi Gare de Lyon - client,38.90,0.10,35.36,3.54,ndf,true,,,false
+EX00472,2026-11-09,dv10,STR-2610,C01,Transport - Train,TGV A/R Lyon Part-Dieu - Paris Gare de Lyon,118.00,0.10,107.27,10.73,agence,true,,,false
+EX00473,2026-11-09,dv33,TRF-2608,C12,Repas,Dîner / déjeuner,19.50,0.10,17.73,1.77,ndf,true,,,false
+EX00474,2026-11-09,dv33,TRF-2608,C12,Transport - Train,TER A/R Lyon Part-Dieu - Annecy,67.20,0.10,61.09,6.11,agence,true,,,false
+EX00475,2026-11-10,dv05,TRF-2609,C14,Indemnités kilométriques,A/R Lyon - Oyonnax (192 km),122.11,0,122.11,0.00,ndf,true,,,false
+EX00476,2026-11-10,dv05,TRF-2609,C14,Repas,Déjeuner sur site,18.90,0.10,17.18,1.72,ndf,true,,,false
+EX00477,2026-11-10,dv48,TRF-2609,C14,Indemnités kilométriques,A/R Lyon - Oyonnax (192 km),122.11,0,122.11,0.00,ndf,true,,,false
+EX00478,2026-11-12,dv02,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,,,false
+EX00479,2026-11-12,dv05,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,,,false
+EX00480,2026-11-12,dv10,STR-2610,C01,Taxi / VTC,Taxi Gare de Lyon - client,24.60,0.10,22.36,2.24,ndf,true,,,false
+EX00481,2026-11-12,dv10,STR-2610,C01,Transport - Train,TGV A/R Lyon Part-Dieu - Paris Gare de Lyon,162.00,0.10,147.27,14.73,agence,true,,,false
+EX00482,2026-11-12,dv17,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,,,false
+EX00483,2026-11-12,dv17,STR-2607,C10,Repas,Déjeuner sur site,16.50,0.10,15.00,1.50,ndf,true,,,false
+EX00484,2026-11-12,dv18,STR-2613,C04,Repas,Déjeuner,22.00,0.10,20.00,2.00,ndf,true,,,false
+EX00485,2026-11-12,dv18,STR-2613,C04,Transport - Train,Train A/R visite d'hôtel (Annecy),44.00,0.10,40.00,4.00,agence,true,,,false
+EX00486,2026-11-12,dv37,TRF-2608,C12,Hébergement,Hôtel Annecy (1 nuit),146.00,0.10,132.73,13.27,agence,true,,,false
+EX00487,2026-11-12,dv37,TRF-2608,C12,Repas,Dîner / déjeuner,24.00,0.10,21.82,2.18,ndf,true,,,false
+EX00488,2026-11-12,dv37,TRF-2608,C12,Transport - Train,TER A/R Lyon Part-Dieu - Annecy,67.20,0.10,61.09,6.11,agence,true,,,false
+EX00489,2026-11-12,dv38,TRF-2612,C03,Repas,Déjeuner,22.30,0.10,20.27,2.03,ndf,true,,,false
+EX00490,2026-11-12,dv38,TRF-2612,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,,,false
+EX00491,2026-11-12,dv48,TRF-2609,C14,Indemnités kilométriques,A/R Lyon - Oyonnax (192 km),122.11,0,122.11,0.00,ndf,true,,,false
+EX00492,2026-11-12,dv52,TRF-2609,C14,Indemnités kilométriques,A/R Lyon - Oyonnax (192 km),122.11,0,122.11,0.00,ndf,true,,,false
+EX00493,2026-11-12,dv52,TRF-2609,C14,Repas,Déjeuner sur site,16.50,0.10,15.00,1.50,ndf,true,,,false
+EX00494,2026-11-13,dv33,TRF-2608,C12,Hébergement,Hôtel Annecy (1 nuit),128.00,0.10,116.36,11.64,agence,true,,,false
+EX00495,2026-11-13,dv33,TRF-2608,C12,Repas,Dîner / déjeuner,28.50,0.10,25.91,2.59,ndf,true,,,false
+EX00496,2026-11-13,dv33,TRF-2608,C12,Transport - Train,TER A/R Lyon Part-Dieu - Annecy,67.20,0.10,61.09,6.11,agence,true,,,false
+EX00497,2026-11-13,dv38,TRF-2612,C03,Repas,Déjeuner,17.50,0.10,15.91,1.59,ndf,true,,,false
+EX00498,2026-11-13,dv38,TRF-2612,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,,,false
+EX00499,2026-11-13,dv40,TRF-2612,C03,Repas,Déjeuner,19.80,0.10,18.00,1.80,ndf,true,,,false
+EX00500,2026-11-13,dv40,TRF-2612,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,,,false
+EX00501,2026-11-16,dv13,STR-2608,C13,Indemnités kilométriques,A/R Lyon - Romans-sur-Isère (208 km),132.29,0,132.29,0.00,ndf,true,FAC-2026-0243,,true
+EX00502,2026-11-16,dv22,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,,,false
+EX00503,2026-11-17,dv15,STR-2608,C13,Indemnités kilométriques,A/R Lyon - Romans-sur-Isère (208 km),132.29,0,132.29,0.00,ndf,true,FAC-2026-0243,,true
+EX00504,2026-11-17,dv15,STR-2608,C13,Repas,Déjeuner sur site,21.00,0.10,19.09,1.91,ndf,true,FAC-2026-0243,,true
+EX00505,2026-11-17,dv18,STR-2613,C04,Transport - Train,Train A/R visite d'hôtel (Chambéry),67.20,0.10,61.09,6.11,agence,true,,,false
+EX00506,2026-11-17,dv19,STR-2608,C13,Indemnités kilométriques,A/R Lyon - Romans-sur-Isère (208 km),132.29,0,132.29,0.00,ndf,true,FAC-2026-0243,,true
+EX00507,2026-11-17,dv27,STR-2613,C04,Transport - Train,Train A/R visite d'hôtel (Beaune),67.20,0.10,61.09,6.11,agence,true,,,false
+EX00508,2026-11-17,dv47,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,,,false
+EX00509,2026-11-18,dv16,STR-2608,C13,Indemnités kilométriques,A/R Lyon - Romans-sur-Isère (208 km),132.29,0,132.29,0.00,ndf,true,FAC-2026-0243,,true
+EX00510,2026-11-18,dv16,STR-2608,C13,Repas,Déjeuner sur site,18.90,0.10,17.18,1.72,ndf,true,FAC-2026-0243,,true
+EX00511,2026-11-18,dv38,TRF-2612,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,,,false
+EX00512,2026-11-18,dv44,TRF-2612,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,,,false
+EX00513,2026-11-19,dv02,TRF-2605,C11,Repas,Déjeuner,22.30,0.10,20.27,2.03,ndf,true,,,false
+EX00514,2026-11-19,dv02,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,,,false
+EX00515,2026-11-19,dv06,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,,,false
+EX00516,2026-11-19,dv18,STR-2613,C04,Transport - Train,Train A/R visite d'hôtel (Valence),44.00,0.10,40.00,4.00,agence,true,,,false
+EX00517,2026-11-19,dv38,TRF-2612,C03,Repas,Déjeuner,17.50,0.10,15.91,1.59,ndf,true,,,false
+EX00518,2026-11-19,dv38,TRF-2612,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,,,false
+EX00519,2026-11-19,dv40,TRF-2612,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,,,false
+EX00520,2026-11-23,dv03,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,,,false
+EX00521,2026-11-23,dv03,STR-2607,C10,Repas,Déjeuner sur site,18.90,0.10,17.18,1.72,ndf,true,,,false
+EX00522,2026-11-23,dv33,TRF-2608,C12,Repas,Dîner / déjeuner,28.50,0.10,25.91,2.59,ndf,true,,,false
+EX00523,2026-11-23,dv33,TRF-2608,C12,Transport - Train,TER A/R Lyon Part-Dieu - Annecy,67.20,0.10,61.09,6.11,agence,true,,,false
+EX00524,2026-11-23,dv52,TRF-2609,C14,Indemnités kilométriques,A/R Lyon - Oyonnax (192 km),122.11,0,122.11,0.00,ndf,true,,,false
+EX00525,2026-11-23,dv52,TRF-2609,C14,Repas,Déjeuner sur site,21.00,0.10,19.09,1.91,ndf,true,,,false
+EX00526,2026-11-24,dv13,STR-2608,C13,Indemnités kilométriques,A/R Lyon - Romans-sur-Isère (208 km),132.29,0,132.29,0.00,ndf,true,FAC-2026-0243,,true
+EX00527,2026-11-24,dv15,STR-2608,C13,Indemnités kilométriques,A/R Lyon - Romans-sur-Isère (208 km),132.29,0,132.29,0.00,ndf,true,FAC-2026-0243,,true
+EX00528,2026-11-24,dv17,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,,,false
+EX00529,2026-11-24,dv18,STR-2613,C04,Transport - Train,Train A/R visite d'hôtel (Chambéry),44.00,0.10,40.00,4.00,agence,true,,,false
+EX00530,2026-11-24,dv38,TRF-2612,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,,,false
+EX00531,2026-11-25,dv30,STR-2613,C04,Repas,Déjeuner,18.50,0.10,16.82,1.68,ndf,true,,,false
+EX00532,2026-11-25,dv30,STR-2613,C04,Transport - Train,Train A/R visite d'hôtel (Chambéry),44.00,0.10,40.00,4.00,agence,true,,,false
+EX00533,2026-11-26,dv05,TRF-2608,C12,Repas,Dîner / déjeuner,24.00,0.10,21.82,2.18,ndf,true,,,false
+EX00534,2026-11-26,dv05,TRF-2608,C12,Transport - Train,TER A/R Lyon Part-Dieu - Annecy,67.20,0.10,61.09,6.11,agence,true,,,false
+EX00535,2026-11-26,dv06,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,,,false
+EX00536,2026-11-26,dv17,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,,,false
+EX00537,2026-11-26,dv17,STR-2607,C10,Repas,Déjeuner sur site,21.00,0.10,19.09,1.91,ndf,true,,,false
+EX00538,2026-11-26,dv21,STR-2607,C10,Indemnités kilométriques,A/R Lyon - Saint-Lager (104 km),66.14,0,66.14,0.00,ndf,true,,,false
+EX00539,2026-11-26,dv21,STR-2607,C10,Repas,Déjeuner sur site,21.00,0.10,19.09,1.91,ndf,true,,,false
+EX00540,2026-11-26,dv27,STR-2613,C04,Transport - Train,Train A/R visite d'hôtel (Annecy),67.20,0.10,61.09,6.11,agence,true,,,false
+EX00541,2026-11-26,dv47,TRF-2605,C11,Repas,Déjeuner,19.80,0.10,18.00,1.80,ndf,true,,,false
+EX00542,2026-11-26,dv47,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,,,false
+EX00543,2026-11-27,dv06,TRF-2605,C11,Transport - Train,TER A/R Lyon Part-Dieu - Grenoble,47.60,0.10,43.27,4.33,ndf,true,,,false
+EX00544,2026-11-27,dv13,STR-2613,C04,Transport - Train,Train A/R visite d'hôtel (Annecy),67.20,0.10,61.09,6.11,agence,true,,,false
+EX00545,2026-11-27,dv23,STR-2608,C13,Indemnités kilométriques,A/R Lyon - Romans-sur-Isère (208 km),132.29,0,132.29,0.00,ndf,true,FAC-2026-0243,,true
+EX00546,2026-11-27,dv23,STR-2608,C13,Repas,Déjeuner sur site,26.80,0.10,24.36,2.44,ndf,true,FAC-2026-0243,,true
+EX00547,2026-11-27,dv33,TRF-2612,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,,,false
+EX00548,2026-11-27,dv37,TRF-2608,C12,Hébergement,Hôtel Annecy (1 nuit),139.00,0.10,126.36,12.64,agence,true,,,false
+EX00549,2026-11-27,dv37,TRF-2608,C12,Repas,Dîner / déjeuner,19.50,0.10,17.73,1.77,ndf,true,,,false
+EX00550,2026-11-27,dv37,TRF-2608,C12,Transport - Train,TER A/R Lyon Part-Dieu - Annecy,67.20,0.10,61.09,6.11,agence,true,,,false
+EX00551,2026-11-27,dv38,TRF-2612,C03,Transport - Train,TER A/R Lyon Part-Dieu - Saint-Chamond,24.80,0.10,22.55,2.25,ndf,true,,,false
+EX00552,2026-11-30,dv48,TRF-2609,C14,Indemnités kilométriques,A/R Lyon - Oyonnax (192 km),122.11,0,122.11,0.00,ndf,true,,,false
+EX00553,2026-11-30,dv48,TRF-2609,C14,Repas,Déjeuner sur site,23.40,0.10,21.27,2.13,ndf,true,,,false
+EX00554,2026-11-30,dv52,TRF-2609,C14,Indemnités kilométriques,A/R Lyon - Oyonnax (192 km),122.11,0,122.11,0.00,ndf,true,,,false
+EX00555,2026-11-30,dv52,TRF-2609,C14,Repas,Déjeuner sur site,26.80,0.10,24.36,2.44,ndf,true,,,false
