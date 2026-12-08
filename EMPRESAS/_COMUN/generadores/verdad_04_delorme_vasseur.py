@@ -571,7 +571,7 @@ for pid, p in PEOPLE.items():
 LEAVE_TYPE = {}
 for pid, ds in LEAVE.items():
     rr = R("leavetype", pid)
-    for d in ds:
+    for d in sorted(ds):
         LEAVE_TYPE[(pid, d)] = "Jours de repos (forfait jours)" if (d.month not in (7, 8) and rr.random() < 0.6 and PEOPLE[pid]["cadre"]) else "Congés payés"
 
 # ---------------------------------------------------------------- time entries (Harvest)
