@@ -1,0 +1,1537 @@
+#FLAGGA 0
+#PROGRAM "Fortnox" 3.48.2
+#FORMAT PC8
+#GEN 20261207 "Erik Johansson"
+#SIETYP 4
+#FNR "LQNG1987"
+#ORGNR 556352-1508
+#ADRESS "Ekonomiavdelningen" "Exportgatan 46" "422 46 Hisings Backa" "+46 31 708 42 00"
+#FNAMN "Lindqvist Nordic Group AB"
+#RAR 0 20260601 20270531
+#RAR -1 20250601 20260531
+#TAXAR 2027
+#OMFATTN 20261130
+#KPTYP BAS2024
+#VALUTA SEK
+#KONTO 1220 "Inventarier och verktyg"
+#KTYP 1220 T
+#KONTO 1229 "Ackumulerade avskrivningar pÜ inventarier"
+#KTYP 1229 T
+#KONTO 1310 "Andelar i koncernfîretag"
+#KTYP 1310 T
+#KONTO 1320 "LÜngfristiga fordringar hos koncernfîretag"
+#KTYP 1320 T
+#KONTO 1460 "Lager av handelsvaror"
+#KTYP 1460 T
+#KONTO 1510 "Kundfordringar"
+#KTYP 1510 T
+#KONTO 1560 "Kundfordringar hos koncernfîretag"
+#KTYP 1560 T
+#KONTO 1630 "AvrÑkning fîr skatter och avgifter (skattekonto)"
+#KTYP 1630 T
+#KONTO 1661 "Upplupna rÑnteintÑkter, koncernfîretag"
+#KTYP 1661 T
+#KONTO 1930 "Fîretagskonto Kattegatt Bank"
+#KTYP 1930 T
+#KONTO 2081 "Aktiekapital"
+#KTYP 2081 S
+#KONTO 2091 "Balanserad vinst eller fîrlust"
+#KTYP 2091 S
+#KONTO 2350 "Skulder till kreditinstitut"
+#KTYP 2350 S
+#KONTO 2440 "Leverantîrsskulder"
+#KTYP 2440 S
+#KONTO 2460 "Leverantîrsskulder till koncernfîretag"
+#KTYP 2460 S
+#KONTO 2611 "UtgÜende moms pÜ fîrsÑljning inom Sverige, 25 %"
+#KTYP 2611 S
+#KONTO 2614 "UtgÜende moms omvÑnd skattskyldighet, 25 %"
+#KTYP 2614 S
+#KONTO 2641 "Debiterad ingÜende moms"
+#KTYP 2641 S
+#KONTO 2645 "BerÑknad ingÜende moms pÜ fîrvÑrv frÜn utlandet"
+#KTYP 2645 S
+#KONTO 2650 "Redovisningskonto fîr moms"
+#KTYP 2650 S
+#KONTO 2710 "Personalskatt"
+#KTYP 2710 S
+#KONTO 2730 "Lagstadgade sociala avgifter och sÑrskild lîneskatt"
+#KTYP 2730 S
+#KONTO 2740 "Avtalade sociala avgifter (pension)"
+#KTYP 2740 S
+#KONTO 2990 "ôvriga upplupna kostnader och fîrutbetalda intÑkter"
+#KTYP 2990 S
+#KONTO 3001 "FîrsÑljning inom Sverige, 25 % moms"
+#KTYP 3001 I
+#KONTO 3105 "FîrsÑljning varor till land utanfîr EU"
+#KTYP 3105 I
+#KONTO 3108 "FîrsÑljning varor till annat EU-land, momsfri"
+#KTYP 3108 I
+#KONTO 3150 "FîrsÑljning varor till koncernfîretag"
+#KTYP 3150 I
+#KONTO 3305 "Management fee koncernfîretag, utanfîr EU"
+#KTYP 3305 I
+#KONTO 3308 "Management fee koncernfîretag, EU (omvÑnd skattskyldighet)"
+#KTYP 3308 I
+#KONTO 3591 "Management fee koncernfîretag, Sverige"
+#KTYP 3591 I
+#KONTO 3960 "Valutakursvinster pÜ fordringar och skulder av rîrelsekaraktÑr"
+#KTYP 3960 I
+#KONTO 4010 "Inkîp av handelsvaror"
+#KTYP 4010 K
+#KONTO 4056 "Inkîp av varor frÜn annat EU-land, 25 %"
+#KTYP 4056 K
+#KONTO 4990 "LagerfîrÑndring, handelsvaror"
+#KTYP 4990 K
+#KONTO 5010 "Lokalhyra"
+#KTYP 5010 K
+#KONTO 5220 "Hyra av inventarier och verktyg (truckar)"
+#KTYP 5220 K
+#KONTO 5310 "El fîr drift"
+#KTYP 5310 K
+#KONTO 5460 "Fîrbrukningsmaterial och emballage"
+#KTYP 5460 K
+#KONTO 5710 "Frakter och transporter"
+#KTYP 5710 K
+#KONTO 5800 "Resekostnader"
+#KTYP 5800 K
+#KONTO 6110 "Kontorsmateriel och lokalservice"
+#KTYP 6110 K
+#KONTO 6210 "Telekommunikation"
+#KTYP 6210 K
+#KONTO 6310 "FîretagsfîrsÑkringar"
+#KTYP 6310 K
+#KONTO 6420 "ErsÑttningar till revisor"
+#KTYP 6420 K
+#KONTO 6540 "IT-tjÑnster"
+#KTYP 6540 K
+#KONTO 6550 "Konsultarvoden"
+#KTYP 6550 K
+#KONTO 6570 "Bankkostnader"
+#KTYP 6570 K
+#KONTO 6580 "Advokat- och rÑttegÜngskostnader"
+#KTYP 6580 K
+#KONTO 6800 "Inhyrd personal"
+#KTYP 6800 K
+#KONTO 6992 "Management fee, Lindqvist Nordic Group AB"
+#KTYP 6992 K
+#KONTO 7210 "Lîner till tjÑnstemÑn och kollektivanstÑllda"
+#KTYP 7210 K
+#KONTO 7410 "PensionsfîrsÑkringspremier"
+#KTYP 7410 K
+#KONTO 7510 "Lagstadgade sociala avgifter"
+#KTYP 7510 K
+#KONTO 7832 "Avskrivningar pÜ inventarier och verktyg"
+#KTYP 7832 K
+#KONTO 7960 "Valutakursfîrluster pÜ fordringar och skulder av rîrelsekaraktÑr"
+#KTYP 7960 K
+#KONTO 8012 "Utdelning pÜ andelar i koncernfîretag"
+#KTYP 8012 K
+#KONTO 8311 "RÑnteintÑkter frÜn koncernfîretag"
+#KTYP 8311 K
+#KONTO 8330 "Valutakursdifferenser pÜ lÜngfristiga fordringar, koncernfîretag"
+#KTYP 8330 K
+#KONTO 8410 "RÑntekostnader fîr lÜngfristiga skulder till kreditinstitut"
+#KTYP 8410 K
+#IB 0 1220 1650000.00
+#IB 0 1229 -540000.00
+#IB 0 1310 148000000.00
+#IB 0 1320 77015390.00
+#IB 0 1460 0.00
+#IB 0 1510 0.00
+#IB 0 1560 8500716.78
+#IB 0 1630 0.00
+#IB 0 1661 0.00
+#IB 0 1930 22096623.72
+#IB 0 2081 -10000000.00
+#IB 0 2091 -86959874.00
+#IB 0 2350 -157500000.00
+#IB 0 2440 -1554963.50
+#IB 0 2460 0.00
+#IB 0 2611 0.00
+#IB 0 2614 0.00
+#IB 0 2641 0.00
+#IB 0 2645 0.00
+#IB 0 2650 -40257.30
+#IB 0 2710 -301618.08
+#IB 0 2730 -320163.52
+#IB 0 2740 -45854.10
+#IB 0 2990 0.00
+#UB 0 1220 1650000.00
+#UB 0 1229 -780000.00
+#UB 0 1310 148000000.00
+#UB 0 1320 76459810.00
+#UB 0 1460 0.00
+#UB 0 1510 0.00
+#UB 0 1560 4189099.46
+#UB 0 1630 0.00
+#UB 0 1661 299006.10
+#UB 0 1930 37442681.62
+#UB 0 2081 -10000000.00
+#UB 0 2091 -86959874.00
+#UB 0 2350 -152500000.00
+#UB 0 2440 -1516343.25
+#UB 0 2460 0.00
+#UB 0 2611 0.00
+#UB 0 2614 0.00
+#UB 0 2641 0.00
+#UB 0 2645 0.00
+#UB 0 2650 -41081.35
+#UB 0 2710 -301316.16
+#UB 0 2730 -319843.03
+#UB 0 2740 -45808.20
+#UB 0 2990 0.00
+#RES 0 3305 -2939076.98
+#RES 0 3308 -7713084.51
+#RES 0 3591 -9374400.00
+#RES 0 3960 -46837.83
+#RES 0 5010 1110000.00
+#RES 0 5800 934640.00
+#RES 0 6110 216352.80
+#RES 0 6210 164136.00
+#RES 0 6420 1224342.00
+#RES 0 6540 3142568.00
+#RES 0 6550 1612563.00
+#RES 0 6570 39000.00
+#RES 0 6580 853020.00
+#RES 0 7210 6137034.00
+#RES 0 7410 276166.53
+#RES 0 7510 1928256.08
+#RES 0 7832 240000.00
+#RES 0 7960 65661.68
+#RES 0 8012 -16637850.00
+#RES 0 8311 -1836992.11
+#RES 0 8330 561878.48
+#RES 0 8410 4466291.67
+#VER A 1 20260612 "Skatteverket: personalskatt och arbetsgivaravgifter 2026-05" 20260612
+{
+   #TRANS 2710 {} 301618.08
+   #TRANS 2730 {} 320163.52
+   #TRANS 1930 {} -621781.60
+}
+#VER A 2 20260626 "Skatteverket moms 05/2026" 20260626
+{
+   #TRANS 2650 {} 40257.30
+   #TRANS 1930 {} -40257.30
+}
+#VER A 3 20260630 "Periodisering rÑnteintÑkter koncernlÜn juni 2026 (UK, ES)" 20260630
+{
+   #TRANS 1661 {} 92558.72
+   #TRANS 1661 {} 49059.45
+   #TRANS 8311 {} -92558.72
+   #TRANS 8311 {} -49059.45
+}
+#VER A 4 20260630 "Pensionspremie 2026-05 (ITP)" 20260630
+{
+   #TRANS 2740 {} 45854.10
+   #TRANS 1930 {} -45854.10
+}
+#VER A 5 20260630 "Bankavgifter 06/2026" 20260630
+{
+   #TRANS 6570 {} 6500.00
+   #TRANS 1930 {} -6500.00
+}
+#VER A 6 20260630 "OmvÑrdering valutaposter 2026-06-30 (kurs 10.9021 EUR, 12.8334 GBP)" 20260630
+{
+   #TRANS 1320 {} -726400.00
+   #TRANS 8330 {} 726400.00
+   #TRANS 1320 {} -217920.00
+   #TRANS 8330 {} 217920.00
+   #TRANS 1320 {} -130050.00
+   #TRANS 8330 {} 130050.00
+}
+#VER A 7 20260630 "Avskrivningar inventarier 06/2026" 20260630
+{
+   #TRANS 7832 {} 40000.00
+   #TRANS 1229 {} -40000.00
+}
+#VER A 8 20260630 "Momsredovisning 06/2026" 20260630
+{
+   #TRANS 2611 {} 390600.00
+   #TRANS 2641 {} -459348.60
+   #TRANS 2650 {} 68748.60
+}
+#VER A 9 20260713 "Skatteverket: personalskatt och arbetsgivaravgifter 2026-06" 20260713
+{
+   #TRANS 2710 {} 302765.38
+   #TRANS 2730 {} 321381.36
+   #TRANS 1930 {} -624146.74
+}
+#VER A 10 20260727 "Skatteverket moms 06/2026" 20260727
+{
+   #TRANS 2650 {} -68748.60
+   #TRANS 1930 {} 68748.60
+}
+#VER A 11 20260731 "Periodisering rÑnteintÑkter koncernlÜn juli 2026 (UK, ES)" 20260731
+{
+   #TRANS 1661 {} 95297.44
+   #TRANS 1661 {} 50007.15
+   #TRANS 8311 {} -95297.44
+   #TRANS 8311 {} -50007.15
+}
+#VER A 12 20260731 "Pensionspremie 2026-06 (ITP)" 20260731
+{
+   #TRANS 2740 {} 46028.52
+   #TRANS 1930 {} -46028.52
+}
+#VER A 13 20260731 "Bankavgifter 07/2026" 20260731
+{
+   #TRANS 6570 {} 6500.00
+   #TRANS 1930 {} -6500.00
+}
+#VER A 14 20260731 "OmvÑrdering valutaposter 2026-07-31 (kurs 11.1127 EUR, 12.7869 GBP)" 20260731
+{
+   #TRANS 1661 {} 947.70
+   #TRANS 8330 {} -947.70
+   #TRANS 1661 {} -335.38
+   #TRANS 8330 {} 335.38
+   #TRANS 1320 {} 842400.00
+   #TRANS 8330 {} -842400.00
+   #TRANS 1320 {} 252720.00
+   #TRANS 8330 {} -252720.00
+   #TRANS 1320 {} -69750.00
+   #TRANS 8330 {} 69750.00
+}
+#VER A 15 20260731 "Avskrivningar inventarier 07/2026" 20260731
+{
+   #TRANS 7832 {} 40000.00
+   #TRANS 1229 {} -40000.00
+}
+#VER A 16 20260731 "Momsredovisning 07/2026" 20260731
+{
+   #TRANS 2611 {} 390600.00
+   #TRANS 2641 {} -342028.70
+   #TRANS 2650 {} -48571.30
+}
+#VER A 17 20260817 "Skatteverket: personalskatt och arbetsgivaravgifter 2026-07" 20260817
+{
+   #TRANS 2710 {} 303339.02
+   #TRANS 2730 {} 321990.27
+   #TRANS 1930 {} -625329.29
+}
+#VER A 18 20260826 "Skatteverket moms 07/2026" 20260826
+{
+   #TRANS 2650 {} 48571.30
+   #TRANS 1930 {} -48571.30
+}
+#VER A 19 20260831 "Periodisering rÑnteintÑkter koncernlÜn augusti 2026 (UK, ES)" 20260831
+{
+   #TRANS 1661 {} 95362.28
+   #TRANS 1661 {} 50406.30
+   #TRANS 8311 {} -95362.28
+   #TRANS 8311 {} -50406.30
+}
+#VER A 20 20260831 "Pensionspremie 2026-07 (ITP)" 20260831
+{
+   #TRANS 2740 {} 46115.73
+   #TRANS 1930 {} -46115.73
+}
+#VER A 21 20260831 "Kattegatt Bank: rÑnta och amortering lÜn 4471-20 (2026-05-01 - 2026-08-31)" 20260831
+{
+   #TRANS 8410 {} 2260125.00
+   #TRANS 2350 {} 2500000.00
+   #TRANS 1930 {} -4760125.00
+}
+#VER A 22 20260831 "Bankavgifter 08/2026" 20260831
+{
+   #TRANS 6570 {} 6500.00
+   #TRANS 1930 {} -6500.00
+}
+#VER A 23 20260831 "OmvÑrdering valutaposter 2026-08-31 (kurs 11.2014 EUR, 12.7956 GBP)" 20260831
+{
+   #TRANS 1661 {} 399.15
+   #TRANS 8330 {} -399.15
+   #TRANS 1661 {} 399.15
+   #TRANS 8330 {} -399.15
+   #TRANS 1661 {} 62.75
+   #TRANS 8330 {} -62.75
+   #TRANS 1661 {} 64.84
+   #TRANS 8330 {} -64.84
+   #TRANS 1560 {} 287.63
+   #TRANS 3960 {} -287.63
+   #TRANS 1320 {} 354800.00
+   #TRANS 8330 {} -354800.00
+   #TRANS 1320 {} 106440.00
+   #TRANS 8330 {} -106440.00
+   #TRANS 1320 {} 13050.00
+   #TRANS 8330 {} -13050.00
+}
+#VER A 24 20260831 "Avskrivningar inventarier 08/2026" 20260831
+{
+   #TRANS 7832 {} 40000.00
+   #TRANS 1229 {} -40000.00
+}
+#VER A 25 20260831 "Momsredovisning 08/2026" 20260831
+{
+   #TRANS 2611 {} 390600.00
+   #TRANS 2641 {} -346117.80
+   #TRANS 2650 {} -44482.20
+}
+#VER A 26 20260914 "Skatteverket: personalskatt och arbetsgivaravgifter 2026-08" 20260914
+{
+   #TRANS 2710 {} 303882.48
+   #TRANS 2730 {} 322567.15
+   #TRANS 1930 {} -626449.63
+}
+#VER A 27 20260928 "Skatteverket moms 08/2026" 20260928
+{
+   #TRANS 2650 {} 44482.20
+   #TRANS 1930 {} -44482.20
+}
+#VER A 28 20260930 "Periodisering rÑnteintÑkter koncernlÜn september 2026 (UK, ES)" 20260930
+{
+   #TRANS 1661 {} 91155.20
+   #TRANS 1661 {} 50354.55
+   #TRANS 8311 {} -91155.20
+   #TRANS 8311 {} -50354.55
+}
+#VER A 29 20260930 "Pensionspremie 2026-08 (ITP)" 20260930
+{
+   #TRANS 2740 {} 46198.35
+   #TRANS 1930 {} -46198.35
+}
+#VER A 30 20260930 "Bankavgifter 09/2026" 20260930
+{
+   #TRANS 6570 {} 6500.00
+   #TRANS 1930 {} -6500.00
+}
+#VER A 31 20260930 "OmvÑrdering valutaposter 2026-09-30 (kurs 11.1899 EUR, 12.6388 GBP)" 20260930
+{
+   #TRANS 1661 {} -51.75
+   #TRANS 8330 {} 51.75
+   #TRANS 1661 {} -51.75
+   #TRANS 8330 {} 51.75
+   #TRANS 1661 {} -51.75
+   #TRANS 8330 {} 51.75
+   #TRANS 1661 {} -1130.89
+   #TRANS 8330 {} 1130.89
+   #TRANS 1661 {} -1168.59
+   #TRANS 8330 {} 1168.59
+   #TRANS 1661 {} -1168.59
+   #TRANS 8330 {} 1168.59
+   #TRANS 1320 {} -46000.00
+   #TRANS 8330 {} 46000.00
+   #TRANS 1320 {} -13800.00
+   #TRANS 8330 {} 13800.00
+   #TRANS 1320 {} -235200.00
+   #TRANS 8330 {} 235200.00
+}
+#VER A 32 20260930 "Avskrivningar inventarier 09/2026" 20260930
+{
+   #TRANS 7832 {} 40000.00
+   #TRANS 1229 {} -40000.00
+}
+#VER A 33 20260930 "Momsredovisning 09/2026" 20260930
+{
+   #TRANS 2611 {} 390600.00
+   #TRANS 2641 {} -465560.65
+   #TRANS 2650 {} 74960.65
+}
+#VER A 34 20261012 "Skatteverket: personalskatt och arbetsgivaravgifter 2026-09" 20261012
+{
+   #TRANS 2710 {} 303580.56
+   #TRANS 2730 {} 322246.66
+   #TRANS 1930 {} -625827.22
+}
+#VER A 35 20261026 "Skatteverket moms 09/2026" 20261026
+{
+   #TRANS 2650 {} -74960.65
+   #TRANS 1930 {} 74960.65
+}
+#VER A 36 20261030 "Periodisering rÑnteintÑkter koncernlÜn oktober 2026 (UK, ES)" 20261030
+{
+   #TRANS 1661 {} 94094.57
+   #TRANS 1661 {} 49987.80
+   #TRANS 8311 {} -94094.57
+   #TRANS 8311 {} -49987.80
+}
+#VER A 37 20261030 "Pensionspremie 2026-09 (ITP)" 20261030
+{
+   #TRANS 2740 {} 46152.45
+   #TRANS 1930 {} -46152.45
+}
+#VER A 38 20261030 "Bankavgifter 10/2026" 20261030
+{
+   #TRANS 6570 {} 6500.00
+   #TRANS 1930 {} -6500.00
+}
+#VER A 39 20261031 "OmvÑrdering valutaposter 2026-10-31 (kurs 11.1084 EUR, 12.6255 GBP)" 20261031
+{
+   #TRANS 1661 {} -366.75
+   #TRANS 8330 {} 366.75
+   #TRANS 1661 {} -366.75
+   #TRANS 8330 {} 366.75
+   #TRANS 1661 {} -366.75
+   #TRANS 8330 {} 366.75
+   #TRANS 1661 {} -366.75
+   #TRANS 8330 {} 366.75
+   #TRANS 1661 {} -95.93
+   #TRANS 8330 {} 95.93
+   #TRANS 1661 {} -99.12
+   #TRANS 8330 {} 99.12
+   #TRANS 1661 {} -99.12
+   #TRANS 8330 {} 99.12
+   #TRANS 1661 {} -95.93
+   #TRANS 8330 {} 95.93
+   #TRANS 1320 {} -326000.00
+   #TRANS 8330 {} 326000.00
+   #TRANS 1320 {} -97800.00
+   #TRANS 8330 {} 97800.00
+   #TRANS 1320 {} -19950.00
+   #TRANS 8330 {} 19950.00
+}
+#VER A 40 20261031 "Avskrivningar inventarier 10/2026" 20261031
+{
+   #TRANS 7832 {} 40000.00
+   #TRANS 1229 {} -40000.00
+}
+#VER A 41 20261031 "Momsredovisning 10/2026" 20261031
+{
+   #TRANS 2611 {} 390600.00
+   #TRANS 2641 {} -351831.05
+   #TRANS 2650 {} -38768.95
+}
+#VER A 42 20261105 "Utdelning Lindqvist Deutschland GmbH, EUR 1 500 000,00" 20261105
+{
+   #TRANS 1930 {} 16637850.00
+   #TRANS 8012 {} -16637850.00
+}
+#VER A 43 20261112 "Skatteverket: personalskatt och arbetsgivaravgifter 2026-10" 20261112
+{
+   #TRANS 2710 {} 301678.46
+   #TRANS 2730 {} 320227.61
+   #TRANS 1930 {} -621906.07
+}
+#VER A 44 20261126 "Skatteverket moms 10/2026" 20261126
+{
+   #TRANS 2650 {} 38768.95
+   #TRANS 1930 {} -38768.95
+}
+#VER A 45 20261130 "Periodisering rÑnteintÑkter koncernlÜn november 2026 (UK, ES)" 20261130
+{
+   #TRANS 1661 {} 90747.70
+   #TRANS 1661 {} 49834.35
+   #TRANS 8311 {} -90747.70
+   #TRANS 8311 {} -49834.35
+}
+#VER A 46 20261130 "Pensionspremie 2026-10 (ITP)" 20261130
+{
+   #TRANS 2740 {} 45863.28
+   #TRANS 1930 {} -45863.28
+}
+#VER A 47 20261130 "Kattegatt Bank: rÑnta och amortering lÜn 4471-20 (2026-08-01 - 2026-11-30)" 20261130
+{
+   #TRANS 8410 {} 2206166.67
+   #TRANS 2350 {} 2500000.00
+   #TRANS 1930 {} -4706166.67
+}
+#VER A 48 20261130 "Bankavgifter 11/2026" 20261130
+{
+   #TRANS 6570 {} 6500.00
+   #TRANS 1930 {} -6500.00
+}
+#VER A 49 20261130 "OmvÑrdering valutaposter 2026-11-30 (kurs 11.0743 EUR, 12.5823 GBP)" 20261130
+{
+   #TRANS 1661 {} -153.45
+   #TRANS 8330 {} 153.45
+   #TRANS 1661 {} -153.45
+   #TRANS 8330 {} 153.45
+   #TRANS 1661 {} -153.45
+   #TRANS 8330 {} 153.45
+   #TRANS 1661 {} -153.45
+   #TRANS 8330 {} 153.45
+   #TRANS 1661 {} -153.45
+   #TRANS 8330 {} 153.45
+   #TRANS 1320 {} -136400.00
+   #TRANS 8330 {} 136400.00
+   #TRANS 1320 {} -40920.00
+   #TRANS 8330 {} 40920.00
+   #TRANS 1320 {} -64800.00
+   #TRANS 8330 {} 64800.00
+}
+#VER A 50 20261130 "Avskrivningar inventarier 11/2026" 20261130
+{
+   #TRANS 7832 {} 40000.00
+   #TRANS 1229 {} -40000.00
+}
+#VER A 51 20261130 "Momsredovisning 11/2026" 20261130
+{
+   #TRANS 2611 {} 390600.00
+   #TRANS 2641 {} -349518.65
+   #TRANS 2650 {} -41081.35
+}
+#VER B 1 20260630 "Kundfaktura 2628, Lindqvist Sverige AB" 20260630
+{
+   #TRANS 1560 {} 1953000.00
+   #TRANS 3591 {} -1562400.00
+   #TRANS 2611 {} -390600.00
+}
+#VER B 2 20260630 "Kundfaktura 2625, Lindqvist Deutschland GmbH" 20260630
+{
+   #TRANS 1560 {} 895171.43
+   #TRANS 3308 {} -895171.43
+}
+#VER B 3 20260630 "Kundfaktura 2627, Lindqvist IbÇrica S.L." 20260630
+{
+   #TRANS 1560 {} 383644.90
+   #TRANS 3308 {} -383644.90
+}
+#VER B 4 20260630 "Kundfaktura 2629, Lindqvist UK Ltd" 20260630
+{
+   #TRANS 1560 {} 424272.20
+   #TRANS 3305 {} -424272.20
+}
+#VER B 5 20260630 "Kundfaktura 2626, Lindqvist Deutschland GmbH" 20260630
+{
+   #TRANS 1560 {} 451952.66
+   #TRANS 8311 {} -451952.66
+}
+#VER B 6 20260731 "Kundfaktura 2632, Lindqvist Sverige AB" 20260731
+{
+   #TRANS 1560 {} 1953000.00
+   #TRANS 3591 {} -1562400.00
+   #TRANS 2611 {} -390600.00
+}
+#VER B 7 20260731 "Kundfaktura 2630, Lindqvist Deutschland GmbH" 20260731
+{
+   #TRANS 1560 {} 912463.80
+   #TRANS 3308 {} -912463.80
+}
+#VER B 8 20260731 "Kundfaktura 2631, Lindqvist IbÇrica S.L." 20260731
+{
+   #TRANS 1560 {} 391055.91
+   #TRANS 3308 {} -391055.91
+}
+#VER B 9 20260731 "Kundfaktura 2633, Lindqvist UK Ltd" 20260731
+{
+   #TRANS 1560 {} 422734.91
+   #TRANS 3305 {} -422734.91
+}
+#VER B 10 20260831 "Kundfaktura 2636, Lindqvist Sverige AB" 20260831
+{
+   #TRANS 1560 {} 1953000.00
+   #TRANS 3591 {} -1562400.00
+   #TRANS 2611 {} -390600.00
+}
+#VER B 11 20260831 "Kundfaktura 2634, Lindqvist Deutschland GmbH" 20260831
+{
+   #TRANS 1560 {} 919746.95
+   #TRANS 3308 {} -919746.95
+}
+#VER B 12 20260831 "Kundfaktura 2635, Lindqvist IbÇrica S.L." 20260831
+{
+   #TRANS 1560 {} 394177.27
+   #TRANS 3308 {} -394177.27
+}
+#VER B 13 20260831 "Kundfaktura 2637, Lindqvist UK Ltd" 20260831
+{
+   #TRANS 1560 {} 423022.54
+   #TRANS 3305 {} -423022.54
+}
+#VER B 14 20260930 "Kundfaktura 2641, Lindqvist Sverige AB" 20260930
+{
+   #TRANS 1560 {} 1953000.00
+   #TRANS 3591 {} -1562400.00
+   #TRANS 2611 {} -390600.00
+}
+#VER B 15 20260930 "Kundfaktura 2638, Lindqvist Deutschland GmbH" 20260930
+{
+   #TRANS 1560 {} 918802.69
+   #TRANS 3308 {} -918802.69
+}
+#VER B 16 20260930 "Kundfaktura 2640, Lindqvist IbÇrica S.L." 20260930
+{
+   #TRANS 1560 {} 360986.17
+   #TRANS 3308 {} -360986.17
+}
+#VER B 17 20260930 "Kundfaktura 2642, Lindqvist UK Ltd" 20260930
+{
+   #TRANS 1560 {} 417838.73
+   #TRANS 3305 {} -417838.73
+}
+#VER B 18 20260930 "Kundfaktura 2643, Lindqvist UK Ltd" 20260930
+{
+   #TRANS 1560 {} 417838.73
+   #TRANS 3305 {} -417838.73
+}
+#VER B 19 20260930 "Kundfaktura 2639, Lindqvist Deutschland GmbH" 20260930
+{
+   #TRANS 1560 {} 526173.94
+   #TRANS 8311 {} -526173.94
+}
+#VER B 20 20261030 "Kundfaktura 2646, Lindqvist Sverige AB" 20261030
+{
+   #TRANS 1560 {} 1953000.00
+   #TRANS 3591 {} -1562400.00
+   #TRANS 2611 {} -390600.00
+}
+#VER B 21 20261030 "Kundfaktura 2644, Lindqvist Deutschland GmbH" 20261030
+{
+   #TRANS 1560 {} 912110.72
+   #TRANS 3308 {} -912110.72
+}
+#VER B 22 20261030 "Kundfaktura 2645, Lindqvist IbÇrica S.L." 20261030
+{
+   #TRANS 1560 {} 358356.98
+   #TRANS 3308 {} -358356.98
+}
+#VER B 23 20261030 "Kundfaktura 2647, Lindqvist UK Ltd" 20261030
+{
+   #TRANS 1560 {} 417399.03
+   #TRANS 3305 {} -417399.03
+}
+#VER B 24 20261130 "Kundfaktura 2650, Lindqvist Sverige AB" 20261130
+{
+   #TRANS 1560 {} 1953000.00
+   #TRANS 3591 {} -1562400.00
+   #TRANS 2611 {} -390600.00
+}
+#VER B 25 20261130 "Kundfaktura 2648, Lindqvist Deutschland GmbH" 20261130
+{
+   #TRANS 1560 {} 909310.77
+   #TRANS 3308 {} -909310.77
+}
+#VER B 26 20261130 "Kundfaktura 2649, Lindqvist IbÇrica S.L." 20261130
+{
+   #TRANS 1560 {} 357256.92
+   #TRANS 3308 {} -357256.92
+}
+#VER B 27 20261130 "Kundfaktura 2651, Lindqvist UK Ltd" 20261130
+{
+   #TRANS 1560 {} 415970.84
+   #TRANS 3305 {} -415970.84
+}
+#VER B 28 20261130 "Kundfaktura 2652, Lindqvist UK Ltd" 20261130
+{
+   #TRANS 1560 {} 553560.93
+   #TRANS 1661 {} -91059.27
+   #TRANS 8330 {} 311.57
+   #TRANS 1661 {} -94094.57
+   #TRANS 8330 {} 321.96
+   #TRANS 1661 {} -94094.57
+   #TRANS 8330 {} 321.96
+   #TRANS 1661 {} -91059.27
+   #TRANS 8330 {} 311.57
+   #TRANS 1661 {} -94094.57
+   #TRANS 8330 {} 321.96
+   #TRANS 1661 {} -90747.70
+}
+#VER C 1 20260601 "Inbetalning Lindqvist Sverige AB, faktura 2617" 20260601
+{
+   #TRANS 1930 {} 1987500.00
+   #TRANS 1560 {} -1987500.00
+}
+#VER C 2 20260601 "Inbetalning Lindqvist Deutschland GmbH, faktura 2615" 20260601
+{
+   #TRANS 1930 {} 877012.70
+   #TRANS 1560 {} -880045.78
+   #TRANS 7960 {} 3033.08
+}
+#VER C 3 20260601 "Inbetalning Lindqvist IbÇrica S.L., faktura 2616" 20260601
+{
+   #TRANS 1930 {} 388691.15
+   #TRANS 1560 {} -390035.40
+   #TRANS 7960 {} 1344.25
+}
+#VER C 4 20260601 "Inbetalning Lindqvist UK Ltd, faktura 2618" 20260601
+{
+   #TRANS 1930 {} 412153.44
+   #TRANS 1560 {} -410859.18
+   #TRANS 3960 {} -1294.26
+}
+#VER C 5 20260629 "Inbetalning Lindqvist Sverige AB, faktura 2622" 20260629
+{
+   #TRANS 1930 {} 1987500.00
+   #TRANS 1560 {} -1987500.00
+}
+#VER C 6 20260629 "Inbetalning Lindqvist Deutschland GmbH, faktura 2619" 20260629
+{
+   #TRANS 1930 {} 866412.80
+   #TRANS 1560 {} -880045.78
+   #TRANS 7960 {} 13632.98
+}
+#VER C 7 20260629 "Inbetalning Lindqvist IbÇrica S.L., faktura 2620" 20260629
+{
+   #TRANS 1930 {} 383993.28
+   #TRANS 1560 {} -390035.40
+   #TRANS 7960 {} 6042.12
+}
+#VER C 8 20260629 "Inbetalning Lindqvist UK Ltd, faktura 2623" 20260629
+{
+   #TRANS 1930 {} 408785.82
+   #TRANS 1560 {} -410859.18
+   #TRANS 7960 {} 2073.36
+}
+#VER C 9 20260629 "Inbetalning Lindqvist IbÇrica S.L., faktura 2621" 20260629
+{
+   #TRANS 1930 {} 589248.00
+   #TRANS 1560 {} -598519.80
+   #TRANS 7960 {} 9271.80
+}
+#VER C 10 20260629 "Inbetalning Lindqvist UK Ltd, faktura 2624" 20260629
+{
+   #TRANS 1930 {} 562463.45
+   #TRANS 1560 {} -565316.26
+   #TRANS 7960 {} 2852.81
+}
+#VER C 11 20260730 "Inbetalning Lindqvist Sverige AB, faktura 2628" 20260730
+{
+   #TRANS 1930 {} 1953000.00
+   #TRANS 1560 {} -1953000.00
+}
+#VER C 12 20260730 "Inbetalning Lindqvist Deutschland GmbH, faktura 2625" 20260730
+{
+   #TRANS 1930 {} 913137.10
+   #TRANS 1560 {} -895171.43
+   #TRANS 3960 {} -17965.67
+}
+#VER C 13 20260730 "Inbetalning Lindqvist IbÇrica S.L., faktura 2627" 20260730
+{
+   #TRANS 1930 {} 391344.47
+   #TRANS 1560 {} -383644.90
+   #TRANS 3960 {} -7699.57
+}
+#VER C 14 20260730 "Inbetalning Lindqvist UK Ltd, faktura 2629" 20260730
+{
+   #TRANS 1930 {} 422754.75
+   #TRANS 1560 {} -424272.20
+   #TRANS 7960 {} 1517.45
+}
+#VER C 15 20260730 "Inbetalning Lindqvist Deutschland GmbH, faktura 2626" 20260730
+{
+   #TRANS 1930 {} 461023.14
+   #TRANS 1560 {} -451952.66
+   #TRANS 3960 {} -9070.48
+}
+#VER C 16 20260831 "Inbetalning Lindqvist Sverige AB, faktura 2632" 20260831
+{
+   #TRANS 1930 {} 1953000.00
+   #TRANS 1560 {} -1953000.00
+}
+#VER C 17 20260831 "Inbetalning Lindqvist Deutschland GmbH, faktura 2630" 20260831
+{
+   #TRANS 1930 {} 919746.95
+   #TRANS 1560 {} -912463.80
+   #TRANS 3960 {} -7283.15
+}
+#VER C 18 20260831 "Inbetalning Lindqvist IbÇrica S.L., faktura 2631" 20260831
+{
+   #TRANS 1930 {} 394177.27
+   #TRANS 1560 {} -391055.91
+   #TRANS 3960 {} -3121.36
+}
+#VER C 19 20260901 "Inbetalning Lindqvist UK Ltd, faktura 2633" 20260901
+{
+   #TRANS 1930 {} 423138.25
+   #TRANS 1560 {} -423022.54
+   #TRANS 3960 {} -115.71
+}
+#VER C 20 20260930 "Inbetalning Lindqvist Sverige AB, faktura 2636" 20260930
+{
+   #TRANS 1930 {} 1953000.00
+   #TRANS 1560 {} -1953000.00
+}
+#VER C 21 20260930 "Inbetalning Lindqvist Deutschland GmbH, faktura 2634" 20260930
+{
+   #TRANS 1930 {} 918802.69
+   #TRANS 1560 {} -919746.95
+   #TRANS 7960 {} 944.26
+}
+#VER C 22 20260930 "Inbetalning Lindqvist IbÇrica S.L., faktura 2635" 20260930
+{
+   #TRANS 1930 {} 393772.58
+   #TRANS 1560 {} -394177.27
+   #TRANS 7960 {} 404.69
+}
+#VER C 23 20260930 "Inbetalning Lindqvist UK Ltd, faktura 2637" 20260930
+{
+   #TRANS 1930 {} 417838.73
+   #TRANS 1560 {} -423022.54
+   #TRANS 7960 {} 5183.81
+}
+#VER C 24 20261030 "Inbetalning Lindqvist Sverige AB, faktura 2641" 20261030
+{
+   #TRANS 1930 {} 1953000.00
+   #TRANS 1560 {} -1953000.00
+}
+#VER C 25 20261030 "Inbetalning Lindqvist Deutschland GmbH, faktura 2638" 20261030
+{
+   #TRANS 1930 {} 912110.72
+   #TRANS 1560 {} -918802.69
+   #TRANS 7960 {} 6691.97
+}
+#VER C 26 20261030 "Inbetalning Lindqvist IbÇrica S.L., faktura 2640" 20261030
+{
+   #TRANS 1930 {} 358356.98
+   #TRANS 1560 {} -360986.17
+   #TRANS 7960 {} 2629.19
+}
+#VER C 27 20261030 "Inbetalning Lindqvist UK Ltd, faktura 2642" 20261030
+{
+   #TRANS 1930 {} 417399.03
+   #TRANS 1560 {} -417838.73
+   #TRANS 7960 {} 439.70
+}
+#VER C 28 20261030 "Inbetalning Lindqvist UK Ltd, faktura 2643" 20261030
+{
+   #TRANS 1930 {} 417399.03
+   #TRANS 1560 {} -417838.73
+   #TRANS 7960 {} 439.70
+}
+#VER C 29 20261030 "Inbetalning Lindqvist Deutschland GmbH, faktura 2639" 20261030
+{
+   #TRANS 1930 {} 522341.63
+   #TRANS 1560 {} -526173.94
+   #TRANS 7960 {} 3832.31
+}
+#VER C 30 20261130 "Inbetalning Lindqvist Sverige AB, faktura 2646" 20261130
+{
+   #TRANS 1930 {} 1953000.00
+   #TRANS 1560 {} -1953000.00
+}
+#VER C 31 20261130 "Inbetalning Lindqvist Deutschland GmbH, faktura 2644" 20261130
+{
+   #TRANS 1930 {} 909310.77
+   #TRANS 1560 {} -912110.72
+   #TRANS 7960 {} 2799.95
+}
+#VER C 32 20261130 "Inbetalning Lindqvist IbÇrica S.L., faktura 2645" 20261130
+{
+   #TRANS 1930 {} 357256.92
+   #TRANS 1560 {} -358356.98
+   #TRANS 7960 {} 1100.06
+}
+#VER C 33 20261130 "Inbetalning Lindqvist UK Ltd, faktura 2647" 20261130
+{
+   #TRANS 1930 {} 415970.84
+   #TRANS 1560 {} -417399.03
+   #TRANS 7960 {} 1428.19
+}
+#VER D 1 20260601 "Leverantîrsfaktura Ledarskapsakademin Gîteborg AB, fakt.nr 128299" 20260601
+{
+   #TRANS 2440 {} -543600.00
+   #TRANS 6550 {} 434880.00
+   #TRANS 2641 {} 108720.00
+}
+#VER D 2 20260605 "Leverantîrsfaktura Telekom VÑst AB, fakt.nr 142532" 20260605
+{
+   #TRANS 2440 {} -32819.50
+   #TRANS 6210 {} 26255.60
+   #TRANS 2641 {} 6563.90
+}
+#VER D 3 20260611 "Leverantîrsfaktura Advokatfirman Lindahl Berg KB, fakt.nr 124536" 20260611
+{
+   #TRANS 2440 {} -163432.50
+   #TRANS 6580 {} 130746.00
+   #TRANS 2641 {} 32686.50
+}
+#VER D 4 20260617 "Leverantîrsfaktura RevisionsbyrÜn Kvarnstrîm & èberg KB, fakt.nr 110719" 20260617
+{
+   #TRANS 2440 {} -253102.50
+   #TRANS 6420 {} 202482.00
+   #TRANS 2641 {} 50620.50
+}
+#VER D 5 20260617 "Leverantîrsfaktura ResebyrÜn VÑst AB, fakt.nr 121162" 20260617
+{
+   #TRANS 2440 {} -206580.00
+   #TRANS 5800 {} 165264.00
+   #TRANS 2641 {} 41316.00
+}
+#VER D 6 20260617 "Leverantîrsfaktura Konsultgruppen Ekonomi & Skatt AB, fakt.nr 178823" 20260617
+{
+   #TRANS 2440 {} -152925.00
+   #TRANS 6550 {} 122340.00
+   #TRANS 2641 {} 30585.00
+}
+#VER D 7 20260618 "Leverantîrsfaktura Fastighets AB Ringîn, fakt.nr 168172" 20260618
+{
+   #TRANS 2440 {} -231250.00
+   #TRANS 5010 {} 185000.00
+   #TRANS 2641 {} 46250.00
+}
+#VER D 8 20260623 "Leverantîrsfaktura Nordic IT Partner AB, fakt.nr 166457" 20260623
+{
+   #TRANS 2440 {} -670540.00
+   #TRANS 6540 {} 536432.00
+   #TRANS 2641 {} 134108.00
+}
+#VER D 9 20260623 "Leverantîrsfaktura Kontorsservice i Hisings Backa AB, fakt.nr 171591" 20260623
+{
+   #TRANS 2440 {} -42493.50
+   #TRANS 6110 {} 33994.80
+   #TRANS 2641 {} 8498.70
+}
+#VER D 10 20260708 "Leverantîrsfaktura Kontorsservice i Hisings Backa AB, fakt.nr 171603" 20260708
+{
+   #TRANS 2440 {} -48064.50
+   #TRANS 6110 {} 38451.60
+   #TRANS 2641 {} 9612.90
+}
+#VER D 11 20260710 "Leverantîrsfaktura Konsultgruppen Ekonomi & Skatt AB, fakt.nr 178829" 20260710
+{
+   #TRANS 2440 {} -144015.00
+   #TRANS 6550 {} 115212.00
+   #TRANS 2641 {} 28803.00
+}
+#VER D 12 20260714 "Leverantîrsfaktura ResebyrÜn VÑst AB, fakt.nr 121183" 20260714
+{
+   #TRANS 2440 {} -200260.00
+   #TRANS 5800 {} 160208.00
+   #TRANS 2641 {} 40052.00
+}
+#VER D 13 20260715 "Leverantîrsfaktura Telekom VÑst AB, fakt.nr 142570" 20260715
+{
+   #TRANS 2440 {} -32581.50
+   #TRANS 6210 {} 26065.20
+   #TRANS 2641 {} 6516.30
+}
+#VER D 14 20260717 "Leverantîrsfaktura RevisionsbyrÜn Kvarnstrîm & èberg KB, fakt.nr 110757" 20260717
+{
+   #TRANS 2440 {} -249270.00
+   #TRANS 6420 {} 199416.00
+   #TRANS 2641 {} 49854.00
+}
+#VER D 15 20260720 "Leverantîrsfaktura Fastighets AB Ringîn, fakt.nr 168202" 20260720
+{
+   #TRANS 2440 {} -231250.00
+   #TRANS 5010 {} 185000.00
+   #TRANS 2641 {} 46250.00
+}
+#VER D 16 20260729 "Leverantîrsfaktura Nordic IT Partner AB, fakt.nr 166474" 20260729
+{
+   #TRANS 2440 {} -637910.00
+   #TRANS 6540 {} 510328.00
+   #TRANS 2641 {} 127582.00
+}
+#VER D 17 20260729 "Leverantîrsfaktura Advokatfirman Lindahl Berg KB, fakt.nr 124564" 20260729
+{
+   #TRANS 2440 {} -166792.50
+   #TRANS 6580 {} 133434.00
+   #TRANS 2641 {} 33358.50
+}
+#VER D 18 20260807 "Leverantîrsfaktura Nordic IT Partner AB, fakt.nr 166491" 20260807
+{
+   #TRANS 2440 {} -630955.00
+   #TRANS 6540 {} 504764.00
+   #TRANS 2641 {} 126191.00
+}
+#VER D 19 20260807 "Leverantîrsfaktura ResebyrÜn VÑst AB, fakt.nr 121204" 20260807
+{
+   #TRANS 2440 {} -188620.00
+   #TRANS 5800 {} 150896.00
+   #TRANS 2641 {} 37724.00
+}
+#VER D 20 20260819 "Leverantîrsfaktura Advokatfirman Lindahl Berg KB, fakt.nr 124592" 20260819
+{
+   #TRANS 2440 {} -184135.00
+   #TRANS 6580 {} 147308.00
+   #TRANS 2641 {} 36827.00
+}
+#VER D 21 20260821 "Leverantîrsfaktura Fastighets AB Ringîn, fakt.nr 168232" 20260821
+{
+   #TRANS 2440 {} -231250.00
+   #TRANS 5010 {} 185000.00
+   #TRANS 2641 {} 46250.00
+}
+#VER D 22 20260824 "Leverantîrsfaktura Konsultgruppen Ekonomi & Skatt AB, fakt.nr 178835" 20260824
+{
+   #TRANS 2440 {} -146085.00
+   #TRANS 6550 {} 116868.00
+   #TRANS 2641 {} 29217.00
+}
+#VER D 23 20260825 "Leverantîrsfaktura Telekom VÑst AB, fakt.nr 142608" 20260825
+{
+   #TRANS 2440 {} -33950.00
+   #TRANS 6210 {} 27160.00
+   #TRANS 2641 {} 6790.00
+}
+#VER D 24 20260826 "Leverantîrsfaktura RevisionsbyrÜn Kvarnstrîm & èberg KB, fakt.nr 110795" 20260826
+{
+   #TRANS 2440 {} -271215.00
+   #TRANS 6420 {} 216972.00
+   #TRANS 2641 {} 54243.00
+}
+#VER D 25 20260826 "Leverantîrsfaktura Kontorsservice i Hisings Backa AB, fakt.nr 171615" 20260826
+{
+   #TRANS 2440 {} -44379.00
+   #TRANS 6110 {} 35503.20
+   #TRANS 2641 {} 8875.80
+}
+#VER D 26 20260901 "Leverantîrsfaktura Ledarskapsakademin Gîteborg AB, fakt.nr 128306" 20260901
+{
+   #TRANS 2440 {} -585168.75
+   #TRANS 6550 {} 468135.00
+   #TRANS 2641 {} 117033.75
+}
+#VER D 27 20260909 "Leverantîrsfaktura Advokatfirman Lindahl Berg KB, fakt.nr 124620" 20260909
+{
+   #TRANS 2440 {} -186970.00
+   #TRANS 6580 {} 149576.00
+   #TRANS 2641 {} 37394.00
+}
+#VER D 28 20260914 "Leverantîrsfaktura ResebyrÜn VÑst AB, fakt.nr 121225" 20260914
+{
+   #TRANS 2440 {} -186940.00
+   #TRANS 5800 {} 149552.00
+   #TRANS 2641 {} 37388.00
+}
+#VER D 29 20260922 "Leverantîrsfaktura Nordic IT Partner AB, fakt.nr 166508" 20260922
+{
+   #TRANS 2440 {} -666705.00
+   #TRANS 6540 {} 533364.00
+   #TRANS 2641 {} 133341.00
+}
+#VER D 30 20260923 "Leverantîrsfaktura Telekom VÑst AB, fakt.nr 142646" 20260923
+{
+   #TRANS 2440 {} -36606.50
+   #TRANS 6210 {} 29285.20
+   #TRANS 2641 {} 7321.30
+}
+#VER D 31 20260925 "Leverantîrsfaktura RevisionsbyrÜn Kvarnstrîm & èberg KB, fakt.nr 110833" 20260925
+{
+   #TRANS 2440 {} -244177.50
+   #TRANS 6420 {} 195342.00
+   #TRANS 2641 {} 48835.50
+}
+#VER D 32 20260928 "Leverantîrsfaktura Fastighets AB Ringîn, fakt.nr 168262" 20260928
+{
+   #TRANS 2440 {} -231250.00
+   #TRANS 5010 {} 185000.00
+   #TRANS 2641 {} 46250.00
+}
+#VER D 33 20260928 "Leverantîrsfaktura Konsultgruppen Ekonomi & Skatt AB, fakt.nr 178841" 20260928
+{
+   #TRANS 2440 {} -142965.00
+   #TRANS 6550 {} 114372.00
+   #TRANS 2641 {} 28593.00
+}
+#VER D 34 20260928 "Leverantîrsfaktura Kontorsservice i Hisings Backa AB, fakt.nr 171627" 20260928
+{
+   #TRANS 2440 {} -47020.50
+   #TRANS 6110 {} 37616.40
+   #TRANS 2641 {} 9404.10
+}
+#VER D 35 20261006 "Leverantîrsfaktura Kontorsservice i Hisings Backa AB, fakt.nr 171639" 20261006
+{
+   #TRANS 2440 {} -45238.50
+   #TRANS 6110 {} 36190.80
+   #TRANS 2641 {} 9047.70
+}
+#VER D 36 20261007 "Leverantîrsfaktura Telekom VÑst AB, fakt.nr 142684" 20261007
+{
+   #TRANS 2440 {} -36515.50
+   #TRANS 6210 {} 29212.40
+   #TRANS 2641 {} 7303.10
+}
+#VER D 37 20261013 "Leverantîrsfaktura Nordic IT Partner AB, fakt.nr 166525" 20261013
+{
+   #TRANS 2440 {} -675285.00
+   #TRANS 6540 {} 540228.00
+   #TRANS 2641 {} 135057.00
+}
+#VER D 38 20261014 "Leverantîrsfaktura RevisionsbyrÜn Kvarnstrîm & èberg KB, fakt.nr 110871" 20261014
+{
+   #TRANS 2440 {} -253706.25
+   #TRANS 6420 {} 202965.00
+   #TRANS 2641 {} 50741.25
+}
+#VER D 39 20261015 "Leverantîrsfaktura ResebyrÜn VÑst AB, fakt.nr 121246" 20261015
+{
+   #TRANS 2440 {} -187920.00
+   #TRANS 5800 {} 150336.00
+   #TRANS 2641 {} 37584.00
+}
+#VER D 40 20261019 "Leverantîrsfaktura Konsultgruppen Ekonomi & Skatt AB, fakt.nr 178847" 20261019
+{
+   #TRANS 2440 {} -145665.00
+   #TRANS 6550 {} 116532.00
+   #TRANS 2641 {} 29133.00
+}
+#VER D 41 20261022 "Leverantîrsfaktura Advokatfirman Lindahl Berg KB, fakt.nr 124648" 20261022
+{
+   #TRANS 2440 {} -183575.00
+   #TRANS 6580 {} 146860.00
+   #TRANS 2641 {} 36715.00
+}
+#VER D 42 20261022 "Leverantîrsfaktura Fastighets AB Ringîn, fakt.nr 168292" 20261022
+{
+   #TRANS 2440 {} -231250.00
+   #TRANS 5010 {} 185000.00
+   #TRANS 2641 {} 46250.00
+}
+#VER D 43 20261105 "Leverantîrsfaktura Kontorsservice i Hisings Backa AB, fakt.nr 171651" 20261105
+{
+   #TRANS 2440 {} -43245.00
+   #TRANS 6110 {} 34596.00
+   #TRANS 2641 {} 8649.00
+}
+#VER D 44 20261106 "Leverantîrsfaktura RevisionsbyrÜn Kvarnstrîm & èberg KB, fakt.nr 110909" 20261106
+{
+   #TRANS 2440 {} -258956.25
+   #TRANS 6420 {} 207165.00
+   #TRANS 2641 {} 51791.25
+}
+#VER D 45 20261110 "Leverantîrsfaktura Telekom VÑst AB, fakt.nr 142722" 20261110
+{
+   #TRANS 2440 {} -32697.00
+   #TRANS 6210 {} 26157.60
+   #TRANS 2641 {} 6539.40
+}
+#VER D 46 20261111 "Leverantîrsfaktura Fastighets AB Ringîn, fakt.nr 168322" 20261111
+{
+   #TRANS 2440 {} -231250.00
+   #TRANS 5010 {} 185000.00
+   #TRANS 2641 {} 46250.00
+}
+#VER D 47 20261116 "Leverantîrsfaktura Konsultgruppen Ekonomi & Skatt AB, fakt.nr 178853" 20261116
+{
+   #TRANS 2440 {} -155280.00
+   #TRANS 6550 {} 124224.00
+   #TRANS 2641 {} 31056.00
+}
+#VER D 48 20261120 "Leverantîrsfaktura ResebyrÜn VÑst AB, fakt.nr 121267" 20261120
+{
+   #TRANS 2440 {} -197980.00
+   #TRANS 5800 {} 158384.00
+   #TRANS 2641 {} 39596.00
+}
+#VER D 49 20261123 "Leverantîrsfaktura Advokatfirman Lindahl Berg KB, fakt.nr 124676" 20261123
+{
+   #TRANS 2440 {} -181370.00
+   #TRANS 6580 {} 145096.00
+   #TRANS 2641 {} 36274.00
+}
+#VER D 50 20261126 "Leverantîrsfaktura Nordic IT Partner AB, fakt.nr 166542" 20261126
+{
+   #TRANS 2440 {} -646815.00
+   #TRANS 6540 {} 517452.00
+   #TRANS 2641 {} 129363.00
+}
+#VER E 1 20260609 "Utbetalning Kontorsservice i Hisings Backa AB 171579" 20260609
+{
+   #TRANS 1930 {} -42682.50
+   #TRANS 2440 {} 42682.50
+}
+#VER E 2 20260609 "Utbetalning Nordic IT Partner AB 166440" 20260609
+{
+   #TRANS 1930 {} -676845.00
+   #TRANS 2440 {} 676845.00
+}
+#VER E 3 20260611 "Utbetalning RevisionsbyrÜn Kvarnstrîm & èberg KB 110681" 20260611
+{
+   #TRANS 1930 {} -265755.00
+   #TRANS 2440 {} 265755.00
+}
+#VER E 4 20260616 "Utbetalning Konsultgruppen Ekonomi & Skatt AB 178817" 20260616
+{
+   #TRANS 1930 {} -142605.00
+   #TRANS 2440 {} 142605.00
+}
+#VER E 5 20260618 "Utbetalning Telekom VÑst AB 142494" 20260618
+{
+   #TRANS 1930 {} -35948.50
+   #TRANS 2440 {} 35948.50
+}
+#VER E 6 20260623 "Utbetalning Fastighets AB Ringîn 168172" 20260623
+{
+   #TRANS 1930 {} -231250.00
+   #TRANS 2440 {} 231250.00
+}
+#VER E 7 20260625 "Utbetalning Advokatfirman Lindahl Berg KB 124508" 20260625
+{
+   #TRANS 1930 {} -184047.50
+   #TRANS 2440 {} 184047.50
+}
+#VER E 8 20260625 "Utbetalning ResebyrÜn VÑst AB 121141" 20260625
+{
+   #TRANS 1930 {} -207080.00
+   #TRANS 2440 {} 207080.00
+}
+#VER E 9 20260702 "Utbetalning Ledarskapsakademin Gîteborg AB 128299" 20260702
+{
+   #TRANS 1930 {} -543600.00
+   #TRANS 2440 {} 543600.00
+}
+#VER E 10 20260707 "Utbetalning Telekom VÑst AB 142532" 20260707
+{
+   #TRANS 1930 {} -32819.50
+   #TRANS 2440 {} 32819.50
+}
+#VER E 11 20260714 "Utbetalning Advokatfirman Lindahl Berg KB 124536" 20260714
+{
+   #TRANS 1930 {} -163432.50
+   #TRANS 2440 {} 163432.50
+}
+#VER E 12 20260721 "Utbetalning RevisionsbyrÜn Kvarnstrîm & èberg KB 110719" 20260721
+{
+   #TRANS 1930 {} -253102.50
+   #TRANS 2440 {} 253102.50
+}
+#VER E 13 20260721 "Utbetalning ResebyrÜn VÑst AB 121162" 20260721
+{
+   #TRANS 1930 {} -206580.00
+   #TRANS 2440 {} 206580.00
+}
+#VER E 14 20260721 "Utbetalning Konsultgruppen Ekonomi & Skatt AB 178823" 20260721
+{
+   #TRANS 1930 {} -152925.00
+   #TRANS 2440 {} 152925.00
+}
+#VER E 15 20260723 "Utbetalning Nordic IT Partner AB 166457" 20260723
+{
+   #TRANS 1930 {} -670540.00
+   #TRANS 2440 {} 670540.00
+}
+#VER E 16 20260723 "Utbetalning Kontorsservice i Hisings Backa AB 171591" 20260723
+{
+   #TRANS 1930 {} -42493.50
+   #TRANS 2440 {} 42493.50
+}
+#VER E 17 20260728 "Utbetalning Fastighets AB Ringîn 168202" 20260728
+{
+   #TRANS 1930 {} -231250.00
+   #TRANS 2440 {} 231250.00
+}
+#VER E 18 20260811 "Utbetalning Kontorsservice i Hisings Backa AB 171603" 20260811
+{
+   #TRANS 1930 {} -48064.50
+   #TRANS 2440 {} 48064.50
+}
+#VER E 19 20260811 "Utbetalning Konsultgruppen Ekonomi & Skatt AB 178829" 20260811
+{
+   #TRANS 1930 {} -144015.00
+   #TRANS 2440 {} 144015.00
+}
+#VER E 20 20260813 "Utbetalning ResebyrÜn VÑst AB 121183" 20260813
+{
+   #TRANS 1930 {} -200260.00
+   #TRANS 2440 {} 200260.00
+}
+#VER E 21 20260818 "Utbetalning Telekom VÑst AB 142570" 20260818
+{
+   #TRANS 1930 {} -32581.50
+   #TRANS 2440 {} 32581.50
+}
+#VER E 22 20260818 "Utbetalning RevisionsbyrÜn Kvarnstrîm & èberg KB 110757" 20260818
+{
+   #TRANS 1930 {} -249270.00
+   #TRANS 2440 {} 249270.00
+}
+#VER E 23 20260827 "Utbetalning Fastighets AB Ringîn 168232" 20260827
+{
+   #TRANS 1930 {} -231250.00
+   #TRANS 2440 {} 231250.00
+}
+#VER E 24 20260901 "Utbetalning Nordic IT Partner AB 166474" 20260901
+{
+   #TRANS 1930 {} -637910.00
+   #TRANS 2440 {} 637910.00
+}
+#VER E 25 20260901 "Utbetalning Advokatfirman Lindahl Berg KB 124564" 20260901
+{
+   #TRANS 1930 {} -166792.50
+   #TRANS 2440 {} 166792.50
+}
+#VER E 26 20260908 "Utbetalning Nordic IT Partner AB 166491" 20260908
+{
+   #TRANS 1930 {} -630955.00
+   #TRANS 2440 {} 630955.00
+}
+#VER E 27 20260908 "Utbetalning ResebyrÜn VÑst AB 121204" 20260908
+{
+   #TRANS 1930 {} -188620.00
+   #TRANS 2440 {} 188620.00
+}
+#VER E 28 20260922 "Utbetalning Advokatfirman Lindahl Berg KB 124592" 20260922
+{
+   #TRANS 1930 {} -184135.00
+   #TRANS 2440 {} 184135.00
+}
+#VER E 29 20260924 "Utbetalning Konsultgruppen Ekonomi & Skatt AB 178835" 20260924
+{
+   #TRANS 1930 {} -146085.00
+   #TRANS 2440 {} 146085.00
+}
+#VER E 30 20260924 "Utbetalning Telekom VÑst AB 142608" 20260924
+{
+   #TRANS 1930 {} -33950.00
+   #TRANS 2440 {} 33950.00
+}
+#VER E 31 20260929 "Utbetalning RevisionsbyrÜn Kvarnstrîm & èberg KB 110795" 20260929
+{
+   #TRANS 1930 {} -271215.00
+   #TRANS 2440 {} 271215.00
+}
+#VER E 32 20260929 "Utbetalning Kontorsservice i Hisings Backa AB 171615" 20260929
+{
+   #TRANS 1930 {} -44379.00
+   #TRANS 2440 {} 44379.00
+}
+#VER E 33 20261001 "Utbetalning Ledarskapsakademin Gîteborg AB 128306" 20261001
+{
+   #TRANS 1930 {} -585168.75
+   #TRANS 2440 {} 585168.75
+}
+#VER E 34 20261006 "Utbetalning Fastighets AB Ringîn 168262" 20261006
+{
+   #TRANS 1930 {} -231250.00
+   #TRANS 2440 {} 231250.00
+}
+#VER E 35 20261013 "Utbetalning Advokatfirman Lindahl Berg KB 124620" 20261013
+{
+   #TRANS 1930 {} -186970.00
+   #TRANS 2440 {} 186970.00
+}
+#VER E 36 20261015 "Utbetalning ResebyrÜn VÑst AB 121225" 20261015
+{
+   #TRANS 1930 {} -186940.00
+   #TRANS 2440 {} 186940.00
+}
+#VER E 37 20261022 "Utbetalning Nordic IT Partner AB 166508" 20261022
+{
+   #TRANS 1930 {} -666705.00
+   #TRANS 2440 {} 666705.00
+}
+#VER E 38 20261027 "Utbetalning Telekom VÑst AB 142646" 20261027
+{
+   #TRANS 1930 {} -36606.50
+   #TRANS 2440 {} 36606.50
+}
+#VER E 39 20261027 "Utbetalning RevisionsbyrÜn Kvarnstrîm & èberg KB 110833" 20261027
+{
+   #TRANS 1930 {} -244177.50
+   #TRANS 2440 {} 244177.50
+}
+#VER E 40 20261027 "Utbetalning Fastighets AB Ringîn 168292" 20261027
+{
+   #TRANS 1930 {} -231250.00
+   #TRANS 2440 {} 231250.00
+}
+#VER E 41 20261029 "Utbetalning Konsultgruppen Ekonomi & Skatt AB 178841" 20261029
+{
+   #TRANS 1930 {} -142965.00
+   #TRANS 2440 {} 142965.00
+}
+#VER E 42 20261029 "Utbetalning Kontorsservice i Hisings Backa AB 171627" 20261029
+{
+   #TRANS 1930 {} -47020.50
+   #TRANS 2440 {} 47020.50
+}
+#VER E 43 20261105 "Utbetalning Kontorsservice i Hisings Backa AB 171639" 20261105
+{
+   #TRANS 1930 {} -45238.50
+   #TRANS 2440 {} 45238.50
+}
+#VER E 44 20261110 "Utbetalning Telekom VÑst AB 142684" 20261110
+{
+   #TRANS 1930 {} -36515.50
+   #TRANS 2440 {} 36515.50
+}
+#VER E 45 20261112 "Utbetalning Nordic IT Partner AB 166525" 20261112
+{
+   #TRANS 1930 {} -675285.00
+   #TRANS 2440 {} 675285.00
+}
+#VER E 46 20261117 "Utbetalning RevisionsbyrÜn Kvarnstrîm & èberg KB 110871" 20261117
+{
+   #TRANS 1930 {} -253706.25
+   #TRANS 2440 {} 253706.25
+}
+#VER E 47 20261117 "Utbetalning ResebyrÜn VÑst AB 121246" 20261117
+{
+   #TRANS 1930 {} -187920.00
+   #TRANS 2440 {} 187920.00
+}
+#VER E 48 20261117 "Utbetalning Fastighets AB Ringîn 168322" 20261117
+{
+   #TRANS 1930 {} -231250.00
+   #TRANS 2440 {} 231250.00
+}
+#VER E 49 20261119 "Utbetalning Konsultgruppen Ekonomi & Skatt AB 178847" 20261119
+{
+   #TRANS 1930 {} -145665.00
+   #TRANS 2440 {} 145665.00
+}
+#VER E 50 20261124 "Utbetalning Advokatfirman Lindahl Berg KB 124648" 20261124
+{
+   #TRANS 1930 {} -183575.00
+   #TRANS 2440 {} 183575.00
+}
+#VER L 1 20260625 "Lîn 2026-06" 20260625
+{
+   #TRANS 7210 {} 1022856.00
+   #TRANS 2710 {} -302765.38
+   #TRANS 1930 {} -720090.62
+}
+#VER L 2 20260630 "Arbetsgivaravgifter och pension 2026-06" 20260630
+{
+   #TRANS 7510 {} 321381.36
+   #TRANS 2730 {} -321381.36
+   #TRANS 7410 {} 46028.52
+   #TRANS 2740 {} -46028.52
+}
+#VER L 3 20260724 "Lîn 2026-07" 20260724
+{
+   #TRANS 7210 {} 1024794.00
+   #TRANS 2710 {} -303339.02
+   #TRANS 1930 {} -721454.98
+}
+#VER L 4 20260731 "Arbetsgivaravgifter och pension 2026-07" 20260731
+{
+   #TRANS 7510 {} 321990.27
+   #TRANS 2730 {} -321990.27
+   #TRANS 7410 {} 46115.73
+   #TRANS 2740 {} -46115.73
+}
+#VER L 5 20260825 "Lîn 2026-08" 20260825
+{
+   #TRANS 7210 {} 1026630.00
+   #TRANS 2710 {} -303882.48
+   #TRANS 1930 {} -722747.52
+}
+#VER L 6 20260831 "Arbetsgivaravgifter och pension 2026-08" 20260831
+{
+   #TRANS 7510 {} 322567.15
+   #TRANS 2730 {} -322567.15
+   #TRANS 7410 {} 46198.35
+   #TRANS 2740 {} -46198.35
+}
+#VER L 7 20260925 "Lîn 2026-09" 20260925
+{
+   #TRANS 7210 {} 1025610.00
+   #TRANS 2710 {} -303580.56
+   #TRANS 1930 {} -722029.44
+}
+#VER L 8 20260930 "Arbetsgivaravgifter och pension 2026-09" 20260930
+{
+   #TRANS 7510 {} 322246.66
+   #TRANS 2730 {} -322246.66
+   #TRANS 7410 {} 46152.45
+   #TRANS 2740 {} -46152.45
+}
+#VER L 9 20261023 "Lîn 2026-10" 20261023
+{
+   #TRANS 7210 {} 1019184.00
+   #TRANS 2710 {} -301678.46
+   #TRANS 1930 {} -717505.54
+}
+#VER L 10 20261030 "Arbetsgivaravgifter och pension 2026-10" 20261030
+{
+   #TRANS 7510 {} 320227.61
+   #TRANS 2730 {} -320227.61
+   #TRANS 7410 {} 45863.28
+   #TRANS 2740 {} -45863.28
+}
+#VER L 11 20261125 "Lîn 2026-11" 20261125
+{
+   #TRANS 7210 {} 1017960.00
+   #TRANS 2710 {} -301316.16
+   #TRANS 1930 {} -716643.84
+}
+#VER L 12 20261130 "Arbetsgivaravgifter och pension 2026-11" 20261130
+{
+   #TRANS 7510 {} 319843.03
+   #TRANS 2730 {} -319843.03
+   #TRANS 7410 {} 45808.20
+   #TRANS 2740 {} -45808.20
+}
