@@ -1,0 +1,157 @@
+{
+  "period": [
+    "2026-06-01",
+    "2026-11-30"
+  ],
+  "companies": {
+    "NG": {
+      "currency": "SEK",
+      "external_revenue_jun_nov": "0.00",
+      "sales_invoices": 0,
+      "purchase_invoices": 50,
+      "vouchers": 224
+    },
+    "SE": {
+      "currency": "SEK",
+      "external_revenue_jun_nov": "566905927.08",
+      "sales_invoices": 1351,
+      "purchase_invoices": 292,
+      "vouchers": 3552
+    },
+    "DE": {
+      "currency": "EUR",
+      "external_revenue_jun_nov": "29868095.76",
+      "sales_invoices": 923,
+      "purchase_invoices": 192,
+      "vouchers": 2381
+    },
+    "ES": {
+      "currency": "EUR",
+      "external_revenue_jun_nov": "11675124.82",
+      "sales_invoices": 632,
+      "purchase_invoices": 110,
+      "vouchers": 1635
+    },
+    "UK": {
+      "currency": "GBP",
+      "external_revenue_jun_nov": "11840790.06",
+      "sales_invoices": 596,
+      "purchase_invoices": 132,
+      "vouchers": 1596
+    }
+  },
+  "ic_documents_in_period": 117,
+  "ic_lines": 2401,
+  "consolidated_result_ytd_nov_sek": "44874437.71",
+  "consolidated_revenue_ytd_nov_sek": "1178746213.38",
+  "ic_differences_30_nov_sek": {
+    "SE-DE": "853831.30",
+    "SE-ES": "3138799.72",
+    "SE-UK": "-138737.46",
+    "DE-ES": "0.00",
+    "NG-SE": "0.00",
+    "NG-DE": "0.00",
+    "NG-ES": "299006.10",
+    "NG-UK": "-0.12"
+  },
+  "ic_explanations_30_nov": {
+    "SE-DE": "T15 49559 (goods): EUR 3250.00 | T03 49821 (goods): EUR -314255.12 | T02 50219 (goods): EUR 388105.37",
+    "SE-ES": "T06 49181 (goods): SEK 11150.50 | T05 49660 (goods): EUR -630.00 | T21 50208 (goods): EUR 283054.10",
+    "SE-UK": "T04 49442 (credit): GBP -11026.40",
+    "NG-ES": "T09 interest accrued by NG, not by ES: EUR 27000"
+  },
+  "unreconciled_ic_balance_sheet_30_nov_sek": "4152899.53",
+  "workbook_errors": {
+    "2026-10 GBP closing rate (T11)": {
+      "used": "12.6388",
+      "correct": "12.6255",
+      "translation_reserve_correct": "-15288481.84",
+      "translation_reserve_in_workbook": "-15336050.75"
+    },
+    "2026-11 stale DE IC payable (T12)": {
+      "eliminated_sek": "38194355.41",
+      "de_books_30_nov_sek": "30382772.62",
+      "unreconciled_in_workbook": "-3658683.26"
+    }
+  },
+  "margins": [
+    {
+      "company": "SE",
+      "quarter": "Q1 FY26/27 (Jun-Aug 2026)",
+      "currency": "SEK",
+      "net_revenue": "363224961.31",
+      "goods": "288377748.21",
+      "gross_profit": "74847213.10",
+      "gross_margin_pct": "20.61"
+    },
+    {
+      "company": "SE",
+      "quarter": "Q2 FY26/27 (Sep-Nov 2026)",
+      "currency": "SEK",
+      "net_revenue": "434871360.10",
+      "goods": "343192344.50",
+      "gross_profit": "91679015.60",
+      "gross_margin_pct": "21.08"
+    },
+    {
+      "company": "DE",
+      "quarter": "Q1 FY26/27 (Jun-Aug 2026)",
+      "currency": "EUR",
+      "net_revenue": "14366013.48",
+      "goods": "10892050.03",
+      "gross_profit": "3473963.45",
+      "gross_margin_pct": "24.18"
+    },
+    {
+      "company": "DE",
+      "quarter": "Q2 FY26/27 (Sep-Nov 2026)",
+      "currency": "EUR",
+      "net_revenue": "16227210.72",
+      "goods": "12282536.15",
+      "gross_profit": "3944674.57",
+      "gross_margin_pct": "24.31"
+    },
+    {
+      "company": "ES",
+      "quarter": "Q1 FY26/27 (Jun-Aug 2026)",
+      "currency": "EUR",
+      "net_revenue": "5136385.89",
+      "goods": "3881219.23",
+      "gross_profit": "1255166.66",
+      "gross_margin_pct": "24.44"
+    },
+    {
+      "company": "ES",
+      "quarter": "Q2 FY26/27 (Sep-Nov 2026)",
+      "currency": "EUR",
+      "net_revenue": "6538738.93",
+      "goods": "4981907.57",
+      "gross_profit": "1556831.36",
+      "gross_margin_pct": "23.81"
+    },
+    {
+      "company": "UK",
+      "quarter": "Q1 FY26/27 (Jun-Aug 2026)",
+      "currency": "GBP",
+      "net_revenue": "5786882.93",
+      "goods": "4341177.71",
+      "gross_profit": "1445705.22",
+      "gross_margin_pct": "24.98"
+    },
+    {
+      "company": "UK",
+      "quarter": "Q2 FY26/27 (Sep-Nov 2026)",
+      "currency": "GBP",
+      "net_revenue": "6053907.13",
+      "goods": "4706088.83",
+      "gross_profit": "1347818.30",
+      "gross_margin_pct": "22.26"
+    }
+  ],
+  "management_fee_excess": {
+    "ES (T19) EUR": "8790.00",
+    "UK (T07) GBP": "33060.00"
+  },
+  "uk_ic_markup_excess_gbp_sep_nov": "46568.21",
+  "de_interest_q3_excess_eur": "5111.11"
+}
