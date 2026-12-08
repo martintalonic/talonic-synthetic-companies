@@ -456,6 +456,20 @@ def pi_pdf(target, dep):
 
 
 # ------------------------------------------------------------------ landlord Terms of Business
+TOB_VERSIONS = [  # (in use from, version label, regime)
+    (dt.date(2009, 1, 1), "TOB-L v1.4 (2012)", "ast"), (dt.date(2015, 1, 1), "TOB-L v2.1 (2015)", "ast"),
+    (dt.date(2019, 6, 1), "TOB-L v3.0 (June 2019 - Tenant Fees Act)", "tfa"), (dt.date(2022, 1, 1), "TOB-L v3.3 (2022)", "tfa"),
+    (dt.date(2025, 11, 1), "TOB-L v4.0 (November 2025 - Renters' Rights Act edition)", "rra")]
+
+
+def tob_version(since):
+    v = TOB_VERSIONS[0]
+    for x in TOB_VERSIONS:
+        if since >= x[0]:
+            v = x
+    return v
+
+
 def tob_story(code):
     l = LL[code]
     rate = Decimal(l["commission_rate"]) * 100
@@ -464,42 +478,176 @@ def tob_story(code):
     fm = l["service"] == "Fully managed"
     since = dd(l["since"])
     props = PROPS_BY_LL[code]
-    st = [P("Landlord Terms of Business", "h1"), P(f"{'Fully Managed' if fm else 'Rent Collection'} Service", "h2"),
-          D.table([["Landlord", l["display_name"]], ["Correspondence address", l["address"]], ["Email", l["email"]],
-                   ["Property / properties", "\n".join(prop_addr(p) for p in sorted(props)[:12]) + (f"\n(and {len(props) - 12} further properties, schedule attached)" if len(props) > 12 else "")],
-                   ["Management fee", f"{rate:.0f}% of rent received plus VAT ({rate * Decimal('1.2'):.1f}% inc. VAT)"],
-                   ["Letting fee", "60% of the first month's rent plus VAT, minimum £495 plus VAT, per new tenancy"],
-                   ["Deposit registration", "£30 plus VAT per tenancy"], ["Rent review (Section 13 notice)", "£50 plus VAT per notice"],
-                   ["Repair authority", "Up to £300 plus VAT per job without prior approval (emergencies excepted)" if fm else "Not applicable"],
-                   ["Statements", "Monthly, on the first working day of the month, with payment by Faster Payment the same day"],
-                   ["Float", f"{gbp(l['reserve'])} retained on account" if Decimal(l["reserve"]) else "None"]],
-                  [52 * mm, 122 * mm], header=False, font_size=8.6, S=S), Spacer(1, 3 * mm)]
-    st += clause(1, "Appointment", ["You appoint Calderbrook Lettings & Estates Ltd (\"we\", \"us\") as your agent to let and "
-                                    + ("manage" if fm else "collect the rent for") + " the property on these terms, which start on the date you sign below and continue "
-                                    "until ended by either party giving two months' written notice.",
-                                    "You confirm you are the sole or joint owner of the property, that you have any consent needed from a mortgage lender, "
-                                    "freeholder or insurer to let it, and that the property may lawfully be let."])
-    st += clause(2, "Our services", ["Marketing, viewings, referencing and right to rent checks; preparation of the written statement of terms; "
-                                     "check-in inventory (at your cost); protecting the deposit with SafeHold and serving the prescribed information.",
-                                     "Collecting rent into our client account and paying it to you monthly with a statement, less our fees and any costs paid on your behalf.",
-                                     ("Arranging repairs and maintenance through our approved contractors, routine inspections twice a year, and "
-                                      "arranging the annual gas safety check, five-yearly EICR and EPC renewals." if fm else
-                                      "You are responsible for repairs. We will remind you of gas safety, EICR and EPC renewals and may arrange them at your cost if you do not."),
-                                     "Serving rent review notices under section 13 of the Housing Act 1988 on your instructions."])
-    st += clause(3, "Client money", ["All rent and deposits are held in a designated client account with Aire Valley Bank plc, separate from our own money. "
-                                     "We are members of a client money protection scheme (" + EMP["cmp_scheme"] + ") and of " + EMP["redress"] + ".",
-                                     "Interest is not paid on client money.",
-                                     "If your account has insufficient funds to pay for works or certificates, you agree to transfer the shortfall within 7 days."])
-    st += clause(4, "Your obligations", ["To keep the property insured and in repair as required by law and to provide gas, electrical and "
-                                         "energy certificates as required; to tell us immediately of any change in ownership or address; to pay our fees.",
-                                         "Non-resident landlords must give us HMRC approval to receive rent without deduction; otherwise we must deduct basic rate tax."])
-    st += clause(5, "Termination and fees", ["If you end this agreement while a tenant we introduced remains in occupation, no further letting fee is "
-                                             "due but we may charge a handover fee of £150 plus VAT for transferring the deposit and records.",
-                                             "These terms are governed by English law. Complaints: please write to our Managing Director; if unresolved you may refer "
-                                             "the matter to " + EMP["redress"] + "."])
-    st += [Spacer(1, 4 * mm), D.table([[P("Signed by the landlord", "n"), D.Signature(f"tob{code}", w=40 * mm, h_=11 * mm), P(f"Date: {d_uk(since)}", "n")],
-                                      [P("Signed for Calderbrook", "n"), D.Signature(f"tobcb{code}", w=40 * mm, h_=11 * mm),
-                                       P(f"Emma Walsh, Lettings Director\nDate: {d_uk(since)}", "n")]], [50 * mm, 52 * mm, 72 * mm], header=False, grid=False)]
+    ver, ver_label, regime = tob_version(since)[0], tob_version(since)[1], tob_version(since)[2]
+    tenancy_word = "assured shorthold tenancy (AST)" if regime != "rra" else "assured periodic tenancy"
+    n = [0]
+
+    S11 = D.styles(11.2, "Times")
+
+    def cl(title, paras):
+        n[0] += 1
+        return clause(n[0], title, paras, S11)
+
+    def P(t, s="j", st=None, **k):
+        return D.P(t, s, st or S11, **k)
+    st = [P("Landlord Terms of Business", "h1"), P(f"{'Fully Managed' if fm else 'Rent Collection'} Service  ·  {ver_label}", "h2"),
+          P("These terms set out the services Calderbrook Lettings & Estates Ltd will provide, what they cost and the responsibilities of each of us. "
+            "Please read them carefully, including the schedules, before signing. If anything is unclear, ask us before you sign. "
+            "Under the Consumer Contracts Regulations 2013 you may cancel within 14 days of signing if the agreement was made away from our office.", "j"),
+          D.table([["Landlord", l["display_name"] + (f" (Company No. {l['company_number']})" if l["company_number"] else "")],
+                   ["Correspondence address", l["address"]], ["Email / telephone", f"{l['email']}  ·  {l['phone']}"],
+                   ["Owner reference", l["arthur_id"]], ["Service level", l["service"]], ["Start date", d_long(since)],
+                   ["Version of these terms", ver_label]], [52 * mm, 122 * mm], header=False, font_size=9, S=S), Spacer(1, 3 * mm)]
+    st += cl("Definitions", [
+        "\"We\", \"us\", \"our\" and \"the Agent\" mean Calderbrook Lettings & Estates Ltd, Calder House, 14 Brookfield Row, Leeds LS1 4PQ "
+        f"(company number {EMP['company_number']}, VAT number {EMP['vat_display']}). \"You\" and \"the Landlord\" mean the person(s) or company named above; "
+        "where there is more than one, each is jointly and severally liable.",
+        "\"Property\" means each property listed in Schedule 2, as amended from time to time by email confirmation.",
+        f"\"Tenancy\" means any {tenancy_word} or other letting of the property arranged or managed by us. \"Rent\" means all rent, licence fees "
+        "and other sums payable by the tenant for occupation, including any rent paid in advance.",
+        "\"Working day\" means Monday to Friday excluding bank holidays in England."])
+    st += cl("Appointment and duration", [
+        "You appoint us as your sole agent to let " + ("and manage " if fm else "and collect the rent for ") + "the property on these terms. "
+        "This agreement starts on the start date and continues until either party gives at least two months' written notice.",
+        "Our appointment continues for each tenancy we have arranged, including any renewal, extension, statutory periodic tenancy or "
+        "conversion to a periodic tenancy by operation of law, until the tenant leaves or our appointment is ended under the clause headed 'Ending this agreement'.",
+        "You confirm that you are the sole or joint legal owner of the property, or are authorised by all owners to sign these terms, and that "
+        "any consent needed to let it (from a mortgage lender, freeholder, managing agent or insurer) has been obtained in writing."])
+    st += cl("Our services: letting", [
+        "Advising on the achievable rent and on what you must do before the property can be let; marketing on property portals and our website; "
+        "accompanied viewings; negotiating offers on your behalf.",
+        "Referencing applicants (identity, credit, employment or income, previous landlord) and carrying out the Right to Rent checks "
+        "required by the Immigration Act 2014, including follow-up checks for time-limited permissions.",
+        ("Preparing the written statement of terms for an assured periodic tenancy and giving the tenant the information required by law." if regime == "rra"
+         else "Preparing the assured shorthold tenancy agreement and serving the How to Rent guide, the gas safety record and the EPC before the tenancy starts."),
+        "Collecting the first month's rent and the deposit, arranging the check-in inventory with an independent clerk (at your cost) and "
+        "handing over keys once all pre-tenancy requirements have been met."])
+    st += cl("Our services: rent collection" + (" and management" if fm else ""), [
+        "Demanding and collecting rent, paying it into our client account and paying it to you monthly with a statement, after deducting our "
+        "fees and any costs we have paid on your behalf.",
+        "Chasing late rent by email, telephone and letter in line with our arrears procedure, and keeping you informed of arrears of more than 14 days.",
+        ("Arranging repairs and maintenance reported by the tenant through our online repair system (Fixflo), using approved contractors, "
+         "within the spending limit in clause 9; carrying out routine inspections twice a year and sending you a written report with photographs."
+         if fm else "Passing repair reports from the tenant to you. You are responsible for arranging and paying for repairs, and must act within the timescales the law requires."),
+        "Serving notices on your written instructions, including notices proposing a new rent under section 13 of the Housing Act 1988."
+        + (" We do not serve notices seeking possession without your specific instructions." if regime == "rra" else
+           " Notices under section 21 or section 8 are served only on your specific instructions."),
+        ("Arranging check-out, negotiating deposit deductions with the tenant and representing you in any deposit dispute." if fm
+         else "Notifying you when a tenant gives notice. Check-out and deposit negotiation are available at the fees in Schedule 1.")])
+    st += cl("Fees and VAT", [
+        f"Our {'management' if fm else 'rent collection'} fee is {rate:.0f}% of all rent received plus VAT at the current rate "
+        f"({rate * Decimal('1.2'):.1f}% including VAT at 20%). It is deducted from rent as it is received.",
+        "Our letting fee for each new tenancy is 60% of the first month's rent plus VAT, with a minimum of £495 plus VAT, deducted from the first rent received.",
+        "Other fees are listed in Schedule 1. If the VAT rate changes, fees including VAT will change accordingly.",
+        ("We will not charge the tenant any fee other than those permitted by the Tenant Fees Act 2019, and you must not ask us to." if regime != "ast"
+         else "Any tenant fees we charge are our own and are not shared with you."),
+        "Fees are payable even if the rent is paid directly to you, or if the tenant we introduced stays on after the tenancy changes form, for as long as they remain in occupation."])
+    st += cl("Client money", [
+        f"All money we hold for you is held in a designated client account with {EMP['client_account']['bank']}, separate from our own money, "
+        "in accordance with the Client Money Protection Schemes for Property Agency Work Regulations 2019.",
+        f"We are members of {EMP['cmp_scheme']}. If we misappropriate your money, you may be able to claim from the scheme. Our certificate of membership is available on request and on our website.",
+        "Interest is not paid on client money. Money is paid out only to you or on your instructions, or to pay costs incurred on your behalf under these terms.",
+        "We will pay you within the first working day of each month for rent received in the previous month, by Faster Payment to the account in Schedule 3. "
+        "We will never change your bank details on the strength of an email alone; changes must be confirmed by telephone.",
+        "If there are not enough funds in your account to pay for works, certificates or fees, you agree to transfer the shortfall within 7 days of our request."])
+    st += cl("Tenants' deposits", [
+        "We will hold the deposit as stakeholder and protect it with SafeHold Deposit Protection (custodial scheme) within 30 days of receipt, "
+        "and serve the prescribed information on the tenant and any relevant person within the same period.",
+        "The deposit will not exceed five weeks' rent (or six weeks' where the annual rent is £50,000 or more)." if regime != "ast"
+        else "The deposit will normally be six weeks' rent.",
+        "At the end of the tenancy we will propose deductions based on the check-out report. Disputed amounts are decided by the scheme's free adjudication service; "
+        "we will prepare your evidence but cannot guarantee the outcome."])
+    st += cl("Safety and legal compliance", [
+        "You must make sure that, before and throughout any tenancy, the property complies with the law. In particular:",
+        "Gas: every gas appliance, fitting and flue must be checked every 12 months by a Gas Safe registered engineer and a copy of the record given to "
+        "the tenant before they move in and within 28 days of each check (Gas Safety (Installation and Use) Regulations 1998).",
+        "Electrical: the electrical installation must be inspected and tested at least every five years and remedial work identified as C1, C2 or FI "
+        "completed within 28 days (Electrical Safety Standards in the Private Rented Sector (England) Regulations 2020).",
+        "Energy: a valid EPC must be available to prospective tenants and the property must have an EPC rating of E or above, unless a valid exemption is registered "
+        "(Energy Efficiency (Private Rented Property) (England and Wales) Regulations 2015).",
+        "Smoke and carbon monoxide alarms: a smoke alarm on every storey used as living accommodation and a CO alarm in every room with a fixed combustion "
+        "appliance (excluding gas cookers), tested at the start of each tenancy.",
+        "Furniture and furnishings supplied must comply with the fire safety regulations; the property must be free of category 1 hazards and fit for human habitation.",
+        "Licensing: if the property is a house in multiple occupation or is in a selective licensing area, you must hold the required licence and comply with its conditions.",
+        ("Where we provide the fully managed service, we will arrange these checks on your behalf at your cost, keep the certificates on file and remind you "
+         "in good time. We cannot be responsible if you refuse or delay the necessary works." if fm else
+         "Under the rent collection service these checks are your responsibility. If you do not give us a valid certificate at least 14 days before expiry "
+         "we may arrange the check at your cost to protect the tenant.")])
+    st += cl("Repairs and spending limit", [
+        (f"You authorise us to instruct repairs up to £300 plus VAT per job without asking you first. For larger jobs we will obtain at least one quotation "
+         "and your approval in writing (email is sufficient) before instructing the work." if fm else
+         "We do not instruct repairs under the rent collection service unless you ask us to in writing."),
+        "In an emergency (risk to health or safety, or serious damage to the property) we may instruct works above the limit without prior approval and will tell you as soon as possible.",
+        "Contractors' invoices are paid from your account and shown on your statement; copies are available in your owner portal.",
+        "Where a tenant is responsible for damage we will recover the cost from the tenant or the deposit where possible."])
+    st += cl("Inspections and keys", [
+        "Routine inspections take place within the first three months of a tenancy and then every six months; reports are sent by email." if fm
+        else "Inspections are available at the fee in Schedule 1.",
+        "You must provide at least three full sets of keys. We will keep one set securely, coded and not labelled with the address."])
+    st += cl("Marketing", [
+        "You authorise us to photograph the property, prepare floor plans and advertise it on our website, property portals and social media, and to put up a To Let board "
+        "where permitted. Advertisements will show the EPC rating and the rent and will not state any preference that would discriminate against families with children "
+        "or people receiving benefits.",
+        "You must tell us of anything that could affect a tenant's decision to rent the property (for example planned building works, flooding history or a "
+        "service charge dispute), so that our advertising complies with consumer protection law."])
+    st += cl("Anti-money laundering", [
+        "We are supervised by HM Revenue & Customs under the Money Laundering Regulations 2017. Before we act we must verify your identity and, for companies, "
+        "the identity of beneficial owners. We may also need to check the source of funds for high-value lettings.",
+        "We may suspend our services if we cannot complete these checks, and we may be required to report suspicious activity without telling you."])
+    st += cl("Insurance", [
+        "You must insure the building and any contents you provide, for letting to tenants, and tell your insurer the property is let. We recommend rent guarantee and legal expenses cover.",
+        "You indemnify us against any claim arising from a defect in the property or from your failure to comply with these terms or the law, except where caused by our negligence."])
+    st += cl("Tax: non-resident landlords", [
+        "If your usual place of abode is outside the UK, we are required by the Non-resident Landlords Scheme to deduct basic rate income tax from your rent "
+        "and pay it to HM Revenue & Customs quarterly, unless HMRC has approved you to receive rent gross and has told us so in writing.",
+        "You are responsible for declaring your rental income to HMRC. We will provide an annual income and expenditure summary on request (fee in Schedule 1)."])
+    st += cl("Your information and data protection", [
+        "We process your personal data to perform these terms and to meet our legal obligations, including anti-money laundering checks on landlords. "
+        "We share it with tenants (your name and an address for service), contractors, deposit schemes, local authorities and our professional advisers as needed.",
+        "Our privacy notice explains how long we keep data and your rights. You agree to supply any information we reasonably need to comply with the law."])
+    st += cl("Complaints and redress", [
+        "If you are unhappy with our service, please write to our Managing Director. We will acknowledge your complaint within 3 working days and respond in full within 15 working days.",
+        f"If the matter is not resolved within eight weeks, you may refer it to {EMP['redress']}, the redress scheme of which we are members."])
+    st += cl("Ending this agreement", [
+        "Either party may end this agreement by giving at least two months' written notice. Where you end it while a tenant we introduced remains in occupation, "
+        "a handover fee of £150 plus VAT is payable for transferring the deposit, keys and records to you or your new agent.",
+        "We may end this agreement immediately if you fail to comply with your legal obligations as a landlord after we have asked you to put things right, "
+        "or if continuing would put us in breach of the law.",
+        "On termination we will account to you for any money we hold, less sums due to us, within 14 days."])
+    st += cl("General", [
+        "These terms are the whole agreement between us and replace any previous terms for the property. Any variation must be agreed in writing (email is sufficient).",
+        "If any term is found unenforceable, the remaining terms continue to apply. These terms are governed by the law of England and Wales."])
+    if regime == "rra":
+        st += cl("Renters' Rights Act 2025", [
+            "From the date the main provisions came into force, all tenancies are assured periodic tenancies. Fixed terms and section 21 notices no longer apply; "
+            "possession can only be sought on the grounds in Schedule 2 to the Housing Act 1988.",
+            "Rent may be increased only once a year by a notice under section 13, with at least two months' notice. Rent bidding is prohibited and no more than one month's rent may be taken in advance.",
+            "You must not refuse a tenant because they have children or receive benefits, and must not unreasonably refuse a request to keep a pet."])
+    rows = [["Service", "Fully managed", "Rent collection"],
+            ["Management / rent collection fee (of rent received)", f"{rate if fm else 14:.0f}% + VAT", f"{rate if not fm else 9:.0f}% + VAT"],
+            ["Letting fee per new tenancy", "60% of first month's rent + VAT (min £495 + VAT)", "60% of first month's rent + VAT (min £495 + VAT)"],
+            ["Deposit registration", "£30 + VAT", "£30 + VAT"], ["Rent review (Section 13 notice)", "£50 + VAT", "£50 + VAT"],
+            ["Check-in inventory", "At cost (independent clerk)", "At cost"], ["Check-out and deposit negotiation", "Included", "£150 + VAT"],
+            ["Routine inspections", "Included (two a year)", "£90 + VAT per visit"], ["Arranging gas / EICR / EPC", "Included (contractor at cost)", "£45 + VAT per certificate"],
+            ["Annual income and expenditure summary", "Included", "£60 + VAT"], ["Court or tribunal attendance", "£60 + VAT per hour", "£60 + VAT per hour"],
+            ["Handover fee on termination", "£150 + VAT", "£150 + VAT"]]
+    st += [PageBreak(), P("Schedule 1 - Fees", "h2"), D.table(rows, [70 * mm, 54 * mm, 50 * mm], font_size=8.8, S=S),
+           P("All fees include VAT at 20% where shown as \"+ VAT\". The fee that applies to you is the one for your service level shown on page 1.", "s"),
+           P("Schedule 2 - Properties", "h2"),
+           D.table([["Property", "Portfolio", "Type"]] + [[prop_addr(p), PROP[p]["portfolio"], PROP[p]["type"]] for p in sorted(props)],
+                   [100 * mm, 34 * mm, 40 * mm], font_size=8.4, S=S),
+           P("Schedule 3 - Landlord's information and declarations", "h2"),
+           D.table([["Bank account for payments", f"{l['bank_name']}, sort code {l['sort_code']}, account ****{l['account'][-4:]}"],
+                    ["Float to be retained", gbp(l["reserve"]) if Decimal(l["reserve"]) else "None"],
+                    ["UK resident for tax", "No - NRL scheme applies" if l["nrl"] == "Yes" else "Yes"],
+                    ["Mortgage lender consent to let", "Provided / not applicable"], ["Landlord insurance", "Confirmed by landlord"],
+                    ["Identity checked (AML)", d_uk(since)]], [60 * mm, 114 * mm], header=False, font_size=8.8, S=S),
+           Spacer(1, 4 * mm), P("Signatures", "h2"),
+           P("By signing, you confirm you have read and accept these terms, including the schedules, and that the declarations in Schedule 3 are true.", "j"),
+           D.table([[P("Signed by the landlord", "n"), D.Signature(f"tob{code}", w=40 * mm, h_=11 * mm), P(f"{l['contact_name']}\nDate: {d_uk(since)}", "n")],
+                    [P("Signed for Calderbrook", "n"), D.Signature(f"tobcb{code}", w=40 * mm, h_=11 * mm),
+                     P(f"{'Emma Walsh, Lettings Director' if since.year >= 2016 else 'Richard Hale, Director'}\nDate: {d_uk(since)}", "n")]],
+                   [50 * mm, 52 * mm, 72 * mm], header=False, grid=False)]
     return st
 
 
@@ -511,10 +659,10 @@ def tob_pdf(target, code, scan=False):
          else target.path(f"OneDrive - Landlords - Terms of Business - {fn}"))
     story = tob_story(code)
     if scan:
-        D.scan_story(p, story, seed=f"tob{code}", when=dd(l["since"]), on_page=cb_letterhead(), margins=(20, 20, 33, 22))
+        D.scan_story(p, story, seed=f"tob{code}", when=dd(l["since"]), on_page=cb_letterhead(ref=tob_version(dd(l["since"]))[1]), margins=(20, 20, 33, 22))
     else:
         D.build_pdf(p, story, title="Terms of Business", author="Calderbrook Lettings & Estates Ltd", creator="Microsoft Word",
-                    on_page=cb_letterhead(), margins=(20, 20, 33, 22), page_numbers="Page {p}")
+                    on_page=cb_letterhead(ref=tob_version(dd(l["since"]))[1]), margins=(20, 20, 33, 22), page_numbers="Page {p} of {n}")
     return p, fn
 
 
