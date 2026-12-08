@@ -55,6 +55,6 @@
 | Revermont forfait | 131.7 days for 104 sold, no avenant |
 | Chorus Pro rejections | FAC-2026-0184 (CHI, no engagement number), FAC-2026-0241 (INSMT, no service code) |
 | Bank balance at 30 Nov 2026 | EUR 1,390,900.83 (ledger only) |
-| Headcount at 30 Nov 2026 | 60 (PayFit); Harvest lists 54 people |
+| Headcount at 30 Nov 2026 | 60 (PayFit); Harvest lists 56 people |
 
 All answers, with evidence paths: `../preguntas_y_respuestas.md` (recomputed from these tables by `d04/preguntas.py`).

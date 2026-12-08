@@ -131,7 +131,7 @@ Status at 8 Dec 2026: everything **done** (`datos_04_delorme_vasseur.py --clean`
 
 | Item | Files | Content |
 |---|---:|---|
-| Harvest | 11 | 6 monthly detailed time reports (10,816 entries Jun – Nov), expenses (Jun – Nov), projects (29 missions + 6 internal, totals since each project's start), clients, people (54, incl. 3 freelancers and 1 archived user), tasks |
+| Harvest | 11 | 6 monthly detailed time reports (10,816 entries Jun – Nov), expenses (Jun – Nov), projects (29 missions + 6 internal, totals since each project's start), clients, people (56, incl. 3 freelancers and 1 archived user), tasks |
 | Pennylane | 5 | FEC (1,018 lines, 18 columns), grand livre, balance, customer and supplier invoice lists |
 | Customer invoices | 72 | Factur-X PDFs: 69 invoices and 3 credit notes in the period; régie invoices carry the time and expense detail |
 | Supplier invoices | 61 | Each supplier's own layout; Factur-X from September for 5 suppliers; the rent call and the insurance premium are paper scans; one statement received twice |
