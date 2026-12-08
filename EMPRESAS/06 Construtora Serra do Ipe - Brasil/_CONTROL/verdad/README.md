@@ -6,7 +6,7 @@
 ## How it is made
 
 - Truth: `_COMUN/generadores/verdad_06_serra_do_ipe.py` (standard library + `comun.py`, fixed seed, byte-identical reruns). Period = `PERIOD_START`/`PERIOD_END` (Jun–Nov 2026); the measurement model runs from the start of every contract.
-- Documents: `_COMUN/generadores/datos_06_serra_do_ipe.py --clean` (≈ 2 minutes; two runs give the same md5 on all 1,637 files; about 4 minutes). `--muestras` writes one of each type to `MUESTRAS/06`.
+- Documents: `_COMUN/generadores/datos_06_serra_do_ipe.py --clean` (≈ 4 minutes; two runs give the same md5 on all 1,637 files). `--muestras` writes one of each type to `MUESTRAS/06`.
 - The `*_documentos.csv` tables and `correos.csv` are written by the DATOS run (package `d06`, module `indices.py`).
 - Answer key: `python3 -m d06.clave` (from `_COMUN/generadores`) recomputes the traps and the questions from these tables.
 
