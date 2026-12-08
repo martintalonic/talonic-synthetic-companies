@@ -1,0 +1,14 @@
+﻿id,name,title_local,title_en,reports_to,team_size,access
+si01,Ricardo Almeida,Diretor-presidente,CEO,,0,full
+si12,Rafael Barbosa,Gerente comercial,Business development manager,si01,1,sales
+si13,Beatriz Araújo,Advogada de contratos,Legal & contracts,si01,0,fin
+si02,Fernanda Costa,Diretora financeira,CFO,si01,0,fin
+si03,Juliana Rocha,Analista financeira (contas a pagar),"Financial analyst, payables",si02,3,fin
+si08,Patrícia Lima,Coordenadora de suprimentos,Procurement coordinator,si02,4,ops
+si11,Renata Gomes,Departamento pessoal,HR & payroll,si02,2,hr
+si04,Eduardo Martins,Diretor de engenharia,Director of engineering,si01,0,ops
+si05,Carlos Pereira,Engenheiro de obra (Residencial Pampulha),"Site engineer, Pampulha residential site",si04,60,ops
+si06,Marcos Silva,Mestre de obras,Site foreman,si05,0,own
+si07,André Souza,Engenheiro de obra (Comercial Savassi),"Site engineer, Savassi commercial site",si04,63,ops
+si09,Gustavo Ribeiro,Orçamentista,Cost estimator,si04,2,own
+si10,Aline Carvalho,Coordenadora de medições,Progress measurement coordinator,si04,2,ops

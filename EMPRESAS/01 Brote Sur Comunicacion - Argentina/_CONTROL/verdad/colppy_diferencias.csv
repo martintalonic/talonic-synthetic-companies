@@ -1,0 +1,9 @@
+﻿sistema,comprobante,cliente_o_proveedor,error,total_arca,total_colppy,nota
+Colppy - Ventas,FA 00003-00001479,R7,importe distinto,4598000.00,3726800.00,dígitos invertidos al tipear el neto
+Colppy - Ventas,FA 00003-00001445,R2,importe distinto,7902510.00,9562037.10,se tipeó el total como si fuera el neto
+Colppy - Ventas,FA 00003-00001345,R6,importe distinto,3369850.00,3248850.00,neto tipeado con $ 100.000 de menos
+Colppy - Ventas,FE 00004-00000022,X2,no cargada,9000.00,,la factura existe en ARCA pero nunca se cargó en Colppy; el cobro quedó como anticipo
+Colppy - Ventas,FB 00003-00000234,P11,no cargada,1573000.00,,la factura existe en ARCA pero nunca se cargó en Colppy; el cobro quedó como anticipo
+Colppy - Compras,FC 00001-00000908 S19,S19,importe distinto,2364000.00,2634000,dígitos invertidos al tipear la factura C
+Colppy - Compras,FC 00002-00000110 S03,S03,no cargada,617000.00,,"factura C recibida por mail y pagada, pero nunca cargada en Colppy"
+Colppy - Compras,FC 00003-00000556 S05,S05,no cargada,1639000.00,,"factura C recibida por mail y pagada, pero nunca cargada en Colppy"

@@ -1,0 +1,170 @@
+{
+  "company": "Lindqvist Nordic Group AB",
+  "employees": 600,
+  "access_levels": {
+    "full": "Full access",
+    "fin": "Finance",
+    "sales": "Sales & CRM",
+    "ops": "Operations",
+    "hr": "HR (sensitive)",
+    "own": "Own work only"
+  },
+  "people": [
+    {
+      "id": "lq01",
+      "name": "Johan Lindqvist",
+      "title_local": "Koncernchef och VD",
+      "title_en": "Group CEO",
+      "reports_to": null,
+      "team_size": 0,
+      "access": "full"
+    },
+    {
+      "id": "lq02",
+      "name": "Karin Andersson",
+      "title_local": "Koncernekonomichef",
+      "title_en": "Group CFO",
+      "reports_to": "lq01",
+      "team_size": 0,
+      "access": "fin"
+    },
+    {
+      "id": "lq03",
+      "name": "Erik Johansson",
+      "title_local": "Koncernredovisningsansvarig",
+      "title_en": "Group consolidation lead",
+      "reports_to": "lq02",
+      "team_size": 3,
+      "access": "fin"
+    },
+    {
+      "id": "lq04",
+      "name": "Maria Nilsson",
+      "title_local": "Koncerncontroller",
+      "title_en": "Group controller",
+      "reports_to": "lq02",
+      "team_size": 0,
+      "access": "fin"
+    },
+    {
+      "id": "lq05",
+      "name": "Anders Berg",
+      "title_local": "IT-chef",
+      "title_en": "Group IT lead",
+      "reports_to": "lq01",
+      "team_size": 4,
+      "access": "full"
+    },
+    {
+      "id": "lq06",
+      "name": "Sofia Lindberg",
+      "title_local": "HR-chef",
+      "title_en": "Group HR lead",
+      "reports_to": "lq01",
+      "team_size": 2,
+      "access": "hr"
+    },
+    {
+      "id": "lq07",
+      "name": "Per Eriksson",
+      "title_local": "VD Lindqvist Sverige AB",
+      "title_en": "Managing director, Sweden",
+      "reports_to": "lq01",
+      "team_size": 247,
+      "access": "ops"
+    },
+    {
+      "id": "lq08",
+      "name": "Jens Hartmann",
+      "title_local": "Geschäftsführer Lindqvist Deutschland GmbH",
+      "title_en": "Managing director, Germany (Hamburg)",
+      "reports_to": "lq01",
+      "team_size": 150,
+      "access": "ops"
+    },
+    {
+      "id": "lq09",
+      "name": "Claudia Richter",
+      "title_local": "Leiterin Finanzen",
+      "title_en": "Finance lead, Germany",
+      "reports_to": "lq08",
+      "team_size": 3,
+      "access": "fin"
+    },
+    {
+      "id": "lq10",
+      "name": "Javier Martínez",
+      "title_local": "Director general Lindqvist Ibérica S.L.",
+      "title_en": "Managing director, Spain (Valencia)",
+      "reports_to": "lq01",
+      "team_size": 80,
+      "access": "ops"
+    },
+    {
+      "id": "lq11",
+      "name": "Carmen Ruiz",
+      "title_local": "Administración y contabilidad",
+      "title_en": "Admin & accounts, Spain",
+      "reports_to": "lq10",
+      "team_size": 1,
+      "access": "fin"
+    },
+    {
+      "id": "lq12",
+      "name": "Simon Pearce",
+      "title_local": "Managing Director Lindqvist UK Ltd",
+      "title_en": "Managing director, UK (Manchester)",
+      "reports_to": "lq01",
+      "team_size": 95,
+      "access": "ops"
+    },
+    {
+      "id": "lq13",
+      "name": "Amy Collins",
+      "title_local": "Finance Manager",
+      "title_en": "Finance manager, UK",
+      "reports_to": "lq12",
+      "team_size": 2,
+      "access": "fin"
+    }
+  ],
+  "personas": [
+    {
+      "k": "A",
+      "p": "lq03",
+      "goal": "Close the group month-end without chasing four countries by email.",
+      "q": "Do intercompany balances between Sweden, Germany, Spain and the UK match this month, and where is the gap?",
+      "connects": [
+        "Fortnox",
+        "Consolidation Excel",
+        "SAP",
+        "Sage"
+      ],
+      "no": "Subsidiary HR files.",
+      "tech": "High"
+    },
+    {
+      "k": "B",
+      "p": "lq11",
+      "goal": "Send the group what it needs without extra work, even though Spain only has PDFs.",
+      "q": "What is still missing from Spain for this month's close?",
+      "connects": [
+        "PDFs only"
+      ],
+      "no": "Other subsidiaries' data and group board minutes.",
+      "tech": "Low"
+    },
+    {
+      "k": "C",
+      "p": "lq01",
+      "goal": "One view across four countries without waiting for the monthly pack.",
+      "q": "Which subsidiary's margin dropped most this quarter, and why?",
+      "connects": [
+        "Consolidation Excel",
+        "SharePoint"
+      ],
+      "no": "Nothing restricted (group CEO).",
+      "tech": "Low"
+    }
+  ]
+}

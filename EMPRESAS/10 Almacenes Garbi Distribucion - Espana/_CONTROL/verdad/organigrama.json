@@ -1,0 +1,154 @@
+{
+  "company": "Almacenes Garbí Distribución S.L.",
+  "employees": 50,
+  "access_levels": {
+    "full": "Full access",
+    "fin": "Finance",
+    "sales": "Sales & CRM",
+    "ops": "Operations",
+    "hr": "HR (sensitive)",
+    "own": "Own work only"
+  },
+  "people": [
+    {
+      "id": "ga01",
+      "name": "Jordi Garbí Puig",
+      "title_local": "Fundador i CEO",
+      "title_en": "Founder & CEO",
+      "reports_to": null,
+      "team_size": 0,
+      "access": "full"
+    },
+    {
+      "id": "ga10",
+      "name": "Sergi Pujol",
+      "title_local": "Responsable de sistemes",
+      "title_en": "IT & integrations lead",
+      "reports_to": "ga01",
+      "team_size": 0,
+      "access": "full"
+    },
+    {
+      "id": "ga02",
+      "name": "Montserrat Vidal",
+      "title_local": "Directora financera",
+      "title_en": "CFO",
+      "reports_to": "ga01",
+      "team_size": 0,
+      "access": "fin"
+    },
+    {
+      "id": "ga03",
+      "name": "Núria Ferrer",
+      "title_local": "Comptable",
+      "title_en": "Accountant",
+      "reports_to": "ga02",
+      "team_size": 1,
+      "access": "fin"
+    },
+    {
+      "id": "ga09",
+      "name": "Elena Font",
+      "title_local": "RRHH i administració",
+      "title_en": "HR & office admin",
+      "reports_to": "ga02",
+      "team_size": 0,
+      "access": "hr"
+    },
+    {
+      "id": "ga04",
+      "name": "Pau Soler",
+      "title_local": "Responsable d'ecommerce",
+      "title_en": "Head of e-commerce",
+      "reports_to": "ga01",
+      "team_size": 3,
+      "access": "sales"
+    },
+    {
+      "id": "ga05",
+      "name": "Laura Serra",
+      "title_local": "Marketplace manager (Amazon)",
+      "title_en": "Marketplace manager, Amazon",
+      "reports_to": "ga04",
+      "team_size": 1,
+      "access": "sales"
+    },
+    {
+      "id": "ga11",
+      "name": "Carla Riera",
+      "title_local": "Gestora de comptes B2B",
+      "title_en": "B2B account manager",
+      "reports_to": "ga04",
+      "team_size": 1,
+      "access": "sales"
+    },
+    {
+      "id": "ga07",
+      "name": "Anna Martí",
+      "title_local": "Atenció al client i devolucions",
+      "title_en": "Customer service & returns",
+      "reports_to": "ga04",
+      "team_size": 4,
+      "access": "own"
+    },
+    {
+      "id": "ga06",
+      "name": "Marc Roca",
+      "title_local": "Cap de magatzem i logística",
+      "title_en": "Warehouse & logistics lead",
+      "reports_to": "ga01",
+      "team_size": 27,
+      "access": "ops"
+    },
+    {
+      "id": "ga08",
+      "name": "Xavier Bosch",
+      "title_local": "Compres i proveïdors",
+      "title_en": "Purchasing",
+      "reports_to": "ga01",
+      "team_size": 2,
+      "access": "ops"
+    }
+  ],
+  "personas": [
+    {
+      "k": "A",
+      "p": "ga03",
+      "goal": "Match every Amazon payout to its orders and invoices.",
+      "q": "Which Amazon orders shipped but were never paid, or were invoiced twice in Verifactu?",
+      "connects": [
+        "Amazon",
+        "Holded",
+        "Verifactu",
+        "Bank & card terminal"
+      ],
+      "no": "HR files.",
+      "tech": "Medium"
+    },
+    {
+      "k": "B",
+      "p": "ga06",
+      "goal": "Pay carriers only for shipments that actually left the warehouse.",
+      "q": "Which carrier invoices charge for shipments we never sent, or charge twice?",
+      "connects": [
+        "Carriers",
+        "PrestaShop"
+      ],
+      "no": "Finance, bank and HR.",
+      "tech": "Low"
+    },
+    {
+      "k": "C",
+      "p": "ga08",
+      "goal": "Catch supplier price increases, even when the invoice is in Catalan.",
+      "q": "Which suppliers raised prices this year compared with their last price list?",
+      "connects": [
+        "Gmail",
+        "Verifactu",
+        "Holded"
+      ],
+      "no": "Customer data and HR.",
+      "tech": "Medium"
+    }
+  ]
+}

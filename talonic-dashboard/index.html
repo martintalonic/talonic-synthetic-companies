@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Synthetic Companies · Talonic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fafaf9;--bg-deep:#f3f3f1;--surface:#fff;--line:#e7e4dc;--line-2:#cfcbc0;--divider:#e9e6de;
+  --ink:#1b1b1f;--ink-2:#5b5b64;--ink-3:#85858e;
+  --accent:#6b43c9;--accent-hover:#55349f;--accent-tint:#efeafb;--accent-dim:#6b43c912;
+  --ok:#22774a;--info:#2667b8;
+  --display:"Space Grotesk",ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --sans:"Inter",ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15.5px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,72px)}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(250,250,249,.86);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:20px;height:60px}
+.brand{display:flex;align-items:center;text-decoration:none}
+.brand img{height:22px;display:block}
+.wordmark{font:700 22px/1 var(--display);letter-spacing:-.02em;color:var(--ink)}
+.wordmark::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:2px}
+.nav-tag{font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);padding-left:20px;border-left:1px solid var(--line)}
+.nav-r{margin-left:auto;display:flex;align-items:center;gap:12px}
+.pill-int{font:500 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);background:var(--accent-tint);padding:8px 10px;border-radius:999px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--surface)}
+.seg button{all:unset;cursor:pointer;font:500 12px/1 var(--mono);padding:7px 10px;border-radius:6px;color:var(--ink-2)}
+.seg button[aria-pressed=true]{background:var(--accent);color:#fff}
+button:focus-visible,.chipbtn:focus-visible,.co:focus-visible,.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(1100px 560px at 70% -10%,#6b43c90f,transparent 60%)}
+.streaks{position:absolute;right:0;top:0;width:64%;height:100%;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%)}
+.hero .wrap{position:relative;padding-top:88px;padding-bottom:84px}
+.eyebrow{font:500 11px/1.2 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0 0 18px}
+h1{font:600 clamp(38px,4.6vw,62px)/1.03 var(--display);letter-spacing:-.03em;margin:0;max-width:19ch}
+.lede{font-size:clamp(16px,1.3vw,18.5px);color:var(--ink-2);max-width:58ch;margin:24px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.tag{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+/* sections */
+section.sec{padding-top:80px}
+h2{font:600 clamp(28px,3vw,40px)/1.08 var(--display);letter-spacing:-.025em;margin:0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:24px}
+.sec-note{color:var(--ink-2);max-width:62ch;margin:12px 0 0;font-size:15px}
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:-40px;position:relative;z-index:2}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;box-shadow:0 1px 0 #14141e08,0 10px 28px -16px #14141e1f}
+.tile .lbl{font-size:13px;color:var(--ink-2)}
+.tile .val{font:600 34px/1.1 var(--display);letter-spacing:-.02em;margin:8px 0 6px}
+.tile .sub{font:400 11px/1.45 var(--mono);color:var(--ink-2)}
+.meter{height:6px;border-radius:999px;background:var(--accent-tint);overflow:hidden;margin:4px 0 8px}
+.meter i{display:block;height:100%;background:var(--accent);border-radius:999px}
+/* purpose */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px}
+.num{font:500 11px/1 var(--mono);color:var(--accent);letter-spacing:.14em}
+.card h3{font:600 20px/1.2 var(--display);letter-spacing:-.015em;margin:14px 0 8px}
+.card p{margin:0;color:var(--ink-2);font-size:14.5px}
+/* filters + legend */
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.chipbtn{all:unset;cursor:pointer;font:500 12px/1 var(--mono);letter-spacing:.04em;padding:9px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink-2)}
+.chipbtn:hover{border-color:var(--line-2);color:var(--ink)}
+.chipbtn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-size:12.5px;color:var(--ink-2);padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin-bottom:8px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend .stepnames{font-family:var(--mono);font-size:11px;letter-spacing:.02em}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.dot.done{background:var(--ok)}.dot.next{background:var(--info)}.dot.todo{background:var(--line);box-shadow:inset 0 0 0 1px var(--line-2)}
+/* batch rows */
+.lrow{display:grid;grid-template-columns:230px 1fr 1fr;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.lrow:first-child{border-top:0}
+.lote{padding:8px 10px 8px 0}
+.lote .k{font:500 11px/1 var(--mono);letter-spacing:.16em;color:var(--accent);text-transform:uppercase}
+.lote h3{font:600 20px/1.2 var(--display);margin:10px 0 6px;letter-spacing:-.015em}
+.lote p{margin:0 0 12px;color:var(--ink-2);font-size:13.5px;line-height:1.45}
+.date{display:inline-block;font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--bg-deep);border:1px solid var(--line);border-radius:6px;padding:6px 8px;margin-bottom:14px}
+.steps{display:flex;gap:2px}
+.steps i{flex:1;height:6px;border-radius:999px;background:var(--line)}
+.steps i.done{background:var(--ok)}.steps i.next{background:var(--info)}
+.stxt{font-size:12.5px;color:var(--ink-2);margin-top:8px;line-height:1.55}
+.stxt b{color:var(--ink);font-weight:600}
+.co{cursor:pointer;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 22px;transition:border-color .15s,box-shadow .15s}
+.co:hover{border-color:var(--accent);box-shadow:0 12px 32px -16px #6b43c966}
+.co .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.co .id{font:500 11px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.co .lg{font:500 11px/1 var(--mono);letter-spacing:.08em;color:var(--ink-2)}
+.co h4{font:600 21px/1.2 var(--display);letter-spacing:-.015em;margin:10px 0 4px}
+.co .m{font-size:13.5px;color:var(--ink-2)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:14px 0 16px}
+.chip{font:500 11px/1 var(--mono);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 7px;white-space:nowrap}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:1px solid var(--divider);padding-top:14px;margin-top:auto}
+.h{font:500 10.5px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-bottom:6px}
+.pair p{margin:0;font-size:13.5px;line-height:1.45}
+.more{margin-top:14px;font-size:13px;font-weight:500;color:var(--accent)}
+/* matrix */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:900px;table-layout:fixed;font-size:12.5px;line-height:1.4}
+th,td{text-align:left;vertical-align:top;padding:10px 10px;border-bottom:1px solid var(--divider);overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+thead th{font:600 13px/1.3 var(--sans);color:var(--ink);background:var(--bg)}
+thead th small{display:block;font:500 10.5px/1.4 var(--mono);letter-spacing:.08em;color:var(--accent);margin-bottom:3px}
+thead th:first-child{width:150px;font:500 10.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+tbody th{font:500 10.5px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);border-right:1px solid var(--divider)}
+thead th:first-child{border-right:1px solid var(--divider)}
+td.y{background:var(--accent-dim)}
+td.n{color:var(--ink-3)}
+tr.tot th,tr.tot td{border-top:1px solid var(--line);background:var(--bg)}
+tr.tot td{font:600 16px/1.2 var(--display)}
+tbody tr:last-child>*{border-bottom:0}
+/* org charts */
+.org-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:22px 0 16px}
+.org-top h3{font:600 26px/1.15 var(--display);letter-spacing:-.02em;margin:8px 0 4px}
+.org-top .m{color:var(--ink-2);font-size:14px}
+.org{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px 20px;overflow:hidden}
+.org-root{display:flex;justify-content:center;position:relative;padding-bottom:22px}
+.org-root>.pc{width:min(300px,100%)}
+.org-root::after{content:"";position:absolute;bottom:0;left:50%;height:22px;border-left:1px solid var(--line-2)}
+.org-cols{--g:10px;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--g);position:relative;padding-top:22px;align-items:start}
+.org-cols::before{content:"";position:absolute;top:0;left:calc((100% - (var(--n) - 1) * var(--g)) / (2 * var(--n)));right:calc((100% - (var(--n) - 1) * var(--g)) / (2 * var(--n)));border-top:1px solid var(--line-2)}
+.org-col{position:relative}
+.org-col::before{content:"";position:absolute;top:-22px;left:50%;height:22px;border-left:1px solid var(--line-2)}
+.org-sub{display:grid;gap:8px;margin:8px 0 0 10px;padding-left:10px;border-left:1px solid var(--line-2)}
+.pc{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 11px;font-size:12.5px;line-height:1.35}
+.pc .pn{font:600 14px/1.25 var(--display);letter-spacing:-.01em;color:var(--ink)}
+.pc .pt{color:var(--ink-2);margin-top:3px}
+.pc .pl{color:var(--ink-3);font-style:italic;margin-top:2px;font-size:11.5px}
+.pc .pm{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.pc.is-p{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-tint)}
+.acc,.team,.pb{font:500 10px/1 var(--mono);letter-spacing:.04em;border-radius:5px;padding:5px 6px;white-space:nowrap}
+.acc{color:var(--ink-2);background:var(--bg);border:1px solid var(--line)}
+.acc.full{color:var(--accent-hover);background:var(--accent-tint);border-color:transparent}
+.team{color:var(--ink-2);background:var(--bg-deep)}
+.pb{color:#fff;background:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+.acc-def{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 20px;margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:12.5px;color:var(--ink-2)}
+.acc-def div{display:flex;gap:8px;align-items:baseline}
+.acc-def .acc{flex:none}
+.personas{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.pers{display:flex;flex-direction:column;gap:12px}
+.pers .who{display:flex;gap:10px;align-items:flex-start}
+.pk{flex:none;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:var(--accent);color:#fff;font:600 16px/1 var(--display)}
+.pers .who b{font:600 17px/1.2 var(--display);letter-spacing:-.01em;display:block}
+.pers .who span{font-size:13px;color:var(--ink-2)}
+.pers p{margin:0;font-size:14px}
+.pers .q{font-size:15px}
+.pers .chips{margin:0}
+.tech{display:inline-flex;gap:3px;vertical-align:middle;margin-right:8px}
+.tech i{width:16px;height:6px;border-radius:999px;background:var(--line)}
+.tech i.on{background:var(--accent)}
+.btn{all:unset;cursor:pointer;display:inline-block;font:500 13px/1 var(--sans);color:#fff;background:var(--accent);border-radius:8px;padding:10px 14px;margin-top:10px}
+.btn:hover{background:var(--accent-hover)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.h2s{margin-top:34px}
+/* method */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.callout{margin-top:12px;padding:14px 18px;border-radius:10px;background:var(--accent-tint);color:var(--ink);font-size:14px}
+.callout code{font:500 12.5px var(--mono);color:var(--accent-hover)}
+.metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:28px}
+.pend{display:inline-block;font:500 10.5px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);background:var(--bg-deep);border-radius:6px;padding:6px 8px;margin-top:14px}
+footer{margin-top:96px;border-top:1px solid var(--line);padding:28px 0 44px;color:var(--ink-2);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* dialog */
+dialog{border:1px solid var(--line);border-radius:16px;padding:0;max-width:780px;width:calc(100% - 32px);color:var(--ink);background:var(--surface);box-shadow:0 30px 80px -20px #14141e52}
+dialog::backdrop{background:#1b1b1f66}
+.dh{position:relative;padding:26px 28px 22px;border-bottom:1px solid var(--line);background:radial-gradient(600px 240px at 90% -40%,#6b43c91f,transparent 70%)}
+.dh h3{font:600 28px/1.12 var(--display);letter-spacing:-.02em;margin:10px 48px 6px 0}
+.dh .m{color:var(--ink-2);font-size:14px;margin-bottom:18px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.facts div{font-size:14px}
+.facts.f3{grid-template-columns:repeat(3,1fr);gap:14px 12px;margin-top:12px}
+.fnote{margin:10px 0 0;font-size:12.5px;color:var(--ink-2)}
+.fnote code{font:500 12px var(--mono);color:var(--accent-hover)}
+.facts span{display:block;font:500 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin-bottom:6px}
+.db{padding:24px 28px 28px;display:grid;gap:24px;max-height:58vh;overflow:auto}
+.src{display:grid;grid-template-columns:160px 1fr;gap:12px 16px;font-size:14px}
+.src .c{font:500 10.5px/1.9 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.src .s>div+div{margin-top:8px}
+.src .chips{margin:6px 0 0}
+.q{font:500 17px/1.45 var(--display);border-left:3px solid var(--accent);padding:2px 0 2px 14px;margin:0}
+.path{font:400 12px/1.5 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:var(--ink-2);word-break:break-word}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.twocol p{margin:0;font-size:14px}
+.stl{display:flex;flex-wrap:wrap;gap:6px}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:5px 10px 5px 8px;color:var(--ink-2)}
+.st.done{color:var(--ink)}
+.x{all:unset;cursor:pointer;position:absolute;top:18px;right:18px;width:34px;height:34px;display:grid;place-items:center;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-size:18px;line-height:1;color:var(--ink-2)}
+.x:hover{color:var(--ink);border-color:var(--line-2)}
+/* folders & files */
+.ft-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:22px 0 12px}
+.ft-head h3{font:600 26px/1.15 var(--display);letter-spacing:-.02em;margin:8px 0 4px}
+.ft-head .m{color:var(--ink-2);font-size:14px}
+.ft-tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ft-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--ink-2);margin:0 0 8px}
+.ft-leg span{display:inline-flex;align-items:center;gap:7px}
+.tree{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 8px}
+.tree details{margin-left:18px}
+.tree>details{margin-left:0}
+.tree>details+details{margin-top:6px;padding-top:6px;border-top:1px solid var(--divider)}
+.tree summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:6px 8px;border-radius:7px}
+.tree summary::-webkit-details-marker{display:none}
+.tree summary:hover,.fl:hover{background:var(--bg)}
+.tree summary:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.tn{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+.car{width:10px;flex:none;color:var(--ink-3);font-size:9px;transition:transform .15s}
+details[open]>summary .car{transform:rotate(90deg)}
+.fd{font:600 13.5px/1.35 var(--sans);color:var(--ink)}
+details.p>summary .fd{color:var(--ink-2);font-weight:500}
+.rep{font:500 10.5px/1 var(--mono);color:var(--accent-hover);background:var(--accent-tint);border-radius:5px;padding:4px 5px}
+.ctl{font:500 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--ink-2);border-radius:5px;padding:4px 5px}
+.fl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start;padding:5px 8px 5px 26px;margin-left:18px;border-radius:7px}
+.fl .tn{flex-wrap:nowrap;align-items:flex-start}
+.fl .sd{margin-top:5px}
+.fn{font:400 12.5px/1.5 var(--mono);color:var(--ink);overflow-wrap:anywhere}
+.fl.p .fn{color:var(--ink-2)}
+.fnames{display:flex;flex-wrap:wrap;gap:4px}
+.fnames span{font:400 12px/1.35 var(--mono);color:var(--ink);background:var(--bg);border:1px solid var(--divider);border-radius:5px;padding:3px 6px}
+.fl.p .fnames span{color:var(--ink-2)}
+.fmeta{display:flex;align-items:center;gap:5px;justify-content:flex-end;flex-wrap:wrap}
+.ty{font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:4px 5px}
+.cnt{font:500 11.5px/1 var(--mono);color:var(--ink-2);min-width:52px;text-align:right}
+.sd{width:9px;height:9px;border-radius:50%;flex:none;display:inline-block}
+.sd.d{background:var(--ok)}
+.sd.p{background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--ink-3)}
+.sd.m{background:linear-gradient(90deg,var(--ok) 50%,var(--surface) 50%);box-shadow:inset 0 0 0 1.5px var(--ok)}
+.draft{font:500 10.5px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--info);background:#2667b812;border-radius:6px;padding:7px 9px}
+.about{margin:0;font-size:15px;line-height:1.6}
+@media (max-width:720px){.tree summary,.fl{grid-template-columns:1fr;gap:4px}.fmeta{justify-content:flex-start;padding-left:18px}.cnt{text-align:left;min-width:0}.tree details{margin-left:10px}.fl{margin-left:10px;padding-left:14px}}
+@media (max-width:1100px){.org-cols{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.org-cols::before,.org-col::before,.org-root::after{display:none}.org-root{padding-bottom:12px}.org-cols{padding-top:0}.acc-def{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:repeat(3,1fr)}.flow,.metrics{grid-template-columns:repeat(2,1fr)}.lrow{grid-template-columns:1fr 1fr}.lote{grid-column:1/-1}}
+@media (max-width:720px){.kpis,.why{grid-template-columns:1fr 1fr}.why{grid-template-columns:1fr}.lrow{grid-template-columns:1fr}.nav-tag,.pill-int{display:none}.pair,.twocol{grid-template-columns:1fr}.facts,.facts.f3{grid-template-columns:1fr 1fr}.src{grid-template-columns:1fr;gap:4px}.streaks{opacity:.35}.personas,.acc-def{grid-template-columns:1fr}.org{padding:16px 12px}}
+@media (prefers-reduced-motion:reduce){.co{transition:none}}
+@media print{.nav{position:static}.seg,.filters{display:none}.co{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="https://talonic.com" target="_blank" rel="noopener"><img src="talonic-logo-nav.png" alt="Talonic" id="logo"></a>
+    <span class="nav-tag" data-t="navTag"></span>
+    <div class="nav-r">
+      <span class="pill-int" data-t="internal"></span>
+      <div class="seg" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <svg class="streaks" viewBox="0 0 1200 640" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"></svg>
+    <div class="wrap">
+      <p class="eyebrow" data-t="heroEyebrow"></p>
+      <h1 data-t="heroTitle"></h1>
+      <p class="lede" data-t="heroLede"></p>
+      <div class="meta" id="meta"></div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="kpis" id="kpis"></div></div>
+
+  <section class="sec wrap">
+    <div class="sec-head"><div><p class="eyebrow" data-t="whyEyebrow"></p><h2 data-t="whyTitle"></h2></div></div>
+    <div class="why" id="why"></div>
+  </section>
+
+  <section class="sec wrap" id="empresas">
+    <div class="sec-head">
+      <div><p class="eyebrow" data-t="coEyebrow"></p><h2 data-t="coTitle"></h2><p class="sec-note" data-t="coNote"></p></div>
+      <div class="filters" id="filters" role="group"></div>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div id="rows"></div>
+  </section>
+
+  <section class="sec wrap">
+    <div class="sec-head"><div><p class="eyebrow" data-t="mxEyebrow"></p><h2 data-t="mxTitle"></h2><p class="sec-note" data-t="mxNote"></p></div></div>
+    <div class="tbl-wrap"><table id="matrix"></table></div>
+  </section>
+
+  <section class="sec wrap" id="files">
+    <div class="sec-head"><div><p class="eyebrow" data-t="fiEyebrow"></p><h2 data-t="fiTitle"></h2><p class="sec-note" data-t="fiNote"></p></div></div>
+    <div class="filters" id="fiPick" role="group"></div>
+    <div id="fiView"></div>
+  </section>
+
+  <section class="sec wrap" id="org">
+    <div class="sec-head"><div><p class="eyebrow" data-t="orgEyebrow"></p><h2 data-t="orgTitle"></h2><p class="sec-note" data-t="orgNote"></p></div></div>
+    <div class="filters" id="orgPick" role="group"></div>
+    <div id="orgView"></div>
+  </section>
+
+  <section class="sec wrap">
+    <div class="sec-head"><div><p class="eyebrow" data-t="meEyebrow"></p><h2 data-t="meTitle"></h2><p class="sec-note" data-t="meNote"></p></div></div>
+    <div class="flow" id="flow"></div>
+    <div class="callout" id="callout"></div>
+    <div class="metrics" id="metrics"></div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span data-t="foot"></span><span data-t="footR"></span></div></footer>
+
+<dialog id="dlg" aria-labelledby="dlgTitle"><div id="dlgBody"></div></dialog>
+
+<script src="organigramas.js"></script>
+<script src="archivos.js"></script>
+<script>
+const L=(es,en)=>({es,en});
+const T={
+  navTag:L('Empresas sintéticas','Synthetic companies'),
+  internal:L('Interno · datos ficticios','Internal · fictional data'),
+  heroEyebrow:L('Datos sintéticos · Banco de pruebas','Synthetic data · Test bench'),
+  heroTitle:L('10 empresas ficticias para medir cuánto tarda Talonic en estar listo','10 fictional companies to measure how fast Talonic goes live'),
+  heroLede:L('Cada empresa simula un tipo de cliente real: sus sistemas, sus documentos, su idioma y sus errores. Las cargamos en Talonic, medimos y comparamos contra respuestas que ya conocemos.','Each company simulates a real customer type: its systems, documents, language and mistakes. We load them into Talonic, measure, and compare against answers we already know.'),
+  owner:L('Responsable: Martin','Owner: Martin'),
+  updated:L('Actualizado: 7 dic 2026','Updated: 7 Dec 2026'),
+  launch:L('Lanzamiento: vie 11 dic','Launch: Fri 11 Dec'),
+  kCo:L('Empresas','Companies'),kCoS:L('En 5 lotes de 2','In 5 batches of 2'),
+  kCc:L('Países','Countries'),
+  kLg:L('Idiomas','Languages'),
+  kSrc:L('Fuentes de datos','Data sources'),
+  kEinv:L('Factura electrónica','E-invoicing'),
+  kProg:L('Avance total','Overall progress'),
+  steps:L('pasos','steps'),of:L('de','of'),
+  between:L('Entre {a} y {b} por empresa','{a} to {b} per company'),
+  whyEyebrow:L('Objetivo','Purpose'),whyTitle:L('Para qué sirven','What they are for'),
+  coEyebrow:L('Empresas','Companies'),coTitle:L('Las 10 empresas, por lote','The 10 companies, by batch'),
+  coNote:L('Se arman de a dos, de lo más simple a lo más pesado. Hacé clic en una empresa para ver su ficha.','Built two at a time, from simplest to heaviest. Click a company to open its profile.'),
+  all:L('Todas','All'),batch:L('Lote','Batch'),
+  done:L('Hecho','Done'),next:L('Próximo','Next'),todo:L('Pendiente','Pending'),
+  stepsLbl:L('Pasos','Steps'),
+  people:L('personas','people'),tests:L('Pone a prueba','Tests'),hard:L('Lo que la complica','What makes it hard'),view:L('Ver ficha','View profile'),
+  mxEyebrow:L('Cobertura','Coverage'),mxTitle:L('Qué entrega cada empresa','What each company hands over'),
+  mxNote:L('Cada empresa entrega datos distintos, con los sistemas típicos de su país. Un guion (—) significa que no entrega esa fuente.','Each company hands over different data, using the systems typical for its country. A dash (—) means it does not provide that source.'),
+  company:L('Empresa','Company'),source:L('Fuente','Source'),total:L('Total','Total'),none:L('No la entrega','Not provided'),
+  meEyebrow:L('Método','Method'),meTitle:L('Cómo se arma y cómo se mide','How it is built and measured'),
+  meNote:L('Primero se arma la verdad de cada empresa; todo lo demás se deriva de ella con errores controlados. Así siempre sabemos cuál es la respuesta correcta.','First we build each company’s ground truth; everything else derives from it with controlled errors. That way we always know the right answer.'),
+  callout:L('Cada empresa tiene dos carpetas: <code>_CONTROL</code> (verdad, trampas y resultados; <b>no se sube a Talonic</b>) y <code>DATOS</code> (lo que la empresa le entrega a Talonic, por sistema).','Each company has two folders: <code>_CONTROL</code> (ground truth, traps and results; <b>never uploaded to Talonic</b>) and <code>DATOS</code> (what the company hands to Talonic, by system).'),
+  pending:L('Pendiente · se mide al cargar cada lote','Pending · measured as each batch loads'),
+  foot:L('Documento interno de Talonic. Todas las empresas, personas y datos de esta página son ficticios.','Internal Talonic document. All companies, people and data on this page are fictional.'),
+  footR:L('Responsable: Martin · Actualizado: 7 dic 2026','Owner: Martin · Updated: 7 Dec 2026'),
+  city:L('Ciudad','City'),emp:L('Empleados','Employees'),cur:L('Moneda','Currency'),langs:L('Idiomas','Languages'),
+  hands:L('Qué entrega','What it hands over'),sample:L('Pregunta de ejemplo (borrador)','Sample question (draft)'),
+  folder:L('Carpeta','Folder'),desktop:L('Escritorio','Desktop'),progress:L('Avance','Progress'),close:L('Cerrar','Close'),
+  orgEyebrow:L('Organigramas y onboarding','Org charts & onboarding'),
+  orgTitle:L('Quién usa Talonic en cada empresa','Who uses Talonic in each company'),
+  orgNote:L('Base para diseñar el onboarding desde distintos usuarios: el organigrama de cada empresa, qué debería ver cada persona y tres personas para diseñar la primera experiencia. Las personas están en inglés para el equipo de producto.','The base for designing onboarding from different users’ points of view: each company’s org chart, what each person should see, and three people to design the first-run experience for.'),
+  orgSum:L('{e} personas · {n} con nombre · {t} en equipos','{e} people · {n} named · {t} in unnamed teams'),
+  inTeam:L('+{n} en su equipo','+{n} in team'),
+  accTitle:L('Niveles de acceso','Access levels'),
+  persTitle:L('Personas de onboarding','Onboarding personas'),
+  goal:L('Qué quiere lograr','Goal'),firstQ:L('Primera pregunta (el momento wow)','First question (the wow moment)'),
+  connects:L('Conecta primero','Connects first'),mustNot:L('No debe ver','Must not see'),techL:L('Manejo de tecnología','Comfort with technology'),
+  orgBtn:L('Ver organigrama','View org chart'),orgShort:L('Organigrama','Org chart'),
+  orgDlg:L('{n} personas con nombre · personas de onboarding: {p}','{n} named people · onboarding personas: {p}'),
+  profile:L('Ficha','Profile'),founded:L('Fundada','Founded'),rev25:L('Facturación 2025','Revenue 2025'),custN:L('Clientes','Customers'),suppN:L('Proveedores','Suppliers'),period:L('Período de datos','Data period'),toGen:L('A generar','To generate'),fichaFile:L('Ficha completa en','Full profile in'),truthFile:L('respuestas correctas en','answer key in'),
+  noOrg:L('No se pudo cargar _COMUN/organigramas.js.','Could not load _COMUN/organigramas.js.'),
+  about:L('Qué hace','What it does'),
+  fiEyebrow:L('Carpetas y archivos','Folders & files'),
+  fiTitle:L('Qué carpetas y archivos tiene cada empresa','Each company’s folders and files'),
+  fiNote:L('El árbol de DATOS y _CONTROL de cada empresa: lo que ya existe y lo que falta generar, con el nombre y el tipo de cada archivo. ‹…› marca la parte del nombre que cambia; ×N es la cantidad de archivos (≈ si es estimada).','Each company’s DATOS and _CONTROL tree: what already exists and what is still to be generated, with each file’s name and type. ‹…› marks the part of the name that varies; ×N is the number of files (≈ when estimated).'),
+  fiExists:L('Ya existe','Exists'),fiPlan:L('A generar','To generate'),fiMixed:L('En parte','Partly done'),
+  fiSum:L('{d} archivos ya generados','{d} files generated so far'),fiSumP:L('≈ {p} a generar','≈ {p} to generate'),
+  fiDraft:L('Plan preliminar: se confirma al armar la ficha','Draft plan: confirmed when the profile is written'),
+  fiOpen:L('Abrir todo','Expand all'),fiClose:L('Cerrar todo','Collapse all'),
+  fiCtl:L('No se sube a Talonic','Not uploaded to Talonic'),fiRep:L('{n} carpetas','{n} folders'),
+  fiBtn:L('Ver carpetas y archivos','View folders & files'),
+  noFi:L('No se pudo cargar archivos.js.','Could not load archivos.js.')
+};
+const CATS=[
+  ['mail',L('Correo','Email')],['files',L('Archivos','Files')],['erp',L('ERP / gestión','ERP / ops')],['acct',L('Contabilidad','Accounting')],
+  ['crm',L('CRM','CRM')],['einv',L('Factura electrónica','E-invoicing')],['bank',L('Banco / cobros','Bank / payments')],['meet',L('Reuniones','Meetings')],
+  ['chat',L('Mensajería','Messaging')],['scan',L('Escaneos','Scans')],['hr',L('RRHH','HR')],['other',L('Otros','Other')]
+];
+const LANGN={ES:L('Español','Spanish'),DE:L('Alemán','German'),NL:L('Neerlandés','Dutch'),EN:L('Inglés','English'),FR:L('Francés','French'),PL:L('Polaco','Polish'),PT:L('Portugués','Portuguese'),IT:L('Italiano','Italian'),SV:L('Sueco','Swedish'),CA:L('Catalán','Catalan')};
+const FS=L('Servidor','File server'), BANK=L('Extractos bancarios','Bank statements');
+/* source = [category, system, subfolders, entity] */
+const C=[
+ {id:'01',lote:1,name:'Brote Sur Comunicación S.R.L.',short:'Brote Sur',cc:'AR',country:L('Argentina','Argentina'),city:'Buenos Aires',langs:['ES'],cur:'ARS',emp:15,
+  sector:L('Agencia de comunicación','Communications agency'),folder:'01 Brote Sur Comunicacion - Argentina',
+  src:[['mail','Gmail'],['files','Google Drive',['Clientes','Propuestas y presupuestos','Contratos','Administración','Planillas']],['einv','ARCA',['Emitidas','Recibidas']],['acct','Colppy'],['bank','Mercado Pago'],['meet','Google Meet']],
+  tests:L('Cuánto tarda en aparecer el primer "wow" con datos informales','How fast the first "wow" shows up on informal data'),
+  gap:L('Ni banco ni CRM: todo es informal y vive en planillas','No bank, no CRM: everything is informal and lives in spreadsheets'),
+  q:L('¿Qué clientes tienen facturas impagas de más de 60 días y cuánto suman?','Which clients have invoices unpaid for over 60 days, and what do they add up to?'),
+  ficha:{founded:'2016',rev:L('≈ ARS 709 M (≈ USD 566k)','≈ ARS 709M (≈ USD 566k)'),cust:'22',supp:'≈ 35',period:L('Ene 2025 – nov 2026','Jan 2025 – Nov 2026'),gen:L('3.767 archivos','3,767 files')},verdad:true},
+ {id:'02',lote:1,name:'Kleinert & Vogt Präzisionsteile GmbH',short:'Kleinert & Vogt',cc:'DE',country:L('Alemania','Germany'),city:'Reutlingen',langs:['DE'],cur:'EUR',emp:250,
+  sector:L('Fabricante de piezas de precisión','Precision parts manufacturer'),folder:'02 Kleinert Vogt Praezisionsteile - Alemania',
+  src:[['erp','SAP Business One'],['acct','DATEV'],['crm','HubSpot'],['mail','Outlook'],['files','SharePoint',['Verträge','Zertifikate','Qualitätsmanagement','Einkauf','Vertrieb']],['einv','XRechnung / ZUGFeRD',['Eingangsrechnungen','Ausgangsrechnungen']],['hr','Personio'],['meet','Teams']],
+  tests:L('Cruzar SAP, DATEV y HubSpot (Kundennummer vs. Account ID)','Joining SAP, DATEV and HubSpot (Kundennummer vs. Account ID)'),
+  gap:L('Es la más completa. Personio trae datos de RRHH sensibles para probar permisos','The most complete one. Personio adds sensitive HR data to test permissions'),
+  q:L('¿A qué clientes les facturamos por encima del precio de su contrato marco en 2025?','Which customers were invoiced above their framework-contract price in 2025?'),
+  ficha:{founded:'1979',rev:L('≈ EUR 42 M','≈ EUR 42M'),cust:L('85 activos','85 active'),supp:'≈ 140',period:L('Ene 2025 – nov 2026','Jan 2025 – Nov 2026'),gen:L('≈ 4.500 archivos + 30.000 filas','≈ 4,500 files + 30,000 rows')},verdad:true},
+ {id:'03',lote:2,name:'Tulpwerk Software B.V.',short:'Tulpwerk',cc:'NL',country:L('Países Bajos','Netherlands'),city:'Utrecht',langs:['NL','EN'],cur:'EUR',emp:120,
+  sector:L('SaaS B2B de planificación','B2B planning SaaS'),folder:'03 Tulpwerk Software - Paises Bajos',
+  src:[['crm','HubSpot'],['bank','Stripe'],['acct','Exact Online'],['other','DocuSign'],['mail','Gmail'],['files','Google Drive',['Klanten','Offertes','Financiën']],['chat','Slack'],['meet',L('Llamadas de venta','Sales calls')]],
+  tests:L('Que contratos, renovaciones y cobros coincidan','Whether contracts, renewals and payments match'),
+  gap:L('El mismo cliente vive en CRM, cobros y contabilidad con IDs distintos','The same customer lives in CRM, billing and accounting under different IDs'),
+  q:L('¿Qué clientes renovaron en HubSpot pero no tienen el cobro en Stripe?','Which customers renewed in HubSpot but have no matching charge in Stripe?')},
+ {id:'04',lote:2,name:'Delorme & Vasseur Conseil',short:'Delorme & Vasseur',cc:'FR',country:L('Francia','France'),city:'Lyon',langs:['FR'],cur:'EUR',emp:60,
+  sector:L('Consultora de gestión','Management consultancy'),folder:'04 Delorme Vasseur Conseil - Francia',
+  src:[['mail','Outlook'],['files','SharePoint',['Clients','Propositions commerciales','Lettres de mission','Livrables']],['other',L('Harvest (horas)','Harvest (time)')],['acct','Pennylane'],['einv',L('Facturas + Chorus Pro','Invoices + Chorus Pro'),['Factures clients','Factures fournisseurs','Chorus Pro - secteur public']],['hr','PayFit'],['meet','Teams']],
+  tests:L('Horas trabajadas contra lo facturado y lo pactado en cada lettre de mission','Hours worked vs. invoiced vs. agreed in each engagement letter'),
+  gap:L('Sin CRM: los clientes solo existen en carpetas y facturas','No CRM: clients only exist in folders and invoices'),
+  q:L('¿Qué horas cargadas en Harvest todavía no se facturaron, por cliente?','Which hours logged in Harvest haven’t been invoiced yet, by client?')},
+ {id:'05',lote:3,name:'Wisłotrans Logistyka Sp. z o.o.',short:'Wisłotrans',cc:'PL',country:L('Polonia','Poland'),city:'Poznań',langs:['PL'],cur:'PLN',emp:300,
+  sector:L('Transporte y logística por carretera','Road freight & logistics'),folder:'05 Wislotrans Logistyka - Polonia',
+  src:[['erp','TMS'],['erp','Comarch Optima'],['einv','KSeF'],['scan','CMR / POD'],['other',L('GPS y combustible','GPS & fuel')],['mail','Outlook'],['files',FS,['Umowy','Cenniki','Reklamacje']]],
+  tests:L('Mucho volumen, papeles escaneados y recargos por viaje','High volume, scanned paperwork and per-trip surcharges'),
+  gap:L('Sin CRM. Los CMR llegan escaneados, torcidos y a veces escritos a mano','No CRM. CMRs arrive scanned, skewed and sometimes handwritten'),
+  q:L('¿Qué viajes del TMS no tienen CMR firmado o no se facturaron en KSeF?','Which TMS trips lack a signed CMR or were never invoiced in KSeF?')},
+ {id:'06',lote:3,name:'Construtora Serra do Ipê Ltda.',short:'Serra do Ipê',cc:'BR',country:L('Brasil','Brazil'),city:'Belo Horizonte',langs:['PT'],cur:'BRL',emp:150,
+  sector:L('Construcción e instalaciones','Construction & installations'),folder:'06 Construtora Serra do Ipe - Brasil',
+  src:[['erp','Sienge'],['einv','NF-e / NFS-e',['Emitidas','Recebidas']],['chat','WhatsApp'],['scan',L('Diario de obra','Site diary')],['files','Google Drive',['Obras','Contratos de empreitada','Orçamentos','Medições']],['mail','Gmail'],['bank',BANK]],
+  tests:L('Información clave que vive en WhatsApp y en papel','Key information living in WhatsApp and on paper'),
+  gap:L('Los cambios de obra se acuerdan por WhatsApp y nunca llegan al sistema','Change orders get agreed on WhatsApp and never reach the system'),
+  q:L('¿Qué cambios acordados por WhatsApp no aparecen en las mediciones ni en las facturas?','Which changes agreed on WhatsApp are missing from progress measurements and invoices?')},
+ {id:'07',lote:4,name:'Medivalle Forniture Medicali S.r.l.',short:'Medivalle',cc:'IT',country:L('Italia','Italy'),city:'Bologna',langs:['IT'],cur:'EUR',emp:90,
+  sector:L('Distribuidor de dispositivos médicos','Medical device distributor'),folder:'07 Medivalle Forniture Medicali - Italia',
+  src:[['erp','TeamSystem'],['einv','FatturaPA / SdI',['Fatture attive','Fatture passive']],['mail','PEC'],['mail','Outlook'],['files',FS,['Certificazioni CE-MDR',"Gare d'appalto",'DDT','Contratti fornitori','Schede tecniche']]],
+  tests:L('Permisos, trazabilidad de lotes y certificados que vencen','Permissions, batch traceability and expiring certificates'),
+  gap:L('Sin CRM. Dos casillas (PEC y Outlook): el mismo email llega duplicado','No CRM. Two mailboxes (PEC and Outlook): the same email arrives twice'),
+  q:L('¿Qué lotes vendidos a hospitales tienen el certificado CE/MDR vencido o por vencer?','Which batches sold to hospitals have an expired or expiring CE/MDR certificate?')},
+ {id:'08',lote:4,name:'Calderbrook Lettings & Estates Ltd',short:'Calderbrook',cc:'UK',country:L('Reino Unido','United Kingdom'),city:'Leeds',langs:['EN'],cur:'GBP',emp:40,
+  sector:L('Administración de alquileres','Lettings & property management'),folder:'08 Calderbrook Lettings and Estates - Reino Unido',
+  src:[['erp','Arthur Online'],['other','Fixflo'],['acct','Xero'],['bank',BANK],['mail','Outlook'],['files','OneDrive',['Tenancy Agreements','Compliance Certificates','Deposit Protection','Landlord Statements','Contractor Invoices']]],
+  tests:L('Vencimientos y cambios en el tiempo (aumentos de alquiler, certificados)','Deadlines and changes over time (rent reviews, certificates)'),
+  gap:L('Sin ERP clásico: todo gira alrededor de inmuebles e inquilinos','No classic ERP: everything revolves around properties and tenants'),
+  q:L('¿Qué propiedades tienen el certificado de gas vencido y qué inquilinos están afectados?','Which properties have an expired gas safety certificate, and which tenants are affected?')},
+ {id:'09',lote:5,name:'Lindqvist Nordic Group AB',short:'Lindqvist',cc:'SE',country:L('Suecia + DE, ES, UK','Sweden + DE, ES, UK'),city:'Göteborg',langs:['SV','EN','DE','ES'],cur:'SEK · EUR · GBP',emp:600,
+  sector:L('Grupo de distribución industrial con 3 filiales','Industrial distribution group, 3 subsidiaries'),folder:'09 Lindqvist Nordic Group - Suecia',
+  src:[['erp','Fortnox',null,'SE'],['other',L('Excel consolidado','Consolidation Excel'),null,'SE'],['mail','Outlook',null,'SE'],['files','SharePoint',['Avtal','Styrelseprotokoll','Koncernredovisning'],'SE'],['erp','SAP',null,'DE'],['mail','Outlook',null,'DE'],['files',L('Solo PDFs','PDFs only'),null,'ES'],['acct','Sage',null,'UK'],['files','OneDrive',null,'UK'],['other','Intercompany']],
+  tests:L('Varias sociedades, monedas e idiomas que tienen que cuadrar','Several entities, currencies and languages that must reconcile'),
+  gap:L('La filial española solo entrega PDFs, sin acceso a sistemas','The Spanish subsidiary only hands over PDFs, no system access'),
+  q:L('¿Cuadran las facturas intercompany entre Suecia, Alemania, España y Reino Unido?','Do intercompany invoices reconcile across Sweden, Germany, Spain and the UK?')},
+ {id:'10',lote:5,name:'Almacenes Garbí Distribución S.L.',short:'Garbí',cc:'ES',country:L('España','Spain'),city:'Sabadell',langs:['ES','CA'],cur:'EUR',emp:50,
+  sector:L('Mayorista online de hogar','Online homeware wholesaler'),folder:'10 Almacenes Garbi Distribucion - Espana',
+  src:[['erp','PrestaShop'],['other','Amazon'],['acct','Holded'],['einv','Verifactu',['Emitidas','Recibidas']],['other',L('Transportistas','Carriers')],['bank',L('Banco y TPV','Bank & card terminal')],['mail','Gmail']],
+  tests:L('Cuánto tarda la ingesta con miles de documentos chicos','How ingestion time scales with thousands of small documents'),
+  gap:L('Proveedores que facturan en catalán y pedidos repartidos entre web y Amazon','Suppliers invoicing in Catalan, orders split between web shop and Amazon'),
+  q:L('¿Qué pedidos de Amazon se enviaron pero no se cobraron, o se facturaron dos veces?','Which Amazon orders shipped but were never paid, or were invoiced twice?')}
+];
+const ABOUT={
+ '01':L('Agencia de comunicación de Buenos Aires fundada en 2016 por Valeria Ponce y Tomás Ledesma. Hace branding, redes sociales, campañas y producción de contenido para 22 clientes. La mayor parte de lo que factura son abonos mensuales de redes (≈59%); el resto son proyectos (rebrandings, campañas, packaging, sitios web), trabajos para dos clientes del exterior en USD y EUR, y pauta que paga con su tarjeta y le refactura al cliente con un fee del 10%. Los abonos se ajustan por inflación (IPC) cada trimestre o semestre.','Buenos Aires communications agency founded in 2016 by Valeria Ponce and Tomás Ledesma. It does branding, social media, campaigns and content production for 22 clients. Most of its revenue is monthly social-media retainers (≈59%); the rest is projects (rebrands, campaigns, packaging, websites), work for two foreign clients billed in USD and EUR, and ad spend it pays by card and re-bills to the client with a 10% fee. Retainers are indexed to inflation (CPI) every quarter or half-year.'),
+ '02':L('Fabricante de Reutlingen fundado en 1979 por Helmut Kleinert y Rolf Vogt; hoy lo dirige la segunda generación. Hace por encargo piezas de precisión torneadas y fresadas por CNC en acero, inoxidable, aluminio y latón: carcasas de sensores, cuerpos de válvulas, ejes y pernos, componentes para instrumental médico y conexiones (≈650 números de pieza). Sus clientes son proveedores automotrices (≈55%), hidráulica y construcción de maquinaria (≈30%) y tecnología médica (≈15%). Vende piezas en serie bajo contratos marco de 1 a 3 años, con precios por escala, revisión anual y, en algunos contratos, recargo por aleación; los clientes piden con llamados mensuales en Excel.','Reutlingen manufacturer founded in 1979 by Helmut Kleinert and Rolf Vogt, now run by the second generation. It makes CNC-turned and milled precision parts to order in steel, stainless steel, aluminium and brass: sensor housings, valve bodies, shafts and pins, components for medical instruments and fittings (≈650 part numbers). Its customers are automotive suppliers (≈55%), hydraulics and mechanical engineering (≈30%) and medical technology (≈15%). It sells series parts under one- to three-year framework contracts with quantity-scaled prices, a yearly price review and, in some contracts, an alloy surcharge; customers order through monthly call-off schedules in Excel.'),
+ '03':L('Empresa de software de Utrecht fundada por Sanne de Vries y Joost Bakker. Vende por suscripción una plataforma de planificación de turnos y personal para empresas medianas. Los contratos son anuales o plurianuales, se firman en DocuSign y se renuevan solos; cobra por usuario con Stripe y lleva la contabilidad en Exact Online. Ventas, customer success y soporte trabajan en HubSpot y Slack, en neerlandés e inglés.','Utrecht software company founded by Sanne de Vries and Joost Bakker. It sells a subscription platform for staff and shift planning to mid-sized companies. Contracts are annual or multi-year, signed in DocuSign and renew automatically; customers are billed per user through Stripe and the books are kept in Exact Online. Sales, customer success and support work in HubSpot and Slack, in Dutch and English.'),
+ '04':L('Consultora de gestión de Lyon fundada por Hélène Delorme y Marc Vasseur, con dos áreas: estrategia y transformación. Asesora a empresas medianas y a organismos públicos. Cada trabajo se pacta en una lettre de mission, con honorarios fijos o por día, y los consultores cargan sus horas en Harvest. Al sector público le factura por Chorus Pro, el portal de facturación electrónica del Estado francés.','Lyon management consultancy founded by Hélène Delorme and Marc Vasseur, with two practices: strategy and transformation. It advises mid-sized companies and public bodies. Every engagement is set out in an engagement letter (lettre de mission) at a fixed fee or day rates, and consultants log their hours in Harvest. Public-sector clients are invoiced through Chorus Pro, the French state’s e-invoicing portal.'),
+ '05':L('Transportista por carretera de Poznań, con flota propia de camiones y un depósito. Hace cargas completas y parciales dentro de Polonia y hacia el resto de la Unión Europea para fabricantes y comercios. Cada viaje se planifica en el TMS; el precio se pacta por ruta en el tarifario de cada cliente, con recargos por combustible, esperas y paradas extra. El chofer vuelve con el CMR firmado (la carta de porte) y las facturas pasan por KSeF, el sistema nacional de facturación electrónica.','Poznań road haulier with its own truck fleet and a warehouse. It moves full and part loads within Poland and across the EU for manufacturers and retailers. Every trip is planned in the TMS; prices are agreed per route in each customer’s rate card, with surcharges for fuel, waiting time and extra stops. Drivers bring back the signed CMR (consignment note), and invoices go through KSeF, Poland’s national e-invoicing system.'),
+ '06':L('Constructora de Belo Horizonte que hace obras residenciales y comerciales por contrato de obra (empreitada), como el Residencial Pampulha y el Comercial Savassi. Cobra por mediciones mensuales de avance, facturadas con NFS-e, y lleva compras, costos y cuentas en Sienge. En obra, ingenieros, maestro mayor y proveedores se coordinan por WhatsApp y llevan el diario de obra en papel.','Belo Horizonte builder that delivers residential and commercial projects under construction contracts (empreitada), such as Residencial Pampulha and Comercial Savassi. It bills monthly progress measurements with NFS-e service invoices and runs purchasing, costs and accounts in Sienge. On site, engineers, the foreman and suppliers coordinate on WhatsApp and keep the site diary on paper.'),
+ '07':L('Distribuidora de dispositivos médicos de Bolonia. Vende a hospitales públicos, que compran por licitación, y a clínicas privadas, sobre todo en Emilia-Romaña. Tiene que seguir cada lote vendido y tener vigente el certificado CE/MDR de cada producto, algo que controla su responsable de calidad y regulatorio (PRRC). Factura por el SdI (FatturaPA) y recibe la correspondencia legal por PEC, el correo certificado italiano.','Bologna distributor of medical devices. It sells to public hospitals, which buy through tenders, and to private clinics, mostly in Emilia-Romagna. It has to trace every batch it sells and keep each product’s CE/MDR certificate valid, which its quality and regulatory lead (PRRC) oversees. It invoices through SdI (FatturaPA) and receives legal correspondence by PEC, Italy’s certified email.'),
+ '08':L('Inmobiliaria de Leeds que alquila y administra viviendas de propietarios particulares, y también vende propiedades. Cobra los alquileres en una cuenta de clientes, descuenta su comisión y el mantenimiento, y le manda a cada propietario una liquidación mensual. Tiene que mantener al día los certificados obligatorios de cada vivienda (gas, electricidad, eficiencia energética) y proteger los depósitos de los inquilinos.','Leeds letting agent that lets and manages homes for private landlords, and also sells property. It collects rent into a client account, deducts its fees and maintenance, and sends each landlord a monthly statement. It has to keep every property’s mandatory certificates current (gas safety, electrical, energy performance) and protect tenants’ deposits.'),
+ '09':L('Grupo de distribución industrial con sede en Gotemburgo: la operación sueca y tres filiales, en Alemania (Hamburgo), España (Valencia) y Reino Unido (Manchester). Distribuye componentes y repuestos industriales a fabricantes y talleres de mantenimiento. Cada sociedad lleva sus libros en su propio sistema, moneda e idioma; el grupo consolida en Excel y cruza las ventas intercompany y los cargos de gestión entre filiales.','Industrial distribution group headquartered in Gothenburg: the Swedish business and three subsidiaries, in Germany (Hamburg), Spain (Valencia) and the UK (Manchester). It distributes industrial components and spare parts to manufacturers and maintenance workshops. Each entity keeps its books in its own system, currency and language; the group consolidates in Excel and reconciles intercompany sales and management fees.'),
+ '10':L('Mayorista online de artículos para el hogar de Sabadell (cocina, textil y orden). Vende a tiendas por su web B2B en PrestaShop y a consumidores en Amazon, y despacha desde su almacén con varios transportistas. Muchos proveedores catalanes le facturan en catalán; sus facturas siguen el sistema Verifactu de la Agencia Tributaria y los cobros entran por banco y TPV.','Sabadell online wholesaler of homeware (kitchen, textiles and storage). It sells to shops through its B2B PrestaShop store and to consumers on Amazon, shipping from its own warehouse with several carriers. Many Catalan suppliers invoice it in Catalan; its own invoices follow the Spanish tax agency’s Verifactu system, and payments come in through the bank and card terminals.')
+};
+const LOTES=[
+ {n:1,t:L('Los extremos','The extremes'),d:L('Una pyme chica con Google y planillas frente a una industria con SAP','A tiny Google-and-spreadsheets SME vs. an SAP manufacturer'),date:L('Lun 7 – mar 8 dic','Mon 7 – Tue 8 Dec')},
+ {n:2,t:L('Contratos y renovaciones','Contracts & renewals'),d:L('Que contrato, horas y facturación coincidan','Contract, hours and billing must agree'),date:L('Mar 8 dic','Tue 8 Dec')},
+ {n:3,t:L('Mucho papel','Paper-heavy'),d:L('Escaneos, volumen alto y documentos de obra','Scans, high volume and site paperwork'),date:L('Mié 9 dic','Wed 9 Dec')},
+ {n:4,t:L('Datos sensibles','Sensitive data'),d:L('Permisos, gobernanza y vencimientos','Permissions, governance and expiries'),date:L('Mié 9 dic','Wed 9 Dec')},
+ {n:5,t:L('Escala','Scale'),d:L('Varias sociedades, monedas e idiomas; miles de facturas','Multiple entities, currencies and languages; thousands of invoices'),date:L('Jue 10 dic','Thu 10 Dec')}
+];
+const STEPS=[L('Carpetas','Folders'),L('Ficha','Profile'),L('Verdad','Ground truth'),L('Sistemas y documentos','Systems & documents'),L('Trampas y preguntas','Traps & questions'),L('Carga en Talonic','Load into Talonic'),L('Medición','Measurement')];
+/* progress: steps completed per batch, and which batch has the next step lined up */
+const PROG={1:3,2:1,3:1,4:1,5:1}, NEXT_BATCH=1;
+const WHY=[
+ [L('Medir el tiempo hasta estar listo','Measure time-to-live'),L('Cuánto tarda Talonic desde que una empresa conecta sus datos hasta que responde bien.','How long Talonic takes from the moment a company connects its data until it answers correctly.')],
+ [L('Probar lo que rompe a otras herramientas','Test what breaks other tools'),L('Sistemas mezclados, el mismo cliente con IDs distintos, 10 idiomas y facturas electrónicas de 7 países.','Mixed systems, the same customer under different IDs, 10 languages and e-invoices from 7 countries.')],
+ [L('Comparar contra una respuesta conocida','Compare against a known answer'),L('Cada empresa trae preguntas con su respuesta exacta, para medir aciertos y comparar con Copilot o ChatGPT.','Each company ships questions with exact answers, to score accuracy and compare with Copilot or ChatGPT.')]
+];
+const FLOW=[
+ [L('Ficha','Profile'),L('Sector, tamaño, país, sistemas y quién hace qué.','Sector, size, country, systems and who does what.')],
+ [L('La verdad','Ground truth'),L('Clientes, proveedores, productos y 12–24 meses de transacciones.','Customers, suppliers, products and 12–24 months of transactions.')],
+ [L('Sistemas y documentos','Systems & documents'),L('Exportaciones con los campos e IDs de cada sistema, más facturas, contratos, emails y reuniones.','Exports with each system’s own fields and IDs, plus invoices, contracts, emails and meetings.')],
+ [L('Trampas','Traps'),L('Duplicados, el mismo cliente con otro nombre, montos que no cuadran, documentos que faltan.','Duplicates, one customer under another name, amounts that don’t match, missing documents.')],
+ [L('Preguntas','Questions'),L('Unas 25 por empresa, con su respuesta exacta y de dónde sale.','About 25 per company, each with its exact answer and source.')]
+];
+const METRICS=[
+ [L('Tiempo de ingesta','Ingestion time'),L('Desde que se conectan los datos hasta que todo está procesado.','From connecting the data until everything is processed.')],
+ [L('Primera respuesta útil','First useful answer'),L('Cuánto tarda en responder bien la primera pregunta.','Time until the first question is answered correctly.')],
+ [L('Cruce entre sistemas','Cross-system matching'),L('% de clientes, proveedores y productos bien unidos entre sistemas.','% of customers, suppliers and products correctly linked across systems.')],
+ [L('Precisión','Accuracy'),L('% de preguntas de prueba respondidas correctamente.','% of test questions answered correctly.')],
+ [L('Comparación','Benchmark'),L('Las mismas preguntas en Copilot o ChatGPT.','The same questions in Copilot or ChatGPT.')]
+];
+const EINV_LIST='ARCA · XRechnung · Chorus Pro · KSeF · NF-e · FatturaPA · Verifactu';
+
+let lang='en', filt=0;
+try{lang=localStorage.getItem('tl-synth-lang')||'en'}catch(e){}
+const tr=x=>x==null?'':(typeof x==='string'?x:x[lang]);
+const t=k=>tr(T[k]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const srcName=s=>tr(s[1])+(s[3]?' ('+s[3]+')':'');
+const vis=c=>!filt||c.lote===filt;
+const state=(lote,i)=>i<PROG[lote]?'done':(i===PROG[lote]&&lote===NEXT_BATCH?'next':'todo');
+const $=id=>document.getElementById(id);
+
+function renderStatic(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=t(el.dataset.t)});
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  $('meta').innerHTML=['owner','updated','launch'].map(k=>`<span class="tag">${esc(t(k))}</span>`).join('');
+  $('callout').innerHTML=t('callout');
+}
+function renderKpis(){
+  const n=C.map(c=>c.src.length), total=n.reduce((a,b)=>a+b,0);
+  const cc=[...new Set(C.map(c=>c.cc))], lg=[...new Set(C.flatMap(c=>c.langs))];
+  const einv=C.filter(c=>c.src.some(s=>s[0]==='einv')).length;
+  const doneSteps=C.reduce((a,c)=>a+PROG[c.lote],0), allSteps=C.length*STEPS.length, pct=Math.round(doneSteps/allSteps*100);
+  const tiles=[
+    [t('kCo'),C.length,t('kCoS')],
+    [t('kCc'),cc.length,cc.join(' · ')],
+    [t('kLg'),lg.length,lg.join(' · ')],
+    [t('kSrc'),total,t('between').replace('{a}',Math.min(...n)).replace('{b}',Math.max(...n))],
+    [t('kEinv'),einv,EINV_LIST],
+    [t('kProg'),pct+'%',`<div class="meter" role="img" aria-label="${pct}%"><i style="width:${pct}%"></i></div>${doneSteps} ${t('of')} ${allSteps} ${t('steps')}`]
+  ];
+  $('kpis').innerHTML=tiles.map(([l,v,s])=>`<div class="tile"><div class="lbl">${esc(l)}</div><div class="val">${v}</div><div class="sub">${s}</div></div>`).join('');
+}
+function renderWhy(){
+  $('why').innerHTML=WHY.map(([h,p],i)=>`<div class="card"><div class="num">0${i+1}</div><h3>${esc(tr(h))}</h3><p>${esc(tr(p))}</p></div>`).join('');
+  $('flow').innerHTML=FLOW.map(([h,p],i)=>`<div class="card"><div class="num">0${i+1}</div><h3>${esc(tr(h))}</h3><p>${esc(tr(p))}</p></div>`).join('');
+  $('metrics').innerHTML=METRICS.map(([h,p])=>`<div class="card"><h3 style="margin-top:0">${esc(tr(h))}</h3><p>${esc(tr(p))}</p><span class="pend">${esc(t('pending'))}</span></div>`).join('');
+}
+function renderFilters(){
+  const opts=[[0,t('all')],...LOTES.map(l=>[l.n,t('batch')+' '+l.n])];
+  $('filters').setAttribute('aria-label',t('batch'));
+  $('filters').innerHTML=opts.map(([v,l])=>`<button type="button" class="chipbtn" data-f="${v}" aria-pressed="${filt===v}">${esc(l)}</button>`).join('');
+  $('legend').innerHTML=`<span><i class="dot done"></i>${esc(t('done'))}</span><span><i class="dot next"></i>${esc(t('next'))}</span><span><i class="dot todo"></i>${esc(t('todo'))}</span><span class="stepnames">${esc(t('stepsLbl'))}: ${STEPS.map((s,i)=>(i+1)+' '+esc(tr(s))).join(' · ')}</span>`;
+}
+function card(c){
+  return `<div class="co" role="button" tabindex="0" data-id="${c.id}" aria-haspopup="dialog">
+    <div class="top"><span class="id">${c.id} · ${esc(tr(c.country))}</span><span class="lg">${c.langs.join(' · ')}</span></div>
+    <h4>${esc(c.name)}</h4>
+    <div class="m">${esc(tr(c.sector))} · ${esc(c.city)} · ${c.emp} ${esc(t('people'))} · ${esc(c.cur)}</div>
+    <div class="chips">${c.src.map(s=>`<span class="chip">${esc(srcName(s))}</span>`).join('')}</div>
+    <div class="pair"><div><div class="h">${esc(t('tests'))}</div><p>${esc(tr(c.tests))}</p></div><div><div class="h">${esc(t('hard'))}</div><p>${esc(tr(c.gap))}</p></div></div>
+    <div class="more">${esc(t('view'))} →</div></div>`;
+}
+function renderRows(){
+  $('rows').innerHTML=LOTES.filter(l=>!filt||l.n===filt).map(l=>{
+    const d=PROG[l.n];
+    const bars=STEPS.map((s,i)=>`<i class="${state(l.n,i)}" title="${esc((i+1)+'. '+tr(s)+' · '+t(state(l.n,i)))}"></i>`).join('');
+    const nx=state(l.n,d)==='next'?`<br>${esc(t('next'))}: <b>${esc(tr(STEPS[d]))}</b>`:'';
+    return `<div class="lrow"><div class="lote"><div class="k">${esc(t('batch'))} ${l.n}</div><h3>${esc(tr(l.t))}</h3><p>${esc(tr(l.d))}</p><span class="date">${esc(tr(l.date))}</span>
+      <div class="steps" role="img" aria-label="${d}/${STEPS.length}">${bars}</div>
+      <div class="stxt"><b>${d}/${STEPS.length}</b> · ${esc(tr(STEPS[d-1]))} ✓${nx}</div></div>
+      ${C.filter(c=>c.lote===l.n).map(card).join('')}</div>`;
+  }).join('');
+}
+function renderMatrix(){
+  const cs=C.filter(vis);
+  const head=`<thead><tr><th scope="col">${esc(t('source'))}</th>${cs.map(c=>`<th scope="col"><small>${c.id} · ${c.cc}</small>${esc(c.short)}</th>`).join('')}</tr></thead>`;
+  const cell=(c,k)=>{
+    const ss=c.src.filter(s=>s[0]===k), g=new Map();
+    ss.forEach(s=>{const n=tr(s[1]);if(!g.has(n))g.set(n,[]);if(s[3])g.get(n).push(s[3])});
+    return ss.length?`<td class="y">${[...g].map(([n,e])=>esc(n+(e.length?' ('+e.join(', ')+')':''))).join('<br>')}</td>`:`<td class="n"><span aria-label="${esc(t('none'))}">—</span></td>`;
+  };
+  const body=CATS.map(([k,l])=>`<tr><th scope="row">${esc(tr(l))}</th>${cs.map(c=>cell(c,k)).join('')}</tr>`).join('')
+    +`<tr class="tot"><th scope="row">${esc(t('total'))}</th>${cs.map(c=>`<td>${c.src.length}</td>`).join('')}</tr>`;
+  $('matrix').innerHTML=head+`<tbody>${body}</tbody>`;
+}
+function openCo(id){
+  const c=C.find(x=>x.id===id); if(!c) return;
+  const groups=CATS.filter(([k])=>c.src.some(s=>s[0]===k)).map(([k,l])=>`<div class="c">${esc(tr(l))}</div><div class="s">${
+    c.src.filter(s=>s[0]===k).map(s=>`<div><b>${esc(srcName(s))}</b>${s[2]?`<div class="chips">${s[2].map(f=>`<span class="chip">${esc(f)}</span>`).join('')}</div>`:''}</div>`).join('')}</div>`).join('');
+  const steps=STEPS.map((s,i)=>{const st=state(c.lote,i);return `<span class="st ${st}"><i class="dot ${st}"></i>${i+1}. ${esc(tr(s))} <span style="color:var(--ink-2)">· ${esc(t(st))}</span></span>`}).join('');
+  $('dlgBody').innerHTML=`<div class="dh">
+      <button type="button" class="x" id="dlgClose" aria-label="${esc(t('close'))}">×</button>
+      <div class="eyebrow" style="margin:0">${c.id} · ${esc(t('batch'))} ${c.lote} · ${esc(tr(c.country))}</div>
+      <h3 id="dlgTitle">${esc(c.name)}</h3>
+      <div class="m">${esc(tr(c.sector))}</div>
+      <div class="facts"><div><span>${esc(t('city'))}</span>${esc(c.city)}</div><div><span>${esc(t('emp'))}</span>${c.emp}</div><div><span>${esc(t('cur'))}</span>${esc(c.cur)}</div><div><span>${esc(t('langs'))}</span>${c.langs.map(x=>esc(tr(LANGN[x]))).join(', ')}</div></div>
+    </div>
+    <div class="db">
+      ${ABOUT[c.id]?`<div><div class="h">${esc(t('about'))}</div><p class="about">${esc(tr(ABOUT[c.id]))}</p></div>`:''}
+      <div><div class="h">${esc(t('hands'))} · ${c.src.length}</div><div class="src">${groups}</div></div>
+      <div class="twocol"><div><div class="h">${esc(t('tests'))}</div><p>${esc(tr(c.tests))}</p></div><div><div class="h">${esc(t('hard'))}</div><p>${esc(tr(c.gap))}</p></div></div>
+      ${c.ficha?(f=>`<div><div class="h">${esc(t('profile'))} · <span style="color:var(--ok)">${esc(t('done'))} ✓</span></div><div class="facts f3">${[['founded',f.founded],['rev25',f.rev],['custN',f.cust],['suppN',f.supp],['period',f.period],['toGen',f.gen]].map(([k,v])=>`<div><span>${esc(t(k))}</span>${esc(tr(v))}</div>`).join('')}</div><p class="fnote">${esc(t('fichaFile'))} <code>_CONTROL/ficha.md</code>${c.verdad?` · ${esc(t('truthFile'))} <code>_CONTROL/verdad/</code>`:''}</p></div>`)(c.ficha):''}
+      <div><div class="h">${esc(t('sample'))}</div><p class="q">${esc(tr(c.q))}</p></div>
+      <div><div class="h">${esc(t('progress'))}</div><div class="stl">${steps}</div></div>
+      ${(o=>o?`<div><div class="h">${esc(t('orgShort'))}</div><p style="margin:0;font-size:14px">${esc(t('orgDlg').replace('{n}',o.people.length).replace('{p}',o.personas.map(x=>x.k+' '+(o.people.find(p=>p[0]===x.p)||[])[1]).join(' · ')))}</p><button type="button" class="btn" data-goorg="${c.id}">${esc(t('orgBtn'))} →</button></div>`:'')(ORGD()[c.id])}
+      <div><div class="h">${esc(t('folder'))}</div><div class="path">${esc(t('desktop'))} / EMPRESAS / ${esc(c.folder)} / _CONTROL · DATOS</div>${(ARCHD()[c.id])?`<button type="button" class="btn" data-gofiles="${c.id}">${esc(t('fiBtn'))} →</button>`:''}</div>
+    </div>`;
+  $('dlgClose').onclick=()=>$('dlg').close();
+  $('dlg').showModal();
+}
+const ACC={full:[L('Acceso total','Full access'),L('Todo, incluida la administración.','Everything, including admin.')],
+  fin:[L('Finanzas','Finance'),L('Contabilidad, facturas, bancos y pagos.','Accounting, invoices, bank and payments.')],
+  sales:[L('Ventas y CRM','Sales & CRM'),L('CRM, propuestas, contratos y correo con clientes.','CRM, proposals, contracts and customer email.')],
+  ops:[L('Operaciones','Operations'),L('Los sistemas y archivos de su área.','The systems and files of their area.')],
+  hr:[L('RRHH (sensible)','HR (sensitive)'),L('Sueldos y legajos. Nadie más los ve.','Payroll and employee files. Nobody else sees them.')],
+  own:[L('Solo lo propio','Own work only'),L('Su correo, sus archivos y sus clientes.','Their own email, files and customers.')]};
+const TECH={Low:[1,L('Bajo','Low')],Medium:[2,L('Medio','Medium')],High:[3,L('Alto','High')]};
+let orgSel='01';
+const ORGD=()=>(window.ORG&&window.ORG.companies)||{};
+const accChip=k=>`<span class="acc ${k}">${esc(tr(ACC[k][0]))}</span>`;
+function pcard(p,pa){
+  const [id,name,tl,te,,team,acc]=p;
+  return `<div class="pc${pa[id]?' is-p':''}"><div class="pn">${esc(name)}</div><div class="pt">${esc(te)}</div>${tl!==te?`<div class="pl">${esc(tl)}</div>`:''}
+    <div class="pm">${pa[id]?`<span class="pb">Persona ${pa[id]}</span>`:''}${accChip(acc)}${team?`<span class="team">${esc(t('inTeam').replace('{n}',team))}</span>`:''}</div></div>`;
+}
+function osub(ps,id,pa){const ch=ps.filter(p=>p[4]===id);return ch.length?`<div class="org-sub">${ch.map(p=>pcard(p,pa)+osub(ps,p[0],pa)).join('')}</div>`:''}
+function renderOrg(){
+  const O=ORGD(), ids=Object.keys(O).sort();
+  if(!ids.length){$('orgPick').innerHTML='';$('orgView').innerHTML=`<p class="sec-note">${esc(t('noOrg'))}</p>`;return}
+  if(!O[orgSel]) orgSel=ids[0];
+  $('orgPick').setAttribute('aria-label',t('company'));
+  $('orgPick').innerHTML=ids.map(id=>{const c=C.find(x=>x.id===id);return `<button type="button" class="chipbtn" data-org="${id}" aria-pressed="${orgSel===id}">${id} · ${esc(c?c.short:O[id].name)}</button>`}).join('');
+  const o=O[orgSel], ps=o.people, pa={}, c=C.find(x=>x.id===orgSel)||{};
+  o.personas.forEach(x=>pa[x.p]=x.k);
+  const root=ps.find(p=>!p[4]), kids=ps.filter(p=>p[4]===root[0]);
+  const sum=t('orgSum').replace('{e}',o.employees).replace('{n}',ps.length).replace('{t}',ps.reduce((a,p)=>a+p[5],0));
+  const byId=Object.fromEntries(ps.map(p=>[p[0],p]));
+  const pers=o.personas.map(x=>{const p=byId[x.p], tk=TECH[x.tech]||TECH.Medium;
+    return `<div class="card pers"><div class="who"><div class="pk" aria-label="Persona ${x.k}">${x.k}</div><div><b>${esc(p[1])}</b><span>${esc(p[3])}</span></div></div>
+      <div><div class="h">${esc(t('goal'))}</div><p>${esc(x.goal)}</p></div>
+      <div><div class="h">${esc(t('firstQ'))}</div><p class="q">${esc(x.q)}</p></div>
+      <div><div class="h">${esc(t('connects'))}</div><div class="chips">${x.connects.map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</div></div>
+      <div><div class="h">${esc(t('mustNot'))}</div><p>${esc(x.no)}</p></div>
+      <div><div class="h">${esc(t('techL'))}</div><p><span class="tech" aria-hidden="true">${[1,2,3].map(i=>`<i class="${i<=tk[0]?'on':''}"></i>`).join('')}</span>${esc(tr(tk[1]))} · ${accChip(p[6])}</p></div></div>`}).join('');
+  $('orgView').innerHTML=`<div class="org-top"><div><div class="eyebrow" style="margin:0">${orgSel} · ${esc(tr(c.country||''))} · ${esc(tr(c.sector||''))}</div><h3>${esc(o.name)}</h3><div class="m">${esc(sum)}</div></div></div>
+    <div class="org"><div class="org-root">${pcard(root,pa)}</div>
+      <div class="org-cols" style="--n:${kids.length}">${kids.map(k=>`<div class="org-col">${pcard(k,pa)}${osub(ps,k[0],pa)}</div>`).join('')}</div></div>
+    <div class="h h2s">${esc(t('accTitle'))}</div>
+    <div class="acc-def" style="margin-top:0">${Object.keys(ACC).map(k=>`<div>${accChip(k)}<span>${esc(tr(ACC[k][1]))}</span></div>`).join('')}</div>
+    <div class="h h2s">${esc(t('persTitle'))}</div>
+    <div class="personas">${pers}</div>`;
+}
+let fiSel='01';
+const ARCHD=()=>(window.ARCH&&window.ARCH.companies)||{};
+const loc=()=>lang==='es'?'es-AR':'en-GB';
+const cnum=n=>{if(n==null)return null;if(typeof n==='number')return{v:n,a:false};const v=+String(n).replace(/[^0-9]/g,'');return{v,a:true}};
+const cfmt=(c,pre)=>(c.a?'≈ ':'')+(pre||'')+c.v.toLocaleString(loc());
+function agg(nd){
+  if(nd.f!=null){const c=cnum(nd.n);return{d:nd.s==='d',p:nd.s==='p',ty:new Set(nd.t),dn:nd.s==='d'&&c?c.v:0,pn:nd.s==='p'&&c?c.v:0}}
+  const r={d:false,p:false,ty:new Set(),dn:0,pn:0};
+  nd.c.forEach(ch=>{const a=agg(ch);r.d=r.d||a.d;r.p=r.p||a.p;a.ty.forEach(x=>r.ty.add(x));r.dn+=a.dn;r.pn+=a.pn});
+  if(!nd.c.length){r.p=nd.s==='p';r.d=nd.s==='d'}
+  return r;
+}
+const stOf=a=>a.d&&a.p?'m':(a.d?'d':'p');
+const stLbl=s=>t(s==='d'?'fiExists':s==='p'?'fiPlan':'fiMixed');
+const tyChips=ty=>[...ty].map(x=>`<span class="ty">${esc(x)}</span>`).join('');
+function fname(nd){
+  if(Array.isArray(nd.f)){
+    const ext=nd.t.length===1?'.'+nd.t[0]:'';
+    return `<span class="fnames">${nd.f.map(n=>`<span>${esc(/\.[a-z0-9]{2,4}$/i.test(n)?n:n+ext)}</span>`).join('')}</span>`;
+  }
+  return `<span class="fn">${esc(nd.f)}</span>`;
+}
+function fileRow(nd){
+  const c=cnum(nd.n);
+  return `<div class="fl ${nd.s}"><span class="tn"><span class="sd ${nd.s}" title="${esc(stLbl(nd.s))}"></span>${fname(nd)}</span>
+    <span class="fmeta">${tyChips(nd.t)}<span class="cnt">${c?esc(cfmt(c,'×')):''}</span></span></div>`;
+}
+function dirNode(nd,depth,ctl){
+  const a=agg(nd), st=stOf(a), open=depth===0||(depth===1&&!ctl);
+  const cnt=a.dn&&a.pn?`${a.dn.toLocaleString(loc())} + ≈ ${a.pn.toLocaleString(loc())}`:(a.dn?a.dn.toLocaleString(loc()):(a.pn?'≈ '+a.pn.toLocaleString(loc()):''));
+  const isCtl=depth===0&&nd.d==='_CONTROL';
+  return `<details class="${st}"${open?' open':''}><summary><span class="tn"><span class="car" aria-hidden="true">▶</span><span class="sd ${st}" title="${esc(stLbl(st))}"></span><span class="fd">${esc(nd.d)}</span>${nd.x?`<span class="rep" title="${esc(t('fiRep').replace('{n}',nd.x))}">×${nd.x}</span>`:''}${isCtl?`<span class="ctl">${esc(t('fiCtl'))}</span>`:''}</span>
+    <span class="fmeta">${tyChips(a.ty)}<span class="cnt">${esc(cnt)}</span></span></summary>
+    ${nd.c.map(ch=>ch.f!=null?fileRow(ch):dirNode(ch,depth+1,ctl||isCtl)).join('')}</details>`;
+}
+function renderFiles(){
+  const A=ARCHD(), ids=Object.keys(A).sort();
+  if(!ids.length){$('fiPick').innerHTML='';$('fiView').innerHTML=`<p class="sec-note">${esc(t('noFi'))}</p>`;return}
+  if(!A[fiSel]) fiSel=ids[0];
+  $('fiPick').setAttribute('aria-label',t('company'));
+  $('fiPick').innerHTML=ids.map(id=>{const c=C.find(x=>x.id===id);return `<button type="button" class="chipbtn" data-fi="${id}" aria-pressed="${fiSel===id}">${id} · ${esc(c?c.short:id)}</button>`}).join('');
+  const o=A[fiSel], c=C.find(x=>x.id===fiSel)||{};
+  const pn=o.tree.reduce((s,n)=>s+agg(n).pn,0);
+  const sum=t('fiSum').replace('{d}',o.done.toLocaleString(loc()))+(pn?' · '+t('fiSumP').replace('{p}',pn.toLocaleString(loc())):'');
+  $('fiView').innerHTML=`<div class="ft-head"><div><div class="eyebrow" style="margin:0">${fiSel} · ${esc(tr(c.country||''))} · ${esc(tr(c.sector||''))}</div><h3>${esc(c.name||'')}</h3><div class="m">${esc(sum)}</div></div>
+      <div class="ft-tools">${o.draft?`<span class="draft">${esc(t('fiDraft'))}</span>`:''}<button type="button" class="chipbtn" data-fiall="1">${esc(t('fiOpen'))}</button><button type="button" class="chipbtn" data-fiall="0">${esc(t('fiClose'))}</button></div></div>
+    <div class="ft-leg"><span><i class="sd d"></i>${esc(t('fiExists'))}</span><span><i class="sd m"></i>${esc(t('fiMixed'))}</span><span><i class="sd p"></i>${esc(t('fiPlan'))}</span></div>
+    <div class="tree">${o.tree.map(n=>dirNode(n,0,false)).join('')}</div>`;
+}
+function renderAll(){renderStatic();renderKpis();renderWhy();renderFilters();renderRows();renderMatrix();renderFiles();renderOrg()}
+
+function streaks(){
+  let p='';
+  for(let i=0;i<46;i++){
+    const k=i/45, w=Math.sin(Math.PI*k);
+    const x0=470+k*300, y0=-30, x1=1160+k*90, y1=680;
+    const c1x=600+k*210, c1y=170+k*50, c2x=860+k*150, c2y=430-k*40;
+    p+=`<path d="M${x0.toFixed(1)} ${y0} C${c1x.toFixed(1)} ${c1y.toFixed(1)} ${c2x.toFixed(1)} ${c2y.toFixed(1)} ${x1.toFixed(1)} ${y1}" fill="none" stroke="#6b43c9" stroke-opacity="${(0.05+0.55*w*w).toFixed(3)}" stroke-width="${(0.5+1.1*w).toFixed(2)}"/>`;
+  }
+  document.querySelector('.streaks').innerHTML=p;
+}
+
+document.addEventListener('click',e=>{
+  const lb=e.target.closest('.seg button');
+  if(lb){lang=lb.dataset.lang;try{localStorage.setItem('tl-synth-lang',lang)}catch(_){};renderAll();return}
+  const fi=e.target.closest('[data-fi]');
+  if(fi){fiSel=fi.dataset.fi;renderFiles();return}
+  const fa=e.target.closest('[data-fiall]');
+  if(fa){const op=fa.dataset.fiall==='1';document.querySelectorAll('#fiView details').forEach(d=>{d.open=op});return}
+  const gf=e.target.closest('[data-gofiles]');
+  if(gf){fiSel=gf.dataset.gofiles;$('dlg').close();renderFiles();$('files').scrollIntoView({behavior:'smooth'});return}
+  const ob=e.target.closest('[data-org]');
+  if(ob){orgSel=ob.dataset.org;renderOrg();return}
+  const go=e.target.closest('[data-goorg]');
+  if(go){orgSel=go.dataset.goorg;$('dlg').close();renderOrg();$('org').scrollIntoView({behavior:'smooth'});return}
+  const fb=e.target.closest('.chipbtn');
+  if(fb){filt=+fb.dataset.f;renderFilters();renderRows();renderMatrix();return}
+  const co=e.target.closest('.co');
+  if(co){openCo(co.dataset.id)}
+});
+document.addEventListener('keydown',e=>{
+  const co=e.target.closest&&e.target.closest('.co');
+  if(co&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openCo(co.dataset.id)}
+});
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+$('logo').addEventListener('error',function(){const s=document.createElement('span');s.className='wordmark';s.textContent='Talonic';this.replaceWith(s)});
+streaks();renderAll();
+</script>
+</body>
+</html>

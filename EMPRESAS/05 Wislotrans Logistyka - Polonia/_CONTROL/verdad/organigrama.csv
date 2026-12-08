@@ -1,0 +1,14 @@
+﻿id,name,title_local,title_en,reports_to,team_size,access
+wt01,Krzysztof Nowak,Prezes Zarządu,CEO,,0,full
+wt13,Łukasz Krawczyk,Administrator IT,IT administrator,wt01,0,full
+wt02,Agnieszka Wiśniewska,Dyrektor Finansowa,CFO,wt01,0,fin
+wt03,Marta Kowalczyk,Główna Księgowa,Chief accountant,wt02,5,fin
+wt08,Ewa Szymańska,Kierownik ds. Rozliczeń,Billing manager,wt02,4,fin
+wt12,Monika Mazur,Specjalista ds. Kadr i Płac,HR & payroll specialist,wt02,2,hr
+wt04,Paweł Zieliński,Dyrektor Operacyjny,COO,wt01,0,ops
+wt05,Tomasz Wójcik,Kierownik Spedycji,Head of dispatch,wt04,12,ops
+wt06,Kamil Lewandowski,Spedytor,Dispatcher,wt05,0,own
+wt07,Grzegorz Kamiński,Kierownik Floty,Fleet manager (drivers),wt04,241,ops
+wt11,Piotr Jankowski,Kierownik Magazynu,Warehouse manager,wt04,18,ops
+wt10,Joanna Kozłowska,Specjalista ds. Reklamacji,Claims specialist,wt04,0,own
+wt09,Michał Dąbrowski,Dyrektor Handlowy,Sales director,wt01,5,sales

@@ -1,0 +1,191 @@
+{
+  "company": "Brote Sur Comunicación S.R.L.",
+  "employees": 15,
+  "access_levels": {
+    "full": "Full access",
+    "fin": "Finance",
+    "sales": "Sales & CRM",
+    "ops": "Operations",
+    "hr": "HR (sensitive)",
+    "own": "Own work only"
+  },
+  "people": [
+    {
+      "id": "bs01",
+      "name": "Valeria Ponce",
+      "title_local": "Socia fundadora y directora general",
+      "title_en": "Founding partner & managing director",
+      "reports_to": null,
+      "team_size": 0,
+      "access": "full"
+    },
+    {
+      "id": "bs02",
+      "name": "Tomás Ledesma",
+      "title_local": "Socio y director creativo",
+      "title_en": "Partner & creative director",
+      "reports_to": "bs01",
+      "team_size": 0,
+      "access": "full"
+    },
+    {
+      "id": "bs08",
+      "name": "Rocío Benítez",
+      "title_local": "Directora de arte",
+      "title_en": "Art director",
+      "reports_to": "bs02",
+      "team_size": 0,
+      "access": "own"
+    },
+    {
+      "id": "bs09",
+      "name": "Ignacio Vera",
+      "title_local": "Diseñador gráfico senior",
+      "title_en": "Senior graphic designer",
+      "reports_to": "bs08",
+      "team_size": 0,
+      "access": "own"
+    },
+    {
+      "id": "bs10",
+      "name": "Camila Ortiz",
+      "title_local": "Diseñadora gráfica",
+      "title_en": "Graphic designer",
+      "reports_to": "bs08",
+      "team_size": 0,
+      "access": "own"
+    },
+    {
+      "id": "bs11",
+      "name": "Santiago Aguirre",
+      "title_local": "Redactor creativo",
+      "title_en": "Copywriter",
+      "reports_to": "bs02",
+      "team_size": 0,
+      "access": "own"
+    },
+    {
+      "id": "bs12",
+      "name": "Lucía Morales",
+      "title_local": "Community manager",
+      "title_en": "Community manager",
+      "reports_to": "bs02",
+      "team_size": 0,
+      "access": "own"
+    },
+    {
+      "id": "bs15",
+      "name": "Bruno Castro",
+      "title_local": "Pasante",
+      "title_en": "Intern",
+      "reports_to": "bs12",
+      "team_size": 0,
+      "access": "own"
+    },
+    {
+      "id": "bs13",
+      "name": "Nicolás Herrera",
+      "title_local": "Productor audiovisual",
+      "title_en": "Video producer",
+      "reports_to": "bs02",
+      "team_size": 0,
+      "access": "own"
+    },
+    {
+      "id": "bs03",
+      "name": "Carolina Méndez",
+      "title_local": "Responsable de administración y finanzas",
+      "title_en": "Head of admin & finance",
+      "reports_to": "bs01",
+      "team_size": 0,
+      "access": "fin"
+    },
+    {
+      "id": "bs04",
+      "name": "Luciano Ferreyra",
+      "title_local": "Asistente administrativo",
+      "title_en": "Admin assistant",
+      "reports_to": "bs03",
+      "team_size": 0,
+      "access": "fin"
+    },
+    {
+      "id": "bs05",
+      "name": "Julieta Sosa",
+      "title_local": "Directora de cuentas",
+      "title_en": "Account director",
+      "reports_to": "bs01",
+      "team_size": 0,
+      "access": "sales"
+    },
+    {
+      "id": "bs06",
+      "name": "Agustina Paz",
+      "title_local": "Ejecutiva de cuentas",
+      "title_en": "Account executive",
+      "reports_to": "bs05",
+      "team_size": 0,
+      "access": "own"
+    },
+    {
+      "id": "bs07",
+      "name": "Facundo Romero",
+      "title_local": "Ejecutivo de cuentas",
+      "title_en": "Account executive",
+      "reports_to": "bs05",
+      "team_size": 0,
+      "access": "own"
+    },
+    {
+      "id": "bs14",
+      "name": "Florencia Giménez",
+      "title_local": "Planner de medios",
+      "title_en": "Media planner",
+      "reports_to": "bs05",
+      "team_size": 0,
+      "access": "own"
+    }
+  ],
+  "personas": [
+    {
+      "k": "A",
+      "p": "bs01",
+      "goal": "See which clients are profitable and who owes the agency money, without asking for a spreadsheet.",
+      "q": "Which clients owe us money for more than 60 days, and how much in total?",
+      "connects": [
+        "Gmail",
+        "Google Drive",
+        "ARCA"
+      ],
+      "no": "Nothing restricted (owner).",
+      "tech": "Medium"
+    },
+    {
+      "k": "B",
+      "p": "bs03",
+      "goal": "Stop matching ARCA invoices against Mercado Pago payments by hand every month.",
+      "q": "Which invoices issued this month have no matching payment in Mercado Pago?",
+      "connects": [
+        "ARCA",
+        "Colppy",
+        "Mercado Pago",
+        "Google Drive"
+      ],
+      "no": "Partners' private email and client creative work.",
+      "tech": "Medium"
+    },
+    {
+      "k": "C",
+      "p": "bs05",
+      "goal": "Walk into every client meeting knowing what was promised, quoted and delivered.",
+      "q": "Summarise everything we agreed with this client in the last three months: emails, Meet calls and proposals.",
+      "connects": [
+        "Gmail",
+        "Google Drive",
+        "Google Meet"
+      ],
+      "no": "Salaries, partner margins and other teams' email.",
+      "tech": "High"
+    }
+  ]
+}

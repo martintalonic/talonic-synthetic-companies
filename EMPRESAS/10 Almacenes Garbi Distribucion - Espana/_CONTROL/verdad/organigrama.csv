@@ -1,0 +1,12 @@
+﻿id,name,title_local,title_en,reports_to,team_size,access
+ga01,Jordi Garbí Puig,Fundador i CEO,Founder & CEO,,0,full
+ga10,Sergi Pujol,Responsable de sistemes,IT & integrations lead,ga01,0,full
+ga02,Montserrat Vidal,Directora financera,CFO,ga01,0,fin
+ga03,Núria Ferrer,Comptable,Accountant,ga02,1,fin
+ga09,Elena Font,RRHH i administració,HR & office admin,ga02,0,hr
+ga04,Pau Soler,Responsable d'ecommerce,Head of e-commerce,ga01,3,sales
+ga05,Laura Serra,Marketplace manager (Amazon),"Marketplace manager, Amazon",ga04,1,sales
+ga11,Carla Riera,Gestora de comptes B2B,B2B account manager,ga04,1,sales
+ga07,Anna Martí,Atenció al client i devolucions,Customer service & returns,ga04,4,own
+ga06,Marc Roca,Cap de magatzem i logística,Warehouse & logistics lead,ga01,27,ops
+ga08,Xavier Bosch,Compres i proveïdors,Purchasing,ga01,2,ops

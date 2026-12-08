@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.DS_Store
+# Regenerable from the generators
+EMPRESAS/*/DATOS/
+MUESTRAS/
+# Built and published centrally
+talonic-dashboard/archivos.js
+EMPRESAS/lote1_verdad.zip

@@ -1,0 +1,13 @@
+﻿id,name,title_local,title_en,reports_to,team_size,access
+mv01,Alessandro Bianchi,Amministratore delegato,CEO,,0,full
+mv12,Simone Mancini,Responsabile IT e sistemi,IT & systems,mv01,1,full
+mv07,Elena Marino,Responsabile qualità e regolatorio (PRRC),Quality & regulatory lead (PRRC),mv01,3,ops
+mv08,Davide Bruno,Responsabile magazzino e logistica,Warehouse & logistics manager,mv01,30,ops
+mv02,Giulia Romano,Responsabile amministrazione e finanza,CFO,mv01,4,fin
+mv03,Francesca Colombo,Contabile fornitori,Accounts payable clerk,mv02,0,fin
+mv10,Roberto Conti,Responsabile acquisti,Purchasing manager,mv02,2,ops
+mv11,Valentina De Luca,Risorse umane,HR,mv02,1,hr
+mv04,Luca Ricci,Direttore commerciale,Sales director,mv01,10,sales
+mv05,Marco Esposito,Area manager Emilia-Romagna,"Area manager, Emilia-Romagna",mv04,18,sales
+mv06,Chiara Greco,Responsabile ufficio gare,Tenders office lead,mv04,3,sales
+mv09,Sara Gallo,Customer service ospedali,Hospital customer service,mv04,6,own

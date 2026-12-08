@@ -1,0 +1,153 @@
+{
+  "company": "Calderbrook Lettings & Estates Ltd",
+  "employees": 40,
+  "access_levels": {
+    "full": "Full access",
+    "fin": "Finance",
+    "sales": "Sales & CRM",
+    "ops": "Operations",
+    "hr": "HR (sensitive)",
+    "own": "Own work only"
+  },
+  "people": [
+    {
+      "id": "cb01",
+      "name": "Richard Hale",
+      "title_local": "Managing Director",
+      "title_en": "Managing director",
+      "reports_to": null,
+      "team_size": 0,
+      "access": "full"
+    },
+    {
+      "id": "cb02",
+      "name": "Emma Walsh",
+      "title_local": "Lettings Director",
+      "title_en": "Lettings director",
+      "reports_to": "cb01",
+      "team_size": 4,
+      "access": "ops"
+    },
+    {
+      "id": "cb03",
+      "name": "James Thornton",
+      "title_local": "Senior Lettings Negotiator",
+      "title_en": "Senior lettings negotiator",
+      "reports_to": "cb02",
+      "team_size": 5,
+      "access": "own"
+    },
+    {
+      "id": "cb04",
+      "name": "Priya Shah",
+      "title_local": "Head of Property Management",
+      "title_en": "Head of property management",
+      "reports_to": "cb01",
+      "team_size": 6,
+      "access": "ops"
+    },
+    {
+      "id": "cb05",
+      "name": "Daniel Hughes",
+      "title_local": "Property Manager, North Leeds",
+      "title_en": "Property manager, North Leeds portfolio",
+      "reports_to": "cb04",
+      "team_size": 3,
+      "access": "own"
+    },
+    {
+      "id": "cb06",
+      "name": "Sophie Clarke",
+      "title_local": "Property Manager, City Centre",
+      "title_en": "Property manager, city centre portfolio",
+      "reports_to": "cb04",
+      "team_size": 3,
+      "access": "own"
+    },
+    {
+      "id": "cb07",
+      "name": "Mark Bennett",
+      "title_local": "Maintenance Coordinator",
+      "title_en": "Maintenance coordinator",
+      "reports_to": "cb04",
+      "team_size": 2,
+      "access": "own"
+    },
+    {
+      "id": "cb08",
+      "name": "Rachel Moore",
+      "title_local": "Compliance Officer",
+      "title_en": "Compliance officer",
+      "reports_to": "cb01",
+      "team_size": 0,
+      "access": "ops"
+    },
+    {
+      "id": "cb09",
+      "name": "Gareth Lloyd",
+      "title_local": "Finance Manager",
+      "title_en": "Finance manager",
+      "reports_to": "cb01",
+      "team_size": 0,
+      "access": "fin"
+    },
+    {
+      "id": "cb10",
+      "name": "Hannah Price",
+      "title_local": "Client Accounts Administrator",
+      "title_en": "Client accounts administrator",
+      "reports_to": "cb09",
+      "team_size": 2,
+      "access": "fin"
+    },
+    {
+      "id": "cb11",
+      "name": "Oliver Grant",
+      "title_local": "Head of Sales",
+      "title_en": "Head of sales (estate agency)",
+      "reports_to": "cb01",
+      "team_size": 4,
+      "access": "sales"
+    }
+  ],
+  "personas": [
+    {
+      "k": "A",
+      "p": "cb08",
+      "goal": "No tenant lives in a property with an expired safety certificate.",
+      "q": "Which properties have an expired or soon-to-expire gas safety certificate, and which tenants are affected?",
+      "connects": [
+        "OneDrive",
+        "Arthur Online"
+      ],
+      "no": "Client money and bank accounts.",
+      "tech": "Medium"
+    },
+    {
+      "k": "B",
+      "p": "cb09",
+      "goal": "Reconcile client money every month without a spreadsheet marathon.",
+      "q": "Which rents received in the client account aren't matched to a landlord statement?",
+      "connects": [
+        "Xero",
+        "Bank statements",
+        "Arthur Online"
+      ],
+      "no": "Tenants' ID documents.",
+      "tech": "High"
+    },
+    {
+      "k": "C",
+      "p": "cb05",
+      "goal": "Keep repairs in his portfolio on time and on budget.",
+      "q": "Which repair jobs in my portfolio are over budget or still open after 14 days?",
+      "connects": [
+        "Fixflo",
+        "Arthur Online",
+        "Outlook"
+      ],
+      "no": "Other portfolios' landlords and company finances.",
+      "tech": "Medium"
+    }
+  ]
+}

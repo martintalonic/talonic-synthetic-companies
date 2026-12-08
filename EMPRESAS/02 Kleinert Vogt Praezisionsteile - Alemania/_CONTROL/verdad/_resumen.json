@@ -1,0 +1,286 @@
+{
+  "revenue_2025_net_eur": "42427331.59",
+  "revenue_2025_by_industry": {
+    "automotive": "23225746.48",
+    "hydraulics": "6412812.87",
+    "mechanical": "6393901.98",
+    "medical": "6394870.26"
+  },
+  "top10_share_2025": "0.7132",
+  "revenue_2025_top10": {
+    "C1": "8053027.74",
+    "C2": "5894713.95",
+    "C3": "3947720.57",
+    "C4": "2892173.39",
+    "C5": "2241690.70",
+    "C6": "1722516.90",
+    "C7": "1673029.75",
+    "C8": "1631815.03",
+    "C9": "1354507.09",
+    "C10": "847578.00"
+  },
+  "sample_question_overbilled_2025": {
+    "C2 Hessler (valve bodies, deliveries 1 Apr – 14 Sep 2025)": "59453.25",
+    "C2 Hessler, of which refunded through the complaint credit note (1,840 parts credited at the old price)": "936.19",
+    "C3 Rheintal (steel surcharge, Oct–Dec 2025)": "6276.87",
+    "total": "65730.12",
+    "must_not_include": {
+      "scale_price_lines_2025": 1508,
+      "vellmar_mtz_2025_allowed": "5411.59"
+    }
+  },
+  "rheintal_mtz_oct2025_nov2026": "36922.67",
+  "underbilled_c11_jan_feb_2026": "4218.31",
+  "kornmayer_open_at_end_gross": "283480.82",
+  "kornmayer_open_invoices": [
+    "2630493",
+    "2630508",
+    "2630541",
+    "2630563",
+    "2630576",
+    "2630588",
+    "2630618",
+    "2630660",
+    "2630693",
+    "2630719"
+  ],
+  "iso13485_gap_deliveries_medical": [
+    {
+      "lieferschein": "2620229",
+      "datum": "2026-03-17",
+      "kunde": "C4"
+    },
+    {
+      "lieferschein": "2620264",
+      "datum": "2026-03-26",
+      "kunde": "C4"
+    },
+    {
+      "lieferschein": "2620288",
+      "datum": "2026-04-08",
+      "kunde": "C16"
+    },
+    {
+      "lieferschein": "2620320",
+      "datum": "2026-04-21",
+      "kunde": "C16"
+    },
+    {
+      "lieferschein": "2620269",
+      "datum": "2026-03-27",
+      "kunde": "C39"
+    },
+    {
+      "lieferschein": "2620283",
+      "datum": "2026-04-07",
+      "kunde": "C42"
+    },
+    {
+      "lieferschein": "2620254",
+      "datum": "2026-03-24",
+      "kunde": "C44"
+    },
+    {
+      "lieferschein": "2620266",
+      "datum": "2026-03-26",
+      "kunde": "C46"
+    },
+    {
+      "lieferschein": "2620302",
+      "datum": "2026-04-13",
+      "kunde": "C48"
+    },
+    {
+      "lieferschein": "2620293",
+      "datum": "2026-04-09",
+      "kunde": "C55"
+    },
+    {
+      "lieferschein": "2620296",
+      "datum": "2026-04-10",
+      "kunde": "C59"
+    },
+    {
+      "lieferschein": "2620241",
+      "datum": "2026-03-19",
+      "kunde": "C69"
+    },
+    {
+      "lieferschein": "2620278",
+      "datum": "2026-04-01",
+      "kunde": "C69"
+    },
+    {
+      "lieferschein": "2620271",
+      "datum": "2026-03-30",
+      "kunde": "C72"
+    },
+    {
+      "lieferschein": "2620236",
+      "datum": "2026-03-18",
+      "kunde": "C75"
+    },
+    {
+      "lieferschein": "2620242",
+      "datum": "2026-03-19",
+      "kunde": "C76"
+    },
+    {
+      "lieferschein": "2620272",
+      "datum": "2026-03-30",
+      "kunde": "C76"
+    },
+    {
+      "lieferschein": "2620321",
+      "datum": "2026-04-21",
+      "kunde": "C77"
+    },
+    {
+      "lieferschein": "2620291",
+      "datum": "2026-04-08",
+      "kunde": "C4"
+    },
+    {
+      "lieferschein": "2620315",
+      "datum": "2026-04-17",
+      "kunde": "C4"
+    },
+    {
+      "lieferschein": "2620326",
+      "datum": "2026-04-21",
+      "kunde": "C47"
+    },
+    {
+      "lieferschein": "2620310",
+      "datum": "2026-04-15",
+      "kunde": "C59"
+    }
+  ],
+  "customer_open_items_at_end_gross": "7253074.64",
+  "supplier_invoices": 1874,
+  "supplier_mismatches": {
+    "menge": 28,
+    "preis": 15,
+    "ohne_bestellnr": 13,
+    "duplikat": 6
+  },
+  "supplier_mismatches_nov_2026": [
+    {
+      "beleg": "2670856",
+      "lieferant": "S013",
+      "re_nr": "2026/7456",
+      "abweichung": "preis",
+      "detail": "Preis Passivieren nach ASTM A967: berechnet 0.0733, Bestellung 0.0700"
+    },
+    {
+      "beleg": "2670871",
+      "lieferant": "S003",
+      "re_nr": "2026/7156",
+      "abweichung": "menge",
+      "detail": "Menge Edelstahl 1.4404 Ø30 h9: berechnet 8018.463, Wareneingang 7570.000"
+    },
+    {
+      "beleg": "2670877",
+      "lieferant": "S029",
+      "re_nr": "VR26-0869",
+      "abweichung": "ohne_bestellnr",
+      "detail": "Rechnung ohne Bestellnummer; Zuordnung nur über Lieferschein/Positionstexte"
+    },
+    {
+      "beleg": "2670883",
+      "lieferant": "S004",
+      "re_nr": "R0078404",
+      "abweichung": "menge",
+      "detail": "Menge EN AW-6082 T6 Flachprofil 40x20: berechnet 1959.085, Wareneingang 1824.000"
+    },
+    {
+      "beleg": "2670885",
+      "lieferant": "S022",
+      "re_nr": "26-47409",
+      "abweichung": "ohne_bestellnr",
+      "detail": "Rechnung ohne Bestellnummer; Zuordnung nur über Lieferschein/Positionstexte"
+    },
+    {
+      "beleg": "2670907",
+      "lieferant": "S011",
+      "re_nr": "26-52972",
+      "abweichung": "preis",
+      "detail": "Preis Rundschleifen Lagersitz h6: berechnet 0.5526, Bestellung 0.5200"
+    }
+  ],
+  "supplier_overpaid_unnoticed": "23471.29",
+  "supplier_paid_twice": {
+    "beleg": "2670234",
+    "original": "2670214",
+    "betrag": "14131.46",
+    "bezahlt": true
+  },
+  "skonto_lost_eur": "14683.00",
+  "skonto_lost_count": 33,
+  "skonto_eligible_paid": 485,
+  "incoming_formats": {
+    "XRechnung": 1194,
+    "ZUGFeRD": 290,
+    "PDF (E-Mail)": 351,
+    "Papier (Scan)": 39
+  },
+  "outgoing_zugferd": 108,
+  "top12_zugferd": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "C9",
+    "C11",
+    "C10",
+    "C12"
+  ],
+  "headcount_at_end": 250,
+  "leavers": 30,
+  "counts": {
+    "empresa": 1,
+    "empleados": 280,
+    "gehaelter": 764,
+    "gehaltsanpassungen_2026": 12,
+    "abwesenheiten": 4908,
+    "clientes": 85,
+    "contratos": 52,
+    "articulos": 650,
+    "precios": 2638,
+    "mtz_tarifas": 23,
+    "lieferabrufe": 5731,
+    "pedidos_venta": 1376,
+    "pedidos_venta_lineas": 10182,
+    "entregas": 1899,
+    "entregas_lineas": 11418,
+    "facturas_venta": 1743,
+    "facturas_venta_lineas": 12101,
+    "cobros": 1562,
+    "cobros_aplicaciones": 1660,
+    "reclamaciones_8d": 30,
+    "informes_primera_muestra": 31,
+    "proveedores": 140,
+    "pedidos_compra": 2662,
+    "recepciones": 2881,
+    "facturas_compra": 1874,
+    "facturas_compra_lineas": 3702,
+    "pagos": 1706,
+    "cambios_bancarios": 2,
+    "software_abos": 92,
+    "certificados": 31,
+    "certificados_material": 291,
+    "datev_konten": 225,
+    "hubspot_empresas": 300,
+    "hubspot_contactos": 700,
+    "hubspot_deals": 260,
+    "ofertas": 150,
+    "hechos_correo": 30,
+    "reuniones": 72,
+    "eventos": 24,
+    "diferencias_precio_contrato": 160
+  }
+}

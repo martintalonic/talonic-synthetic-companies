@@ -1,0 +1,16 @@
+﻿id,name,title_local,title_en,reports_to,team_size,access
+kv01,Dr. Andreas Kleinert,Geschäftsführer,Managing director (CEO),,0,full
+kv02,Sabine Vogt,Kaufmännische Geschäftsführerin,"Managing director, finance & admin (CFO)",kv01,0,full
+kv03,Jörg Hofmann,Leiter Rechnungswesen,Head of accounting,kv02,4,fin
+kv04,Melanie Schröder,Buchhalterin Kreditoren,Accounts payable accountant,kv03,0,fin
+kv05,Thomas Becker,Leiter Einkauf,Head of purchasing,kv02,4,ops
+kv12,Anja Fischer,Personalleiterin,Head of HR,kv02,3,hr
+kv13,Daniel Weber,IT-Leiter,Head of IT,kv02,3,full
+kv06,Katrin Wagner,Leiterin Vertrieb,Head of sales,kv01,6,sales
+kv07,Florian Neumann,Key Account Manager Automotive,"Key account manager, automotive",kv06,0,sales
+kv08,Stefan Braun,Produktionsleiter,Head of production,kv01,143,ops
+kv09,Markus Zimmermann,Schichtleiter CNC-Fertigung,CNC shift lead,kv08,38,own
+kv11,Uwe Krüger,Leiter Logistik & Versand,Head of logistics & shipping,kv08,14,ops
+kv10,Dr. Petra Lange,Leiterin Qualitätsmanagement,Head of quality,kv01,8,ops
+kv15,Michael Koch,Leiter Konstruktion,Head of engineering,kv01,12,ops
+kv14,Laura Schmitt,Assistentin der Geschäftsführung,Executive assistant,kv01,0,own

@@ -1,0 +1,162 @@
+{
+  "company": "Medivalle Forniture Medicali S.r.l.",
+  "employees": 90,
+  "access_levels": {
+    "full": "Full access",
+    "fin": "Finance",
+    "sales": "Sales & CRM",
+    "ops": "Operations",
+    "hr": "HR (sensitive)",
+    "own": "Own work only"
+  },
+  "people": [
+    {
+      "id": "mv01",
+      "name": "Alessandro Bianchi",
+      "title_local": "Amministratore delegato",
+      "title_en": "CEO",
+      "reports_to": null,
+      "team_size": 0,
+      "access": "full"
+    },
+    {
+      "id": "mv12",
+      "name": "Simone Mancini",
+      "title_local": "Responsabile IT e sistemi",
+      "title_en": "IT & systems",
+      "reports_to": "mv01",
+      "team_size": 1,
+      "access": "full"
+    },
+    {
+      "id": "mv07",
+      "name": "Elena Marino",
+      "title_local": "Responsabile qualità e regolatorio (PRRC)",
+      "title_en": "Quality & regulatory lead (PRRC)",
+      "reports_to": "mv01",
+      "team_size": 3,
+      "access": "ops"
+    },
+    {
+      "id": "mv08",
+      "name": "Davide Bruno",
+      "title_local": "Responsabile magazzino e logistica",
+      "title_en": "Warehouse & logistics manager",
+      "reports_to": "mv01",
+      "team_size": 30,
+      "access": "ops"
+    },
+    {
+      "id": "mv02",
+      "name": "Giulia Romano",
+      "title_local": "Responsabile amministrazione e finanza",
+      "title_en": "CFO",
+      "reports_to": "mv01",
+      "team_size": 4,
+      "access": "fin"
+    },
+    {
+      "id": "mv03",
+      "name": "Francesca Colombo",
+      "title_local": "Contabile fornitori",
+      "title_en": "Accounts payable clerk",
+      "reports_to": "mv02",
+      "team_size": 0,
+      "access": "fin"
+    },
+    {
+      "id": "mv10",
+      "name": "Roberto Conti",
+      "title_local": "Responsabile acquisti",
+      "title_en": "Purchasing manager",
+      "reports_to": "mv02",
+      "team_size": 2,
+      "access": "ops"
+    },
+    {
+      "id": "mv11",
+      "name": "Valentina De Luca",
+      "title_local": "Risorse umane",
+      "title_en": "HR",
+      "reports_to": "mv02",
+      "team_size": 1,
+      "access": "hr"
+    },
+    {
+      "id": "mv04",
+      "name": "Luca Ricci",
+      "title_local": "Direttore commerciale",
+      "title_en": "Sales director",
+      "reports_to": "mv01",
+      "team_size": 10,
+      "access": "sales"
+    },
+    {
+      "id": "mv05",
+      "name": "Marco Esposito",
+      "title_local": "Area manager Emilia-Romagna",
+      "title_en": "Area manager, Emilia-Romagna",
+      "reports_to": "mv04",
+      "team_size": 18,
+      "access": "sales"
+    },
+    {
+      "id": "mv06",
+      "name": "Chiara Greco",
+      "title_local": "Responsabile ufficio gare",
+      "title_en": "Tenders office lead",
+      "reports_to": "mv04",
+      "team_size": 3,
+      "access": "sales"
+    },
+    {
+      "id": "mv09",
+      "name": "Sara Gallo",
+      "title_local": "Customer service ospedali",
+      "title_en": "Hospital customer service",
+      "reports_to": "mv04",
+      "team_size": 6,
+      "access": "own"
+    }
+  ],
+  "personas": [
+    {
+      "k": "A",
+      "p": "mv07",
+      "goal": "Never ship a batch whose CE/MDR certificate has expired.",
+      "q": "Which batches sold to hospitals have a CE/MDR certificate that is expired or expires within 90 days?",
+      "connects": [
+        "File server",
+        "TeamSystem"
+      ],
+      "no": "Tender pricing and payroll.",
+      "tech": "Medium"
+    },
+    {
+      "k": "B",
+      "p": "mv06",
+      "goal": "Submit every public tender complete and on time.",
+      "q": "Which open tenders are missing a required document, and when are they due?",
+      "connects": [
+        "PEC",
+        "File server",
+        "Outlook"
+      ],
+      "no": "Costs, margins and payroll.",
+      "tech": "Medium"
+    },
+    {
+      "k": "C",
+      "p": "mv03",
+      "goal": "Check SdI invoices against delivery notes without opening every file.",
+      "q": "Which supplier invoices received through SdI don't match their delivery note (DDT)?",
+      "connects": [
+        "FatturaPA / SdI",
+        "TeamSystem",
+        "PEC"
+      ],
+      "no": "HR files and tender documents.",
+      "tech": "Low"
+    }
+  ]
+}

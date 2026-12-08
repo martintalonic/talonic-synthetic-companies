@@ -1,0 +1,172 @@
+{
+  "company": "Construtora Serra do Ipê Ltda.",
+  "employees": 150,
+  "access_levels": {
+    "full": "Full access",
+    "fin": "Finance",
+    "sales": "Sales & CRM",
+    "ops": "Operations",
+    "hr": "HR (sensitive)",
+    "own": "Own work only"
+  },
+  "people": [
+    {
+      "id": "si01",
+      "name": "Ricardo Almeida",
+      "title_local": "Diretor-presidente",
+      "title_en": "CEO",
+      "reports_to": null,
+      "team_size": 0,
+      "access": "full"
+    },
+    {
+      "id": "si12",
+      "name": "Rafael Barbosa",
+      "title_local": "Gerente comercial",
+      "title_en": "Business development manager",
+      "reports_to": "si01",
+      "team_size": 1,
+      "access": "sales"
+    },
+    {
+      "id": "si13",
+      "name": "Beatriz Araújo",
+      "title_local": "Advogada de contratos",
+      "title_en": "Legal & contracts",
+      "reports_to": "si01",
+      "team_size": 0,
+      "access": "fin"
+    },
+    {
+      "id": "si02",
+      "name": "Fernanda Costa",
+      "title_local": "Diretora financeira",
+      "title_en": "CFO",
+      "reports_to": "si01",
+      "team_size": 0,
+      "access": "fin"
+    },
+    {
+      "id": "si03",
+      "name": "Juliana Rocha",
+      "title_local": "Analista financeira (contas a pagar)",
+      "title_en": "Financial analyst, payables",
+      "reports_to": "si02",
+      "team_size": 3,
+      "access": "fin"
+    },
+    {
+      "id": "si08",
+      "name": "Patrícia Lima",
+      "title_local": "Coordenadora de suprimentos",
+      "title_en": "Procurement coordinator",
+      "reports_to": "si02",
+      "team_size": 4,
+      "access": "ops"
+    },
+    {
+      "id": "si11",
+      "name": "Renata Gomes",
+      "title_local": "Departamento pessoal",
+      "title_en": "HR & payroll",
+      "reports_to": "si02",
+      "team_size": 2,
+      "access": "hr"
+    },
+    {
+      "id": "si04",
+      "name": "Eduardo Martins",
+      "title_local": "Diretor de engenharia",
+      "title_en": "Director of engineering",
+      "reports_to": "si01",
+      "team_size": 0,
+      "access": "ops"
+    },
+    {
+      "id": "si05",
+      "name": "Carlos Pereira",
+      "title_local": "Engenheiro de obra (Residencial Pampulha)",
+      "title_en": "Site engineer, Pampulha residential site",
+      "reports_to": "si04",
+      "team_size": 60,
+      "access": "ops"
+    },
+    {
+      "id": "si06",
+      "name": "Marcos Silva",
+      "title_local": "Mestre de obras",
+      "title_en": "Site foreman",
+      "reports_to": "si05",
+      "team_size": 0,
+      "access": "own"
+    },
+    {
+      "id": "si07",
+      "name": "André Souza",
+      "title_local": "Engenheiro de obra (Comercial Savassi)",
+      "title_en": "Site engineer, Savassi commercial site",
+      "reports_to": "si04",
+      "team_size": 63,
+      "access": "ops"
+    },
+    {
+      "id": "si09",
+      "name": "Gustavo Ribeiro",
+      "title_local": "Orçamentista",
+      "title_en": "Cost estimator",
+      "reports_to": "si04",
+      "team_size": 2,
+      "access": "own"
+    },
+    {
+      "id": "si10",
+      "name": "Aline Carvalho",
+      "title_local": "Coordenadora de medições",
+      "title_en": "Progress measurement coordinator",
+      "reports_to": "si04",
+      "team_size": 2,
+      "access": "ops"
+    }
+  ],
+  "personas": [
+    {
+      "k": "A",
+      "p": "si05",
+      "goal": "Make sure every change agreed on site ends up measured and billed.",
+      "q": "Which changes agreed in the site WhatsApp group are missing from the medições?",
+      "connects": [
+        "WhatsApp",
+        "Google Drive",
+        "Site diary"
+      ],
+      "no": "Other sites' costs and payroll.",
+      "tech": "Low"
+    },
+    {
+      "k": "B",
+      "p": "si02",
+      "goal": "Know what has been built but not yet invoiced or paid.",
+      "q": "Which measured stages haven't been invoiced with an NFS-e or paid yet?",
+      "connects": [
+        "Sienge",
+        "NF-e / NFS-e",
+        "Bank statements"
+      ],
+      "no": "HR files.",
+      "tech": "Medium"
+    },
+    {
+      "k": "C",
+      "p": "si08",
+      "goal": "Pay suppliers only for what was ordered and delivered to the right site.",
+      "q": "Which supplier NF-e don't match the purchase order or were delivered to the wrong site?",
+      "connects": [
+        "Sienge",
+        "NF-e / NFS-e",
+        "Gmail"
+      ],
+      "no": "Payroll and client contracts.",
+      "tech": "Medium"
+    }
+  ]
+}

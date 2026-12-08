@@ -1,0 +1,216 @@
+{
+"_note": "Fictional org charts for the 10 synthetic companies. people = [id, name, title (local language), title (English), reports_to id, unnamed team size, access]. Named people + team sizes = total employees.",
+"access": {"full": "Full access", "fin": "Finance", "sales": "Sales & CRM", "ops": "Operations", "hr": "HR (sensitive)", "own": "Own work only"},
+"companies": {
+"01": {"name": "Brote Sur Comunicación S.R.L.", "employees": 15,
+ "people": [
+  ["bs01","Valeria Ponce","Socia fundadora y directora general","Founding partner & managing director",null,0,"full"],
+  ["bs02","Tomás Ledesma","Socio y director creativo","Partner & creative director","bs01",0,"full"],
+  ["bs08","Rocío Benítez","Directora de arte","Art director","bs02",0,"own"],
+  ["bs09","Ignacio Vera","Diseñador gráfico senior","Senior graphic designer","bs08",0,"own"],
+  ["bs10","Camila Ortiz","Diseñadora gráfica","Graphic designer","bs08",0,"own"],
+  ["bs11","Santiago Aguirre","Redactor creativo","Copywriter","bs02",0,"own"],
+  ["bs12","Lucía Morales","Community manager","Community manager","bs02",0,"own"],
+  ["bs15","Bruno Castro","Pasante","Intern","bs12",0,"own"],
+  ["bs13","Nicolás Herrera","Productor audiovisual","Video producer","bs02",0,"own"],
+  ["bs03","Carolina Méndez","Responsable de administración y finanzas","Head of admin & finance","bs01",0,"fin"],
+  ["bs04","Luciano Ferreyra","Asistente administrativo","Admin assistant","bs03",0,"fin"],
+  ["bs05","Julieta Sosa","Directora de cuentas","Account director","bs01",0,"sales"],
+  ["bs06","Agustina Paz","Ejecutiva de cuentas","Account executive","bs05",0,"own"],
+  ["bs07","Facundo Romero","Ejecutivo de cuentas","Account executive","bs05",0,"own"],
+  ["bs14","Florencia Giménez","Planner de medios","Media planner","bs05",0,"own"]
+ ],
+ "personas": [
+  {"k":"A","p":"bs01","goal":"See which clients are profitable and who owes the agency money, without asking for a spreadsheet.","q":"Which clients owe us money for more than 60 days, and how much in total?","connects":["Gmail","Google Drive","ARCA"],"no":"Nothing restricted (owner).","tech":"Medium"},
+  {"k":"B","p":"bs03","goal":"Stop matching ARCA invoices against Mercado Pago payments by hand every month.","q":"Which invoices issued this month have no matching payment in Mercado Pago?","connects":["ARCA","Colppy","Mercado Pago","Google Drive"],"no":"Partners' private email and client creative work.","tech":"Medium"},
+  {"k":"C","p":"bs05","goal":"Walk into every client meeting knowing what was promised, quoted and delivered.","q":"Summarise everything we agreed with this client in the last three months: emails, Meet calls and proposals.","connects":["Gmail","Google Drive","Google Meet"],"no":"Salaries, partner margins and other teams' email.","tech":"High"}
+ ]},
+"02": {"name": "Kleinert & Vogt Präzisionsteile GmbH", "employees": 250,
+ "people": [
+  ["kv01","Dr. Andreas Kleinert","Geschäftsführer","Managing director (CEO)",null,0,"full"],
+  ["kv02","Sabine Vogt","Kaufmännische Geschäftsführerin","Managing director, finance & admin (CFO)","kv01",0,"full"],
+  ["kv03","Jörg Hofmann","Leiter Rechnungswesen","Head of accounting","kv02",4,"fin"],
+  ["kv04","Melanie Schröder","Buchhalterin Kreditoren","Accounts payable accountant","kv03",0,"fin"],
+  ["kv05","Thomas Becker","Leiter Einkauf","Head of purchasing","kv02",4,"ops"],
+  ["kv12","Anja Fischer","Personalleiterin","Head of HR","kv02",3,"hr"],
+  ["kv13","Daniel Weber","IT-Leiter","Head of IT","kv02",3,"full"],
+  ["kv06","Katrin Wagner","Leiterin Vertrieb","Head of sales","kv01",6,"sales"],
+  ["kv07","Florian Neumann","Key Account Manager Automotive","Key account manager, automotive","kv06",0,"sales"],
+  ["kv08","Stefan Braun","Produktionsleiter","Head of production","kv01",143,"ops"],
+  ["kv09","Markus Zimmermann","Schichtleiter CNC-Fertigung","CNC shift lead","kv08",38,"own"],
+  ["kv11","Uwe Krüger","Leiter Logistik & Versand","Head of logistics & shipping","kv08",14,"ops"],
+  ["kv10","Dr. Petra Lange","Leiterin Qualitätsmanagement","Head of quality","kv01",8,"ops"],
+  ["kv15","Michael Koch","Leiter Konstruktion","Head of engineering","kv01",12,"ops"],
+  ["kv14","Laura Schmitt","Assistentin der Geschäftsführung","Executive assistant","kv01",0,"own"]
+ ],
+ "personas": [
+  {"k":"A","p":"kv02","goal":"Find where the company leaks margin: prices invoiced that differ from what contracts say.","q":"Which 2025 invoices don't match the price in the customer's framework contract?","connects":["SAP Business One","DATEV","SharePoint"],"no":"Nothing restricted (managing director).","tech":"Medium"},
+  {"k":"B","p":"kv04","goal":"Match every incoming e-invoice to its purchase order and goods receipt before paying.","q":"Which supplier invoices this month don't match their purchase order or goods receipt?","connects":["XRechnung / ZUGFeRD","SAP Business One","Outlook"],"no":"Personio (salaries) and the sales pipeline in HubSpot.","tech":"Low"},
+  {"k":"C","p":"kv07","goal":"Prepare customer calls in minutes: orders, complaints and price agreements in one place.","q":"What's open with this customer right now: orders, quality complaints and price agreements?","connects":["HubSpot","Outlook","SAP Business One"],"no":"Salaries, cost prices and margins, other key accounts.","tech":"High"}
+ ]},
+"03": {"name": "Tulpwerk Software B.V.", "employees": 120,
+ "people": [
+  ["tw01","Sanne de Vries","CEO & medeoprichter","CEO & co-founder",null,0,"full"],
+  ["tw02","Joost Bakker","CTO & medeoprichter","CTO & co-founder","tw01",0,"full"],
+  ["tw10","Bram Vos","Engineering Manager Product","Engineering manager, product","tw02",38,"ops"],
+  ["tw15","Jesse Kok","Engineering Manager Platform","Engineering manager, platform","tw02",22,"ops"],
+  ["tw11","Noor Peters","Head of Product","Head of product","tw02",7,"ops"],
+  ["tw03","Femke Visser","CFO","CFO","tw01",0,"fin"],
+  ["tw04","Ruben Janssen","Financieel controller","Financial controller","tw03",2,"fin"],
+  ["tw14","Milan van Dijk","Bedrijfsjurist contracten","Legal & contracts manager","tw03",0,"fin"],
+  ["tw13","Anouk Dekker","People & Culture Lead","People & culture lead","tw03",1,"hr"],
+  ["tw05","Lotte Mulder","VP Sales","VP sales","tw01",2,"sales"],
+  ["tw06","Daan Smit","Teamlead Sales","Sales team lead","tw05",9,"sales"],
+  ["tw07","Eva Meijer","Head of Customer Success","Head of customer success","tw01",10,"sales"],
+  ["tw08","Thijs de Boer","Customer Success Manager","Customer success manager","tw07",0,"own"],
+  ["tw12","Sem Hendriks","Hoofd Support","Head of support","tw07",8,"own"],
+  ["tw09","Iris Bos","Hoofd Marketing","Head of marketing","tw01",6,"sales"]
+ ],
+ "personas": [
+  {"k":"A","p":"tw03","goal":"Make sure every renewal and upsell signed in the CRM is actually billed and collected.","q":"Which customers renewed in HubSpot but have no matching charge in Stripe?","connects":["HubSpot","Stripe","Exact Online"],"no":"Slack DMs and HR files.","tech":"High"},
+  {"k":"B","p":"tw07","goal":"Spot churn risk before the renewal call, not after.","q":"Which accounts renewing in the next 90 days have open escalations or unpaid invoices?","connects":["HubSpot","Slack","Gmail"],"no":"Salaries, board documents and the cap table.","tech":"High"},
+  {"k":"C","p":"tw14","goal":"Know which contract terms are actually applied in billing.","q":"Which signed contracts include a yearly price indexation we haven't applied?","connects":["DocuSign","Google Drive","Stripe"],"no":"Slack and HR files.","tech":"Medium"}
+ ]},
+"04": {"name": "Delorme & Vasseur Conseil", "employees": 60,
+ "people": [
+  ["dv01","Hélène Delorme","Associée fondatrice, présidente","Founding partner & president",null,0,"full"],
+  ["dv03","Claire Lefebvre","Associée, pôle Stratégie","Partner, strategy practice","dv01",12,"ops"],
+  ["dv04","Julien Moreau","Directeur de mission","Engagement manager","dv03",8,"own"],
+  ["dv10","Thomas Mercier","Consultant senior","Senior consultant","dv04",0,"own"],
+  ["dv12","Paul Chevalier","Office manager","Office manager","dv01",0,"own"],
+  ["dv02","Marc Vasseur","Associé fondateur, directeur général","Founding partner & managing director","dv01",0,"full"],
+  ["dv05","Camille Girard","Associée, pôle Transformation","Partner, transformation practice","dv02",14,"ops"],
+  ["dv06","Antoine Roux","Directeur de mission","Engagement manager","dv05",10,"own"],
+  ["dv07","Sophie Fournier","Directrice administrative et financière","CFO","dv02",2,"fin"],
+  ["dv08","Nathalie Bonnet","Comptable","Accountant","dv07",0,"fin"],
+  ["dv09","Élodie Lambert","Responsable RH","HR manager","dv07",1,"hr"],
+  ["dv11","Inès Garnier","Responsable développement commercial","Business development manager","dv02",1,"sales"]
+ ],
+ "personas": [
+  {"k":"A","p":"dv02","goal":"Know how much work is done but not billed, per client and per partner.","q":"Which hours logged in Harvest haven't been invoiced yet, by client?","connects":["Harvest","Pennylane","SharePoint"],"no":"Nothing restricted (managing partner).","tech":"Medium"},
+  {"k":"B","p":"dv04","goal":"Keep each engagement inside the days agreed in its lettre de mission.","q":"How many days are left on my engagements compared with what each lettre de mission allows?","connects":["Harvest","SharePoint","Outlook"],"no":"Other partners' clients, salaries (PayFit) and the firm's P&L.","tech":"High"},
+  {"k":"C","p":"dv07","goal":"Get public-sector invoices through Chorus Pro and paid on time.","q":"Which Chorus Pro invoices were rejected or are still unpaid after 30 days?","connects":["Pennylane","Chorus Pro","Outlook"],"no":"Client deliverables and engagement files.","tech":"Medium"}
+ ]},
+"05": {"name": "Wisłotrans Logistyka Sp. z o.o.", "employees": 300,
+ "people": [
+  ["wt01","Krzysztof Nowak","Prezes Zarządu","CEO",null,0,"full"],
+  ["wt13","Łukasz Krawczyk","Administrator IT","IT administrator","wt01",0,"full"],
+  ["wt02","Agnieszka Wiśniewska","Dyrektor Finansowa","CFO","wt01",0,"fin"],
+  ["wt03","Marta Kowalczyk","Główna Księgowa","Chief accountant","wt02",5,"fin"],
+  ["wt08","Ewa Szymańska","Kierownik ds. Rozliczeń","Billing manager","wt02",4,"fin"],
+  ["wt12","Monika Mazur","Specjalista ds. Kadr i Płac","HR & payroll specialist","wt02",2,"hr"],
+  ["wt04","Paweł Zieliński","Dyrektor Operacyjny","COO","wt01",0,"ops"],
+  ["wt05","Tomasz Wójcik","Kierownik Spedycji","Head of dispatch","wt04",12,"ops"],
+  ["wt06","Kamil Lewandowski","Spedytor","Dispatcher","wt05",0,"own"],
+  ["wt07","Grzegorz Kamiński","Kierownik Floty","Fleet manager (drivers)","wt04",241,"ops"],
+  ["wt11","Piotr Jankowski","Kierownik Magazynu","Warehouse manager","wt04",18,"ops"],
+  ["wt10","Joanna Kozłowska","Specjalista ds. Reklamacji","Claims specialist","wt04",0,"own"],
+  ["wt09","Michał Dąbrowski","Dyrektor Handlowy","Sales director","wt01",5,"sales"]
+ ],
+ "personas": [
+  {"k":"A","p":"wt08","goal":"Invoice every completed trip, with proof of delivery attached.","q":"Which trips completed last month have no signed CMR or no invoice in KSeF?","connects":["TMS","KSeF","CMR / POD"],"no":"Payroll and drivers' personal data.","tech":"Medium"},
+  {"k":"B","p":"wt05","goal":"Charge customers for the waiting time and extra stops drivers report.","q":"Which trips had more than two hours of waiting time that we didn't charge for?","connects":["TMS","GPS & fuel","Outlook"],"no":"Bank, accounting and payroll.","tech":"Medium"},
+  {"k":"C","p":"wt01","goal":"One number per customer: are we making money after fuel and tolls?","q":"What was our margin per customer last quarter after fuel and tolls?","connects":["TMS","Comarch Optima","GPS & fuel"],"no":"Nothing restricted (CEO).","tech":"Low"}
+ ]},
+"06": {"name": "Construtora Serra do Ipê Ltda.", "employees": 150,
+ "people": [
+  ["si01","Ricardo Almeida","Diretor-presidente","CEO",null,0,"full"],
+  ["si12","Rafael Barbosa","Gerente comercial","Business development manager","si01",1,"sales"],
+  ["si13","Beatriz Araújo","Advogada de contratos","Legal & contracts","si01",0,"fin"],
+  ["si02","Fernanda Costa","Diretora financeira","CFO","si01",0,"fin"],
+  ["si03","Juliana Rocha","Analista financeira (contas a pagar)","Financial analyst, payables","si02",3,"fin"],
+  ["si08","Patrícia Lima","Coordenadora de suprimentos","Procurement coordinator","si02",4,"ops"],
+  ["si11","Renata Gomes","Departamento pessoal","HR & payroll","si02",2,"hr"],
+  ["si04","Eduardo Martins","Diretor de engenharia","Director of engineering","si01",0,"ops"],
+  ["si05","Carlos Pereira","Engenheiro de obra (Residencial Pampulha)","Site engineer, Pampulha residential site","si04",60,"ops"],
+  ["si06","Marcos Silva","Mestre de obras","Site foreman","si05",0,"own"],
+  ["si07","André Souza","Engenheiro de obra (Comercial Savassi)","Site engineer, Savassi commercial site","si04",63,"ops"],
+  ["si09","Gustavo Ribeiro","Orçamentista","Cost estimator","si04",2,"own"],
+  ["si10","Aline Carvalho","Coordenadora de medições","Progress measurement coordinator","si04",2,"ops"]
+ ],
+ "personas": [
+  {"k":"A","p":"si05","goal":"Make sure every change agreed on site ends up measured and billed.","q":"Which changes agreed in the site WhatsApp group are missing from the medições?","connects":["WhatsApp","Google Drive","Site diary"],"no":"Other sites' costs and payroll.","tech":"Low"},
+  {"k":"B","p":"si02","goal":"Know what has been built but not yet invoiced or paid.","q":"Which measured stages haven't been invoiced with an NFS-e or paid yet?","connects":["Sienge","NF-e / NFS-e","Bank statements"],"no":"HR files.","tech":"Medium"},
+  {"k":"C","p":"si08","goal":"Pay suppliers only for what was ordered and delivered to the right site.","q":"Which supplier NF-e don't match the purchase order or were delivered to the wrong site?","connects":["Sienge","NF-e / NFS-e","Gmail"],"no":"Payroll and client contracts.","tech":"Medium"}
+ ]},
+"07": {"name": "Medivalle Forniture Medicali S.r.l.", "employees": 90,
+ "people": [
+  ["mv01","Alessandro Bianchi","Amministratore delegato","CEO",null,0,"full"],
+  ["mv12","Simone Mancini","Responsabile IT e sistemi","IT & systems","mv01",1,"full"],
+  ["mv07","Elena Marino","Responsabile qualità e regolatorio (PRRC)","Quality & regulatory lead (PRRC)","mv01",3,"ops"],
+  ["mv08","Davide Bruno","Responsabile magazzino e logistica","Warehouse & logistics manager","mv01",30,"ops"],
+  ["mv02","Giulia Romano","Responsabile amministrazione e finanza","CFO","mv01",4,"fin"],
+  ["mv03","Francesca Colombo","Contabile fornitori","Accounts payable clerk","mv02",0,"fin"],
+  ["mv10","Roberto Conti","Responsabile acquisti","Purchasing manager","mv02",2,"ops"],
+  ["mv11","Valentina De Luca","Risorse umane","HR","mv02",1,"hr"],
+  ["mv04","Luca Ricci","Direttore commerciale","Sales director","mv01",10,"sales"],
+  ["mv05","Marco Esposito","Area manager Emilia-Romagna","Area manager, Emilia-Romagna","mv04",18,"sales"],
+  ["mv06","Chiara Greco","Responsabile ufficio gare","Tenders office lead","mv04",3,"sales"],
+  ["mv09","Sara Gallo","Customer service ospedali","Hospital customer service","mv04",6,"own"]
+ ],
+ "personas": [
+  {"k":"A","p":"mv07","goal":"Never ship a batch whose CE/MDR certificate has expired.","q":"Which batches sold to hospitals have a CE/MDR certificate that is expired or expires within 90 days?","connects":["File server","TeamSystem"],"no":"Tender pricing and payroll.","tech":"Medium"},
+  {"k":"B","p":"mv06","goal":"Submit every public tender complete and on time.","q":"Which open tenders are missing a required document, and when are they due?","connects":["PEC","File server","Outlook"],"no":"Costs, margins and payroll.","tech":"Medium"},
+  {"k":"C","p":"mv03","goal":"Check SdI invoices against delivery notes without opening every file.","q":"Which supplier invoices received through SdI don't match their delivery note (DDT)?","connects":["FatturaPA / SdI","TeamSystem","PEC"],"no":"HR files and tender documents.","tech":"Low"}
+ ]},
+"08": {"name": "Calderbrook Lettings & Estates Ltd", "employees": 40,
+ "people": [
+  ["cb01","Richard Hale","Managing Director","Managing director",null,0,"full"],
+  ["cb02","Emma Walsh","Lettings Director","Lettings director","cb01",4,"ops"],
+  ["cb03","James Thornton","Senior Lettings Negotiator","Senior lettings negotiator","cb02",5,"own"],
+  ["cb04","Priya Shah","Head of Property Management","Head of property management","cb01",6,"ops"],
+  ["cb05","Daniel Hughes","Property Manager, North Leeds","Property manager, North Leeds portfolio","cb04",3,"own"],
+  ["cb06","Sophie Clarke","Property Manager, City Centre","Property manager, city centre portfolio","cb04",3,"own"],
+  ["cb07","Mark Bennett","Maintenance Coordinator","Maintenance coordinator","cb04",2,"own"],
+  ["cb08","Rachel Moore","Compliance Officer","Compliance officer","cb01",0,"ops"],
+  ["cb09","Gareth Lloyd","Finance Manager","Finance manager","cb01",0,"fin"],
+  ["cb10","Hannah Price","Client Accounts Administrator","Client accounts administrator","cb09",2,"fin"],
+  ["cb11","Oliver Grant","Head of Sales","Head of sales (estate agency)","cb01",4,"sales"]
+ ],
+ "personas": [
+  {"k":"A","p":"cb08","goal":"No tenant lives in a property with an expired safety certificate.","q":"Which properties have an expired or soon-to-expire gas safety certificate, and which tenants are affected?","connects":["OneDrive","Arthur Online"],"no":"Client money and bank accounts.","tech":"Medium"},
+  {"k":"B","p":"cb09","goal":"Reconcile client money every month without a spreadsheet marathon.","q":"Which rents received in the client account aren't matched to a landlord statement?","connects":["Xero","Bank statements","Arthur Online"],"no":"Tenants' ID documents.","tech":"High"},
+  {"k":"C","p":"cb05","goal":"Keep repairs in his portfolio on time and on budget.","q":"Which repair jobs in my portfolio are over budget or still open after 14 days?","connects":["Fixflo","Arthur Online","Outlook"],"no":"Other portfolios' landlords and company finances.","tech":"Medium"}
+ ]},
+"09": {"name": "Lindqvist Nordic Group AB", "employees": 600,
+ "people": [
+  ["lq01","Johan Lindqvist","Koncernchef och VD","Group CEO",null,0,"full"],
+  ["lq02","Karin Andersson","Koncernekonomichef","Group CFO","lq01",0,"fin"],
+  ["lq03","Erik Johansson","Koncernredovisningsansvarig","Group consolidation lead","lq02",3,"fin"],
+  ["lq04","Maria Nilsson","Koncerncontroller","Group controller","lq02",0,"fin"],
+  ["lq05","Anders Berg","IT-chef","Group IT lead","lq01",4,"full"],
+  ["lq06","Sofia Lindberg","HR-chef","Group HR lead","lq01",2,"hr"],
+  ["lq07","Per Eriksson","VD Lindqvist Sverige AB","Managing director, Sweden","lq01",247,"ops"],
+  ["lq08","Jens Hartmann","Geschäftsführer Lindqvist Deutschland GmbH","Managing director, Germany (Hamburg)","lq01",150,"ops"],
+  ["lq09","Claudia Richter","Leiterin Finanzen","Finance lead, Germany","lq08",3,"fin"],
+  ["lq10","Javier Martínez","Director general Lindqvist Ibérica S.L.","Managing director, Spain (Valencia)","lq01",80,"ops"],
+  ["lq11","Carmen Ruiz","Administración y contabilidad","Admin & accounts, Spain","lq10",1,"fin"],
+  ["lq12","Simon Pearce","Managing Director Lindqvist UK Ltd","Managing director, UK (Manchester)","lq01",95,"ops"],
+  ["lq13","Amy Collins","Finance Manager","Finance manager, UK","lq12",2,"fin"]
+ ],
+ "personas": [
+  {"k":"A","p":"lq03","goal":"Close the group month-end without chasing four countries by email.","q":"Do intercompany balances between Sweden, Germany, Spain and the UK match this month, and where is the gap?","connects":["Fortnox","Consolidation Excel","SAP","Sage"],"no":"Subsidiary HR files.","tech":"High"},
+  {"k":"B","p":"lq11","goal":"Send the group what it needs without extra work, even though Spain only has PDFs.","q":"What is still missing from Spain for this month's close?","connects":["PDFs only"],"no":"Other subsidiaries' data and group board minutes.","tech":"Low"},
+  {"k":"C","p":"lq01","goal":"One view across four countries without waiting for the monthly pack.","q":"Which subsidiary's margin dropped most this quarter, and why?","connects":["Consolidation Excel","SharePoint"],"no":"Nothing restricted (group CEO).","tech":"Low"}
+ ]},
+"10": {"name": "Almacenes Garbí Distribución S.L.", "employees": 50,
+ "people": [
+  ["ga01","Jordi Garbí Puig","Fundador i CEO","Founder & CEO",null,0,"full"],
+  ["ga10","Sergi Pujol","Responsable de sistemes","IT & integrations lead","ga01",0,"full"],
+  ["ga02","Montserrat Vidal","Directora financera","CFO","ga01",0,"fin"],
+  ["ga03","Núria Ferrer","Comptable","Accountant","ga02",1,"fin"],
+  ["ga09","Elena Font","RRHH i administració","HR & office admin","ga02",0,"hr"],
+  ["ga04","Pau Soler","Responsable d'ecommerce","Head of e-commerce","ga01",3,"sales"],
+  ["ga05","Laura Serra","Marketplace manager (Amazon)","Marketplace manager, Amazon","ga04",1,"sales"],
+  ["ga11","Carla Riera","Gestora de comptes B2B","B2B account manager","ga04",1,"sales"],
+  ["ga07","Anna Martí","Atenció al client i devolucions","Customer service & returns","ga04",4,"own"],
+  ["ga06","Marc Roca","Cap de magatzem i logística","Warehouse & logistics lead","ga01",27,"ops"],
+  ["ga08","Xavier Bosch","Compres i proveïdors","Purchasing","ga01",2,"ops"]
+ ],
+ "personas": [
+  {"k":"A","p":"ga03","goal":"Match every Amazon payout to its orders and invoices.","q":"Which Amazon orders shipped but were never paid, or were invoiced twice in Verifactu?","connects":["Amazon","Holded","Verifactu","Bank & card terminal"],"no":"HR files.","tech":"Medium"},
+  {"k":"B","p":"ga06","goal":"Pay carriers only for shipments that actually left the warehouse.","q":"Which carrier invoices charge for shipments we never sent, or charge twice?","connects":["Carriers","PrestaShop"],"no":"Finance, bank and HR.","tech":"Low"},
+  {"k":"C","p":"ga08","goal":"Catch supplier price increases, even when the invoice is in Catalan.","q":"Which suppliers raised prices this year compared with their last price list?","connects":["Gmail","Verifactu","Holded"],"no":"Customer data and HR.","tech":"Medium"}
+ ]}
+}
+}

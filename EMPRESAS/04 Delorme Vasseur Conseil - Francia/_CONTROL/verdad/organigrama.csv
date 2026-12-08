@@ -1,0 +1,13 @@
+﻿id,name,title_local,title_en,reports_to,team_size,access
+dv01,Hélène Delorme,"Associée fondatrice, présidente",Founding partner & president,,0,full
+dv03,Claire Lefebvre,"Associée, pôle Stratégie","Partner, strategy practice",dv01,12,ops
+dv04,Julien Moreau,Directeur de mission,Engagement manager,dv03,8,own
+dv10,Thomas Mercier,Consultant senior,Senior consultant,dv04,0,own
+dv12,Paul Chevalier,Office manager,Office manager,dv01,0,own
+dv02,Marc Vasseur,"Associé fondateur, directeur général",Founding partner & managing director,dv01,0,full
+dv05,Camille Girard,"Associée, pôle Transformation","Partner, transformation practice",dv02,14,ops
+dv06,Antoine Roux,Directeur de mission,Engagement manager,dv05,10,own
+dv07,Sophie Fournier,Directrice administrative et financière,CFO,dv02,2,fin
+dv08,Nathalie Bonnet,Comptable,Accountant,dv07,0,fin
+dv09,Élodie Lambert,Responsable RH,HR manager,dv07,1,hr
+dv11,Inès Garnier,Responsable développement commercial,Business development manager,dv02,1,sales

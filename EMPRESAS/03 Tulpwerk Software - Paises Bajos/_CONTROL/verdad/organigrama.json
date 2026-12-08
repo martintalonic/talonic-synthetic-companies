@@ -1,0 +1,190 @@
+{
+  "company": "Tulpwerk Software B.V.",
+  "employees": 120,
+  "access_levels": {
+    "full": "Full access",
+    "fin": "Finance",
+    "sales": "Sales & CRM",
+    "ops": "Operations",
+    "hr": "HR (sensitive)",
+    "own": "Own work only"
+  },
+  "people": [
+    {
+      "id": "tw01",
+      "name": "Sanne de Vries",
+      "title_local": "CEO & medeoprichter",
+      "title_en": "CEO & co-founder",
+      "reports_to": null,
+      "team_size": 0,
+      "access": "full"
+    },
+    {
+      "id": "tw02",
+      "name": "Joost Bakker",
+      "title_local": "CTO & medeoprichter",
+      "title_en": "CTO & co-founder",
+      "reports_to": "tw01",
+      "team_size": 0,
+      "access": "full"
+    },
+    {
+      "id": "tw10",
+      "name": "Bram Vos",
+      "title_local": "Engineering Manager Product",
+      "title_en": "Engineering manager, product",
+      "reports_to": "tw02",
+      "team_size": 38,
+      "access": "ops"
+    },
+    {
+      "id": "tw15",
+      "name": "Jesse Kok",
+      "title_local": "Engineering Manager Platform",
+      "title_en": "Engineering manager, platform",
+      "reports_to": "tw02",
+      "team_size": 22,
+      "access": "ops"
+    },
+    {
+      "id": "tw11",
+      "name": "Noor Peters",
+      "title_local": "Head of Product",
+      "title_en": "Head of product",
+      "reports_to": "tw02",
+      "team_size": 7,
+      "access": "ops"
+    },
+    {
+      "id": "tw03",
+      "name": "Femke Visser",
+      "title_local": "CFO",
+      "title_en": "CFO",
+      "reports_to": "tw01",
+      "team_size": 0,
+      "access": "fin"
+    },
+    {
+      "id": "tw04",
+      "name": "Ruben Janssen",
+      "title_local": "Financieel controller",
+      "title_en": "Financial controller",
+      "reports_to": "tw03",
+      "team_size": 2,
+      "access": "fin"
+    },
+    {
+      "id": "tw14",
+      "name": "Milan van Dijk",
+      "title_local": "Bedrijfsjurist contracten",
+      "title_en": "Legal & contracts manager",
+      "reports_to": "tw03",
+      "team_size": 0,
+      "access": "fin"
+    },
+    {
+      "id": "tw13",
+      "name": "Anouk Dekker",
+      "title_local": "People & Culture Lead",
+      "title_en": "People & culture lead",
+      "reports_to": "tw03",
+      "team_size": 1,
+      "access": "hr"
+    },
+    {
+      "id": "tw05",
+      "name": "Lotte Mulder",
+      "title_local": "VP Sales",
+      "title_en": "VP sales",
+      "reports_to": "tw01",
+      "team_size": 2,
+      "access": "sales"
+    },
+    {
+      "id": "tw06",
+      "name": "Daan Smit",
+      "title_local": "Teamlead Sales",
+      "title_en": "Sales team lead",
+      "reports_to": "tw05",
+      "team_size": 9,
+      "access": "sales"
+    },
+    {
+      "id": "tw07",
+      "name": "Eva Meijer",
+      "title_local": "Head of Customer Success",
+      "title_en": "Head of customer success",
+      "reports_to": "tw01",
+      "team_size": 10,
+      "access": "sales"
+    },
+    {
+      "id": "tw08",
+      "name": "Thijs de Boer",
+      "title_local": "Customer Success Manager",
+      "title_en": "Customer success manager",
+      "reports_to": "tw07",
+      "team_size": 0,
+      "access": "own"
+    },
+    {
+      "id": "tw12",
+      "name": "Sem Hendriks",
+      "title_local": "Hoofd Support",
+      "title_en": "Head of support",
+      "reports_to": "tw07",
+      "team_size": 8,
+      "access": "own"
+    },
+    {
+      "id": "tw09",
+      "name": "Iris Bos",
+      "title_local": "Hoofd Marketing",
+      "title_en": "Head of marketing",
+      "reports_to": "tw01",
+      "team_size": 6,
+      "access": "sales"
+    }
+  ],
+  "personas": [
+    {
+      "k": "A",
+      "p": "tw03",
+      "goal": "Make sure every renewal and upsell signed in the CRM is actually billed and collected.",
+      "q": "Which customers renewed in HubSpot but have no matching charge in Stripe?",
+      "connects": [
+        "HubSpot",
+        "Stripe",
+        "Exact Online"
+      ],
+      "no": "Slack DMs and HR files.",
+      "tech": "High"
+    },
+    {
+      "k": "B",
+      "p": "tw07",
+      "goal": "Spot churn risk before the renewal call, not after.",
+      "q": "Which accounts renewing in the next 90 days have open escalations or unpaid invoices?",
+      "connects": [
+        "HubSpot",
+        "Slack",
+        "Gmail"
+      ],
+      "no": "Salaries, board documents and the cap table.",
+      "tech": "High"
+    },
+    {
+      "k": "C",
+      "p": "tw14",
+      "goal": "Know which contract terms are actually applied in billing.",
+      "q": "Which signed contracts include a yearly price indexation we haven't applied?",
+      "connects": [
+        "DocuSign",
+        "Google Drive",
+        "Stripe"
+      ],
+      "no": "Slack and HR files.",
+      "tech": "Medium"
+    }
+  ]
+}

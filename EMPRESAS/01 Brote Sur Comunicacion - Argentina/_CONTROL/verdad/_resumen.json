@@ -1,0 +1,135 @@
+{
+  "revenue_2025_ars": "708891255.00",
+  "revenue_2025_by_origin": {
+    "abono": "419702000.00",
+    "proyecto": "210200000.00",
+    "export": "64579255.00",
+    "pauta": "16720000.00"
+  },
+  "revenue_2025_usd_at_avg": "565755.19",
+  "counts": {
+    "empresa": 1,
+    "clientes": 22,
+    "contratos_abono": 10,
+    "abonos_mensuales": 169,
+    "ipc": 30,
+    "tipo_cambio": 470,
+    "proyectos": 31,
+    "propuestas": 70,
+    "comprobantes_emitidos": 237,
+    "comprobantes_emitidos_lineas": 243,
+    "cobros": 223,
+    "cobros_aplicaciones": 223,
+    "retenciones": 177,
+    "proveedores": 27,
+    "comprobantes_recibidos": 382,
+    "pagos": 373,
+    "gastos_tarjeta": 135,
+    "pauta": 6,
+    "mercado_pago_movimientos": 584,
+    "horas": 11426,
+    "hechos_correo": 23,
+    "reuniones": 45,
+    "eventos": 16
+  },
+  "invoices_issued": 237,
+  "credit_notes": 4,
+  "received_invoices": 382,
+  "mp_final_balance": "7842900.85",
+  "open_invoices_at_end": [
+    {
+      "comprobante": "FA 00003-00001448",
+      "client": "R5",
+      "saldo": "4493400.00"
+    },
+    {
+      "comprobante": "FA 00003-00001455",
+      "client": "R5",
+      "saldo": "5493400.00"
+    },
+    {
+      "comprobante": "FA 00003-00001466",
+      "client": "R5",
+      "saldo": "5493400.00"
+    },
+    {
+      "comprobante": "FA 00003-00001470",
+      "client": "P9",
+      "saldo": "17787000.00"
+    },
+    {
+      "comprobante": "FA 00003-00001471",
+      "client": "R1",
+      "saldo": "17301790.00"
+    },
+    {
+      "comprobante": "FA 00003-00001474",
+      "client": "R5",
+      "saldo": "5772910.00"
+    },
+    {
+      "comprobante": "FA 00003-00001480",
+      "client": "R1",
+      "saldo": "17301790.00"
+    },
+    {
+      "comprobante": "FA 00003-00001481",
+      "client": "R2",
+      "saldo": "8304230.00"
+    },
+    {
+      "comprobante": "FA 00003-00001482",
+      "client": "R3",
+      "saldo": "12780020.00"
+    },
+    {
+      "comprobante": "FA 00003-00001483",
+      "client": "R5",
+      "saldo": "5772910.00"
+    },
+    {
+      "comprobante": "FE 00004-00000023",
+      "client": "X1",
+      "saldo": "14000.00"
+    },
+    {
+      "comprobante": "FA 00003-00001486",
+      "client": "P1",
+      "saldo": "20328000.00"
+    }
+  ],
+  "unpaid_over_60_days_at_2026_11_30": [
+    {
+      "comprobante": "FA 00003-00001448",
+      "client": "R5",
+      "fecha": "2026-07-02",
+      "dias": 151,
+      "saldo": "4493400.00",
+      "moneda": "ARS"
+    },
+    {
+      "comprobante": "FA 00003-00001455",
+      "client": "R5",
+      "fecha": "2026-08-04",
+      "dias": 118,
+      "saldo": "5493400.00",
+      "moneda": "ARS"
+    },
+    {
+      "comprobante": "FA 00003-00001466",
+      "client": "R5",
+      "fecha": "2026-09-02",
+      "dias": 89,
+      "saldo": "5493400.00",
+      "moneda": "ARS"
+    },
+    {
+      "comprobante": "FA 00003-00001470",
+      "client": "P9",
+      "fecha": "2026-09-16",
+      "dias": 75,
+      "saldo": "17787000.00",
+      "moneda": "ARS"
+    }
+  ]
+}

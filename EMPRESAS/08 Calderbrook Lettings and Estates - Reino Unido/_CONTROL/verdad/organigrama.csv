@@ -1,0 +1,12 @@
+﻿id,name,title_local,title_en,reports_to,team_size,access
+cb01,Richard Hale,Managing Director,Managing director,,0,full
+cb02,Emma Walsh,Lettings Director,Lettings director,cb01,4,ops
+cb03,James Thornton,Senior Lettings Negotiator,Senior lettings negotiator,cb02,5,own
+cb04,Priya Shah,Head of Property Management,Head of property management,cb01,6,ops
+cb05,Daniel Hughes,"Property Manager, North Leeds","Property manager, North Leeds portfolio",cb04,3,own
+cb06,Sophie Clarke,"Property Manager, City Centre","Property manager, city centre portfolio",cb04,3,own
+cb07,Mark Bennett,Maintenance Coordinator,Maintenance coordinator,cb04,2,own
+cb08,Rachel Moore,Compliance Officer,Compliance officer,cb01,0,ops
+cb09,Gareth Lloyd,Finance Manager,Finance manager,cb01,0,fin
+cb10,Hannah Price,Client Accounts Administrator,Client accounts administrator,cb09,2,fin
+cb11,Oliver Grant,Head of Sales,Head of sales (estate agency),cb01,4,sales

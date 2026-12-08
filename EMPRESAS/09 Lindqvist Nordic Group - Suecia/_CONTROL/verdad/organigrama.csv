@@ -1,0 +1,14 @@
+﻿id,name,title_local,title_en,reports_to,team_size,access
+lq01,Johan Lindqvist,Koncernchef och VD,Group CEO,,0,full
+lq02,Karin Andersson,Koncernekonomichef,Group CFO,lq01,0,fin
+lq03,Erik Johansson,Koncernredovisningsansvarig,Group consolidation lead,lq02,3,fin
+lq04,Maria Nilsson,Koncerncontroller,Group controller,lq02,0,fin
+lq05,Anders Berg,IT-chef,Group IT lead,lq01,4,full
+lq06,Sofia Lindberg,HR-chef,Group HR lead,lq01,2,hr
+lq07,Per Eriksson,VD Lindqvist Sverige AB,"Managing director, Sweden",lq01,247,ops
+lq08,Jens Hartmann,Geschäftsführer Lindqvist Deutschland GmbH,"Managing director, Germany (Hamburg)",lq01,150,ops
+lq09,Claudia Richter,Leiterin Finanzen,"Finance lead, Germany",lq08,3,fin
+lq10,Javier Martínez,Director general Lindqvist Ibérica S.L.,"Managing director, Spain (Valencia)",lq01,80,ops
+lq11,Carmen Ruiz,Administración y contabilidad,"Admin & accounts, Spain",lq10,1,fin
+lq12,Simon Pearce,Managing Director Lindqvist UK Ltd,"Managing director, UK (Manchester)",lq01,95,ops
+lq13,Amy Collins,Finance Manager,"Finance manager, UK",lq12,2,fin

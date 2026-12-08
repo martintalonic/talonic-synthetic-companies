@@ -1,0 +1,16 @@
+﻿id,name,title_local,title_en,reports_to,team_size,access
+tw01,Sanne de Vries,CEO & medeoprichter,CEO & co-founder,,0,full
+tw02,Joost Bakker,CTO & medeoprichter,CTO & co-founder,tw01,0,full
+tw10,Bram Vos,Engineering Manager Product,"Engineering manager, product",tw02,38,ops
+tw15,Jesse Kok,Engineering Manager Platform,"Engineering manager, platform",tw02,22,ops
+tw11,Noor Peters,Head of Product,Head of product,tw02,7,ops
+tw03,Femke Visser,CFO,CFO,tw01,0,fin
+tw04,Ruben Janssen,Financieel controller,Financial controller,tw03,2,fin
+tw14,Milan van Dijk,Bedrijfsjurist contracten,Legal & contracts manager,tw03,0,fin
+tw13,Anouk Dekker,People & Culture Lead,People & culture lead,tw03,1,hr
+tw05,Lotte Mulder,VP Sales,VP sales,tw01,2,sales
+tw06,Daan Smit,Teamlead Sales,Sales team lead,tw05,9,sales
+tw07,Eva Meijer,Head of Customer Success,Head of customer success,tw01,10,sales
+tw08,Thijs de Boer,Customer Success Manager,Customer success manager,tw07,0,own
+tw12,Sem Hendriks,Hoofd Support,Head of support,tw07,8,own
+tw09,Iris Bos,Hoofd Marketing,Head of marketing,tw01,6,sales

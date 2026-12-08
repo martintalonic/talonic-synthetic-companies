@@ -1,0 +1,163 @@
+{
+  "company": "Delorme & Vasseur Conseil",
+  "employees": 60,
+  "access_levels": {
+    "full": "Full access",
+    "fin": "Finance",
+    "sales": "Sales & CRM",
+    "ops": "Operations",
+    "hr": "HR (sensitive)",
+    "own": "Own work only"
+  },
+  "people": [
+    {
+      "id": "dv01",
+      "name": "Hélène Delorme",
+      "title_local": "Associée fondatrice, présidente",
+      "title_en": "Founding partner & president",
+      "reports_to": null,
+      "team_size": 0,
+      "access": "full"
+    },
+    {
+      "id": "dv03",
+      "name": "Claire Lefebvre",
+      "title_local": "Associée, pôle Stratégie",
+      "title_en": "Partner, strategy practice",
+      "reports_to": "dv01",
+      "team_size": 12,
+      "access": "ops"
+    },
+    {
+      "id": "dv04",
+      "name": "Julien Moreau",
+      "title_local": "Directeur de mission",
+      "title_en": "Engagement manager",
+      "reports_to": "dv03",
+      "team_size": 8,
+      "access": "own"
+    },
+    {
+      "id": "dv10",
+      "name": "Thomas Mercier",
+      "title_local": "Consultant senior",
+      "title_en": "Senior consultant",
+      "reports_to": "dv04",
+      "team_size": 0,
+      "access": "own"
+    },
+    {
+      "id": "dv12",
+      "name": "Paul Chevalier",
+      "title_local": "Office manager",
+      "title_en": "Office manager",
+      "reports_to": "dv01",
+      "team_size": 0,
+      "access": "own"
+    },
+    {
+      "id": "dv02",
+      "name": "Marc Vasseur",
+      "title_local": "Associé fondateur, directeur général",
+      "title_en": "Founding partner & managing director",
+      "reports_to": "dv01",
+      "team_size": 0,
+      "access": "full"
+    },
+    {
+      "id": "dv05",
+      "name": "Camille Girard",
+      "title_local": "Associée, pôle Transformation",
+      "title_en": "Partner, transformation practice",
+      "reports_to": "dv02",
+      "team_size": 14,
+      "access": "ops"
+    },
+    {
+      "id": "dv06",
+      "name": "Antoine Roux",
+      "title_local": "Directeur de mission",
+      "title_en": "Engagement manager",
+      "reports_to": "dv05",
+      "team_size": 10,
+      "access": "own"
+    },
+    {
+      "id": "dv07",
+      "name": "Sophie Fournier",
+      "title_local": "Directrice administrative et financière",
+      "title_en": "CFO",
+      "reports_to": "dv02",
+      "team_size": 2,
+      "access": "fin"
+    },
+    {
+      "id": "dv08",
+      "name": "Nathalie Bonnet",
+      "title_local": "Comptable",
+      "title_en": "Accountant",
+      "reports_to": "dv07",
+      "team_size": 0,
+      "access": "fin"
+    },
+    {
+      "id": "dv09",
+      "name": "Élodie Lambert",
+      "title_local": "Responsable RH",
+      "title_en": "HR manager",
+      "reports_to": "dv07",
+      "team_size": 1,
+      "access": "hr"
+    },
+    {
+      "id": "dv11",
+      "name": "Inès Garnier",
+      "title_local": "Responsable développement commercial",
+      "title_en": "Business development manager",
+      "reports_to": "dv02",
+      "team_size": 1,
+      "access": "sales"
+    }
+  ],
+  "personas": [
+    {
+      "k": "A",
+      "p": "dv02",
+      "goal": "Know how much work is done but not billed, per client and per partner.",
+      "q": "Which hours logged in Harvest haven't been invoiced yet, by client?",
+      "connects": [
+        "Harvest",
+        "Pennylane",
+        "SharePoint"
+      ],
+      "no": "Nothing restricted (managing partner).",
+      "tech": "Medium"
+    },
+    {
+      "k": "B",
+      "p": "dv04",
+      "goal": "Keep each engagement inside the days agreed in its lettre de mission.",
+      "q": "How many days are left on my engagements compared with what each lettre de mission allows?",
+      "connects": [
+        "Harvest",
+        "SharePoint",
+        "Outlook"
+      ],
+      "no": "Other partners' clients, salaries (PayFit) and the firm's P&L.",
+      "tech": "High"
+    },
+    {
+      "k": "C",
+      "p": "dv07",
+      "goal": "Get public-sector invoices through Chorus Pro and paid on time.",
+      "q": "Which Chorus Pro invoices were rejected or are still unpaid after 30 days?",
+      "connects": [
+        "Pennylane",
+        "Chorus Pro",
+        "Outlook"
+      ],
+      "no": "Client deliverables and engagement files.",
+      "tech": "Medium"
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "company": "Wisłotrans Logistyka Sp. z o.o.",
+  "employees": 300,
+  "access_levels": {
+    "full": "Full access",
+    "fin": "Finance",
+    "sales": "Sales & CRM",
+    "ops": "Operations",
+    "hr": "HR (sensitive)",
+    "own": "Own work only"
+  },
+  "people": [
+    {
+      "id": "wt01",
+      "name": "Krzysztof Nowak",
+      "title_local": "Prezes Zarządu",
+      "title_en": "CEO",
+      "reports_to": null,
+      "team_size": 0,
+      "access": "full"
+    },
+    {
+      "id": "wt13",
+      "name": "Łukasz Krawczyk",
+      "title_local": "Administrator IT",
+      "title_en": "IT administrator",
+      "reports_to": "wt01",
+      "team_size": 0,
+      "access": "full"
+    },
+    {
+      "id": "wt02",
+      "name": "Agnieszka Wiśniewska",
+      "title_local": "Dyrektor Finansowa",
+      "title_en": "CFO",
+      "reports_to": "wt01",
+      "team_size": 0,
+      "access": "fin"
+    },
+    {
+      "id": "wt03",
+      "name": "Marta Kowalczyk",
+      "title_local": "Główna Księgowa",
+      "title_en": "Chief accountant",
+      "reports_to": "wt02",
+      "team_size": 5,
+      "access": "fin"
+    },
+    {
+      "id": "wt08",
+      "name": "Ewa Szymańska",
+      "title_local": "Kierownik ds. Rozliczeń",
+      "title_en": "Billing manager",
+      "reports_to": "wt02",
+      "team_size": 4,
+      "access": "fin"
+    },
+    {
+      "id": "wt12",
+      "name": "Monika Mazur",
+      "title_local": "Specjalista ds. Kadr i Płac",
+      "title_en": "HR & payroll specialist",
+      "reports_to": "wt02",
+      "team_size": 2,
+      "access": "hr"
+    },
+    {
+      "id": "wt04",
+      "name": "Paweł Zieliński",
+      "title_local": "Dyrektor Operacyjny",
+      "title_en": "COO",
+      "reports_to": "wt01",
+      "team_size": 0,
+      "access": "ops"
+    },
+    {
+      "id": "wt05",
+      "name": "Tomasz Wójcik",
+      "title_local": "Kierownik Spedycji",
+      "title_en": "Head of dispatch",
+      "reports_to": "wt04",
+      "team_size": 12,
+      "access": "ops"
+    },
+    {
+      "id": "wt06",
+      "name": "Kamil Lewandowski",
+      "title_local": "Spedytor",
+      "title_en": "Dispatcher",
+      "reports_to": "wt05",
+      "team_size": 0,
+      "access": "own"
+    },
+    {
+      "id": "wt07",
+      "name": "Grzegorz Kamiński",
+      "title_local": "Kierownik Floty",
+      "title_en": "Fleet manager (drivers)",
+      "reports_to": "wt04",
+      "team_size": 241,
+      "access": "ops"
+    },
+    {
+      "id": "wt11",
+      "name": "Piotr Jankowski",
+      "title_local": "Kierownik Magazynu",
+      "title_en": "Warehouse manager",
+      "reports_to": "wt04",
+      "team_size": 18,
+      "access": "ops"
+    },
+    {
+      "id": "wt10",
+      "name": "Joanna Kozłowska",
+      "title_local": "Specjalista ds. Reklamacji",
+      "title_en": "Claims specialist",
+      "reports_to": "wt04",
+      "team_size": 0,
+      "access": "own"
+    },
+    {
+      "id": "wt09",
+      "name": "Michał Dąbrowski",
+      "title_local": "Dyrektor Handlowy",
+      "title_en": "Sales director",
+      "reports_to": "wt01",
+      "team_size": 5,
+      "access": "sales"
+    }
+  ],
+  "personas": [
+    {
+      "k": "A",
+      "p": "wt08",
+      "goal": "Invoice every completed trip, with proof of delivery attached.",
+      "q": "Which trips completed last month have no signed CMR or no invoice in KSeF?",
+      "connects": [
+        "TMS",
+        "KSeF",
+        "CMR / POD"
+      ],
+      "no": "Payroll and drivers' personal data.",
+      "tech": "Medium"
+    },
+    {
+      "k": "B",
+      "p": "wt05",
+      "goal": "Charge customers for the waiting time and extra stops drivers report.",
+      "q": "Which trips had more than two hours of waiting time that we didn't charge for?",
+      "connects": [
+        "TMS",
+        "GPS & fuel",
+        "Outlook"
+      ],
+      "no": "Bank, accounting and payroll.",
+      "tech": "Medium"
+    },
+    {
+      "k": "C",
+      "p": "wt01",
+      "goal": "One number per customer: are we making money after fuel and tolls?",
+      "q": "What was our margin per customer last quarter after fuel and tolls?",
+      "connects": [
+        "TMS",
+        "Comarch Optima",
+        "GPS & fuel"
+      ],
+      "no": "Nothing restricted (CEO).",
+      "tech": "Low"
+    }
+  ]
+}

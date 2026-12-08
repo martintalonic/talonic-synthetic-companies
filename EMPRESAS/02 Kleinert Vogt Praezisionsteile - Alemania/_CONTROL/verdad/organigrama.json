@@ -1,0 +1,190 @@
+{
+  "company": "Kleinert & Vogt Präzisionsteile GmbH",
+  "employees": 250,
+  "access_levels": {
+    "full": "Full access",
+    "fin": "Finance",
+    "sales": "Sales & CRM",
+    "ops": "Operations",
+    "hr": "HR (sensitive)",
+    "own": "Own work only"
+  },
+  "people": [
+    {
+      "id": "kv01",
+      "name": "Dr. Andreas Kleinert",
+      "title_local": "Geschäftsführer",
+      "title_en": "Managing director (CEO)",
+      "reports_to": null,
+      "team_size": 0,
+      "access": "full"
+    },
+    {
+      "id": "kv02",
+      "name": "Sabine Vogt",
+      "title_local": "Kaufmännische Geschäftsführerin",
+      "title_en": "Managing director, finance & admin (CFO)",
+      "reports_to": "kv01",
+      "team_size": 0,
+      "access": "full"
+    },
+    {
+      "id": "kv03",
+      "name": "Jörg Hofmann",
+      "title_local": "Leiter Rechnungswesen",
+      "title_en": "Head of accounting",
+      "reports_to": "kv02",
+      "team_size": 4,
+      "access": "fin"
+    },
+    {
+      "id": "kv04",
+      "name": "Melanie Schröder",
+      "title_local": "Buchhalterin Kreditoren",
+      "title_en": "Accounts payable accountant",
+      "reports_to": "kv03",
+      "team_size": 0,
+      "access": "fin"
+    },
+    {
+      "id": "kv05",
+      "name": "Thomas Becker",
+      "title_local": "Leiter Einkauf",
+      "title_en": "Head of purchasing",
+      "reports_to": "kv02",
+      "team_size": 4,
+      "access": "ops"
+    },
+    {
+      "id": "kv12",
+      "name": "Anja Fischer",
+      "title_local": "Personalleiterin",
+      "title_en": "Head of HR",
+      "reports_to": "kv02",
+      "team_size": 3,
+      "access": "hr"
+    },
+    {
+      "id": "kv13",
+      "name": "Daniel Weber",
+      "title_local": "IT-Leiter",
+      "title_en": "Head of IT",
+      "reports_to": "kv02",
+      "team_size": 3,
+      "access": "full"
+    },
+    {
+      "id": "kv06",
+      "name": "Katrin Wagner",
+      "title_local": "Leiterin Vertrieb",
+      "title_en": "Head of sales",
+      "reports_to": "kv01",
+      "team_size": 6,
+      "access": "sales"
+    },
+    {
+      "id": "kv07",
+      "name": "Florian Neumann",
+      "title_local": "Key Account Manager Automotive",
+      "title_en": "Key account manager, automotive",
+      "reports_to": "kv06",
+      "team_size": 0,
+      "access": "sales"
+    },
+    {
+      "id": "kv08",
+      "name": "Stefan Braun",
+      "title_local": "Produktionsleiter",
+      "title_en": "Head of production",
+      "reports_to": "kv01",
+      "team_size": 143,
+      "access": "ops"
+    },
+    {
+      "id": "kv09",
+      "name": "Markus Zimmermann",
+      "title_local": "Schichtleiter CNC-Fertigung",
+      "title_en": "CNC shift lead",
+      "reports_to": "kv08",
+      "team_size": 38,
+      "access": "own"
+    },
+    {
+      "id": "kv11",
+      "name": "Uwe Krüger",
+      "title_local": "Leiter Logistik & Versand",
+      "title_en": "Head of logistics & shipping",
+      "reports_to": "kv08",
+      "team_size": 14,
+      "access": "ops"
+    },
+    {
+      "id": "kv10",
+      "name": "Dr. Petra Lange",
+      "title_local": "Leiterin Qualitätsmanagement",
+      "title_en": "Head of quality",
+      "reports_to": "kv01",
+      "team_size": 8,
+      "access": "ops"
+    },
+    {
+      "id": "kv15",
+      "name": "Michael Koch",
+      "title_local": "Leiter Konstruktion",
+      "title_en": "Head of engineering",
+      "reports_to": "kv01",
+      "team_size": 12,
+      "access": "ops"
+    },
+    {
+      "id": "kv14",
+      "name": "Laura Schmitt",
+      "title_local": "Assistentin der Geschäftsführung",
+      "title_en": "Executive assistant",
+      "reports_to": "kv01",
+      "team_size": 0,
+      "access": "own"
+    }
+  ],
+  "personas": [
+    {
+      "k": "A",
+      "p": "kv02",
+      "goal": "Find where the company leaks margin: prices invoiced that differ from what contracts say.",
+      "q": "Which 2025 invoices don't match the price in the customer's framework contract?",
+      "connects": [
+        "SAP Business One",
+        "DATEV",
+        "SharePoint"
+      ],
+      "no": "Nothing restricted (managing director).",
+      "tech": "Medium"
+    },
+    {
+      "k": "B",
+      "p": "kv04",
+      "goal": "Match every incoming e-invoice to its purchase order and goods receipt before paying.",
+      "q": "Which supplier invoices this month don't match their purchase order or goods receipt?",
+      "connects": [
+        "XRechnung / ZUGFeRD",
+        "SAP Business One",
+        "Outlook"
+      ],
+      "no": "Personio (salaries) and the sales pipeline in HubSpot.",
+      "tech": "Low"
+    },
+    {
+      "k": "C",
+      "p": "kv07",
+      "goal": "Prepare customer calls in minutes: orders, complaints and price agreements in one place.",
+      "q": "What's open with this customer right now: orders, quality complaints and price agreements?",
+      "connects": [
+        "HubSpot",
+        "Outlook",
+        "SAP Business One"
+      ],
+      "no": "Salaries, cost prices and margins, other key accounts.",
+      "tech": "High"
+    }
+  ]
+}
