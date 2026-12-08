@@ -85,10 +85,10 @@ class Tx:
         lines = ["WEBVTT", ""]
         prev = None
         for i, (spk, txt) in enumerate(self.cues):
-            dur = max(0.9, len(txt) / r.uniform(13.5, 16.5))
-            gap = r.uniform(0.15, 0.9) if spk == prev else r.uniform(0.4, 2.2)
-            if r.random() < 0.03:
-                gap += r.uniform(3, 9)
+            dur = max(1.0, len(txt) / r.uniform(12.5, 15.0))
+            gap = r.uniform(0.2, 1.0) if spk == prev else r.uniform(0.5, 2.2)
+            if r.random() < 0.04:
+                gap += r.uniform(3, 12)
             t += gap
             lines += [f"{uid}/{i + 12}-0", f"{_ts(t)} --> {_ts(t + dur)}", f"<v {spk}>{txt}</v>", ""]
             t += dur
@@ -115,7 +115,7 @@ def _split(text):
 
 
 ABBR = {"z.", "B.", "ca.", "Nr.", "bzw.", "Dr.", "u.", "a.", "d.", "h.", "inkl.", "Stk.", "KW.", "ggf.", "Mio", "T€", "Pos.",
-        "LS", "St.-Nr.", "Abs.", "S.", "z", "ca", "Nr", "bzw", "Dr", "inkl", "Stk", "ggf", "Pos", "Abs"}
+        "LS", "St.-Nr.", "Abs.", "S.", "rev.", "Rev.", "No.", "approx.", "z", "ca", "Nr", "bzw", "Dr", "inkl", "Stk", "ggf", "Pos", "Abs"}
 
 
 def _ts(t):
@@ -693,13 +693,13 @@ def production(m, d_):
     T.say(PL, f"Und Messmittel: {r.randint(3, 9)} Messschieber und zwei Gewindelehrringe sind diese Woche zur Kalibrierung fällig. Die Liste hängt am Messraum.")
     # --- outside processing, tools, maintenance; topic of the week
     results += seg_fremd(T, d_)
-    for tname, lines in [PROD_TOPICS[(w + i * 3) % len(PROD_TOPICS)] for i in range(3)]:
+    for tname, lines in [PROD_TOPICS[(w + i * 3) % len(PROD_TOPICS)] for i in range(4)]:
         for who, txt in lines:
             T.say(who, txt)
             if r.random() < 0.15:
                 T.ack(r.choice(["kv08", "kv09", "kv11"]))
         results.append(f"Thema: {tname} (siehe Aufzeichnung).")
-    for frag in r.sample(TP.SIDE_PROD, 2):
+    for frag in r.sample(TP.SIDE_PROD, 3):
         TP.play(T, frag, {})
     # --- misc
     if d_ == D(2026, 10, 12):
@@ -791,8 +791,8 @@ def management(m, d_):
                             "Ich schicke sie dir gleich noch mal. Ich teile ohnehin den Bildschirm."]))
     T.say(AK, f"Macht nichts. Laura hat die Unterlagen gestern rumgeschickt. Wir gehen wie immer durch: Aufgaben aus dem letzten Protokoll, Zahlen {mname}, "
               "Forderungen, Vertrieb, Produktion, Qualität, Personal, Verschiedenes. Ich muss um halb elf weg.")
-    T.say(AK, "Aufgaben vom letzten Mal: Die Finanzierung der neuen Index, Sabine?")
-    T.say(SV, "Habe ich durchgerechnet. Leasing über sechzig Monate oder Darlehen bei der Echaz-Alb Bank, das Darlehen ist günstiger. Ich schlage vor, wir entscheiden, wenn das finale Angebot da ist.")
+    for who, txt in TASK_REVIEW.get(d_.month, []):
+        T.say(who, txt)
     seg_dept_reports(T, d_)
     T.say(AK, "Gut. Dann Zahlen.")
     # --- figures
@@ -804,7 +804,7 @@ def management(m, d_):
               + "Die Preiserhöhungen vom Jahresanfang sind drin, der Preiseffekt liegt bei etwa zwei Prozent.")
     T.say(SV, "Nach Branchen: " + ", ".join(f"{ind_de[k]} {mio(v)}" for k, v in sorted(by_ind.items(), key=lambda x: -x[1])) + ".")
     T.say(SV, "Die größten Kunden im Monat:")
-    seg_customers_detail(T, per, per_prev, 15, AK, KW_)
+    seg_customers_detail(T, per, per_prev, 20, AK, KW_)
     results += [f"Umsatz {mname}: {mio(rev)} netto (Vorjahr {mio(rev_py)}, {'+' if delta >= 0 else '−'}{pct(abs(delta))}); kumuliert {mio(ytd)} (Vorjahr {mio(ytd_py)}).",
                 "Umsatz nach Branchen: " + "; ".join(f"{ind_de[k]} {mio(v)}" for k, v in sorted(by_ind.items(), key=lambda x: -x[1])) + ".",
                 "Top-Kunden: " + "; ".join(f"{short(k)} {teur(v)}" for k, v in top) + "."]
@@ -828,7 +828,10 @@ def management(m, d_):
         results.append(f"Deckungsbeitrag (Basis Herstellkosten): {mio(db)} = {pct(db / rv if rv else 0)} vom Teileumsatz; "
                        "je Kunde: " + "; ".join(f"{short(k)} {pct(v[1] / v[0])}" for k, v in sorted(mtop, key=lambda x: -x[1][0])[:6]) + ".")
         tasks.append((f"Preisgespräch {short(k)}: Mindestmengen/Rüstkosten", "Katrin Wagner", d_ + TD(days=21)))
+    for frag in r.sample(TP.QA_GL["zahlen"], 2):
+        TP.play(T, frag, {})
     results.append(seg_cash(T, a, b, mname))
+    TP.play(T, r.choice(TP.FIN_GL), {})
     T.say(SV, f"Einkauf: Eingangsrechnungen im {mname} {mio(purch)} netto." +
               (f" Der Legierungszuschlag 1.4305 bei Brehm lag bei {de(dec(mtz['legierungszuschlag_14305_lieferant']))} Euro pro Kilo." if mtz else ""))
     seg_suppliers(T, a, b)
@@ -839,6 +842,8 @@ def management(m, d_):
     T.say(SV, f"Offene Posten zum {dd(b)}: {mio(op_tot)}. Nicht fällig {mio(buckets[0])}, bis dreißig Tage überfällig {teur(buckets[1])}, "
               f"dreißig bis sechzig Tage {teur(buckets[2])}, über sechzig Tage {teur(buckets[3])}.")
     seg_overdue(T, op, b)
+    for frag in TP.QA_GL["forderungen"]:
+        TP.play(T, frag, {})
     results.append(f"Offene Posten {dd(b)}: {mio(op_tot)}; nicht fällig {mio(buckets[0])}, 1–30 T. {teur(buckets[1])}, 31–60 T. {teur(buckets[2])}, > 60 T. {teur(buckets[3])}.")
     if korn and d_ >= D(2026, 8, 20):
         T.say(SV, f"Und Kornmayer. Da sind heute {eur_s(korn, 2)} brutto offen.")
@@ -864,6 +869,7 @@ def management(m, d_):
             tasks.append(("Forderungsanmeldung Kornmayer beim Insolvenzverwalter", "Jörg Hofmann", d_ + TD(days=14)))
     # --- sales
     T.say(AK, "Danke. Vertrieb, Katrin.")
+    seg_key_accounts(T, d_, a, b)
     T.say(KW_, f"In HubSpot haben wir {len(dls)} offene Anfragen und Angebote mit zusammen {mio(pipe)}. "
                + ", ".join(f"{n} in {st}" for st, (n, v) in sorted(stages.items(), key=lambda x: -x[1][0])) + ".")
     T.say(KW_, f"Im {mname} haben wir {len(offers)} Angebote verschickt, {len(won)} Deals gewonnen und {len(lost)} verloren.")
@@ -879,6 +885,7 @@ def management(m, d_):
             T.say(AK, "Lieferzeit und Kapazität, das ist ärgerlich. Das Geschäft wäre da gewesen.")
             T.say(KW_, "Ja. Solange die Langdreher voll sind, sagen wir lieber ab, als einen Termin zuzusagen, den wir nicht halten.")
     seg_deals(T, dls, KW_)
+    TP.play(T, r.choice(TP.QA_GL["vertrieb"]), {})
     T.say(KW_, r.choice(["Zwei größere Musteraufträge sind in der Kalkulation bei Michael.",
                          "Die Medizintechnik ist gerade der aktivste Bereich, Elena hat drei neue Anfragen.",
                          "Bei Automotive ist es ruhig, die Kunden halten sich mit neuen Projekten zurück."]))
@@ -903,7 +910,12 @@ def management(m, d_):
     T.say(AK, "Und die neue Index für Halle 2?")
     for who, txt in INDEX_ARC.get(d_.month, []):
         T.say(who, txt)
-    tasks.append(("Investitionsantrag Index Halle 2 mit Finanzierung", "Sabine Vogt", d_ + TD(days=28)))
+    for frag in TP.QA_GL["produktion"]:
+        TP.play(T, frag, {})
+    if d_.month in INDEX_TASK:
+        t_, o_, res_ = INDEX_TASK[d_.month]
+        tasks.append((t_, o_, d_ + TD(days=28)))
+        results.append(res_)
     results.append(f"Produktion: {sum(v[0] for v in bl.values())} Positionen Rückstand > 4 Wochen; OEE {pct(oee)}.")
     # --- quality
     T.say(AK, "Qualität, Petra.")
@@ -930,25 +942,35 @@ def management(m, d_):
     T.say(SV, f"Wir sind heute {hc} Mitarbeiter: " + ", ".join(f"{k} {v}" for k, v in sorted(deps.items(), key=lambda x: -x[1])[:5]) + ".")
     T.say(SV, f"Im {mname} {len(join)} Eintritt{'e' if len(join) != 1 else ''}, {len(leav)} Austritt{'e' if len(leav) != 1 else ''}. Krankenquote rund {pct(sr)}.")
     seg_people_detail(T, d_, leav, join, deps)
+    seg_sick_depts(T, y, mo)
     T.say(AK, "Fluktuation in der Produktion ist das Thema, oder?")
     T.say(SB, "Ja. Gute Zerspaner werden von den Großen abgeworben. Wir halten über die Schichtzulagen und das Arbeitsklima, aber das reicht nicht immer.")
     results.append(f"Personal: {hc} Mitarbeiter, {len(join)} Eintritte, {len(leav)} Austritte im {mname}, Krankenquote {pct(sr)}.")
-    for frag in r.sample(TP.SIDE_GL, 2):
+    seg_zugferd(T, a, b)
+    seg_safety_gl(T, d_)
+    for frag in r.sample(TP.SIDE_GL, 3):
         TP.play(T, frag, {})
     T.say(AK, "Danke. Bevor wir schließen, noch ein Punkt von mir.")
     for who, txt in GL_TOPICS.get(d_.month, []):
         T.say(who, txt)
         if r.random() < 0.2:
             T.ack(r.choice([SV, KW_, SB]))
-    for who, txt in GL_TOPICS_2[d_.month % len(GL_TOPICS_2)]:
-        T.say(who, txt)
+    for i in range(2 if d_.month <= 7 else 1):
+        for who, txt in GL_TOPICS_2[(d_.month + i) % len(GL_TOPICS_2)]:
+            T.say(who, txt)
     if d_.month in GL_TOPICS:
         results.append("Strategiethema: " + GL_TOPICS[d_.month][0][1][:90].rstrip() + " …")
-    extra = GL_TOPICS.get(6 + (d_.month + 2) % 6, [])
-    if extra and d_.month != 6 + (d_.month + 2) % 6:
-        T.say(AK, "Und weil wir noch zehn Minuten haben, ein Thema, das ich vor ein paar Monaten schon hatte und wo ich den Stand wissen will.")
-        for who, txt in extra:
-            T.say(who, txt)
+    for off in (2, 4):
+        mm = 6 + (d_.month + off) % 6
+        if mm < d_.month and mm in GL_TOPICS:
+            T.say(AK, r.choice(["Und weil wir noch Zeit haben, ein Thema, das wir schon mal hatten und wo ich den Stand wissen will.",
+                                "Noch ein Punkt, der immer wieder hochkommt, kurz zum Stand.",
+                                "Lasst uns noch kurz auf ein älteres Thema schauen."]))
+            for who, txt in GL_TOPICS[mm]:
+                T.say(who, txt)
+    seg_outlook_gl(T, d_)
+    seg_gl_more(T, d_, a, b, per, per_prev)
+    seg_dates(T, d_)
     T.say(AK, "Sonst noch etwas? Nein? Dann machen wir Schluss. Laura schickt das Protokoll.")
     agenda = ["Aufgaben aus dem letzten Protokoll", f"Monatszahlen {mname} {y}", "Forderungen und Kreditrisiken", "Vertrieb und Pipeline",
               "Produktion und Investitionen", "Qualität und Audits", "Personal", "Verschiedenes"]
@@ -1068,7 +1090,12 @@ def opening(T, roles, d_, lang="de", tech=True, small=True):
 
 
 def wrap(T, roles, results, lang="de", nxt=True):
-    summ = " ".join(x if x.endswith(".") else x + "." for x in results[:6])
+    summ = " ".join(x if x.endswith(".") else x + "." for x in results[:10])
+    for a_, b_ in (("Stk.", "Stück"), (" LS", " Lieferscheine"), ("< ", "unter "), (" %", " Prozent"), (" €", " Euro"), ("§ ", "Paragraf "),
+                   ("−", "minus "), ("+", "plus "), (" – ", " bis "), ("Pos.", "Positionen"), ("T€", "tausend Euro"), ("Mio.", "Millionen")):
+        summ = summ.replace(a_, b_)
+    if lang == "en":
+        summ = summ.replace(" Prozent", " percent").replace("Paragraf ", "section ").replace(" bis ", " to ").replace("plus ", "+").replace("minus ", "-")
     TP.play(T, T.r.choice(TP.WRAP_EN if lang == "en" else TP.WRAP_DE), roles, summary=summ)
     if nxt and lang == "de":
         TP.play(T, T.r.choice(TP.NEXT_DE), roles)
@@ -1180,7 +1207,7 @@ def seg_overdue(T, op, b):
         if (b - due).days > 30 and rest > 0:
             over[k_][0] += rest
             over[k_][1] += 1
-    lst = sorted(over.items(), key=lambda x: -x[1][0])[:6]
+    lst = sorted(over.items(), key=lambda x: -x[1][0])[:10]
     if not lst:
         T.say("kv02", "Über dreißig Tage überfällig ist praktisch nichts, nur Kleinbeträge.")
         return
@@ -1197,7 +1224,7 @@ def seg_overdue(T, op, b):
 
 
 def seg_deals(T, dls, KW_):
-    big = sorted([x for x in dls if dec(x["betrag"]) >= 30000], key=lambda x: -dec(x["betrag"]))[:7]
+    big = sorted([x for x in dls if dec(x["betrag"]) >= 20000], key=lambda x: -dec(x["betrag"]))[:12]
     if not big:
         return
     T.say(KW_, "Die größeren offenen Anfragen einzeln:")
@@ -1296,15 +1323,59 @@ DEPT_REPORT = {
 }
 
 
+TASK_REVIEW = {
+    6: [("kv01", "Aufgaben vom letzten Mal. Stefan, die Angebote für die neue Drehmaschine?"),
+        ("kv08", "Liegen vor, dazu komme ich unter Produktion."),
+        ("kv01", "Katrin, die Zielkundenliste Medizintechnik?"), ("kv06", "In Arbeit, Elena sammelt noch.")],
+    7: [("kv01", "Aufgaben vom letzten Mal. Stefan, das finale Angebot der Index?"),
+        ("kv08", "Wir waren zur Vorführung, ich berichte gleich. Das schriftliche Angebot kommt diese Woche."),
+        ("kv01", "Sabine, die Kreditlimits?"), ("kv02", "Liste ist fertig, ich habe sie euch geschickt. Auffällig ist eigentlich nur ein Kunde.")],
+    8: [("kv01", "Aufgaben. Sabine, Finanzierung der Index?"), ("kv02", "Durchgerechnet, kommt unter Produktion."),
+        ("kv01", "Katrin, Zielkunden Medizintechnik?"), ("kv06", "Liste ist fertig, sieben Firmen, drei davon mit konkretem Bedarf.")],
+    9: [("kv01", "Aufgaben vom letzten Mal: Die Index wollten wir heute entscheiden. Machen wir unter Produktion."),
+        ("kv01", "Sabine, die PV-Anlage?"), ("kv02", "Angebot liegt vor, ich würde es mit der Investitionsplanung 2027 entscheiden.")],
+    10: [("kv01", "Aufgaben: Die Index-Entscheidung hatten wir um einen Monat geschoben. Heute entscheiden wir."),
+         ("kv01", "Katrin, die Preisrunde 2027?"), ("kv06", "Die Vorbereitung läuft, je Kunde mit Deckungsbeitrag, wie besprochen.")],
+    11: [("kv01", "Aufgaben vom letzten Mal: Index bestellen, Darlehen. Stefan?"), ("kv08", "Bestellt, ich berichte gleich."),
+         ("kv01", "Jörg, die Forderungsanmeldung Kornmayer?"), ("kv02", "Jörg ist heute nicht dabei. Sie ist vorbereitet und geht nächste Woche raus.")],
+}
+INDEX_TASK = {6: ("Finales Angebot neue Index Halle 2 einholen", "Stefan Braun", "Neue Drehmaschine Halle 2: finales Angebot für Neumaschine einholen (keine Vorführmaschine)."),
+              7: ("Finanzierungsvarianten Index Halle 2", "Sabine Vogt", "Index Halle 2: Vorführung in Esslingen; Taktzeit Ventilgehäuse 42 s statt 61 s."),
+              8: ("Entscheidungsvorlage Index Halle 2 (September)", "Sabine Vogt", "Index Halle 2: Angebot 685.000 € netto; Finanzierung über Darlehen bevorzugt; Entscheidung im September."),
+              9: ("Index-Entscheidung zur nächsten GL", "Dr. Andreas Kleinert", "Index Halle 2: Entscheidung wegen Kornmayer um einen Monat verschoben."),
+              10: ("Index bestellen; Darlehen zeichnen", "Stefan Braun", "Index Halle 2 beschlossen; Bestellung und Darlehen Echaz-Alb Bank."),
+              11: ("Fundament Index Halle 2 planen", "Stefan Braun", "Index Halle 2 bestellt; Liefertermin Ende Juli 2027.")}
+
+
 def seg_dept_reports(T, d_):
     r = T.r
     T.say("kv01", "Bevor wir zu den Zahlen kommen, kurze Runde aus den Bereichen, jeder zwei Minuten.")
     for k in ("kv08", "kv10", "kv06"):
-        TP.play(T, r.choice(DEPT_REPORT[k]), {})
+        for i, frag in enumerate(r.sample(DEPT_REPORT[k], 2 if k != "kv08" else 3)):
+            if i:
+                w0, t0 = frag[0]
+                t0 = re.sub(r"^(Kurz )?(Aus der |Aus dem )?(Produktion|Qualität|Vertrieb)( vorweg)?: ", "", t0)
+                frag = [(w0, r.choice(["Und noch was: ", "Zweiter Punkt: ", "Außerdem: "]) + t0[0].lower() + t0[1:] if t0.split(" ", 1)[0] in LOWER_OK else
+                         r.choice(["Und noch was: ", "Zweiter Punkt: ", "Außerdem: "]) + t0)] + frag[1:]
+            TP.play(T, frag, {})
+
+
+def seg_db_industry(T, mg):
+    ind = defaultdict(lambda: [Decimal(0), Decimal(0)])
+    for k, (rv_, db_) in mg.items():
+        ind[cust(k)["branche"]][0] += rv_
+        ind[cust(k)["branche"]][1] += db_
+    names = {"automotive": "Automotive", "hydraulics": "Hydraulik", "mechanical": "Maschinenbau", "medical": "Medizintechnik"}
+    T.say("kv02", "Nach Branchen: " + ", ".join(f"{names[k]} {pct(v[1] / v[0]) if v[0] else '–'}" for k, v in sorted(ind.items())) + ".")
+    T.say("kv01", "Die Medizintechnik bleibt also vorne?" if ind["medical"][0] and ind["medical"][1] / ind["medical"][0] >= max(
+        (v[1] / v[0] for v in ind.values() if v[0]), default=0) else "Interessant, die Medizintechnik ist nicht mehr vorne.")
+    T.say("kv02", T.r.choice(["Ja, wegen der Spezifikationen und der kleineren Konkurrenz.", "Das schwankt mit dem Produktmix.",
+                              "Bei Automotive drücken die Preise, das sieht man deutlich."]))
 
 
 def seg_db_detail(T, mg):
-    big = sorted(((k, v) for k, v in mg.items() if v[0] > 50000), key=lambda x: -x[1][0])[:10]
+    seg_db_industry(T, mg)
+    big = sorted(((k, v) for k, v in mg.items() if v[0] > 40000), key=lambda x: -x[1][0])[:15]
     if not big:
         return
     T.say("kv02", "Ich gehe die Deckungsbeiträge der größten Kunden einmal durch, die Liste habt ihr im Anhang.")
@@ -1353,6 +1424,74 @@ def seg_last_tasks(T, d_):
                             "Die Prüfanweisungen an den Maschinen sind aktualisiert.",
                             "Die Kalibrierung der Messschieber ist durch."]))
     T.say("kv08", "Gut. Danke.")
+
+
+def seg_key_accounts(T, d_, a, b):
+    """GL: Florian and Katrin each go through their largest accounts: deliveries last month and open order lines."""
+    X = IDX()
+    T.say("kv01", "Florian ist heute nicht dabei. Katrin, gib uns bitte kurz den Stand bei den großen Kunden, auch bei Florians.")
+    deliv = defaultdict(lambda: [0, 0])
+    for e in V.entregas:
+        if a.isoformat() <= e["datum"] <= b.isoformat():
+            deliv[e["kunde"]][0] += 1
+            deliv[e["kunde"]][1] += _pieces(e["lieferschein"])
+    openl = defaultdict(int)
+    for o in V.pedidos_venta:
+        if o["datum"] <= d_.isoformat():
+            for l in X["pvl"][o["auftrag"]]:
+                if l["status"] not in ("geliefert", "storniert"):
+                    openl[o["kunde"]] += 1
+    for k in ("C1", "C2", "C3", "C4", "C5", "C7", "C8", "C9", "C10", "C11"):
+        n, p = deliv.get(k, (0, 0))
+        T.say("kv06", f"{short(k)}: im {MONTHS_DE[b.month - 1]} {n} Lieferungen mit {de(p, 0)} Teilen, heute {openl.get(k, 0)} offene Auftragspositionen. "
+                      + T.r.choice(["Keine Besonderheiten.", "Nächste Woche ist ein Termin beim Einkauf.", "Die wollen über die Preise 2027 reden.",
+                                    "Die Qualität ist zufrieden, das letzte Lieferantenaudit war gut.", "Die Prognosen sind gerade unsicher."]))
+        if T.r.random() < 0.35:
+            T.say("kv01", T.r.choice(["Danke.", "Gut.", "Bitte bei der nächsten Runde mehr dazu.", "Wann warst du zuletzt vor Ort?"]))
+
+
+def seg_zugferd(T, a, b):
+    n = len([f for f in V.facturas_venta if f["format"].startswith("ZUGFeRD") and a.isoformat() <= f["datum"] <= b.isoformat()])
+    if not n:
+        return
+    T.say("kv02", f"Zur E-Rechnung: Im {MONTHS_DE[b.month - 1]} sind {n} Rechnungen als ZUGFeRD an die zwölf großen Kunden gegangen. "
+                  + T.r.choice(["Rückfragen gab es keine.", "Ein Kunde hatte Probleme beim Einlesen, das lag an deren Software.",
+                                "Die Kunden sind zufrieden, die Zahlungseingänge sind eher schneller geworden."]))
+    T.say("kv01", "Und ab Januar 2027 für alle?")
+    T.say("kv02", "Ja, ab 2027 ist es Pflicht. Jörg testet das im Dezember mit den restlichen Kunden.")
+
+
+def seg_sick_depts(T, y, mo):
+    parts = []
+    for dep in ("Produktion", "Logistik & Versand", "Qualitätsmanagement", "Konstruktion", "Vertrieb"):
+        parts.append(f"{dep} {pct(sick_rate_month(y, mo, (dep,)))}")
+    T.say("kv02", "Krankenquote nach Bereichen: " + ", ".join(parts) + ".")
+    T.say("kv01", T.r.choice(["Die Produktion ist wieder über dem Schnitt.", "Das ist im Rahmen.", "Haben wir da Langzeitkranke drin?"]))
+    T.say("kv02", T.r.choice(["Zwei Langzeitkranke, die verzerren das.", "Ja, saisonal. Anja beobachtet das.",
+                              "Ja. Das betriebliche Eingliederungsmanagement läuft für drei Kollegen."]))
+
+
+def seg_safety_gl(T, d_):
+    T.say("kv01", "Arbeitssicherheit, Stefan.")
+    T.say("kv08", T.r.choice(["Keine meldepflichtigen Unfälle. Zwei Beinaheunfälle, beide im Gang zur Säge, wir haben die Markierung erneuert.",
+                              "Ein Arbeitsunfall mit Ausfallzeit, Schnittverletzung beim Spänewechsel, drei Tage. Die Unterweisung ist wiederholt.",
+                              "Keine Unfälle. Die Begehung mit der Fachkraft für Arbeitssicherheit war ohne große Mängel."]))
+    T.say("kv01", "Danke. Das bleibt bitte so.")
+
+
+DATES = {6: "Betriebsversammlung am 2. Juli, Sommerfest am 17. Juli.",
+         7: "Betriebsurlaub 3. bis 14. August, Notdienst Versand ist organisiert.",
+         8: "Brennwald-Prozessaudit im vierten Quartal, Termin kommt noch.",
+         9: "IATF-Überwachungsaudit am 13. Oktober, ISO 14001 am 27. Oktober.",
+         10: "Weihnachtsfeier am 11. Dezember, Inventur am 31. Dezember.",
+         11: "Budgetabgabe Mitte Dezember, Weihnachtsfeier am 11., Betriebsurlaub ab 21. Dezember."}
+
+
+def seg_dates(T, d_):
+    t = DATES.get(d_.month)
+    if t:
+        T.say("kv01", "Termine noch, Laura hat mir eine Liste gegeben: " + t)
+        T.say("kv02", T.r.choice(["Danke, ist im Kalender.", "Bitte rechtzeitig an alle.", "Passt."]))
 
 
 # ---------------------------------------------------------------- write
@@ -1441,3 +1580,57 @@ def run():
     for m in meetings:
         n += write_meeting(m, build(m))
     return {"meetings": len(meetings), "files": n}
+
+
+def seg_gl_more(T, d_, a, b, per, per_prev):
+    """GL long form: MTZ table, supplier certificates, payroll, HR, side remarks and the final round."""
+    r = T.r
+    mt = {x["monat"]: x for x in V.mtz_tarifas}
+    cur, prv = mt.get(f"{b.year}-{b.month:02d}"), mt.get(f"{comun.add_months(b.year, b.month, -1)[0]}-{comun.add_months(b.year, b.month, -1)[1]:02d}")
+    if cur and prv:
+        T.say("kv02", f"Die Zuschläge: Legierungszuschlag 1.4305 bei Brehm {de(dec(cur['legierungszuschlag_14305_lieferant']))} Euro pro Kilo, Vormonat "
+                      f"{de(dec(prv['legierungszuschlag_14305_lieferant']))}. Stahlzuschlag {de(dec(cur['stahlzuschlag_lieferant']))}, Vormonat {de(dec(prv['stahlzuschlag_lieferant']))}.")
+        T.say("kv01", r.choice(["Das bleibt ein Thema.", "Wenigstens stabil.", "Thomas soll die Preisentwicklung im Blick behalten."]))
+    soon = [c for c in V.certificados if c["inhaber"] != "K&V" and d_.isoformat() <= c["gueltig_bis"] <= (d_ + TD(days=120)).isoformat()]
+    if soon:
+        T.say("kv10", "Lieferantenzertifikate, die in den nächsten vier Monaten ablaufen: " +
+              ", ".join(f"{sup_name(c['inhaber'])} {c['norm']} bis {dd(c['gueltig_bis'])}" for c in soon) + ".")
+        T.say("kv01", "Thomas fordert die an?")
+        T.say("kv10", "Ja, die Liste hat er.")
+    sal = defaultdict(list)
+    for g in V.gehaelter:
+        sal[g["personalnummer"]].append(g)
+    tot = Decimal(0)
+    for e in headcount(b):
+        cur_ = None
+        for g in sorted(sal.get(e["personalnummer"], []), key=lambda x: x["gueltig_ab"]):
+            if g["gueltig_ab"] <= b.isoformat():
+                cur_ = g
+        if cur_:
+            tot += dec(cur_["monatsgehalt_brutto"])
+    T.say("kv02", f"Die Lohn- und Gehaltssumme brutto lag im {MONTHS_DE[b.month - 1]} bei {mio(tot)} ohne Arbeitgeberanteile und Einmalzahlungen.")
+    for frag in r.sample(TP.SIDE_GL, 3):
+        TP.play(T, frag, {})
+    for frag in r.sample(TP.HR_GL, 2):
+        TP.play(T, frag, {})
+    T.say("kv01", "Dann noch eine Runde, jeder ein Satz, wenn noch etwas ist.")
+    for who, opts in TP.ROUND_GL:
+        T.say(who, r.choice(opts))
+
+
+def seg_outlook_gl(T, d_):
+    y2, m2 = comun.add_months(d_.year, d_.month, 1)
+    TP.play(T, TP.FORECAST_GL, {})
+    tot = 0
+    for k in ("C1", "C2", "C3", "C4", "C5", "C7", "C8", "C9", "C10"):
+        fest, p1, rows = calloff_total(k, f"{d_.year}-{d_.month:02d}")
+        nf, _, _ = calloff_total(k, f"{y2}-{m2:02d}")
+        if not fest:
+            continue
+        tot += fest
+        T.say("kv06", f"{short(k)}: {de(fest, 0)} Stück fest für {MONTHS_DE[d_.month - 1]}" + (f", für {MONTHS_DE[m2 - 1]} schon {de(nf, 0)} im neuen Abruf." if nf else
+                                                                                         f", Prognose {MONTHS_DE[m2 - 1]} {de(p1, 0)}."))
+        if T.r.random() < 0.3:
+            T.say("kv08", T.r.choice(["Das schaffen wir.", "Das wird bei den Langdrehern eng.", "Okay."]))
+    T.say("kv06", f"Zusammen bei den Großen gut {de(round(tot, -3), 0)} Stück fest. Vom Umsatz her erwarte ich einen ähnlichen Monat wie den letzten.")
+    T.say("kv02", "Das deckt sich mit meiner Hochrechnung.")

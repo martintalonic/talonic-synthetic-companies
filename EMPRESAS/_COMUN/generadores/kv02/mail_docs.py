@@ -280,7 +280,8 @@ def abweichungen_rows():
     X = IDX()
     rows = []
     for f in V.facturas_compra:
-        if f["status"] == "in Prüfung" and f["eingang"][:7] == "2026-11":
+        # Melanie's list of 24.11.2026: only what had arrived by then (Schleiferei Fils comes on 30.11.)
+        if f["status"] == "in Prüfung" and "2026-11-01" <= f["eingang"] <= "2026-11-24":
             rows.append(f)
     rows.sort(key=lambda f: f["sap_beleg"])
     return rows

@@ -442,21 +442,594 @@ BUILD = {"MEET-002": m002, "MEET-006": m006, "MEET-011": m011, "MEET-016": m016,
 
 def build(m, d_):
     spec = BUILD[m["id"]](m, d_)
-    code = STATUS.get(m["id"])
+    return expand(m, d_, spec)
+
+
+# ================================================================== long-form deep dives (truth-driven)
+from collections import defaultdict  # noqa: E402
+
+from .teams import (opening, wrap, _pieces, calloff_total, MONTHS_DE, comun, sup_name, seg_calloff_lines,  # noqa: E402
+                    seg_projects)
+from . import teams_pool as TP  # noqa: E402
+
+Q4 = Decimal("0.0001")
+
+
+def price_at(kunde, artikel, day, src="Vertrag"):
+    rows = sorted((x for x in V.precios if x["kunde"] == kunde and x["artikel"] == artikel and x["quelle"].startswith(src)),
+                  key=lambda x: x["gueltig_ab"])
+    cur = None
+    for x in rows:
+        if x["gueltig_ab"] <= day.isoformat():
+            cur = x
+    return dec(cur["grundpreis"]) if cur else None
+
+
+def items_of(kunde, fam=None, src="Vertrag"):
+    X = IDX()
+    arts = sorted({x["artikel"] for x in V.precios if x["kunde"] == kunde and x["quelle"].startswith(src)})
+    out_ = [X["art"][a] for a in arts if a in X["art"] and (fam is None or X["art"][a]["familie"] == fam)]
+    return out_
+
+
+def p4(x):
+    return de(x, 4) if x != x.quantize(Decimal("0.01")) else de(x, 2)
+
+
+def seg_pricelist(T, code, d_old, d_new, host, guest, fam=None, n=28, intro="", scale=False):
+    """Read the price list annex line by line, as people do when they check an amendment together."""
+    its = items_of(code, fam)[:n]
+    if not its:
+        return []
+    T.say(host, intro or "Ich würde die Preisliste der Anlage einmal mit Ihnen durchgehen, damit wir beide dieselben Zahlen haben. Ich lese Ihre Sachnummer, den bisherigen und den neuen Preis.")
+    T.say(guest, T.r.choice(["Gern, ich habe die Liste offen.", "Ja, machen wir. Ich vergleiche mit unserem System.", "Okay, schießen Sie los."]))
+    for i, a in enumerate(its):
+        old, new = price_at(code, a["artikel"], d_old), price_at(code, a["artikel"], d_new)
+        if old is None or new is None:
+            continue
+        line = f"{a['kunden_teilenr']}, {a['bezeichnung']}, bisher {p4(old)}, neu {p4(new)}."
+        if scale:
+            line = (f"{a['kunden_teilenr']}, {a['bezeichnung']}: Grundpreis ab tausend Stück {p4(new)}, "
+                    f"fünfhundert bis neunhundertneunundneunzig {p4((new * Decimal('1.06')).quantize(Q4))}, "
+                    f"unter fünfhundert {p4((new * Decimal('1.12')).quantize(Q4))}.")
+        T.say(host, line)
+        k = T.r.random()
+        if k < 0.12:
+            T.say(guest, T.r.choice(["Moment, die Nummer finde ich nicht. Ah doch, Index neu. Passt.", "Bei uns steht noch der alte Index, das korrigiere ich.",
+                                     "Das ist das Teil, das wir nur noch als Ersatzteil abrufen."]))
+        elif k < 0.4:
+            T.ack(guest)
+        if i == 12:
+            T.say(guest, T.r.choice(["Sorry, kurze Unterbrechung, mein Telefon. So, weiter.", "Können Sie kurz langsamer machen? Ich hänge hinterher.",
+                                     "Ich muss kurz scrollen. Okay."]))
+    T.say(guest, T.r.choice(["Gut, das deckt sich alles. Danke.", "Passt, keine Abweichung zu unserer Liste.",
+                             "Bis auf den Index bei einer Nummer passt alles."]))
+    return [f"Preisliste (Anlage) positionsweise abgestimmt: {len(its)} Sachnummern."]
+
+
+def seg_deliveries_list(T, code, d_, host, guest, n=16, en=False):
+    a = d_ - TD(days=91)
+    dl = sorted((e for e in V.entregas if e["kunde"] == code and a.isoformat() <= e["datum"] < d_.isoformat()), key=lambda e: e["datum"])
+    if not dl:
+        return []
+    T.say(host, "Here are the deliveries of the last weeks:" if en else "Die Lieferungen der letzten drei Monate einzeln, falls Sie abgleichen wollen:")
+    for e in dl[-n:]:
+        T.say(host, f"{dd(e['datum'])}, Lieferschein {e['lieferschein']}, {de(_pieces(e['lieferschein']), 0)} Teile.")
+        if T.r.random() < 0.25:
+            T.ack(guest)
+    T.say(guest, "Matches our goods receipt." if en else T.r.choice(["Stimmt mit unserem Wareneingang überein.", "Ja, alles gebucht bei uns.",
+                                                                   "Einen Lieferschein finde ich nicht, das prüfe ich intern."]))
+    return []
+
+
+def seg_lot_trace(T, d_):
+    """MEET-011: which deliveries carried the complained part."""
+    X = IDX()
+    rk = [x for x in V.reclamaciones_8d if x["nr"] == "8D-2025-007"][0]
+    rows = []
+    for e in V.entregas:
+        if e["kunde"] == "C2" and (d_ - TD(days=50)).isoformat() <= e["datum"] <= d_.isoformat():
+            for l in X["enl"][e["lieferschein"]]:
+                if l["artikel"] == rk["artikel"]:
+                    rows.append((e["datum"], e["lieferschein"], int(Decimal(l["menge"]))))
+    T.say("P1224", f"Ich habe die Lieferungen des Teils {rk['kunden_teilenr']} der letzten sieben Wochen rausgesucht.")
+    for ds, ls, q in sorted(rows):
+        T.say("P1224", f"Lieferschein {ls} vom {dd(ds)}, {de(q, 0)} Stück.")
+        T.ack(contact_of("C2", "qm")["name"])
+    T.say("P1224", f"Betroffen ist nach unserer Rückverfolgung nur die Charge aus KW 19, also Lieferschein {rk['lieferschein']}. Die früheren Lose sind mit einem neuen Entgratwerkzeug gelaufen.")
+    T.say(contact_of("C2", "qm")["name"], "Dann sperren wir nur die Charge. Die anderen Bestände geben wir frei, aber bitte schriftlich bestätigen.")
+    T.say("kv10", "Bekommen Sie mit dem D3.")
+    eight = [("kv10", "Zum 8D-Team: D1 sind bei uns Marco Meyer als Teamleiter, ich, Markus Zimmermann aus der Fertigung und Lisa Stöckle aus der Messtechnik."),
+             ("kv10", "D2, Problembeschreibung: Grat an der Verschneidung Querbohrung zu Hauptbohrung, sichtbar unter dem Endoskop, Gratlänge bis null Komma drei Millimeter. Funktionsrelevant, weil der Grat sich im Betrieb lösen und das Ventil blockieren kann."),
+             (contact_of("C2", "qm")["name"], "Genau. Bei uns waren es zwei Ventile auf dem Prüfstand, die nicht geschaltet haben."),
+             ("kv10", "D3, Sofortmaßnahmen: Sperrung, hundert Prozent Endoskopprüfung, Ersatzlieferung. D4, Ursachenanalyse, läuft. Wir haben den Verdacht auf die Standzeit des Entgratwerkzeugs."),
+             ("P1224", "Wir haben die Standmenge im Programm auf achthundert Teile gesetzt. Bei der Losgröße von über dreitausend Stück wurde das Werkzeug aber nicht gewechselt, weil der Zähler beim Programmwechsel zurückgesetzt wurde."),
+             (contact_of("C2", "qm")["name"], "Das heißt, es ist ein Systemfehler, kein Bedienfehler?"),
+             ("P1224", "Beides. Der Zähler ist ein Systemthema, aber der Werker hätte bei der Sichtprüfung den Grat sehen können. Der Prüfplan sagt aber nur jedes fünfzigste Teil, und nicht mit Endoskop."),
+             ("kv10", "D5 und D6: Zähler nicht mehr rücksetzbar, Werkzeugwechsel nach fester Standmenge, Endoskopprüfung in den Prüfplan, Frequenz jedes zehnte Teil. D7: FMEA und Control Plan, Übertragung auf alle Ventilgehäuse mit Querbohrung. D8 dann mit Ihnen gemeinsam."),
+             (contact_of("C2", "qm")["name"], "Das klingt schlüssig. Wie viele Teilenummern haben Querbohrungen?"),
+             ("kv10", "Bei Ihnen sieben, insgesamt bei uns zweiundzwanzig. Wir übertragen das auf alle.")]
+    for who, txt in eight:
+        T.say(who, txt)
+    return ["Rückverfolgung: betroffen nur Charge KW 19 (Lieferschein " + rk["lieferschein"] + "); frühere Lose freigegeben.",
+            "8D-Team und Maßnahmen D1–D7 besprochen (Standmengenzähler, Endoskopprüfung, FMEA/Control Plan)."]
+
+
+def seg_mtz_parts(T, d_, m_old="2025-10", m_new="2025-11", n=18):
+    """Per part, what the steel surcharge of two months means per piece (MEET-033 Oct/Nov; MEET-049 the current month)."""
+    mt = {r["monat"]: r for r in V.mtz_tarifas}
+    old, new = dec(mt[m_old]["mtz_kunde_edelstahl"]), dec(mt[m_new]["mtz_kunde_edelstahl"])
+    mo, mn = MONTHS_DE[int(m_old[5:]) - 1], MONTHS_DE[int(m_new[5:]) - 1]
+    its = [a for a in items_of("C4") if a["werkstoffgruppe"] == "edelstahl"][:n]
+    host, guest = "P1226", contact_of("C4", "einkauf")["name"]
+    T.say(host, "Ich habe Ihnen pro Sachnummer ausgerechnet, was das je Stück bedeutet, damit Sie es intern erklären können.")
+    for a in its:
+        w = dec(a["gewicht_kg"])
+        T.say(host, f"{a['kunden_teilenr']}, {a['bezeichnung']}, {de(w, 3)} Kilo: Zuschlag im {mo} {de(w * old, 4)} Euro, im {mn} {de(w * new, 4)} Euro je Stück.")
+        if T.r.random() < 0.3:
+            T.ack(guest)
+    T.say(guest, "Danke, das ist hilfreich. Bei den kleinen Teilen ist es ja kaum spürbar.")
+    T.say(host, "Genau. Bei den Griffstücken merkt man es, bei den Adaptern kaum.")
+    return [f"MTZ je Stück für {len(its)} Edelstahl-Sachnummern vorgerechnet ({mo} vs. {mn})."]
+
+
+def seg_brno_parts(T, d_):
+    X = IDX()
+    its = [a for a in V.articulos if a["kunde"] == "C10"]
+    host, guest, tech = "kv15", contact_of("C10", "technik")["name"], contact_of("C10", "qm")["name"]
+    T.say("kv07", "Michael, can you go through the part list? Then we know we have the same drawing revisions.")
+    T.say(host, "Sure. I have ten part numbers from your inquiry.")
+    for a in its:
+        T.say(host, f"{a['kunden_teilenr']}, revision {a['zeichnungsrevision']}, {a['bezeichnung']}, material {a['werkstoff']}, finished weight {de(dec(a['gewicht_kg']), 3).replace(',', '.')} kilos.")
+        k = T.r.random()
+        if k < 0.25:
+            T.say(guest, T.r.choice(["Correct.", "Yes, that's the current revision.", "Revision is correct, but a change is planned for next year."]))
+        elif k < 0.4:
+            T.say(tech, "For this one we need the cleanliness analysis, please.")
+            T.say(host, "Noted.")
+    T.say(guest, "Good, that matches our list.")
+    _, _, rows = calloff_total("C10", "2025-07")
+    if rows:
+        T.say("kv07", "And the first call-off for July, which you sent us as a draft. Let me read the quantities.")
+        for x in sorted(rows, key=lambda x: -int(x["menge_fest"] or 0)):
+            T.say("kv07", f"{x['kunden_teilenr']}: {de(int(x['menge_fest']), 0).replace('.', ',')} pieces firm, forecast August {de(int(x['prognose_folgemonat'] or 0), 0).replace('.', ',')}.")
+            if T.r.random() < 0.3:
+                T.say(contact_of("C10", "einkauf")["name"], "Yes.")
+        T.say(contact_of("C10", "einkauf")["name"], "That's right. The final version comes next week, it will not change much.")
+    return ["Part list (10 part numbers, drawing revisions, materials) reviewed.", "Draft July call-off reviewed line by line."]
+
+
+def seg_cert_status(T, d_):
+    own = [c for c in V.certificados if c["inhaber"] == "K&V"]
+    T.say("kv10", "Damit Sie das komplette Bild haben, unsere Zertifikate im Überblick:")
+    for c in own:
+        st = "gültig" if c["gueltig_ab"] <= d_.isoformat() <= c["gueltig_bis"] else ("abgelaufen" if c["gueltig_bis"] < d_.isoformat() else "noch nicht gültig")
+        if st == "noch nicht gültig":
+            continue
+        T.say("kv10", f"{c['norm']}, Zertifikat {c['nr']}, gültig bis {dd(c['gueltig_bis'])}, Stand heute {st}.")
+    T.say(contact_of("C4", "qm")["name"], "Danke. IATF und ISO 9001 sind also gültig, nur die 13485 fehlt.")
+    T.say("kv10", "Richtig. Das Managementsystem nach 13485 läuft unverändert weiter, das interne Audit war im Januar ohne Abweichungen.")
+    T.say(contact_of("C4", "qm")["name"], "Schicken Sie mir bitte auch den Bericht des internen Audits.")
+    T.say("kv10", "Mache ich.")
+    return ["Zertifikatslage K&V besprochen: IATF 16949 und ISO 9001 gültig, ISO 13485 bis zum Rezertifizierungsaudit ohne gültiges Zertifikat."]
+
+
+def seg_sap_walk(T, d_):
+    """MEET-026: the ERP admin reads the special prices he changes, line by line."""
+    its = items_of("C2", "VG", src="SAP")
+    T.say("P1206", "Ich gehe die Positionen einzeln durch und lese dir alt und neu vor, dann haben wir es gegengeprüft.")
+    T.say("kv07", "Ja, mach.")
+    for i, a in enumerate(its):
+        old = price_at("C2", a["artikel"], d_ - TD(days=1), "SAP")
+        new = (old * Decimal("0.96")).quantize(Q4) if old is not None else None
+        if old is None:
+            continue
+        T.say("P1206", f"{a['artikel']}, Kundennummer {a['kunden_teilenr']}, bisher {p4(old)}, neu {p4(new)}.")
+        k = T.r.random()
+        if k < 0.35:
+            T.say("kv07", T.r.choice(["Passt.", "Ja.", "Stimmt mit dem Nachtrag.", "Okay."]))
+        elif k < 0.45:
+            T.say("kv07", "Moment, die Zeile im Nachtrag hab ich... ja, passt.")
+        if i == 10:
+            T.say("P1206", "Kurze Pause, SAP denkt nach. So, weiter.")
+    T.say("P1206", f"Das waren alle {len(its)} Positionen. Ich speichere die neue Periode.")
+    return [f"Neue Preisperiode für {len(its)} Ventilgehäuse positionsweise gegengeprüft."]
+
+
+def seg_kornmayer_history(T, d_):
+    X = IDX()
+    dl = sorted((e for e in V.entregas if e["kunde"] == "C6" and "2026-07-01" <= e["datum"] <= d_.isoformat()), key=lambda e: e["datum"])
+    T.say("kv06", "Ich habe mir die Lieferungen seit Juli angeschaut:")
+    for e in dl:
+        T.say("kv06", f"{dd(e['datum'])}, Lieferschein {e['lieferschein']}, {de(_pieces(e['lieferschein']), 0)} Teile.")
+    openl = []
+    for o in V.pedidos_venta:
+        if o["kunde"] == "C6" and o["datum"] <= d_.isoformat():
+            for l in X["pvl"][o["auftrag"]]:
+                if l["status"] not in ("geliefert", "storniert"):
+                    openl.append((o["auftrag"], l))
+    if openl:
+        T.say("kv06", f"Offen in SAP sind noch {len(openl)} Auftragspositionen, zusammen {de(sum(int(Decimal(l['menge'])) - int(Decimal(l['geliefert'] or 0)) for _, l in openl), 0)} Stück.")
+    T.say("kv02", "Und deren Einkauf? Was sagen die genau?")
+    T.say("kv06", "Die Einkäuferin war sehr offen. Ihr Großkunde hat zwei Programme verschoben, die Liquidität ist knapp. Sie hat aber selbst keine Zahlen.")
+    T.say("kv03", "Die Auskunftei hat das Rating letzte Woche von zwei auf drei gesetzt. Das ist noch kein Alarm, aber die Richtung stimmt nicht.")
+    T.say("kv02", "Wie hoch ist unser Limit bei der Warenkreditversicherung?")
+    T.say("kv03", "Dreihunderttausend. Wir sind knapp darunter, und es kommen jede Woche Lieferungen dazu.")
+    T.say("kv02", "Dann dürfen wir das Limit nicht reißen, sonst sind wir nicht mehr versichert.")
+    return [f"Lieferungen an Kornmayer seit Juli: {len(dl)} Lieferscheine; offene Auftragspositionen: {len(openl)}."]
+
+
+def seg_insolvency_detail(T, d_):
+    T.say("kv01", "Was müssen wir jetzt rechtlich tun?")
+    T.say("kv03", "Erstens: keine Aufrechnung und keine Zahlungen mehr an Kornmayer, es gibt aber ohnehin keine Verbindlichkeiten an die. Zweitens: Wir sammeln alle Lieferscheine und Rechnungen mit Empfangsbestätigung. Drittens: Eigentumsvorbehalt prüfen.")
+    T.say("kv02", "Unsere AGB haben einen verlängerten Eigentumsvorbehalt. Aber die Teile sind beim Kunden verbaut, das hilft wenig.")
+    T.say("kv03", "Die Kanzlei sagt dasselbe. Was noch im Lager bei Kornmayer liegt, könnten wir aussondern lassen, wenn wir es identifizieren können.")
+    T.say("kv01", "Wie viel ist das?")
+    T.say("kv03", "Das weiß niemand. Der Insolvenzverwalter will in zwei Wochen eine Gläubigerinformation machen.")
+    T.say("kv01", "Wer geht da hin?")
+    T.say("kv02", "Jörg und ich. Und wir nehmen die Kanzlei mit, wenn es um den Eigentumsvorbehalt geht.")
+    T.say("kv01", "Und die Mitarbeiter? Die Fertigung merkt ja, dass die Teile im Lager stehen.")
+    T.say("kv02", "Ich würde nach der offiziellen Bekanntmachung eine kurze Info an die Teamleiter geben. Vorher nicht.")
+    T.say("kv01", "Einverstanden. Und Katrin soll die Kapazität, die frei wird, gezielt anbieten. Medizintechnik.")
+    return ["Rechtliche Schritte: Unterlagen sammeln, Eigentumsvorbehalt mit Kanzlei prüfen; Gläubigerinformation in zwei Wochen (Sabine Vogt, Jörg Hofmann)."]
+
+
+def seg_invoice_detail(T, d_, rows):
+    for f in rows:
+        s = sup_name(f["lieferant"])
+        T.say("kv04", f"Zur {s} noch die Details: Rechnung vom {dd(f['datum'])}, eingegangen am {dd(f['eingang'])} als {f['format']}, "
+                      f"netto {de(dec(f['netto']))} Euro, brutto {de(dec(f['brutto']))} Euro"
+                      + (f", Bestellung {f['bestellungen'].replace('|', ', ')}" if f["bestellungen"] else "")
+                      + (f", Wareneingang {f['wareneingaenge'].replace('|', ', ')}." if f["wareneingaenge"] else "."))
+        T.say("kv05", T.r.choice(["Ich schaue in SAP. Ja, die Bestellung habe ich vor mir.", "Okay. Den Wareneingang hat Uwe gebucht, der stimmt.",
+                                  "Gut, das kläre ich heute noch."]))
+    nov = [f for f in V.facturas_compra if f["eingang"][:7] == "2026-11" and f["eingang"] <= d_.isoformat()]
+    fmt = defaultdict(int)
+    for f in nov:
+        fmt[f["format"]] += 1
+    T.say("kv03", "Wie viele Rechnungen hatten wir im November insgesamt bisher?")
+    T.say("kv04", f"{len(nov)} Stück. " + ", ".join(f"{v} {k}" for k, v in sorted(fmt.items(), key=lambda x: -x[1])) + ".")
+    T.say("kv03", "Und der Rest ist sauber?")
+    T.say("kv04", "Der Rest passt zu Bestellung und Wareneingang oder hat keine Bestellung, wie Strom und Reinigung.")
+    T.say("kv03", "Gut. Dann zum Prozess: Ich möchte, dass wir Lieferanten, die regelmäßig ohne Bestellnummer schicken, noch mal schriftlich anschreiben.")
+    T.say("kv05", "Mache ich. Ich hänge unsere Rechnungsanforderungen an, die haben wir 2024 schon mal verschickt.")
+    T.say("kv04", "Und bei den XRechnungen könnte das System die Bestellnummer automatisch prüfen, wenn sie im Feld BT-13 steht. Das macht es aber nur, wenn der Lieferant es auch füllt.")
+    T.say("kv03", "Nimm das bitte mit zu Daniel. Vielleicht kann der Viewer eine Warnung anzeigen.")
+    return [f"Eingangsrechnungen November bis {dd(d_)}: {len(nov)} (" + ", ".join(f"{v} {k}" for k, v in sorted(fmt.items(), key=lambda x: -x[1])) + ")."]
+
+
+DEEP = {
+    "MEET-002": lambda T, d_: seg_pricelist(T, "C1", D(2025, 1, 31), D(2025, 2, 1), "kv07", contact_of("C1", "einkauf")["name"], n=30),
+    "MEET-040": lambda T, d_: seg_pricelist(T, "C1", D(2026, 1, 31), D(2026, 2, 1), "kv07", contact_of("C1", "einkauf")["name"], n=30),
+    "MEET-006": lambda T, d_: seg_pricelist(T, "C2", D(2025, 3, 31), D(2025, 4, 1), "kv07", contact_of("C2", "einkauf")["name"], fam="VG",
+                                            intro="Ich lese Ihnen die Ventilgehäuse einmal vor, mit bisherigem Preis und dem Preis minus vier Prozent, so wie es in die Anlage zum Nachtrag kommt."),
+    "MEET-016": lambda T, d_: seg_pricelist(T, "C3", D(2025, 6, 30), D(2025, 7, 1), "kv06", contact_of("C3", "einkauf")["name"], n=24, scale=True,
+                                            intro="Dann gehe ich die Preisliste für den neuen Vertrag durch, mit Grundpreis und den beiden Staffeln. Das ist die Anlage 1."),
+    "MEET-033": lambda T, d_: seg_mtz_parts(T, d_, n=30),
+    "MEET-049": seg_cert_status,
+    "MEET-011": seg_lot_trace,
+    "MEET-018": seg_brno_parts,
+    "MEET-026": seg_sap_walk,
+    "MEET-065": seg_kornmayer_history,
+    "MEET-069": seg_insolvency_detail,
+}
+CUSTOMER = {"MEET-002": "C1", "MEET-006": "C2", "MEET-011": "C2", "MEET-016": "C3", "MEET-018": "C10", "MEET-033": "C4",
+            "MEET-040": "C1", "MEET-049": "C4"}
+
+
+KV_NAMES = None
+
+
+def _kv_names():
+    global KV_NAMES
+    if KV_NAMES is None:
+        KV_NAMES = {person(k)["name"] for k in [f"kv{i:02d}" for i in range(1, 16)] + ["P1224", "P1226", "P1206"]}
+    return KV_NAMES
+
+
+def expand(m, d_, spec):
+    """Long form: small talk and technical trouble after the greeting, then (before the goodbye) the truth-driven deep
+    dive, the routine delivery / call-off review with customers, a summary and the next date."""
+    mid_ = m["id"]
+    T = spec["T"]
+    lang = spec.get("lang", "de")
+    names = [c[0] for c in T.cues]
+    kvn = _kv_names()
+    code = CUSTOMER.get(mid_)
+    host = next((person(k)["name"] for k in ("P1226", "kv07", "kv06", "kv10", "kv03", "kv02", "kv01") if person(k)["name"] in names), names[0])
+    ext = [n for n in dict.fromkeys(names) if n not in kvn]
+    guest = ext[0] if ext else next((n for n in dict.fromkeys(names) if n != host), host)
+    other = next((n for n in dict.fromkeys(names) if n not in (host, guest)), guest)
+    roles = {"H": host, "G": guest, "O": other}
+    pre = Tx(mid_ + "-pre", lang)
+    opening(pre, roles, d_, lang, small=bool(code))
+    if not code:
+        for frag in pre.r.sample(TP.INT_SMALL, 2):
+            TP.play(pre, frag, roles)
+    mid = Tx(mid_ + "-mid", lang)
+    res, agenda = [], []
+    if mid_ == "MEET-072":
+        rows = [f for f in V.facturas_compra if f["datum"] >= "2026-11-01" and f["abweichung"] in ("menge", "preis", "ohne_bestellnr")
+                and f["eingang"] <= d_.isoformat() and f["status"] == "in Prüfung"]
+        res += seg_invoice_detail(mid, d_, rows)
     if code:
-        T = spec["T"]
-        names = [c[0] for c in T.cues]
-        host = next((person(k)["name"] for k in ("P1226", "kv07", "kv06", "kv10") if person(k)["name"] in names), names[0])
-        guest = [c[0] for c in T.cues if c[0] not in [person(k)["name"] for k in ("kv02", "kv06", "kv07", "kv10", "kv15", "P1226", "P1224")]][0]
-        S = Tx(m["id"] + "-status")
-        S.say(host, "Wenn Sie noch fünf Minuten haben: ganz kurz zum Stand der Lieferungen, das machen wir ja immer so.")
-        S.ack(guest)
-        res = seg_status(S, code, d_, host, guest)
-        res += seg_calloff_lines(S, code, d_, host, guest)
-        res += seg_projects(S, code, d_, host, guest)
-        S.say(host, "Gut, danke. Das war's von meiner Seite.")
-        at = T.turns[-2] if len(T.turns) > 3 else len(T.cues)
-        T.cues[at:at] = S.cues
-        spec["results"] = res + spec["results"]
-        spec["agenda"] = ["Stand Lieferungen und Abrufe"] + spec["agenda"]
+        seg_ext(mid, mid_)
+    else:
+        seg_internal_ext(mid, mid_, d_)
+        for who, txt in (TP.INTERNAL_EXT2.get(mid_, []) + TP.INTERNAL_EXT4.get(mid_, []) + TP.INT_EXTRA.get(mid_, [])
+                         + TP.INTERNAL_EXT3.get(mid_, [])):
+            mid.say(who, txt)
+        if mid_ == "MEET-026":
+            for a in items_of("C2", "WB", src="SAP"):
+                p_ = price_at("C2", a["artikel"], d_, "SAP")
+                mid.say("P1206", f"{a['artikel']}, {a['kunden_teilenr']}, {p4(p_)}, bleibt.")
+                if mid.r.random() < 0.3:
+                    mid.ack("kv07")
+            mid.say("kv07", "Passt, die waren nicht Teil des Nachtrags.")
+    if mid_ in DEEP:
+        res += DEEP[mid_](mid, d_)
+    if code and lang == "de":
+        kam = next((person(k)["name"] for k in ("P1226", "kv07", "kv06") if person(k)["name"] in names), host)
+        mid.say(kam, "Wenn Sie noch etwas Zeit haben: ganz kurz zum Stand der Lieferungen, das machen wir ja immer so.")
+        mid.ack(guest)
+        res += seg_status(mid, code, d_, kam, guest)
+        seg_deliveries_list(mid, code, d_, kam, guest)
+        res += seg_calloff_lines(mid, code, d_, kam, guest, n=45)
+        res += seg_forecast2(mid, code, d_, kam, guest)
+        res += seg_projects(mid, code, d_, kam, guest)
+        res += seg_open_orders(mid, code, d_, kam, guest)
+        res += seg_ppm(mid, code, d_, kam, guest)
+        res += seg_open_invoices(mid, code, d_, kam, guest)
+        seg_topics(mid, kam, guest, k=8 if code == "C4" else 6, d_=d_)
+        agenda += ["Stand Lieferungen und Abrufe", "Offene Aufträge und offene Posten", "Qualität (ppm, Reklamationen)", "Sonstige Themen"]
+    if mid_ == "MEET-049":
+        rm = {"QM": contact_of("C4", "qm")["name"], "EK": contact_of("C4", "einkauf")["name"]}
+        for who, txt in TP.QSV_DE + TP.VELLMAR_AUDIT:
+            mid.say(rm.get(who, who), txt)
+        mid.say("P1226", "Wo wir schon dabei sind, Herr Müller: Sie hatten nach dem Zuschlag im März gefragt. Ich habe es wieder je Sachnummer gerechnet.")
+        res += seg_mtz_parts(mid, d_, "2026-02", "2026-03", n=10)
+        res.append("QSV-Punkte §§ 3–8 durchgesprochen; Lieferantenaudit durch Vellmar nach der Rezertifizierung (Mai/Juni).")
+    if mid_ == "MEET-018":
+        cmi = {"CE": contact_of("C10", "einkauf")["name"], "CQ": contact_of("C10", "qm")["name"], "CS": contact_of("C10", "strategisch")["name"]}
+        intro = Tx(mid_ + "-intro", "en")
+        for who, txt in TP.INTRO_EN:
+            intro.say(cmi.get(who, who), txt)
+        pre.cues += intro.cues
+        res += seg_ppap(mid)
+        cm0 = {"CE": contact_of("C10", "einkauf")["name"], "CQ": contact_of("C10", "qm")["name"], "CS": contact_of("C10", "strategisch")["name"]}
+        for who, txt in TP.KICKOFF_EN:
+            mid.say(cm0.get(who, who), txt)
+        for who, txt in TP.BRNO_MORE:
+            mid.say(cm0.get(who, who), txt)
+        for frag in TP.TOPICS_EN:
+            TP.play(mid, frag, {"H": "Florian Neumann", "G": cm0["CS"]})
+        for who, txt in TP.BRNO_END:
+            mid.say(cm0.get(who, who), txt)
+        res.append("Call-off template columns agreed; quality agreement: 8D, change notification 6 months ahead, traceability to heat; cleanliness first samples then quarterly; lead time 4 weeks after approval; +20 % flexibility within 2 weeks.")
+        cm = {"CE": contact_of("C10", "einkauf")["name"], "CQ": contact_of("C10", "qm")["name"], "CS": contact_of("C10", "strategisch")["name"]}
+        for who, txt in EN_MORE:
+            mid.say(cm.get(who, who), txt)
+        res.append("Transport Tue/Thu via Ammertal; delivery note, CoC and 3.1 certificates with each delivery; heat number on label (to be checked); visit in September.")
+    post = Tx(mid_ + "-post", lang)
+    if not code:
+        for frag in TP.INT_CLOSE:
+            TP.play(post, frag, roles)
+    wrap(post, roles, spec["results"] + res, lang, nxt=bool(code))
+    at = T.turns[-2] if len(T.turns) > 3 else len(T.cues)
+    T.cues[at:at] = mid.cues + post.cues
+    at = T.turns[2] if len(T.turns) > 3 else 0
+    T.cues[at:at] = pre.cues
+    spec["results"] = spec["results"] + res
+    spec["agenda"] = spec["agenda"] + agenda
     return spec
+
+
+def seg_ppm(T, code, d_, host, guest):
+    a = d_ - TD(days=365)
+    pcs = sum(_pieces(e["lieferschein"]) for e in V.entregas if e["kunde"] == code and a.isoformat() <= e["datum"] < d_.isoformat())
+    rk = [x for x in V.reclamaciones_8d if x["kunde"] == code and a.isoformat() <= x["datum"] < d_.isoformat()]
+    bad = sum(int(Decimal(x["menge_betroffen"])) for x in rk)
+    if not pcs:
+        return []
+    ppm = Decimal(bad) * 1000000 / Decimal(pcs)
+    T.say(host, f"Zur Qualität: In den letzten zwölf Monaten haben wir Ihnen {de(pcs, 0)} Teile geliefert, reklamiert waren {de(bad, 0)}. Das sind {de(ppm, 0)} ppm.")
+    T.say(guest, T.r.choice(["Bei uns stehen Sie damit im grünen Bereich.", "Das deckt sich ungefähr mit unserer Bewertung.",
+                             "Unser Ziel für Sie sind fünfzig ppm. Da liegen Sie " + ("drunter." if ppm < 50 else "drüber, das müssen wir im Auge behalten.")]))
+    for x in rk:
+        T.say(host, f"{x['nr']} vom {dd(x['datum'])}: {x['fehler']}, {x['menge_betroffen']} Teile, Ergebnis {x['ergebnis']}, abgeschlossen {dd(x['abgeschlossen']) if x['abgeschlossen'] else 'noch offen'}.")
+        T.say(guest, T.r.choice(["Ja, erinnere ich mich.", "Die Maßnahmen waren wirksam, wir hatten keinen Wiederholer.", "Okay."]))
+    return [f"Qualität 12 Monate: {de(pcs, 0)} Teile geliefert, {de(bad, 0)} reklamiert ({de(ppm, 0)} ppm)."]
+
+
+def seg_open_orders(T, code, d_, host, guest, n=14):
+    X = IDX()
+    deliv = defaultdict(Decimal)
+    for e in V.entregas:
+        if e["kunde"] == code and e["datum"] < d_.isoformat():
+            for l in X["enl"][e["lieferschein"]]:
+                deliv[(l["auftrag"], l["auftrag_pos"])] += Decimal(l["menge"])
+    rows = []
+    for o in V.pedidos_venta:
+        if o["kunde"] != code or o["datum"] > d_.isoformat():
+            continue
+        for l in X["pvl"][o["auftrag"]]:
+            rest = Decimal(l["menge"]) - deliv[(o["auftrag"], l["pos"])]
+            if rest > 0 and l["status"] != "storniert":
+                rows.append((o["datum"], o["auftrag"], o["kunden_bestellnr"], l["kunden_teilenr"], int(rest)))
+    if not rows:
+        return []
+    rows.sort()
+    T.say(host, f"Offen sind bei uns im Moment {len(rows)} Auftragspositionen. Die wichtigsten:")
+    for ds, au, po, tn, q in rows[-n:]:
+        T.say(host, f"Auftrag {au} zu Ihrer Bestellung {po}, {tn}, noch {de(q, 0)} Stück.")
+        if T.r.random() < 0.3:
+            T.say(guest, T.r.choice(["Die brauchen wir dringend.", "Hat Zeit bis Monatsende.", "Passt."]))
+    return [f"Offene Auftragspositionen: {len(rows)}."]
+
+
+def seg_open_invoices(T, code, d_, host, guest, n=10):
+    op = sorted(((b, v) for b, v in open_items(d_).items() if v[0] == code and v[1] > 0), key=lambda x: x[1][2])
+    if not op:
+        return []
+    tot = sum(v[1] for _, v in op)
+    T.say(host, f"Und kurz die Buchhaltung, Jörg hat mir die offenen Posten gegeben: {len(op)} Rechnungen, zusammen {de(tot)} Euro brutto.")
+    late = [(b, v) for b, v in op if v[2] < d_]
+    for b, (_, rest, due) in op[:n]:
+        T.say(host, f"Rechnung {b}, {de(rest)} Euro, fällig {dd(due)}.")
+    if late:
+        T.say(guest, "Die überfälligen kläre ich mit unserer Kreditorenbuchhaltung. Meistens fehlt ein Wareneingang oder die Bestellnummer.")
+    else:
+        T.say(guest, "Ist alles noch nicht fällig, da sehe ich kein Problem.")
+    return [f"Offene Posten des Kunden: {len(op)} Rechnungen, {de(tot)} € brutto."]
+
+
+def seg_topics(T, host, guest, k=3, d_=None):
+    pool = [f for f in TP.TOPICS_CUST if not (any("neue Drehmaschine" in t for _, t in f) and (d_ is None or d_ < D(2026, 10, 8)))]
+    for frag in T.r.sample(pool, min(k, len(pool))):
+        TP.play(T, frag, {"H": host, "G": guest})
+
+
+def seg_ppap(T):
+    host, qm = "kv15", contact_of("C10", "qm")["name"]
+    T.say(qm, "Can we go through the PPAP elements one by one? Then I know what to expect in the submission.")
+    T.say(host, "Sure. I'll read the element and say what we deliver.")
+    for i, el in enumerate(TP.PPAP_EN, 1):
+        T.say(host, f"Element {i}: {el}.")
+        if T.r.random() < 0.6:
+            T.say(qm, T.r.choice(["Okay.", "Good.", "For this one please use our template, I'll send it.", "Fine, that's enough for us.",
+                                  "Please include the raw data, not only the summary.", "We will check that during the visit."]))
+    T.say(qm, "Perfect. Submission level 3 then, with everything we just listed.")
+    return ["PPAP elements 1–18 agreed; submission level 3."]
+
+
+EN_MORE = [
+    ("kv07", "One more thing on transport. Our forwarder Spedition Ammertal goes to Brno twice a week, Tuesday and Thursday. Is that enough?"),
+    ("CE", "For the start, yes. If volumes go up we may need a third day."),
+    ("kv07", "No problem, they also run on Fridays to Vienna, they could add a stop."),
+    ("CE", "And the delivery documents: delivery note, certificate of conformity and the 3.1 certificates with every delivery, please. Digital is fine."),
+    ("kv07", "The certificates we send by e-mail with the advance shipping notice. The delivery note travels with the goods."),
+    ("CQ", "And please put the heat number on the label, so we can trace the material."),
+    ("kv15", "The heat number is on our internal routing card, I'll check if we can print it on the VDA label. I think yes, there is a free field."),
+    ("CS", "On pricing: we work with the price list annexed to the agreement, and we review it once a year, as agreed."),
+    ("kv07", "Correct. And no steel surcharge, as agreed."),
+    ("CS", "Good. Last point from me: we would like to visit you in Reutlingen in September, to see the production."),
+    ("kv07", "You are very welcome. Just tell me the dates, and we'll organise a tour of the halls and the measuring room."),
+]
+
+
+def seg_forecast2(T, code, d_, host, guest):
+    y2, m2 = comun.add_months(d_.year, d_.month, 1)
+    _, _, rows = calloff_total(code, f"{y2}-{m2:02d}")
+    if not rows:
+        return []
+    y3, m3 = comun.add_months(y2, m2, 2)
+    p2 = sum(int(x["prognose_monat_2"] or 0) for x in rows)
+    T.say(host, f"Die Prognose für {MONTHS_DE[m3 - 1]} liegt in Ihrem Abruf bei {de(p2, 0)} Stück. Ist die belastbar? Wir planen danach unser Material.")
+    T.say(guest, T.r.choice(["Plus minus zehn Prozent, würde ich sagen.", "Eher vorsichtig. Unser Endkunde hat gerade seine Planung gesenkt.",
+                             "Ja, die ist mit unserer Produktionsplanung abgestimmt."]))
+    T.say(host, "Danke. Dann bestellen wir das Stangenmaterial auf dieser Basis.")
+    return [f"Prognose {MONTHS_DE[m3 - 1]} {y3}: {de(p2, 0)} Stk."]
+
+
+# hand-written extensions, inserted before the routine review (speaker codes: G* = customer contacts by role)
+EXT = {
+    "MEET-002": [("SE", "Bevor Sie die Preisliste vorlesen: Wie verteilt sich Ihre Kostensteigerung eigentlich? Ich muss das intern begründen."),
+                 ("kv02", "Grob: Lohn und Lohnnebenkosten gut fünfzig Prozent der Herstellkosten, Material zwischen zehn und zwanzig Prozent je nach Werkstoff, Energie etwa sechs Prozent, der Rest Abschreibungen, Werkzeuge und Gemeinkosten."),
+                 ("SE", "Und die Lohnkosten steigen bei Ihnen wie viel?"),
+                 ("kv02", "Tariflich zwei Prozent ab April, dazu die Einmalzahlungen und die höheren Sozialabgaben. Effektiv rechnen wir mit knapp vier Prozent auf die Personalkosten."),
+                 ("SE", "Das heißt, die 3,5 Prozent decken das gerade so."), ("kv02", "Bei den Alu-Gehäusen ja, bei den Edelstahl-Gehäusen nicht ganz."),
+                 ("EK", "Können Sie bei den Edelstahl-Gehäusen nicht über die Losgrößen gehen? Wir könnten größere Mengen abrufen."),
+                 ("kv07", "Das würde helfen. Wenn Sie statt monatlich zweimonatlich abrufen, sparen wir einen Rüstvorgang pro Sachnummer."),
+                 ("EK", "Das muss ich mit unserer Logistik klären, die wollen eigentlich weniger Lager."), ("kv07", "Verstehe. Schauen Sie es sich gern an.")],
+    "MEET-040": [("SE", "Bevor wir zu den Preisen kommen: Wie lief die Lieferperformance im letzten Jahr aus Ihrer Sicht?"),
+                 ("kv07", "Wir hatten zwei Teillieferungen im Frühjahr, sonst alles pünktlich. Die Reklamation im Herbst war eine Fehlmenge, die Gutschrift ist erledigt."),
+                 ("SE", "So sehen wir das auch. Ihre Lieferantenbewertung ist A, knapp."),
+                 ("kv06", "Das freut uns. Wir wollen A bleiben, deshalb investieren wir auch in die Rüstzeiten."),
+                 ("EK", "Für 2026 haben wir ein neues Gehäuse in Planung, Serienstart im Herbst. Die Anfrage kommt im März."),
+                 ("kv07", "Sehr gut. Bitte gleich mit den Jahresmengen, dann kalkulieren wir sauber.")],
+    "MEET-006": [("SE", "Noch eine Frage zur Mengenzusage: Wie wollen Sie die nachgehalten haben? Wir haben das bei anderen Lieferanten quartalsweise."),
+                 ("kv06", "Quartalsweise ist in Ordnung. Wir vergleichen die Abrufmengen mit der Zusage und sprechen, wenn es deutlich drunter liegt."),
+                 ("SE", "Und wenn wir drunter liegen, gilt der Rabatt trotzdem?"),
+                 ("kv06", "Für das laufende Jahr ja. Für das Folgejahr würden wir dann neu sprechen."),
+                 ("EK", "Das ist fair. Die Zusage steht im Nachtrag?"), ("kv07", "Als eigener Paragraf, mit den Jahresmengen je Sachnummer in der Anlage.")],
+    "MEET-016": [("SE", "Zu den Zahlungsbedingungen: Wir hätten gern sechzig Tage statt dreißig."),
+                 ("kv02", "Sechzig Tage sind für uns schwierig, das sind bei Ihrem Volumen schnell sechshunderttausend Euro mehr Forderungen."),
+                 ("SE", "Fünfundvierzig?"), ("kv02", "Wir bleiben bei dreißig Tagen netto, mit zwei Prozent Skonto bei Zahlung innerhalb von vierzehn Tagen, wie bisher."),
+                 ("SE", "Na gut. Dann lassen wir es so."),
+                 ("kv15", "Noch eine technische Frage: Bei den Ventilblöcken mit Gewinde M10 im Zeichnungsindex D haben Sie die Toleranz verschärft. Das macht einen zusätzlichen Arbeitsgang nötig."),
+                 ("EK", "Das ist richtig, unsere Montage hatte Probleme mit der Dichtheit."),
+                 ("kv15", "Dann ist der Arbeitsgang in den neuen Preisen schon drin. Ich wollte nur, dass das klar ist.")],
+    "MEET-033": [("EK", "Eine grundsätzliche Frage: Gibt es eine Obergrenze für den Zuschlag? Bei anderen Lieferanten haben wir einen Deckel vereinbart."),
+                 ("kv06", "Im Vertrag ist kein Deckel vorgesehen, die Klausel gilt in beide Richtungen ohne Grenze."),
+                 ("EK", "Dann sollten wir bei der Verlängerung Ende nächsten Jahres über einen Deckel sprechen."),
+                 ("kv06", "Können wir gern. Dann aber auch über eine Untergrenze."), ("EK", "Fair enough, wie man so sagt.")],
+    "MEET-049": [("EK", "Eine Frage von meiner Seite: Was passiert, wenn das Audit am 22. April nicht bestanden wird?"),
+                 ("kv10", "Das halte ich für sehr unwahrscheinlich. Das Überwachungsaudit im letzten Jahr war ohne Abweichung, das interne Audit im Januar auch."),
+                 ("EK", "Trotzdem. Ich muss das unserem Management erklären."),
+                 ("kv10", "Bei Nebenabweichungen gibt es eine Frist von neunzig Tagen für Korrekturmaßnahmen, das Zertifikat wird trotzdem ausgestellt. Bei einer Hauptabweichung würde es sich verzögern. Das würde ich Ihnen sofort melden."),
+                 ("QM", "Gut. Und bitte melden Sie künftig drei Monate vor Ablauf, ob die Rezertifizierung terminiert ist."),
+                 ("kv10", "Das nehmen wir so in die Fristenliste auf.")],
+    "MEET-011": [("QM", "Zu den Kosten: Wir hatten zwei Tage Sortieraufwand mit vier Leuten und einen Bandstopp von fünfundvierzig Minuten."),
+                 ("kv07", "Schicken Sie uns bitte die Aufstellung, dann prüfen wir das. Die Teile selbst werden ja gutgeschrieben."),
+                 ("QM", "Kommt mit der Belastungsanzeige."), ("kv10", "Und bitte die Verschrottungsnachweise mit Stückzahl, das brauchen wir für die Gutschrift."),
+                 ("LO", "Die Ersatzteile bitte in separaten Behältern mit rotem Zusatzetikett \"geprüft 100 %\", sonst mischt unser Wareneingang die Bestände."),
+                 ("kv07", "Machen wir so.")],
+}
+
+
+def seg_ext(T, mid_):
+    rows = EXT.get(mid_, [])
+    code = CUSTOMER.get(mid_)
+    roles = {"SE": "strategisch", "EK": "einkauf", "QM": "qm", "LO": "logistik"}
+    for who, txt in rows:
+        T.say(contact_of(code, roles[who])["name"] if who in roles else who, txt)
+
+
+INTERNAL_EXT = {
+    "MEET-026": [("P1206", "Kurze Frage noch zum Formular: Wer muss bei Preisänderungen eigentlich unterschreiben? Im Moment ist das nicht geregelt."),
+                 ("kv07", "Ich würde sagen, die Vertriebsleitung. Bei Rahmenverträgen zusätzlich die Geschäftsführung."),
+                 ("P1206", "Dann schreibe ich das so in die Arbeitsanweisung. Und ich hätte gern, dass der Nachtrag immer als PDF angehängt ist."),
+                 ("kv07", "Macht Sinn. Wo liegen die Verträge bei uns eigentlich verbindlich? Ich finde die Hälfte in SharePoint, die andere Hälfte in den Mails."),
+                 ("P1206", "Verbindlich in SharePoint unter Verträge. Was nur in Mails liegt, existiert für mich nicht."),
+                 ("kv07", "Dann lege ich den Nachtrag 2 heute noch in SharePoint ab, falls er dort fehlt."),
+                 ("P1206", "Bei mir liegen übrigens noch drei andere Stammdatenänderungen, zwei Adressänderungen und eine neue Ansprechperson. Die mache ich heute Nachmittag."),
+                 ("kv07", "Sind da welche von meinen Kunden dabei?"), ("P1206", "Nein, Maschinenbau."),
+                 ("kv07", "Gut. Dann danke dir, du hast mir den Tag gerettet.")],
+    "MEET-065": [("kv02", "Wie war das Gespräch mit deren Geschäftsführer, Jörg?"),
+                 ("kv03", "Kurz. Er hat bestätigt, dass sie Liquiditätsprobleme haben, und gefragt, ob wir die Zahlungsziele auf neunzig Tage verlängern."),
+                 ("kv02", "Neunzig Tage? Bei den Rückständen?"),
+                 ("kv03", "Ich habe gesagt, dass wir das nicht ohne Sicherheiten machen. Er wollte sich melden, hat er aber nicht."),
+                 ("kv06", "Unser Ansprechpartner im Einkauf ist auch nervös. Die bestellen gerade nur noch das Nötigste."),
+                 ("kv02", "Haben wir Material speziell für Kornmayer am Lager?"),
+                 ("kv06", "Ein paar Stangen Vergütungsstahl, die können wir für andere Teile nutzen. Kein Sondermaterial."),
+                 ("kv02", "Gut. Jörg, bereite bitte das Schreiben zur Liefersperre vor, damit es nur noch unterschrieben werden muss."),
+                 ("kv03", "Mache ich. Mit Hinweis auf die offenen Posten und die Möglichkeit, gegen Vorkasse zu liefern."),
+                 ("kv06", "Vorkasse wird er nicht zahlen können."), ("kv02", "Dann ist es eben so.")],
+    "MEET-069": [("kv01", "Wie hoch ist die Wertberichtigung in Zahlen?"),
+                 ("kv02", "NETTO"),
+                 ("kv01", "Das tut weh."), ("kv02", "Ja. Das Ergebnis bleibt trotzdem deutlich positiv, aber die Bank wird fragen."),
+                 ("kv03", "Die Umsatzsteuer korrigieren wir nach Paragraf 17, wenn das Verfahren eröffnet ist. Das sind dann rund fünfundvierzigtausend Euro, die wir zurückbekommen."),
+                 ("kv01", "Wenigstens etwas."), ("kv02", "Und wir müssen die Planung 2027 anpassen, Kornmayer war mit gut 1,7 Millionen im Jahr dabei."),
+                 ("kv01", "Katrin soll das Volumen ersetzen. Medizintechnik, wie besprochen.")],
+    "MEET-072": [("kv03", "Wie sieht es mit den Skontofristen diese Woche aus?"), ("kv04", "SKONTO"),
+                 ("kv03", "Dann nimm die bitte alle in den Zahllauf am Freitag, außer den abweichenden."),
+                 ("kv05", "Noch ein Punkt von mir: Bei Edelstahl Brehm haben wir das Thema mit den Mengen nicht zum ersten Mal. Die berechnen das Gewicht nach Lieferschein des Werks, nicht nach unserem Wareneingang."),
+                 ("kv04", "Das habe ich auch gesehen. Die Differenz ist meistens klein, diesmal ist sie groß."),
+                 ("kv05", "Ich rede mit dem Verkauf dort. Verwiegt wird bei uns, das steht so in der Bestellung."),
+                 ("kv03", "Und bitte schriftlich. Ich will das in der Lieferantenbewertung sehen."),
+                 ("kv04", "Darf ich noch was sagen? Die Rechnungen ohne Bestellnummer kosten mich jedes Mal eine halbe Stunde. Bei zwanzig im Monat ist das ein ganzer Tag."),
+                 ("kv03", "Das ist ein gutes Argument für Thomas' Schreiben an die Lieferanten.")],
+}
+
+
+def seg_internal_ext(T, mid_, d_):
+    for who, txt in INTERNAL_EXT.get(mid_, []):
+        if txt == "NETTO":
+            op = {b: v for b, v in open_items(d_).items() if v[0] == "C6"}
+            net = (sum(v[1] for v in op.values()) / Decimal("1.19")).quantize(Decimal("0.01"))
+            txt = f"Neunzig Prozent auf den Nettobetrag von {de(net)} Euro, also {de((net * Decimal('0.9')).quantize(Decimal('0.01')))} Euro."
+        if txt == "SKONTO":
+            due = [f for f in V.facturas_compra if f["skonto_bis"] and d_.isoformat() <= f["skonto_bis"] <= (d_ + TD(days=7)).isoformat()]
+            txt = (f"Diese Woche laufen bei {len(due)} Rechnungen die Skontofristen ab, zusammen rund {de(sum(dec(f['brutto']) for f in due), 0)} Euro brutto. "
+                   "Die sind alle geprüft, bis auf die von Brehm.")
+        T.say(who, txt)

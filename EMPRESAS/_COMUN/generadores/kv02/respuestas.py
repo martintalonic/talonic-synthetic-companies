@@ -109,7 +109,7 @@ def answers():
     A["P17"] = [(f["beleg"], f["datum"], de(dec(f["netto"]))) for f in b]
     # P18 Brno first invoice
     A["P18"] = [(f["beleg"], f["art"], f["datum"], de(dec(f["netto"])), de(dec(f["ust"])), f["status"], f["bezug"])
-                for f in fv if f["kunde"] == "C10" and "2025-07-01" <= f["datum"] <= "2025-07-31"]
+                for f in fv if f["beleg"] in ("2530445", "2540012", "2530462")]
     # P19 Klein underbilled
     k = [r for r in dif if r["kunde"] == "C11"]
     A["P19"] = {"summe": de(-sum((dec(r["differenz"]) for r in k), Z)), "rechnungen": sorted({r["rechnung"] for r in k})}
@@ -129,6 +129,19 @@ def answers():
     A["P22"] = {"vellmar_mtz_2025": de(vm)}
     # P23 open receivables at end
     A["P23"] = {"offene_posten_debitoren_brutto": de(sum((dec(f["offen"]) * (1 if f["art"] == "RE" else -1) for f in fv), Z))}
+    # P21 (cont.) Härterei Kocher: certificate expired 31.07.2026, goods still received
+    rc = {r["wareneingang"]: r for r in V.recepciones if r["lieferant"] == "S009" and r["datum"] > "2026-07-31"}
+    A["P21b"] = {"zertifikat_bis": [c["gueltig_bis"] for c in V.certificados if c["inhaber"] == "S009"][0],
+                "wareneingaenge_danach": len(rc), "erster": min(r["datum"] for r in rc.values()),
+                "letzter": max(r["datum"] for r in rc.values())}
+    # P24 3.1 certificates missing for raw-material receipts Jun-Nov 2026
+    w = [r for r in V.certificados_material if "2026-06-01" <= r["datum"] <= "2026-11-30"]
+    miss = [r for r in w if r["abgelegt"] == "false"]
+    A["P24"] = {"wareneingaenge": len(w), "ohne_zeugnis": len(miss),
+                "lieferanten": sorted({prov[r["lieferant"]]["name"] for r in miss})}
+    # P13 (cont.) Hessler quality agreement
+    q = [c for c in V.contratos if c["vertrag_nr"] == "QSV-2023-002"][0]
+    A["P13b"] = {"qsv_bis": q["gueltig_bis"], "rv_bis": [c["gueltig_bis"] for c in V.contratos if c["vertrag_nr"] == "RV-2023-002-N3"][0]}
     return A
 
 
@@ -151,7 +164,7 @@ def main():
     for q, a in A.items():
         nums = re.findall(r"\d{1,3}(?:\.\d{3})*,\d{2}", json.dumps(a, ensure_ascii=False))
         for n in nums:
-            if n not in md:
+            if n != "0,00" and n not in md:
                 bad.append((q, n))
     print("missing in md:", bad if bad else "none")
     return 1 if bad else 0
