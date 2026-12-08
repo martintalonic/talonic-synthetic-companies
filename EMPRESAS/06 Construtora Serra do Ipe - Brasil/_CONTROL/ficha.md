@@ -125,12 +125,12 @@ Each client goes by several names: the legal name on the NFS-e, a Sienge client 
 | NF-e received | 160 XML (plus 1 cancellation event); 132 with DANFE PDF, 22 of them scanned paper copies stamped on site; against 126 purchase orders in Sienge |
 | NFS-e received | 69 subcontractor NFS-e (XML + DANFSe) and their internal measurements |
 | Sienge | 6 Excel reports |
-| WhatsApp | 7 groups exported from 3 phones, ≈ 1,000 lines, 120 photos |
+| WhatsApp | 7 groups exported from 3 phones, ≈ 11,900 lines (15–40 messages per working day in the site groups, a few a day with the clients), 407 photos and 266 voice notes (Opus) |
 | Site diary | 441 diary days in 189 files: 63 weekly scanned PDFs (Pampulha, Savassi, Buritis) and 126 phone photos (Vita Mater) |
-| Google Drive | 277 files: 117 measurement files (BM PDF, memória xlsx, signed scans, 69 subcontractor measurements), 20 schedule revisions, 11 budget revisions, 90 photos, 20 photo reports, 5 contracts + 1 draft, 6 addenda, 2 acceptance terms, 6 subcontracts |
+| Google Drive | 277 files: 117 measurement files (BM PDF, memória xlsx, signed scans, 69 subcontractor measurements), 20 schedule revisions, 11 budget revisions, 90 photos, 20 photo reports, 5 contracts + 1 draft, 6 addenda, 2 acceptance terms, 6 subcontracts (4 pages each, with price table) |
 | Gmail | 4 mailboxes as Takeout `.mbox`, 677 messages (`correos.csv`), ≈ 10% noise |
 | Bank | 6 monthly statements, PDF + OFX (379 lines) |
-| **Total** | **1,084 files** (done; two runs give the same md5) |
+| **Total** | **1,637 files** (done; two runs give the same md5) |
 
 ## 9. What it tests in Talonic
 
