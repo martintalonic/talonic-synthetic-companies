@@ -121,7 +121,7 @@ def mos_story(s):
                       ["Special conditions", rng.choice(["None", "Sale subject to survey", "Seller to remove shed before completion", "Vacant possession on completion"])]],
                      [52 * mm, 122 * mm], header=False, font_size=8.8, S=S), Spacer(1, 4 * mm),
              P("This sale is subject to contract. Calderbrook will monitor the progress of the sale and keep all parties informed. Our fee is "
-               f"payable by the seller on completion in accordance with our terms ({dec(s['fee_rate']) * 100:.2f}% of the sale price plus VAT, minimum £2,250 plus VAT).", "j"),
+               f"payable by the seller on completion in accordance with our terms ({Decimal(s['fee_rate']) * 100:.2f}% of the sale price plus VAT, minimum £2,250 plus VAT).", "j"),
              Spacer(1, 6 * mm), P(f"{neg['name']}\n{neg['title']}\nsales@{EMP['email_domain']}  ·  {EMP['phone']}", "n")]
     return story
 

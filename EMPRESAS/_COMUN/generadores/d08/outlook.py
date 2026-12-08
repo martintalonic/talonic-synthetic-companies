@@ -510,7 +510,7 @@ def sales_invoice_pdf(x, s):
                                                                                       [30 * mm, 50 * mm], font_size=8.6, S=S)]], [94 * mm, 80 * mm], header=False, grid=False),
              Spacer(1, 4 * mm),
              D.table([["Description", "Quantity", "Unit Price", "VAT", "Amount GBP"],
-                      [f"Estate agency fee {dec(s['fee_rate']) * 100:.2f}% of £{dec(s['price']):,.0f} (min £2,250) - sale of {s['address']}", "1.00",
+                      [f"Estate agency fee {Decimal(s['fee_rate']) * 100:.2f}% of £{dec(s['price']):,.0f} (min £2,250) - sale of {s['address']}", "1.00",
                        f"{dec(x['net']):,.2f}", "20%", f"{dec(x['net']):,.2f}"]], [92 * mm, 18 * mm, 22 * mm, 14 * mm, 28 * mm], right=(1, 2, 3, 4), font_size=8.4, S=S),
              D.table([["Subtotal", f"{dec(x['net']):,.2f}"], ["TOTAL VAT 20%", f"{dec(x['vat']):,.2f}"], ["TOTAL GBP", f"{dec(x['total']):,.2f}"]],
                      [146 * mm, 28 * mm], header=False, right=(1,), font_size=9, S=S, bold_rows=(-1,), grid=False),
