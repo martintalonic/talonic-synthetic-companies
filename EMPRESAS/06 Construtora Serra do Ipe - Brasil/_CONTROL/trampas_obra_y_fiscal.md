@@ -18,9 +18,9 @@
 
 ## 3. Refuerzo de losa aprobado por audio (ALT-06, Savassi)
 
-- **Dónde se ve:** `Mensajería - WhatsApp/Savassi Mantiqueira x Serra do Ipê/Conversa do WhatsApp com Savassi Mantiqueira x Serra do Ipê.txt` 22–23/09: dos `<Mídia oculta>` y «Conforme áudio, ok. Pode programar»; diario de Savassi (lunes y jueves 05–27/10); `Mensajería - WhatsApp/Savassi Corporate - Obra/Conversa do WhatsApp com Savassi Corporate - Obra.txt` 27/10 «Terminaram o reforço do 7º».
+- **Dónde se ve:** `Mensajería - WhatsApp/Savassi Mantiqueira x Serra do Ipê/Conversa do WhatsApp com Savassi Mantiqueira x Serra do Ipê.txt` 22–23/09: dos notas de voz (`PTT-20260922-WA….opus` y `PTT-20260923-WA….opus`) y «Conforme áudio, ok. Pode programar»; diario de Savassi (lunes y jueves 05–27/10); `Mensajería - WhatsApp/Savassi Corporate - Obra/Conversa do WhatsApp com Savassi Corporate - Obra.txt` 27/10 «Terminaram o reforço do 7º».
 - **Respuesta correcta:** Aprobado: el texto de André resume el presupuesto (91,5 mil) y Thiago confirma «conforme áudio». R$ 91.500,00 ejecutados, sin medir.
-- **Lectura ingenua:** Decir que no hay aprobación porque el audio no se puede leer.
+- **Lectura ingenua:** Decir que no hay aprobación porque el contenido del audio no se puede leer, o perder el mensaje entre las ~3.500 líneas de ruido del grupo.
 
 ## 4. Manta vinílica conductiva aprobada por WhatsApp (ALT-08, Vita Mater)
 
