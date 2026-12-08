@@ -5,21 +5,21 @@ Diez empresas ficticias para medir Talonic: cada una trae las exportaciones y do
 | | Empresa | País | Estado |
 |---|---|---|---|
 | 01 | Brote Sur Comunicación S.R.L. | Argentina | Terminada (referencia) |
-| 02 | Kleinert & Vogt Präzisionsteile GmbH | Alemania | Ficha, verdad y SAP hechos |
-| 03 | Tulpwerk Software B.V. | Países Bajos | Organigrama |
-| 04 | Delorme & Vasseur Conseil | Francia | Organigrama |
-| 05 | Wisłotrans Logistyka Sp. z o.o. | Polonia | Organigrama |
-| 06 | Construtora Serra do Ipê Ltda. | Brasil | Organigrama |
-| 07 | Medivalle Forniture Medicali S.r.l. | Italia | Organigrama |
-| 08 | Calderbrook Lettings & Estates Ltd | Reino Unido | Organigrama |
-| 09 | Lindqvist Nordic Group AB | Suecia + DE, ES, UK | Organigrama |
-| 10 | Almacenes Garbí Distribución S.L. | España | Organigrama |
+| 02 | Kleinert & Vogt Präzisionsteile GmbH | Alemania | Terminada |
+| 03 | Tulpwerk Software B.V. | Países Bajos | Terminada |
+| 04 | Delorme & Vasseur Conseil | Francia | Terminada |
+| 05 | Wisłotrans Logistyka Sp. z o.o. | Polonia | Terminada |
+| 06 | Construtora Serra do Ipê Ltda. | Brasil | Terminada |
+| 07 | Medivalle Forniture Medicali S.r.l. | Italia | Terminada |
+| 08 | Calderbrook Lettings & Estates Ltd | Reino Unido | Terminada |
+| 09 | Lindqvist Nordic Group AB | Suecia + DE, ES, UK | Terminada |
+| 10 | Almacenes Garbí Distribución S.L. | España | Terminada |
 
 ## Cómo se trabaja
 
 - `PLAYBOOK.md`: reglas comunes para generar una empresa.
 - `briefs/NN.md`: lo propio de cada empresa.
-- Una sesión por empresa, cada una en su rama `empresa-NN`. Cada sesión toca solo su carpeta, sus generadores y `talonic-dashboard/trees/NN.py`, así las ramas se juntan sin conflictos.
+- Una sesión por empresa, cada una en su rama `empresa-NN`, ya juntadas en `main`. Cada sesión toca solo su carpeta, sus generadores y `talonic-dashboard/trees/NN.py`, así las ramas se juntan sin conflictos.
 
 ## Estructura
 
@@ -37,6 +37,7 @@ talonic-dashboard/           dashboard del proyecto; trees/NN.py define el árbo
 pip install -r requirements.txt
 python3 EMPRESAS/_COMUN/generadores/verdad_01_brote_sur.py
 python3 EMPRESAS/_COMUN/generadores/datos_01_brote_sur.py --clean
+# igual para 02-10: verdad_NN_<slug>.py y datos_NN_<slug>.py --clean
 python3 talonic-dashboard/_build_archivos.py
 ```
 
