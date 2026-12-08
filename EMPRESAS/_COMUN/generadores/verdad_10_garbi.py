@@ -1357,9 +1357,10 @@ def tpv():
         gross = m2(total * Decimal("1.21")) + (m2(total * Decimal("0.052")) if re_ else ZERO)
         # the card is charged the order total; the invoice total is computed line by line (same within 1-2 cents)
         d = o["date_add"]
+        card = r.choice(["VISA", "VISA", "MASTERCARD", "MASTERCARD", "VISA EMPRESA", "MC BUSINESS"])
         TPV.append({"op": f"{r.randint(100000, 999999)}", "datetime": d + TD(seconds=40), "order": o["reference"], "id_order": o["id_order"],
-                    "amount": gross, "card": r.choice(["VISA", "VISA", "MASTERCARD", "MASTERCARD", "VISA EMPRESA", "MC BUSINESS"]),
-                    "pan": f"{r.choice(['4', '5'])}{r.randint(100, 999)} **** **** {r.randint(1000, 9999)}", "auth": f"{r.randint(100000, 999999)}",
+                    "amount": gross, "card": card,
+                    "pan": f"{'4' if 'VISA' in card else '5'}{r.randint(100, 999)} **** **** {r.randint(1000, 9999)}", "auth": f"{r.randint(100000, 999999)}",
                     "type": "Venta"})
         if o["cancelled"]:
             TPV.append({"op": f"{r.randint(100000, 999999)}", "datetime": dt.datetime.combine(o["cancel_date"], dt.time(12, 30)),
@@ -1552,7 +1553,7 @@ def vat_returns():
     for q, (mm0, mm1), filed in (("2T", (4, 6), D(2026, 7, 20)), ("3T", (7, 9), D(2026, 10, 20))):
         base = vat = rb = rc = bd = vd = ZERO
         for inv in INVOICES:
-            if mm0 <= inv["date"].month <= mm1:
+            if mm0 <= inv["date"].month <= mm1 and inv["type"] != "F3":
                 base += inv["base"]
                 vat += inv["vat"]
                 if inv["re"]:
@@ -1701,20 +1702,29 @@ def iso(x):
     return x.isoformat() if isinstance(x, (dt.date, dt.datetime)) else x
 
 
+def wcsv(folder, name, rows):
+    fields = []
+    for r_ in rows:
+        for k in r_:
+            if k not in fields and not k.startswith("_"):
+                fields.append(k)
+    return write_csv(folder, name, rows, fields)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     write_json(OUT, "empresa.json", EMPRESA)
-    write_csv(OUT, "proveedores.csv", SUP)
-    write_csv(OUT, "productos.csv", PROD)
-    write_csv(OUT, "clientes.csv", CLI)
-    write_csv(OUT, "personas_extra.csv", [{"id": a, "name": b, "role": c} for a, b, c in UNNAMED])
-    write_csv(OUT, "tarifas_proveedores.csv", [
+    wcsv(OUT, "proveedores.csv", SUP)
+    wcsv(OUT, "productos.csv", PROD)
+    wcsv(OUT, "clientes.csv", CLI)
+    wcsv(OUT, "personas_extra.csv", [{"id": a, "name": b, "role": c} for a, b, c in UNNAMED])
+    wcsv(OUT, "tarifas_proveedores.csv", [
         {"supplier": p["supplier"], "ref": p["ref"], "supplier_ref": p["supplier_ref"], "tariff": "2026", "valid_from": "2026-01-01", "price": p["cost_2026"]}
         for p in PROD] + [
         {"supplier": p["supplier"], "ref": p["ref"], "supplier_ref": p["supplier_ref"], "tariff": "2026-B", "valid_from": INCREASES[p["supplier"]][0].isoformat(),
          "price": m2(p["cost_2026"] * (1 + INCREASES[p["supplier"]][1]))}
         for p in PROD if p["supplier"] in INCREASES and INCREASES[p["supplier"]][2]])
-    write_csv(OUT, "subidas_precio.csv", [
+    wcsv(OUT, "subidas_precio.csv", [
         {"supplier": s, "name": SUPD[s]["name"], "from": d.isoformat(), "pct": str(pct * 100), "announced": a,
          "scope": "sábanas y fundas nórdicas" if s == "P01" else "toda la tarifa"} for s, (d, pct, a) in sorted(INCREASES.items())])
     # orders
@@ -1726,8 +1736,8 @@ def main():
                      "shipped": iso(o.get("shipped")), "carrier": o.get("carrier", ""), "tracking": o.get("tracking", ""),
                      "invoices": B2B_INV.get(o["reference"], []), "employee": o["employee"], "customer_po": o["customer_po"],
                      "trap": ("B-SINFACTURA" if o is B_NOINV else "B-DOBLE" if o is B_DOUBLE else "")})
-    write_csv(OUT, "pedidos_b2b.csv", ords)
-    write_csv(OUT, "pedidos_b2b_lineas.csv", [{"id_order": o["id_order"], "line": n, **l} for o in B2B for n, l in enumerate(o["lines"], 1)])
+    wcsv(OUT, "pedidos_b2b.csv", ords)
+    wcsv(OUT, "pedidos_b2b_lineas.csv", [{"id_order": o["id_order"], "line": n, **l} for o in B2B for n, l in enumerate(o["lines"], 1)])
     am = []
     for o in AMZ:
         am.append({"order_id": o["order_id"], "purchase": o["purchase"].isoformat(sep=" "), "status": o["status"],
@@ -1739,39 +1749,39 @@ def main():
                    "refund_reason": o["refund"]["reason"] if o.get("refund") else "",
                    "refund_credit_note": (o["refund"].get("credit_note", "") if o.get("refund") else ""),
                    "trap": ("A-SINCOBRO" if o.get("auto_cancel") else "A-DOBLE" if o in A_DOUBLE else "A-REEMBOLSO" if o["order_id"] in NO_RECT_IDS else "")})
-    write_csv(OUT, "pedidos_amazon.csv", am)
-    write_csv(OUT, "amazon_compradores_empresa.csv", [{"customer": k, **v} for k, v in AMZB.items()])
-    write_csv(OUT, "facturas_emitidas.csv", [{**{k: iso(v) for k, v in i.items()}} for i in INVOICES])
-    write_csv(OUT, "facturas_emitidas_lineas.csv", INV_LINES)
-    write_csv(OUT, "verifactu_registros.csv", [{k: iso(v) for k, v in r.items()} for r in VF_REC])
-    write_csv(OUT, "envios.csv", [{k: iso(v) for k, v in s.items()} for s in SHIPMENTS])
-    write_csv(OUT, "facturas_transportistas.csv", [{k: iso(v) for k, v in c.items()} for c in CINV])
-    write_csv(OUT, "facturas_transportistas_lineas.csv", [{k: iso(v) for k, v in c.items()} for c in CINV_LINES])
-    write_csv(OUT, "pedidos_compra.csv", [{k: iso(v) for k, v in p.items()} for p in PO])
-    write_csv(OUT, "pedidos_compra_lineas.csv", PO_LINES)
-    write_csv(OUT, "facturas_recibidas.csv", [{"number": i["number"], "supplier": i["supplier"], "date": iso(i["date"]), "po": i["po"],
+    wcsv(OUT, "pedidos_amazon.csv", am)
+    wcsv(OUT, "amazon_compradores_empresa.csv", [{"customer": k, **v} for k, v in AMZB.items()])
+    wcsv(OUT, "facturas_emitidas.csv", [{**{k: iso(v) for k, v in i.items()}} for i in INVOICES])
+    wcsv(OUT, "facturas_emitidas_lineas.csv", INV_LINES)
+    wcsv(OUT, "verifactu_registros.csv", [{k: iso(v) for k, v in r.items()} for r in VF_REC])
+    wcsv(OUT, "envios.csv", [{k: iso(v) for k, v in s.items()} for s in SHIPMENTS])
+    wcsv(OUT, "facturas_transportistas.csv", [{k: iso(v) for k, v in c.items()} for c in CINV])
+    wcsv(OUT, "facturas_transportistas_lineas.csv", [{k: iso(v) for k, v in c.items()} for c in CINV_LINES])
+    wcsv(OUT, "pedidos_compra.csv", [{k: iso(v) for k, v in p.items()} for p in PO])
+    wcsv(OUT, "pedidos_compra_lineas.csv", PO_LINES)
+    wcsv(OUT, "facturas_recibidas.csv", [{"number": i["number"], "supplier": i["supplier"], "date": iso(i["date"]), "po": i["po"],
                                                 "base": i["base"], "vat": i["vat"], "total": i["total"], "due": iso(i["due"]),
                                                 "booked_twice": bool(i.get("booked_twice")), "trap": i["trap"]} for i in SINV])
-    write_csv(OUT, "facturas_recibidas_lineas.csv", SINV_LINES)
-    write_csv(OUT, "facturas_servicios.csv", [{"number": s["number"], "supplier": s["supplier"], "date": iso(s["date"]), "month": s["month"],
+    wcsv(OUT, "facturas_recibidas_lineas.csv", SINV_LINES)
+    wcsv(OUT, "facturas_servicios.csv", [{"number": s["number"], "supplier": s["supplier"], "date": iso(s["date"]), "month": s["month"],
                                                "concept": s["concept"], "base": s["base"], "vat": s["vat"], "irpf": s["irpf"], "total": s["total"],
                                                "due": iso(s["due"])} for s in SERV])
-    write_csv(OUT, "saldos_iniciales.csv", [{k: iso(v) for k, v in o.items()} for o in OPEN])
-    write_csv(OUT, "amazon_liquidaciones.csv", [{k: iso(v) for k, v in s.items()} for s in SETTLE])
-    write_csv(OUT, "amazon_liquidaciones_lineas.csv", [{"settlement-id": r_["settlement-id"], "transaction-type": r_["transaction-type"],
+    wcsv(OUT, "saldos_iniciales.csv", [{k: iso(v) for k, v in o.items()} for o in OPEN])
+    wcsv(OUT, "amazon_liquidaciones.csv", [{k: iso(v) for k, v in s.items()} for s in SETTLE])
+    wcsv(OUT, "amazon_liquidaciones_lineas.csv", [{"settlement-id": r_["settlement-id"], "transaction-type": r_["transaction-type"],
                                                          "order-id": r_["order-id"], "adjustment-id": r_["adjustment-id"], "shipment-id": r_["shipment-id"],
                                                          "posted": r_["posted"].isoformat(sep=" "), "order-item-code": r_["order-item-code"], "sku": r_["sku"],
                                                          "qty": r_["qty"], "amount-type": r_["amount-type"], "amount-description": r_["amount-description"],
                                                          "amount": r_["amount"]} for r_ in SROWS])
-    write_csv(OUT, "tpv_operaciones.csv", [{k: (v.isoformat(sep=" ") if isinstance(v, dt.datetime) else v) for k, v in t.items()} for t in TPV])
-    write_csv(OUT, "tpv_liquidaciones.csv", [{k: iso(v) for k, v in l.items()} for l in TPV_LIQ])
-    write_csv(OUT, "cobros.csv", [{k: iso(v) for k, v in c.items()} for c in COBROS])
-    write_csv(OUT, "pagos.csv", [{k: iso(v) for k, v in p.items()} for p in PAGOS])
-    write_csv(OUT, "banco_movimientos.csv", [{k: iso(v) for k, v in b.items()} for b in BANK])
-    write_csv(OUT, "nominas_resumen.csv", [{k: iso(v) for k, v in n.items()} for n in NOMINAS])
-    write_csv(OUT, "impuestos.csv", [{k: iso(v) for k, v in t.items()} for t in TAXES])
-    write_csv(OUT, "eventos.csv", EVENTS)
-    write_csv(OUT, "hechos_correo.csv", [{"id": a, "fecha": b, "buzon": c, "hecho": d, "ref": e} for a, b, c, d, e in FACTS])
+    wcsv(OUT, "tpv_operaciones.csv", [{k: (v.isoformat(sep=" ") if isinstance(v, dt.datetime) else v) for k, v in t.items()} for t in TPV])
+    wcsv(OUT, "tpv_liquidaciones.csv", [{k: iso(v) for k, v in l.items()} for l in TPV_LIQ])
+    wcsv(OUT, "cobros.csv", [{k: iso(v) for k, v in c.items()} for c in COBROS])
+    wcsv(OUT, "pagos.csv", [{k: iso(v) for k, v in p.items()} for p in PAGOS])
+    wcsv(OUT, "banco_movimientos.csv", [{k: iso(v) for k, v in b.items()} for b in BANK])
+    wcsv(OUT, "nominas_resumen.csv", [{k: iso(v) for k, v in n.items()} for n in NOMINAS])
+    wcsv(OUT, "impuestos.csv", [{k: iso(v) for k, v in t.items()} for t in TAXES])
+    wcsv(OUT, "eventos.csv", EVENTS)
+    wcsv(OUT, "hechos_correo.csv", [{"id": a, "fecha": b, "buzon": c, "hecho": d, "ref": e} for a, b, c, d, e in FACTS])
     write_json(OUT, "_resumen.json", resumen())
 
 
