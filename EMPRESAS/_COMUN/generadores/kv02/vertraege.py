@@ -390,7 +390,7 @@ def mtz_paras(c, nb, L, K):
                 f"Preisüberprüfung (Anlage 1 bzw. Preisblatt) berücksichtigt werden. Rechnungspositionen, die von dieser "
                 f"Regelung abweichen, ist der {K} berechtigt zurückzuweisen bzw. zu kürzen."]
     base_lz = "1,20 €/kg"
-    steel = "Stahl und Edelstahl" in m or c["partner"] in ("C7",)
+    steel = True  # the surcharge applies to stainless and free-cutting/heat-treatable steel parts alike
     ps = [f"{nb[0]} Die Preise gemäß Anlage 1 basieren für Teile aus nichtrostendem Stahl (Werkstoffe 1.4305, 1.4404 u. a.) "
           f"auf einem Legierungszuschlag des Vormaterials von {base_lz} (Basis Werkstoff 1.4305).",
           f"{nb[1]} Weicht der vom Vormateriallieferanten des {L}s veröffentlichte Legierungszuschlag für 1.4305 im "

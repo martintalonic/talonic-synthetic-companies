@@ -2,7 +2,7 @@
 from decimal import Decimal
 
 from .base import V, IDX, dec, pd, D, TD, person, contact_of, cust, de, dd, supplier
-from .teams import Tx, open_items, mio, teur, pct, short, seg_status
+from .teams import Tx, open_items, mio, teur, pct, short, seg_status, seg_projects, seg_calloff_lines
 
 # customer meetings that get the routine delivery/call-off review after the greeting: id -> (customer, K&V host role)
 STATUS = {"MEET-002": "C1", "MEET-006": "C2", "MEET-016": "C3", "MEET-033": "C4", "MEET-040": "C1", "MEET-049": "C4"}
@@ -328,6 +328,10 @@ def m065(m, d_):  # Kornmayer credit risk
     over = sum(v[1] for v in op.values() if v[2] < d_)
     T.say(SV, "Danke, dass ihr beide da seid. Kornmayer. Jörg, wie ist der Stand?")
     T.say(JH, f"Offen sind heute {len(op)} Rechnungen über zusammen {de(tot)} Euro brutto. Davon sind {de(over)} Euro schon fällig. Die letzte Zahlung kam am 11. August.")
+    T.say(SV, "Lies mal die Rechnungen einzeln vor, ich will sehen, wie alt das ist.")
+    for b_, (k_, rest, due) in sorted(op.items()):
+        f = IDX()["fv"][b_]
+        T.say(JH, f"Rechnung {b_} vom {dd(f['datum'])}, {de(rest)} Euro, fällig {dd(due)}.")
     T.say(JH, "Die erste Mahnung ging am 2. September raus, die zweite am 24. Keine Reaktion außer einem Anruf, ob wir einer Ratenzahlung zustimmen würden. Ohne konkreten Vorschlag.")
     T.say(KW, "Ich habe mit deren Einkauf telefoniert. Die sagen, das sei ein vorübergehender Engpass, ihr Großkunde zahle verspätet.")
     T.say(SV, "Das sagen alle. Wir liefern aber weiter, jede Woche kommen neue Lieferscheine dazu.")
@@ -358,6 +362,9 @@ def m069(m, d_):  # Kornmayer insolvency, confidential
     T.say(AK, "Kornmayer hat Insolvenz beantragt. Jörg, erzähl.")
     T.say(JH, "Der vorläufige Insolvenzverwalter hat gestern angerufen und heute geschrieben. Antrag vom 12. Oktober, Amtsgericht Heilbronn. Wir sollen unsere Forderungen sammeln, die Anmeldung kommt nach Eröffnung.")
     T.say(JH, f"Offen sind {len(op)} Rechnungen, die älteste vom 6. Juli, zusammen {de(tot)} Euro brutto. Netto sind das {de(net)} Euro.")
+    for b_, (k_, rest, due) in sorted(op.items()):
+        f = IDX()["fv"][b_]
+        T.say(JH, f"{b_} vom {dd(f['datum'])} über {de(rest)} Euro.")
     T.say(SV, "Die Umsatzsteuer holen wir uns zurück, sobald die Forderung uneinbringlich ist. Das eigentliche Risiko ist der Nettobetrag.")
     T.say(AK, "Und wie viel davon sehen wir wieder?")
     T.say(SV, "Erfahrungsgemäß bei solchen Verfahren zwischen null und zehn Prozent. Ich würde zum Quartal eine Einzelwertberichtigung von neunzig Prozent auf den Nettobetrag buchen.")
@@ -430,6 +437,8 @@ def build(m, d_):
         S.say(host, "Bevor wir einsteigen, ganz kurz zum Stand der Lieferungen, das machen wir ja immer so.")
         S.ack(guest)
         res = seg_status(S, code, d_, host, guest)
+        res += seg_calloff_lines(S, code, d_, host, guest)
+        res += seg_projects(S, code, d_, host, guest)
         S.say(host, "Gut, danke. Dann zum eigentlichen Thema.")
         at = T.turns[2] if len(T.turns) > 2 else len(T.cues)
         T.cues[at:at] = S.cues

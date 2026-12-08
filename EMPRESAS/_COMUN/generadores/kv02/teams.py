@@ -310,6 +310,177 @@ def say_qty(unit, q):
     return f"{de(q, 0)} {'Stück' if unit == 'Stk' else unit}"
 
 
+# ---------------------------------------------------------------- rotating topics (production) and strategy items (GL)
+PROD_TOPICS = [
+    ("Rüstzeitreduzierung", [
+        ("kv08", "Thema der Woche: Rüsten. Wir haben im Juni mit dem Rüstworkshop an der Citizen angefangen. Markus, wo stehen wir?"),
+        ("kv09", "Wir haben die Rüstzeit an der Citizen von gut zwei Stunden auf achtzig Minuten runter. Hauptsächlich, weil die Werkzeuge jetzt voreingestellt kommen und die Spannzangen am Wagen liegen."),
+        ("kv08", "Das ist gut. Und an den anderen Langdrehern?"),
+        ("kv09", "Da fehlen uns die Werkzeugwagen. Ich habe drei bestellt, aber Thomas sagt, die kommen erst in vier Wochen."),
+        ("kv08", "Dann leih dir den Wagen von der Citizen, wenn die gerade Serie fährt. Ich will das Ergebnis nicht nur an einer Maschine sehen."),
+        ("kv09", "Mach ich. Wir dokumentieren das mit Fotos, dann kann die Spätschicht es nachmachen."),
+        ("kv10", "Und bitte beim ersten Teil nach dem Rüsten trotzdem die volle Erstteilprüfung. Schneller rüsten heißt nicht, weniger prüfen."),
+        ("kv09", "Klar. Das ist im Ablauf drin."),
+    ]),
+    ("Kühlschmierstoff", [
+        ("kv10", "Kurzer Punkt zum Kühlschmierstoff. Die Konzentrationsmessung letzte Woche war an zwei Maschinen zu niedrig, unter vier Prozent."),
+        ("kv09", "Welche?"),
+        ("kv10", "Index MS32 und die Hermle. Bei der Hermle auch der pH-Wert grenzwertig."),
+        ("kv09", "Die Hermle hatten wir nach dem Leck nachgefüllt, da hat wohl jemand nur Wasser genommen."),
+        ("kv08", "Das darf nicht passieren. Nachfüllen nur mit dem Mischgerät, das hängt doch daneben."),
+        ("kv11", "Die Gebinde von Kühlschmierstoffe Neckar sind letzte Woche gekommen, Konzentrat ist genug da."),
+        ("kv10", "Ich messe Donnerstag noch mal nach. Wenn es dann nicht passt, muss die Hermle komplett gereinigt werden, das kostet uns einen Tag."),
+        ("kv08", "Bitte nicht. Markus, sprich das in allen drei Schichten an."),
+    ]),
+    ("5S-Audit", [
+        ("kv08", "Das 5S-Audit letzte Woche. Ergebnis: Halle 1 vierundachtzig Prozent, Halle 2 einundsiebzig, Halle 3 achtundachtzig."),
+        ("kv09", "Halle 2 ist der Langdreherbereich, da liegen halt immer Stangenreste rum."),
+        ("kv08", "Genau das ist das Problem. Die Reststücke gehören in den Container, nicht unter die Maschine. Und die Messmittel lagen offen auf der Maschine."),
+        ("kv10", "Das mit den Messmitteln ist mir wichtig, die Bügelmessschrauben müssen in den Schrank, sonst stimmt die Kalibrierung nicht mehr."),
+        ("kv09", "Ich rede mit den Schichtführern. Bis zum nächsten Audit sind wir über achtzig."),
+        ("kv08", "Das ist das Ziel. Und vor dem IATF-Audit machen wir noch einen Rundgang."),
+    ]),
+    ("Druckluft", [
+        ("kv11", "Haustechnik hat gemeldet, dass der Kompressor nachts durchläuft, obwohl in Halle 3 keine Schicht ist."),
+        ("kv08", "Leckage?"),
+        ("kv11", "Wahrscheinlich. Sie haben mit dem Ultraschallgerät gesucht und elf Leckagen gefunden, die meisten an den Schnellkupplungen."),
+        ("kv08", "Elf. Das kostet uns richtig Strom. Wann sind die repariert?"),
+        ("kv11", "Diese Woche, die Kupplungen sind bestellt. Und wir sperren nachts den Strang für Halle 3 ab."),
+        ("kv09", "Aber bitte nicht den Strang für die Schleiferei, die Studer braucht Luft für die Abdeckung."),
+        ("kv11", "Ist notiert."),
+    ]),
+    ("Säge und Zuschnitt", [
+        ("kv09", "Die Säge ist unser Engpass. Wir sägen in zwei Schichten und kommen trotzdem nicht hinterher, wenn alle Langdreher gleichzeitig neues Material brauchen."),
+        ("kv08", "Die Langdreher brauchen doch ganze Stangen?"),
+        ("kv09", "Die Langdreher ja, aber die Index und die DMG brauchen Abschnitte. Und das Edelstahl schneidet sich langsam."),
+        ("kv08", "Können wir Zuschnitt beim Händler kaufen? Stahlkontor bietet das an."),
+        ("kv11", "Bietet sie an, kostet aber pro Schnitt. Thomas hat das mal gerechnet, das waren um die acht Prozent mehr auf den Materialpreis."),
+        ("kv08", "Bei den großen Durchmessern könnte sich das lohnen. Ich nehme das mit zu Thomas."),
+    ]),
+    ("Messraum", [
+        ("kv10", "Messraum. Die neue Software für die Zeiss ist installiert. Die Prüfprogramme laufen, aber zwölf Programme müssen noch umgestellt werden."),
+        ("kv09", "Welche?"),
+        ("kv10", "Die Medizinteile. Da brauchen wir die Freigabe vom Kunden, wenn sich das Prüfverfahren ändert."),
+        ("kv08", "Wie lange dauert das?"),
+        ("kv10", "Zwei bis drei Wochen. Bis dahin messen wir mit dem alten Programm auf dem zweiten Rechner."),
+        ("kv09", "Dann bitte die Messzeiten für die Spätschicht reservieren, sonst stehen meine Leute wieder in der Schlange."),
+        ("kv10", "Machen wir. Lisa stellt den Plan in Teams."),
+    ]),
+    ("Überstunden und Arbeitszeitkonten", [
+        ("kv08", "Arbeitszeitkonten. Anja hat mir die Liste geschickt. In der Fertigung haben wir im Schnitt zweiundzwanzig Plusstunden, einige über sechzig."),
+        ("kv09", "Das sind die Einrichter. Die werden halt überall gebraucht."),
+        ("kv08", "Über sechzig dürfen wir nach der Betriebsvereinbarung nicht. Die müssen abbauen, spätestens im nächsten Monat."),
+        ("kv09", "Dann fehlen mir die Einrichter."),
+        ("kv08", "Dann müssen wir die Maschinenbediener weiter qualifizieren. Ich rede mit Anja über die Schulung."),
+    ]),
+    ("Späne und Entsorgung", [
+        ("kv11", "Die Späne. Der Recycler holt jetzt zweimal die Woche, trotzdem stehen die Container am Donnerstag voll."),
+        ("kv09", "Messing- und Stahlspäne bitte nicht mischen, das hat letztes Mal eine Gutschrift gekostet."),
+        ("kv11", "Ist klar, die Container sind beschriftet. Aber die Spätschicht kippt manchmal in den falschen."),
+        ("kv08", "Dann Schilder größer und farbig. Und Markus, das bitte in die Schichtübergabe."),
+        ("kv10", "Für das ISO-14001-Audit brauchen wir außerdem die Entsorgungsnachweise vollständig. Uwe, hast du die?"),
+        ("kv11", "Liegen im Ordner, ich scanne sie diese Woche ein."),
+    ]),
+]
+
+GL_TOPICS = {
+    6: [("kv01", "Ein Punkt von mir: Medizintechnik. Wir machen dort gut fünfzehn Prozent vom Umsatz, mit den besten Deckungsbeiträgen. Ich möchte, dass wir das gezielt ausbauen."),
+        ("kv06", "Elena hat gerade drei Anfragen von Instrumentenherstellern aus Tuttlingen. Das Problem ist die Kapazität auf den Langdrehern."),
+        ("kv08", "Die Traub und die Star sind voll. Eine weitere Star bräuchte acht Monate Lieferzeit."),
+        ("kv02", "Und das Zertifikat. Nach der Geschichte im Frühjahr mit der ISO 13485 dürfen wir uns keinen zweiten Fehler erlauben."),
+        ("kv10", "Das Audit war sauber. Wir haben jetzt eine Fristenliste mit Vorlauf von sechs Monaten, das passiert nicht noch mal."),
+        ("kv01", "Gut. Katrin, ich möchte bis September eine Liste mit Zielkunden und Volumen. Dann entscheiden wir über die Maschine.")],
+    7: [("kv01", "Strategisch noch ein Thema: die Abhängigkeit von Automotive. Mehr als die Hälfte vom Umsatz, und die Signale aus der Branche sind schlecht."),
+        ("kv06", "Brennwald und Hessler sind stabil. Aber bei den kleineren Zulieferern sehen wir Abrufkürzungen."),
+        ("kv02", "Und das Zahlungsverhalten wird schlechter. Wir sollten die Kreditlimits für die kleineren Automotive-Kunden überprüfen."),
+        ("kv01", "Mach das bitte, Sabine. Ich will eine Liste der Kunden mit mehr als hunderttausend Euro offen und schlechter Bonität."),
+        ("kv02", "Bekommst du bis zur nächsten Runde.")],
+    8: [("kv01", "Energie. Die Stromkosten sind über das Jahr der größte Brocken nach Personal und Material, wenn man die Abschreibungen rausnimmt."),
+        ("kv08", "Wir haben die Druckluftleckagen reduziert und die Hallenbeleuchtung umgestellt. Das bringt vielleicht fünf Prozent."),
+        ("kv01", "Die Photovoltaik auf Halle 3: Wie ist der Stand?"),
+        ("kv02", "Das Angebot liegt bei. Amortisation knapp sieben Jahre. Ich würde es machen, wenn wir die Index nicht gleichzeitig finanzieren müssen."),
+        ("kv01", "Dann beides in die Investitionsplanung 2027, und wir priorisieren im Oktober.")],
+    9: [("kv01", "Tarifrunde. Die IG Metall fordert für 2027 sieben Prozent. Was heißt das für uns?"),
+        ("kv02", "Bei unserer Lohnsumme sind ein Prozent ungefähr hundertsechzigtausend Euro im Jahr inklusive Arbeitgeberanteile. Sieben Prozent wären über eine Million."),
+        ("kv01", "Das bekommen wir nicht über Preise rein."),
+        ("kv06", "Nicht komplett. Die großen Kunden haben Festpreise bis Anfang nächsten Jahres, danach können wir verhandeln."),
+        ("kv01", "Dann bereiten wir die Preisrunde 2027 jetzt vor. Katrin, mit Sabine zusammen, je Kunde mit Deckungsbeitrag.")],
+    10: [("kv01", "Noch zu den Azubis: Wir haben für September nur vier statt sechs Auszubildende gefunden."),
+         ("kv08", "Zerspanungsmechaniker will keiner mehr werden. Die gehen lieber zu Bosch, wegen des Namens."),
+         ("kv01", "Dann müssen wir sichtbarer werden. Schulkooperation, Praktika, Tag der offenen Tür. Sabine, sprich bitte mit Anja."),
+         ("kv02", "Mache ich. Anja hat schon Kontakt zur Gewerblichen Schule in Reutlingen.")],
+    11: [("kv01", "Jahresplanung 2027. Ich möchte die Budgets bis Mitte Dezember auf dem Tisch haben."),
+         ("kv02", "Die Vorlagen sind raus. Ich brauche von jedem Bereich Umsatz, Personal und Investitionen."),
+         ("kv06", "Den Umsatz plane ich je Kunde aus den Prognosen in den Abrufen und den offenen Angeboten."),
+         ("kv01", "Und bitte Kornmayer rausrechnen. Den Umsatz sehen wir nicht wieder."),
+         ("kv08", "Bei den Investitionen sind es die Index und die Werkzeugwagen. Die PV-Anlage hängt von Sabine ab.")],
+}
+
+
+def seg_cash(T, a, b, mname):
+    cin = sum(dec(z["betrag"]) for z in V.cobros if a.isoformat() <= z["datum"] <= b.isoformat())
+    sk = sum(dec(x["skonto"]) for x in V.cobros_aplicaciones if a.isoformat() <= x["datum"] <= b.isoformat())
+    cout = sum(dec(z["betrag"]) for z in V.pagos if a.isoformat() <= z["datum"] <= b.isoformat() and z["richtung"] == "Ausgang")
+    T.say("kv02", f"Liquidität: Zahlungseingänge von Kunden im {mname} {mio(cin)}, davon haben die Kunden {teur(sk)} Skonto gezogen. "
+                  f"Zahlungen an Lieferanten {mio(cout)}, Löhne und Steuern kommen dazu.")
+    T.say("kv01", "Und der Kontostand ist in Ordnung?")
+    T.say("kv02", "Ja, wir sind komfortabel. Die Kreditlinie haben wir seit dem Frühjahr nicht gebraucht.")
+    return f"Zahlungseingänge Kunden {mio(cin)} (Kundenskonto {teur(sk)}); Zahlungen an Lieferanten {mio(cout)}."
+
+
+def seg_fremd(T, d_):
+    """Outside processing and tools bought in the last two weeks."""
+    X = IDX()
+    a = d_ - TD(days=14)
+    pc = defaultdict(Decimal)
+    for po, lines in X["pc"].items():
+        if a.isoformat() <= lines[0]["datum"] < d_.isoformat():
+            g = X["prov"][lines[0]["lieferant"]]["gruppe"]
+            if g in ("prozesse", "werkzeuge", "instandhaltung"):
+                pc[(g, lines[0]["lieferant"])] += sum(dec(l["menge"]) * dec(l["preis"]) for l in lines)
+    proz = sorted([(k[1], v) for k, v in pc.items() if k[0] == "prozesse"], key=lambda x: -x[1])[:3]
+    tools = sum(v for k, v in pc.items() if k[0] == "werkzeuge")
+    inst = sorted([(k[1], v) for k, v in pc.items() if k[0] == "instandhaltung"], key=lambda x: -x[1])[:2]
+    if proz:
+        T.say("kv08", "Fremdbearbeitung. In den letzten zwei Wochen bestellt: " + ", ".join(f"{sup_name(c)} für {teur(v)}" for c, v in proz) + ".")
+        T.say("kv09", T.r.choice(["Bei der Härterei Kocher waren die Durchlaufzeiten zuletzt wieder länger, eine Woche statt drei Tage.",
+                                  "Die Galvanik ist pünktlich, keine Probleme.",
+                                  "Das Schleifen läuft, aber die Lose kommen manchmal gemischt zurück. Uwe, bitte beim Wareneingang darauf achten."]))
+        T.ack("kv11")
+    if tools:
+        T.say("kv08", f"Werkzeuge und Betriebsmittel: Bestellungen über {teur(tools)} in zwei Wochen. "
+                      + ("Das ist mehr als sonst." if tools > 15000 else "Das ist im Rahmen."))
+        T.say("kv09", T.r.choice(["Das sind die Wendeplatten für Edelstahl, die halten einfach nicht lange.",
+                                  "Wir hatten zwei VHM-Fräser-Brüche an der Hermle, das waren teure.",
+                                  "Da war auch der Vorrat an Bohrern dabei, das hält jetzt eine Weile."]))
+    for c, v in inst:
+        T.say("kv08", f"Instandhaltung: Auftrag an {sup_name(c)} über {teur(v)}.")
+        T.ack("kv09")
+    return [f"Fremdbearbeitung bestellt (2 Wochen): " + "; ".join(f"{sup_name(c)} {teur(v)}" for c, v in proz) + "."] if proz else []
+
+
+def seg_projects(T, code, d_, host, guest):
+    """Open quotes / first-article reports for this customer around the meeting."""
+    c = cust(code)
+    off = [o for o in V.ofertas if o["firma"] == c["hubspot_id"] and (d_ - TD(days=120)).isoformat() <= o["datum"] <= d_.isoformat()]
+    emp = [x for x in V.informes_primera_muestra if x["kunde"] == code and (d_ - TD(days=120)).isoformat() <= x["datum"] <= (d_ + TD(days=30)).isoformat()]
+    res = []
+    if off:
+        T.say(host, "Dann noch die offenen Angebote: " + "; ".join(f"{o['angebot']}, {o['betreff'].split(' – ', 1)[-1]}" for o in off[:3]) + ".")
+        T.say(guest, T.r.choice(["Die liegen bei der Technik, ich frage nach.", "Eins davon ist entschieden, Sie bekommen die Bestellung nächste Woche.",
+                                 "Da warten wir noch auf das Budget vom Endkunden."]))
+        res.append("Offene Angebote besprochen: " + ", ".join(o["angebot"] for o in off[:3]) + ".")
+    if emp:
+        for x in emp[:2]:
+            T.say(host, f"Erstmuster für {x['kunden_teilenr']} Index {x['revision']}, Bericht {x['nr']}, Stand: {x['ergebnis']}.")
+            T.say(guest, "Ja, das hat unsere Qualität auf dem Tisch.")
+        res.append("Erstmuster: " + ", ".join(f"{x['nr']} ({x['ergebnis']})" for x in emp[:2]) + ".")
+    T.say(host, "Bei der Verpackung bleibt alles wie gehabt? KLT, Etiketten nach VDA 4902?")
+    T.say(guest, T.r.choice(["Ja. Bitte nur die Füllmengen pro Behälter einhalten, letztes Mal waren zwei Behälter überfüllt.",
+                             "Ja, passt so.", "Ja. Wir stellen nächstes Jahr eventuell auf Einwegkartons um, das kündigen wir rechtzeitig an."]))
+    return res
+
+
 # ---------------------------------------------------------------- weekly production meeting
 def production(m, d_):
     T = Tx(m["id"])
@@ -504,6 +675,14 @@ def production(m, d_):
         T.say(MZ, "Die Muster laufen auf der Traub, das passt.")
         results.append(f"Erstmuster {x['nr']} {short(x['kunde'])} {x['kunden_teilenr']} Index {x['revision']}.")
     T.say(PL, f"Und Messmittel: {r.randint(3, 9)} Messschieber und zwei Gewindelehrringe sind diese Woche zur Kalibrierung fällig. Die Liste hängt am Messraum.")
+    # --- outside processing, tools, maintenance; topic of the week
+    results += seg_fremd(T, d_)
+    for tname, lines in [PROD_TOPICS[(w + i * 3) % len(PROD_TOPICS)] for i in range(2)]:
+        for who, txt in lines:
+            T.say(who, txt)
+            if r.random() < 0.15:
+                T.ack(r.choice(["kv08", "kv09", "kv11"]))
+        results.append(f"Thema: {tname} (siehe Aufzeichnung).")
     # --- misc
     if d_ == D(2026, 10, 12):
         T.say(PL, "Morgen ist das IATF-Überwachungsaudit. Der Auditor will um acht in die Halle. Bitte Arbeitsplätze aufräumen, die Prüfanweisungen müssen an den Maschinen hängen, und keine abgelaufenen Prüfmittel.")
@@ -600,14 +779,18 @@ def management(m, d_):
               + "Die Preiserhöhungen vom Jahresanfang sind drin, der Preiseffekt liegt bei etwa zwei Prozent.")
     T.say(SV, "Nach Branchen: " + ", ".join(f"{ind_de[k]} {mio(v)}" for k, v in sorted(by_ind.items(), key=lambda x: -x[1])) + ".")
     T.say(SV, "Die größten Kunden im Monat:")
-    for k, v in top:
+    for k, v in sorted(per.items(), key=lambda x: -x[1])[:10]:
         pv = per_prev.get(k, Decimal(0))
         T.say(SV, f"{short(k)} mit {teur(v)}" + (f", Vormonat {teur(pv)}." if pv else "."))
-        if r.random() < 0.3 and pv:
-            T.say(KW_ if cust(k)["key_account"] != "kv07" else KW_, r.choice([
-                f"Bei {short(k)} schwanken die Abrufe, das ist normal.",
+        if pv and r.random() < 0.6:
+            ch = (v - pv) / pv
+            T.say(AK, r.choice([f"{short(k)} {'mehr' if ch > 0 else 'weniger'} als im Vormonat, warum?", f"Und {short(k)}?", "Woran liegt das?"]))
+            T.say(KW_, r.choice([
+                f"Bei {short(k)} schwanken die Abrufe, das ist normal. Über das Quartal gleicht sich das aus.",
                 f"{short(k)} baut gerade Lager ab, das sehen wir in den Abrufen.",
-                f"{short(k)} hat ein neues Projekt angekündigt, das kommt aber erst im nächsten Jahr."]))
+                f"{short(k)} hat ein neues Projekt angekündigt, das kommt aber erst im nächsten Jahr.",
+                f"Bei {short(k)} ist eine Sammelrechnung in den Monat gefallen, das verschiebt die Zahlen.",
+                f"{short(k)} hat Ferien in der Linie gehabt, das wussten wir vorher."]))
     results += [f"Umsatz {mname}: {mio(rev)} netto (Vorjahr {mio(rev_py)}, {'+' if delta >= 0 else '−'}{pct(abs(delta))}); kumuliert {mio(ytd)} (Vorjahr {mio(ytd_py)}).",
                 "Umsatz nach Branchen: " + "; ".join(f"{ind_de[k]} {mio(v)}" for k, v in sorted(by_ind.items(), key=lambda x: -x[1])) + ".",
                 "Top-Kunden: " + "; ".join(f"{short(k)} {teur(v)}" for k, v in top) + "."]
@@ -627,6 +810,7 @@ def management(m, d_):
         results.append(f"Deckungsbeitrag (Basis Herstellkosten): {mio(db)} = {pct(db / rv if rv else 0)} vom Teileumsatz; "
                        "je Kunde: " + "; ".join(f"{short(k)} {pct(v[1] / v[0])}" for k, v in sorted(mtop, key=lambda x: -x[1][0])[:6]) + ".")
         tasks.append((f"Preisgespräch {short(k)}: Mindestmengen/Rüstkosten", "Katrin Wagner", d_ + TD(days=21)))
+    results.append(seg_cash(T, a, b, mname))
     T.say(SV, f"Einkauf: Eingangsrechnungen im {mname} {mio(purch)} netto." +
               (f" Der Legierungszuschlag 1.4305 bei Brehm lag bei {de(dec(mtz['legierungszuschlag_14305_lieferant']))} Euro pro Kilo." if mtz else ""))
     T.say(AK, "Material bleibt also teuer.")
@@ -729,7 +913,16 @@ def management(m, d_):
     T.say(AK, "Fluktuation in der Produktion ist das Thema, oder?")
     T.say(SB, "Ja. Gute Zerspaner werden von den Großen abgeworben. Wir halten über die Schichtzulagen und das Arbeitsklima, aber das reicht nicht immer.")
     results.append(f"Personal: {hc} Mitarbeiter, {len(join)} Eintritte, {len(leav)} Austritte im {mname}, Krankenquote {pct(sr)}.")
-    T.say(AK, "Danke. Sonst noch etwas? Nein? Dann machen wir Schluss. Laura schickt das Protokoll.")
+    T.say(AK, "Danke. Bevor wir schließen, noch ein Punkt von mir.")
+    for who, txt in GL_TOPICS.get(d_.month, []):
+        T.say(who, txt)
+        if r.random() < 0.2:
+            T.ack(r.choice([SV, KW_, SB]))
+    for who, txt in GL_TOPICS_2[d_.month % len(GL_TOPICS_2)]:
+        T.say(who, txt)
+    if d_.month in GL_TOPICS:
+        results.append("Strategiethema: " + GL_TOPICS[d_.month][0][1][:90].rstrip() + " …")
+    T.say(AK, "Sonst noch etwas? Nein? Dann machen wir Schluss. Laura schickt das Protokoll.")
     agenda = ["Aufgaben aus dem letzten Protokoll", f"Monatszahlen {mname} {y}", "Forderungen und Kreditrisiken", "Vertrieb und Pipeline",
               "Produktion und Investitionen", "Qualität und Audits", "Personal", "Verschiedenes"]
     return dict(title=f"Geschäftsleitungsrunde {mname} {y}", org="kv01", hh=(9, 0), T=T, agenda=agenda, results=results, tasks=tasks,
@@ -782,6 +975,50 @@ def seg_close(T, host, guest):
     T.say(guest, T.r.choice(["Nein, von meiner Seite nicht.", "Nein. Danke für die Zeit.", "Ich glaube, wir haben alles."]))
     T.say(host, "Dann schicke ich Ihnen heute noch eine kurze Zusammenfassung. Danke und einen schönen Tag.")
     T.say(guest, "Danke, Ihnen auch. Tschüss.")
+
+
+def seg_calloff_lines(T, code, d_, host, guest, n=8):
+    """Going through next month's call-off schedule line by line, as KAMs do with the customer's dispatcher."""
+    nm_y, nm_m = comun.add_months(d_.year, d_.month, 1)
+    _, _, rows = calloff_total(code, f"{nm_y}-{nm_m:02d}")
+    if not rows:
+        return []
+    T.say(host, f"Ich würde den Abruf für {MONTHS_DE[nm_m - 1]} einmal mit Ihnen durchgehen, nur die großen Positionen.")
+    T.ack(guest)
+    for x in sorted(rows, key=lambda x: -int(x["menge_fest"] or 0))[:n]:
+        T.say(host, f"{x['kunden_teilenr']}, Index {x['revision']}: {de(int(x['menge_fest']), 0)} fest, Prognose {de(int(x['prognose_folgemonat'] or 0), 0)}.")
+        k = T.r.random()
+        if k < 0.2:
+            T.say(guest, "Die Prognose wird eher höher, wir haben einen Zusatzauftrag vom Endkunden.")
+        elif k < 0.35:
+            T.say(guest, "Da kann es sein, dass wir den Termin um eine Woche vorziehen müssen. Geht das?")
+            T.say(host, "Das kläre ich mit der Fertigung und gebe Ihnen bis morgen Bescheid.")
+        elif k < 0.5:
+            T.say(guest, "Passt.")
+        else:
+            T.ack(guest)
+    return [f"Abruf {MONTHS_DE[nm_m - 1]} {nm_y} positionsweise abgestimmt ({min(n, len(rows))} größte Positionen)."]
+
+
+GL_TOPICS_2 = [
+    [("kv06", "Noch ein Vertriebsthema: Die Messe in Stuttgart. Wir hätten einen Gemeinschaftsstand mit dem Verband bekommen können."),
+     ("kv01", "Was kostet das?"), ("kv06", "Mit Standbau und Personal gut fünfundzwanzigtausend Euro."),
+     ("kv02", "Und was hat die letzte Messe gebracht? Zwei Anfragen, wenn ich mich richtig erinnere."),
+     ("kv06", "Drei, und eine davon ist heute Kunde. Aber ich gebe zu, das ist dünn."),
+     ("kv01", "Dann lassen wir es dieses Jahr. Lieber gezielt Besuche bei den Medizintechnikern.")],
+    [("kv08", "Von mir noch: Die Hallenbeleuchtung in Halle 2 ist auf LED umgestellt. Das Ergebnis sieht man in der Stromrechnung erst nächsten Monat."),
+     ("kv02", "Die Abschlagszahlung an Achalm Energie passen wir dann an, wenn die Jahresabrechnung kommt."),
+     ("kv01", "Gut. Weiter so.")],
+    [("kv10", "Ein Punkt zur Qualität: Die Kundenaudits nehmen zu. Brennwald hat für das nächste Quartal ein Prozessaudit angekündigt."),
+     ("kv01", "Schaffen wir das neben dem Tagesgeschäft?"),
+     ("kv10", "Ja, aber ich brauche Stefan einen halben Tag für die Vorbereitung in der Fertigung."),
+     ("kv08", "Den bekommst du.")],
+    [("kv02", "Ich wollte noch kurz die IT ansprechen. Daniel plant das Update von SAP Business One im ersten Quartal. Das bedeutet zwei Tage ohne ERP."),
+     ("kv01", "Zwei Tage ohne ERP? Wann genau?"),
+     ("kv02", "Über ein Wochenende plus einen Montag. Er schlägt Ende Februar vor."),
+     ("kv08", "Dann müssen wir die Lieferscheine an dem Montag vorher drucken."),
+     ("kv01", "Einverstanden, aber bitte mit Notfallplan.")],
+]
 
 
 # ---------------------------------------------------------------- write
