@@ -1,0 +1,60 @@
+[
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "💸 Payout of €38,080.30 has been paid to your bank account ending in 0366",
+        "ts": "1788235320.274328",
+        "bot_id": "B03STR1PE02",
+        "username": "Stripe",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03str1pe02_48.png"
+        }
+    },
+    {
+        "client_msg_id": "f091e9d1-9241-4a7b-ae25-1cba2df2e905",
+        "type": "message",
+        "text": "Kan iemand de kostenplaats van Ruben checken?",
+        "user": "U01EE40CD49",
+        "ts": "1788260293.804406",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "d42b0",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Kan iemand de kostenplaats van Ruben checken?"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "134148e9ff05",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/b72a2cc70090_72.png",
+            "first_name": "Femke",
+            "real_name": "Femke Visser",
+            "display_name": "femke",
+            "team": "T03TWRKUTR",
+            "name": "femke.visser",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "reactions": [
+            {
+                "name": "white_check_mark",
+                "users": [
+                    "U0C55DF0315"
+                ],
+                "count": 1
+            }
+        ]
+    }
+]

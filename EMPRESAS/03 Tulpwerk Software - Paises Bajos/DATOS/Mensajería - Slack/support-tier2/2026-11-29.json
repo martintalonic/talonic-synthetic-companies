@@ -1,0 +1,115 @@
+[
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "🎫 New ticket (Normaal): Ruilverzoek blijft hangen - Zorgboerderij Het Gulden Veld",
+        "ts": "1795950600.361840",
+        "bot_id": "B03HUBSP0T1",
+        "username": "HubSpot",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03hubsp0t1_48.png"
+        }
+    },
+    {
+        "client_msg_id": "c2f9cb3e-fefd-4326-a155-8de2f40f536e",
+        "type": "message",
+        "text": "Zorggroep Kempen vraagt naar de feestdagen van 2027. Iemand een idee?",
+        "user": "U0CE9799799",
+        "ts": "1795974777.003891",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "fbbb1",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Zorggroep Kempen vraagt naar de feestdagen van 2027. Iemand een idee?"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "7e034f98533c",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/5b238c9dad5c_72.png",
+            "first_name": "Yara",
+            "real_name": "Yara Haddou",
+            "display_name": "yara",
+            "team": "T03TWRKUTR",
+            "name": "yara.haddou",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "replies": [
+            {
+                "user": "U026B6965C7",
+                "ts": "1795976997.718344"
+            }
+        ],
+        "thread_ts": "1795974777.003891",
+        "reply_count": 1,
+        "reply_users": [
+            "U026B6965C7"
+        ],
+        "reply_users_count": 1,
+        "latest_reply": "1795976997.718344",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "6d71b594-4a23-4341-a381-2fdafc8a1e0d",
+        "type": "message",
+        "text": "Handleiding gestuurd.",
+        "user": "U026B6965C7",
+        "ts": "1795976997.718344",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "4230d",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Handleiding gestuurd."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "2911e10fac1c",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/796110da4547_72.png",
+            "first_name": "Bram",
+            "real_name": "Bram Vos",
+            "display_name": "bram",
+            "team": "T03TWRKUTR",
+            "name": "bram.vos",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1795974777.003891",
+        "parent_user_id": "U0CE9799799",
+        "reactions": [
+            {
+                "name": "+1",
+                "users": [
+                    "U0CE9799799"
+                ],
+                "count": 1
+            }
+        ]
+    }
+]

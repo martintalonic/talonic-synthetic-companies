@@ -1,0 +1,180 @@
+[
+    {
+        "client_msg_id": "22f51e49-67ca-4276-a977-a237ffa6d3aa",
+        "type": "message",
+        "text": "Can someone review #5709? Small change in reporting.",
+        "user": "U0E67465B7A",
+        "ts": "1789896698.337286",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "152b8",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Can someone review #5709? Small change in reporting."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "8cd42f72263d",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/33154ddd1b02_72.png",
+            "first_name": "Noor",
+            "real_name": "Noor Peters",
+            "display_name": "noor",
+            "team": "T03TWRKUTR",
+            "name": "noor.peters",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        }
+    },
+    {
+        "client_msg_id": "25e21aed-1467-4d4a-a5ae-cea707890b8c",
+        "type": "message",
+        "text": "<@U01EE40CD49> Nieuwe feature flag voor Verlofbeheer staat aan op staging. Zie thread (TW-4664)",
+        "user": "U0CE9799799",
+        "ts": "1789927432.669924",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "20052",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "<@U01EE40CD49> Nieuwe feature flag voor Verlofbeheer staat aan op staging. Zie thread (TW-4664)"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "7e034f98533c",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/5b238c9dad5c_72.png",
+            "first_name": "Yara",
+            "real_name": "Yara Haddou",
+            "display_name": "yara",
+            "team": "T03TWRKUTR",
+            "name": "yara.haddou",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        }
+    },
+    {
+        "client_msg_id": "cf0ac596-752a-491c-a190-eb6aabeb9057",
+        "type": "message",
+        "text": "Memory leak in leave-service gevonden, fix in #5667.",
+        "user": "U026B6965C7",
+        "ts": "1789933389.922953",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "d9d4b",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Memory leak in leave-service gevonden, fix in #5667."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "2911e10fac1c",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/796110da4547_72.png",
+            "first_name": "Bram",
+            "real_name": "Bram Vos",
+            "display_name": "bram",
+            "team": "T03TWRKUTR",
+            "name": "bram.vos",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "replies": [
+            {
+                "user": "U07753C90FF",
+                "ts": "1789935249.521930"
+            }
+        ],
+        "thread_ts": "1789933389.922953",
+        "reply_count": 1,
+        "reply_users": [
+            "U07753C90FF"
+        ],
+        "reply_users_count": 1,
+        "latest_reply": "1789935249.521930",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "86b92e33-3d7e-4372-ab8f-688d16d2b2a8",
+        "type": "message",
+        "text": "Kort: kan pas na de lunch.",
+        "user": "U07753C90FF",
+        "ts": "1789935249.521930",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "0c1d5",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Kort: kan pas na de lunch."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "1d7872a41944",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/196e750c28eb_72.png",
+            "first_name": "Sem",
+            "real_name": "Sem Hendriks",
+            "display_name": "sem",
+            "team": "T03TWRKUTR",
+            "name": "sem.hendriks",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1789933389.922953",
+        "parent_user_id": "U026B6965C7",
+        "reactions": [
+            {
+                "name": "+1",
+                "users": [
+                    "U026B6965C7"
+                ],
+                "count": 1
+            }
+        ]
+    }
+]

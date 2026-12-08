@@ -1,0 +1,622 @@
+[
+    {
+        "client_msg_id": "65588196-ebbd-4b6e-afb7-70bd681707e0",
+        "type": "message",
+        "text": "Nieuwe feature flag voor de app staat aan op staging.",
+        "user": "U0D09516D09",
+        "ts": "1785479746.746065",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "a5324",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Nieuwe feature flag voor de app staat aan op staging."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "a00982e93c56",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/08fea159084f_72.png",
+            "first_name": "Jesse",
+            "real_name": "Jesse Kok",
+            "display_name": "jesse",
+            "team": "T03TWRKUTR",
+            "name": "jesse.kok",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "reactions": [
+            {
+                "name": "fire",
+                "users": [
+                    "U0C55DF0315",
+                    "U03700C2818",
+                    "U06D9CCB004"
+                ],
+                "count": 3
+            }
+        ]
+    },
+    {
+        "client_msg_id": "8f903e34-d463-457b-ac4a-14f0fdad23ae",
+        "type": "message",
+        "text": "Heads up: migration on auth tonight. (TW-1632)",
+        "user": "U0E67465B7A",
+        "ts": "1785484955.692272",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "dca91",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Heads up: migration on auth tonight. (TW-1632)"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "8cd42f72263d",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/33154ddd1b02_72.png",
+            "first_name": "Noor",
+            "real_name": "Noor Peters",
+            "display_name": "noor",
+            "team": "T03TWRKUTR",
+            "name": "noor.peters",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        }
+    },
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "🚢 Deployed auth 26.14.1 to production by Sem Hendriks",
+        "ts": "1785493380.583756",
+        "bot_id": "B03DEPLOY05",
+        "username": "Deploybot",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03deploy05_48.png"
+        }
+    },
+    {
+        "client_msg_id": "951bce29-cc5f-45ee-ad99-5a203f59c2bd",
+        "type": "message",
+        "text": "Dependency update voor reporting gemerged. Zie thread",
+        "user": "U0CE9799799",
+        "ts": "1785498671.221228",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "bf2d4",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Dependency update voor reporting gemerged. Zie thread"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "7e034f98533c",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/5b238c9dad5c_72.png",
+            "first_name": "Yara",
+            "real_name": "Yara Haddou",
+            "display_name": "yara",
+            "team": "T03TWRKUTR",
+            "name": "yara.haddou",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "replies": [
+            {
+                "user": "U0CE9799799",
+                "ts": "1785501011.998120"
+            },
+            {
+                "user": "U0E67465B7A",
+                "ts": "1785502151.008997"
+            },
+            {
+                "user": "U0E67465B7A",
+                "ts": "1785502991.647254"
+            }
+        ],
+        "thread_ts": "1785498671.221228",
+        "reply_count": 3,
+        "reply_users": [
+            "U0CE9799799",
+            "U0E67465B7A"
+        ],
+        "reply_users_count": 2,
+        "latest_reply": "1785502991.647254",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "da47ebad-ee81-4b93-a95a-7a5189eeb1f4",
+        "type": "message",
+        "text": "Nieuwe feature flag voor Urenregistratie staat aan op staging. Zie thread (TW-3153)",
+        "user": "U07753C90FF",
+        "ts": "1785499986.300164",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "e3dc9",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Nieuwe feature flag voor Urenregistratie staat aan op staging. Zie thread (TW-3153)"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "1d7872a41944",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/196e750c28eb_72.png",
+            "first_name": "Sem",
+            "real_name": "Sem Hendriks",
+            "display_name": "sem",
+            "team": "T03TWRKUTR",
+            "name": "sem.hendriks",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "replies": [
+            {
+                "user": "U0CE9799799",
+                "ts": "1785501666.755712"
+            }
+        ],
+        "thread_ts": "1785499986.300164",
+        "reply_count": 1,
+        "reply_users": [
+            "U0CE9799799"
+        ],
+        "reply_users_count": 1,
+        "latest_reply": "1785501666.755712",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "a9926a69-f236-4bcf-a208-a16af05dde54",
+        "type": "message",
+        "text": "Kijk ik zo naar.",
+        "user": "U0CE9799799",
+        "ts": "1785501011.998120",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "7409e",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Kijk ik zo naar."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "7e034f98533c",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/5b238c9dad5c_72.png",
+            "first_name": "Yara",
+            "real_name": "Yara Haddou",
+            "display_name": "yara",
+            "team": "T03TWRKUTR",
+            "name": "yara.haddou",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1785498671.221228",
+        "parent_user_id": "U0CE9799799",
+        "reactions": [
+            {
+                "name": "+1",
+                "users": [
+                    "U0CE9799799"
+                ],
+                "count": 1
+            }
+        ]
+    },
+    {
+        "client_msg_id": "90246ab8-5897-4c01-a064-523f86828ce0",
+        "type": "message",
+        "text": "Approved, één nitpick.",
+        "user": "U0CE9799799",
+        "ts": "1785501666.755712",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "57dc4",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Approved, één nitpick."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "7e034f98533c",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/5b238c9dad5c_72.png",
+            "first_name": "Yara",
+            "real_name": "Yara Haddou",
+            "display_name": "yara",
+            "team": "T03TWRKUTR",
+            "name": "yara.haddou",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1785499986.300164",
+        "parent_user_id": "U07753C90FF"
+    },
+    {
+        "client_msg_id": "adf09760-a904-4bc6-a8d0-fb597a209ee1",
+        "type": "message",
+        "text": "Merged.",
+        "user": "U0E67465B7A",
+        "ts": "1785502151.008997",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "521c3",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Merged."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "8cd42f72263d",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/33154ddd1b02_72.png",
+            "first_name": "Noor",
+            "real_name": "Noor Peters",
+            "display_name": "noor",
+            "team": "T03TWRKUTR",
+            "name": "noor.peters",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1785498671.221228",
+        "parent_user_id": "U0CE9799799",
+        "reactions": [
+            {
+                "name": "+1",
+                "users": [
+                    "U0CE9799799"
+                ],
+                "count": 1
+            }
+        ]
+    },
+    {
+        "client_msg_id": "219e4af9-825f-446f-abf8-e399675e3955",
+        "type": "message",
+        "text": "Vraagje: kan pas na de lunch.",
+        "user": "U0E67465B7A",
+        "ts": "1785502991.647254",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "5ea99",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Vraagje: kan pas na de lunch."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "8cd42f72263d",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/33154ddd1b02_72.png",
+            "first_name": "Noor",
+            "real_name": "Noor Peters",
+            "display_name": "noor",
+            "team": "T03TWRKUTR",
+            "name": "noor.peters",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1785498671.221228",
+        "parent_user_id": "U0CE9799799"
+    },
+    {
+        "client_msg_id": "d1182d86-fa41-40b6-a55b-c53d0d4a7e4e",
+        "type": "message",
+        "text": "Sprint review donderdag om 14:15, demo's graag aanmelden.",
+        "user": "U0BB2D7F7C3",
+        "ts": "1785503787.009685",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "354b7",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Sprint review donderdag om 14:15, demo's graag aanmelden."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "8237711ad8df",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/ca15fa8d72d6_72.png",
+            "first_name": "Joost",
+            "real_name": "Joost Bakker",
+            "display_name": "joost",
+            "team": "T03TWRKUTR",
+            "name": "joost.bakker",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        }
+    },
+    {
+        "client_msg_id": "52fc26ab-17f4-4e6c-a30c-aa9bae414659",
+        "type": "message",
+        "text": "Dependency update voor payroll-export gemerged.",
+        "user": "U0BB2D7F7C3",
+        "ts": "1785504917.193599",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "d36ae",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Dependency update voor payroll-export gemerged."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "8237711ad8df",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/ca15fa8d72d6_72.png",
+            "first_name": "Joost",
+            "real_name": "Joost Bakker",
+            "display_name": "joost",
+            "team": "T03TWRKUTR",
+            "name": "joost.bakker",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        }
+    },
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "🚢 Deployed mobile-bff 26.14.0 to production by Yara Haddou",
+        "ts": "1785508020.846413",
+        "bot_id": "B03DEPLOY05",
+        "username": "Deploybot",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03deploy05_48.png"
+        }
+    },
+    {
+        "client_msg_id": "b6a7e5b5-74dc-47ef-aed1-c506d867b4bc",
+        "type": "message",
+        "text": "Heads up: migration on roster-api tonight. (TW-1675)",
+        "user": "U0D09516D09",
+        "ts": "1785514661.237513",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "aeb5e",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Heads up: migration on roster-api tonight. (TW-1675)"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "a00982e93c56",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/08fea159084f_72.png",
+            "first_name": "Jesse",
+            "real_name": "Jesse Kok",
+            "display_name": "jesse",
+            "team": "T03TWRKUTR",
+            "name": "jesse.kok",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "reactions": [
+            {
+                "name": "fire",
+                "users": [
+                    "U0D1BFEB69C",
+                    "U0C5EC84A7C",
+                    "U0F1287C54F"
+                ],
+                "count": 3
+            }
+        ]
+    },
+    {
+        "client_msg_id": "6304ea93-05fa-4318-a656-8f1374233d82",
+        "type": "message",
+        "text": "Wie heeft er ervaring met de timezone-handling in roster-api? (TW-3775)",
+        "user": "U0D09516D09",
+        "ts": "1785515702.182781",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "a58c8",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Wie heeft er ervaring met de timezone-handling in roster-api? (TW-3775)"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "a00982e93c56",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/08fea159084f_72.png",
+            "first_name": "Jesse",
+            "real_name": "Jesse Kok",
+            "display_name": "jesse",
+            "team": "T03TWRKUTR",
+            "name": "jesse.kok",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "replies": [
+            {
+                "user": "U0CE9799799",
+                "ts": "1785517742.463407"
+            }
+        ],
+        "thread_ts": "1785515702.182781",
+        "reply_count": 1,
+        "reply_users": [
+            "U0CE9799799"
+        ],
+        "reply_users_count": 1,
+        "latest_reply": "1785517742.463407",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "a34cd609-5fcb-40a3-afff-cf1b2b55c291",
+        "type": "message",
+        "text": "Done.",
+        "user": "U0CE9799799",
+        "ts": "1785517742.463407",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "d4365",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Done."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "7e034f98533c",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/5b238c9dad5c_72.png",
+            "first_name": "Yara",
+            "real_name": "Yara Haddou",
+            "display_name": "yara",
+            "team": "T03TWRKUTR",
+            "name": "yara.haddou",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1785515702.182781",
+        "parent_user_id": "U0D09516D09"
+    }
+]

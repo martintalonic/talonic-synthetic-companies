@@ -1,0 +1,53 @@
+[
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "🎉 Deal won: *Sportcentrum Hoograven - nieuw*",
+        "ts": "1780474260.203656",
+        "bot_id": "B03HUBSP0T1",
+        "username": "HubSpot",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03hubsp0t1_48.png"
+        },
+        "attachments": [
+            {
+                "fallback": "Sportcentrum Hoograven - nieuw",
+                "color": "#00BDA5",
+                "title": "Sportcentrum Hoograven - nieuw",
+                "fields": [
+                    {
+                        "title": "Amount",
+                        "value": "€10,032.00",
+                        "short": true
+                    },
+                    {
+                        "title": "Deal owner",
+                        "value": "Fleur van der Linden",
+                        "short": true
+                    },
+                    {
+                        "title": "Pipeline",
+                        "value": "New Business",
+                        "short": true
+                    },
+                    {
+                        "title": "Close date",
+                        "value": "2026-06-03",
+                        "short": true
+                    }
+                ]
+            }
+        ],
+        "reactions": [
+            {
+                "name": "clap",
+                "users": [
+                    "U01E5874BF1",
+                    "U03700C2818",
+                    "U0D01421628"
+                ],
+                "count": 3
+            }
+        ]
+    }
+]

@@ -1,0 +1,54 @@
+[
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "🎉 Deal won: *Brussels Care Network - nieuw*",
+        "ts": "1786957980.584991",
+        "bot_id": "B03HUBSP0T1",
+        "username": "HubSpot",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03hubsp0t1_48.png"
+        },
+        "attachments": [
+            {
+                "fallback": "Brussels Care Network - nieuw",
+                "color": "#00BDA5",
+                "title": "Brussels Care Network - nieuw",
+                "fields": [
+                    {
+                        "title": "Amount",
+                        "value": "€37,562.40",
+                        "short": true
+                    },
+                    {
+                        "title": "Deal owner",
+                        "value": "Tim Verhoeven",
+                        "short": true
+                    },
+                    {
+                        "title": "Pipeline",
+                        "value": "New Business",
+                        "short": true
+                    },
+                    {
+                        "title": "Close date",
+                        "value": "2026-08-17",
+                        "short": true
+                    }
+                ]
+            }
+        ],
+        "reactions": [
+            {
+                "name": "clap",
+                "users": [
+                    "U0C55DF0315",
+                    "U0D01421628",
+                    "U01E5874BF1",
+                    "U0D1BFEB69C"
+                ],
+                "count": 4
+            }
+        ]
+    }
+]

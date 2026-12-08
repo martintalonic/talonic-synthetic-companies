@@ -1,0 +1,187 @@
+[
+    {
+        "client_msg_id": "37009c72-e6df-4193-a5c2-e601a763af92",
+        "type": "message",
+        "text": "Eemhorst heeft getekend! 24 maanden, 1.900 gebruikers, 5% korting. Orderformulier is gisteren via DocuSign rondgekomen. 🙌",
+        "user": "U0213ACA917",
+        "ts": "1787907900.094016",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "43045",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Eemhorst heeft getekend! 24 maanden, 1.900 gebruikers, 5% korting. Orderformulier is gisteren via DocuSign rondgekomen. 🙌"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "3305087aa999",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/bc12f99dbfee_72.png",
+            "first_name": "Thijs",
+            "real_name": "Thijs de Boer",
+            "display_name": "thijs",
+            "team": "T03TWRKUTR",
+            "name": "thijs.deboer",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "reactions": [
+            {
+                "name": "tada",
+                "users": [
+                    "U0C55DF0315",
+                    "U03A19F0B68",
+                    "U0D01421628",
+                    "U01E5874BF1"
+                ],
+                "count": 4
+            }
+        ],
+        "replies": [
+            {
+                "user": "U03A19F0B68",
+                "ts": "1787908140.262006"
+            },
+            {
+                "user": "U0C55DF0315",
+                "ts": "1787908260.470277"
+            }
+        ],
+        "thread_ts": "1787907900.094016",
+        "reply_count": 2,
+        "reply_users": [
+            "U03A19F0B68",
+            "U0C55DF0315"
+        ],
+        "reply_users_count": 2,
+        "latest_reply": "1787908260.470277",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "adb80b24-6c25-4b16-a534-70a77262da19",
+        "type": "message",
+        "text": "Mooi werk Thijs en Eva. Dit was spannend.",
+        "user": "U03A19F0B68",
+        "ts": "1787908140.262006",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "562ea",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Mooi werk Thijs en Eva. Dit was spannend."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "41fa6134601c",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/4e7f14bb04d8_72.png",
+            "first_name": "Lotte",
+            "real_name": "Lotte Mulder",
+            "display_name": "lotte",
+            "team": "T03TWRKUTR",
+            "name": "lotte.mulder",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1787907900.094016",
+        "parent_user_id": "U0213ACA917"
+    },
+    {
+        "client_msg_id": "7e133f8f-60c4-47a4-abdd-4a36499dc0b6",
+        "type": "message",
+        "text": "Top. Deal staat op closed won.",
+        "user": "U0C55DF0315",
+        "ts": "1787908260.470277",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "d9ef0",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Top. Deal staat op closed won."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "bc06bba36bf9",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/7737e357caa8_72.png",
+            "first_name": "Eva",
+            "real_name": "Eva Meijer",
+            "display_name": "eva",
+            "team": "T03TWRKUTR",
+            "name": "eva.meijer",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1787907900.094016",
+        "parent_user_id": "U0213ACA917"
+    },
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "✅ Renewal closed won: *Eemhorst Zorg - verlenging 2026*",
+        "ts": "1787917860.774982",
+        "bot_id": "B03HUBSP0T1",
+        "username": "HubSpot",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03hubsp0t1_48.png"
+        },
+        "attachments": [
+            {
+                "fallback": "Eemhorst Zorg - verlenging 2026",
+                "color": "#00BDA5",
+                "title": "Eemhorst Zorg - verlenging 2026",
+                "fields": [
+                    {
+                        "title": "Amount",
+                        "value": "€213,477.24",
+                        "short": true
+                    },
+                    {
+                        "title": "Deal owner",
+                        "value": "Thijs de Boer",
+                        "short": true
+                    },
+                    {
+                        "title": "Stage",
+                        "value": "Closed won - verlengd",
+                        "short": true
+                    }
+                ]
+            }
+        ]
+    }
+]

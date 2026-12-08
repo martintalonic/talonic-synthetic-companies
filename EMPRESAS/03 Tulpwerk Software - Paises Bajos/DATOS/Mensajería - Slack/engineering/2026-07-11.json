@@ -1,0 +1,171 @@
+[
+    {
+        "client_msg_id": "7ce1d243-c18c-456b-af67-626bf53bfc5f",
+        "type": "message",
+        "text": "PR #5777 voor auth staat klaar voor review. (TW-3638)",
+        "user": "U0D09516D09",
+        "ts": "1783769420.171529",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "279e7",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "PR #5777 voor auth staat klaar voor review. (TW-3638)"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "a00982e93c56",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/08fea159084f_72.png",
+            "first_name": "Jesse",
+            "real_name": "Jesse Kok",
+            "display_name": "jesse",
+            "team": "T03TWRKUTR",
+            "name": "jesse.kok",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        }
+    },
+    {
+        "client_msg_id": "11d85d4e-b0e0-4d9d-af5b-7c0ee576b84b",
+        "type": "message",
+        "text": "p95 van mobile-bff zit op 332 ms sinds de laatste deploy.",
+        "user": "U0D09516D09",
+        "ts": "1783780104.916690",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "2a1c0",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "p95 van mobile-bff zit op 332 ms sinds de laatste deploy."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "a00982e93c56",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/08fea159084f_72.png",
+            "first_name": "Jesse",
+            "real_name": "Jesse Kok",
+            "display_name": "jesse",
+            "team": "T03TWRKUTR",
+            "name": "jesse.kok",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "replies": [
+            {
+                "user": "U07753C90FF",
+                "ts": "1783780224.198980"
+            }
+        ],
+        "thread_ts": "1783780104.916690",
+        "reply_count": 1,
+        "reply_users": [
+            "U07753C90FF"
+        ],
+        "reply_users_count": 1,
+        "latest_reply": "1783780224.198980",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "952dd3a8-e751-4a01-afcd-ca51d6f8c05a",
+        "type": "message",
+        "text": "Ik pak hem op.",
+        "user": "U07753C90FF",
+        "ts": "1783780224.198980",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "45826",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Ik pak hem op."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "1d7872a41944",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/196e750c28eb_72.png",
+            "first_name": "Sem",
+            "real_name": "Sem Hendriks",
+            "display_name": "sem",
+            "team": "T03TWRKUTR",
+            "name": "sem.hendriks",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1783780104.916690",
+        "parent_user_id": "U0D09516D09"
+    },
+    {
+        "client_msg_id": "78d3e765-0237-46f9-a8f4-f03bdcf41155",
+        "type": "message",
+        "text": "On-call handover: rustige nacht, 1 alert op swap-service. (TW-2613)",
+        "user": "U0BB2D7F7C3",
+        "ts": "1783780812.043232",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "13f44",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "On-call handover: rustige nacht, 1 alert op swap-service. (TW-2613)"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "8237711ad8df",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/ca15fa8d72d6_72.png",
+            "first_name": "Joost",
+            "real_name": "Joost Bakker",
+            "display_name": "joost",
+            "team": "T03TWRKUTR",
+            "name": "joost.bakker",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        }
+    }
+]

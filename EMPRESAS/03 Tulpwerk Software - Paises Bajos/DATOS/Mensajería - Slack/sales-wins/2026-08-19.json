@@ -1,0 +1,53 @@
+[
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "🎉 Deal won: *DC Moerdijk-Zuid - nieuw*",
+        "ts": "1787137860.946054",
+        "bot_id": "B03HUBSP0T1",
+        "username": "HubSpot",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03hubsp0t1_48.png"
+        },
+        "attachments": [
+            {
+                "fallback": "DC Moerdijk-Zuid - nieuw",
+                "color": "#00BDA5",
+                "title": "DC Moerdijk-Zuid - nieuw",
+                "fields": [
+                    {
+                        "title": "Amount",
+                        "value": "€61,908.00",
+                        "short": true
+                    },
+                    {
+                        "title": "Deal owner",
+                        "value": "Daan Smit",
+                        "short": true
+                    },
+                    {
+                        "title": "Pipeline",
+                        "value": "New Business",
+                        "short": true
+                    },
+                    {
+                        "title": "Close date",
+                        "value": "2026-08-19",
+                        "short": true
+                    }
+                ]
+            }
+        ],
+        "reactions": [
+            {
+                "name": "rocket",
+                "users": [
+                    "U03700C2818",
+                    "U0C55DF0315",
+                    "U01E5874BF1"
+                ],
+                "count": 3
+            }
+        ]
+    }
+]

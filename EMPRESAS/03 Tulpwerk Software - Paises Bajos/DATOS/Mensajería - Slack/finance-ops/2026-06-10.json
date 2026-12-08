@@ -1,0 +1,133 @@
+[
+    {
+        "client_msg_id": "4caf5656-3a34-4de1-ab3f-ee5f62507aca",
+        "type": "message",
+        "text": "Nieuw factuuradres voor GGZ Polderland doorgevoerd in Stripe",
+        "user": "U0B754AD7BA",
+        "ts": "1781098920.073739",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "b65c1",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Nieuw factuuradres voor GGZ Polderland doorgevoerd in Stripe"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "2f6e531ddee8",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/8d75c251541b_72.png",
+            "first_name": "Sophie",
+            "real_name": "Sophie Brouwer",
+            "display_name": "sophie",
+            "team": "T03TWRKUTR",
+            "name": "sophie.brouwer",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        }
+    },
+    {
+        "client_msg_id": "e470787f-9655-46dd-a704-1855de0b5f66",
+        "type": "message",
+        "text": "TZ Heuvelrug vraagt een kopie van de factuur.",
+        "user": "U0B754AD7BA",
+        "ts": "1781100668.525172",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "52330",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "TZ Heuvelrug vraagt een kopie van de factuur."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "2f6e531ddee8",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/8d75c251541b_72.png",
+            "first_name": "Sophie",
+            "real_name": "Sophie Brouwer",
+            "display_name": "sophie",
+            "team": "T03TWRKUTR",
+            "name": "sophie.brouwer",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "replies": [
+            {
+                "user": "U0856E277BA",
+                "ts": "1781101688.568257"
+            }
+        ],
+        "thread_ts": "1781100668.525172",
+        "reply_count": 1,
+        "reply_users": [
+            "U0856E277BA"
+        ],
+        "reply_users_count": 1,
+        "latest_reply": "1781101688.568257",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "9507aaab-7700-4c1d-a331-3c3bfbd1f988",
+        "type": "message",
+        "text": "Check.",
+        "user": "U0856E277BA",
+        "ts": "1781101688.568257",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "1cc57",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Check."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "a76132982ed3",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/2192d5f072f8_72.png",
+            "first_name": "Ruben",
+            "real_name": "Ruben Janssen",
+            "display_name": "ruben",
+            "team": "T03TWRKUTR",
+            "name": "ruben.janssen",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1781100668.525172",
+        "parent_user_id": "U0B754AD7BA"
+    }
+]

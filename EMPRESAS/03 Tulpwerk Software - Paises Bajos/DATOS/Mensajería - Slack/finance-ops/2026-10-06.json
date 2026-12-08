@@ -1,0 +1,565 @@
+[
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "💸 Payout of €121,856.33 has been paid to your bank account ending in 0366",
+        "ts": "1791259320.572594",
+        "bot_id": "B03STR1PE02",
+        "username": "Stripe",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03str1pe02_48.png"
+        }
+    },
+    {
+        "client_msg_id": "ef550703-7a29-4cd7-aab7-f6e2f626ba69",
+        "type": "message",
+        "text": "Kan iemand de kostenplaats van Ruben checken? FYI",
+        "user": "U01EE40CD49",
+        "ts": "1791267048.365306",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "94ffa",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Kan iemand de kostenplaats van Ruben checken? FYI"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "134148e9ff05",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/b72a2cc70090_72.png",
+            "first_name": "Femke",
+            "real_name": "Femke Visser",
+            "display_name": "femke",
+            "team": "T03TWRKUTR",
+            "name": "femke.visser",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "replies": [
+            {
+                "user": "U0B754AD7BA",
+                "ts": "1791267828.498535"
+            },
+            {
+                "user": "U0B754AD7BA",
+                "ts": "1791270048.010673"
+            }
+        ],
+        "thread_ts": "1791267048.365306",
+        "reply_count": 2,
+        "reply_users": [
+            "U0B754AD7BA"
+        ],
+        "reply_users_count": 1,
+        "latest_reply": "1791270048.010673",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "021ce1a2-457c-4bff-a75d-47e815be4047",
+        "type": "message",
+        "text": "Check.",
+        "user": "U0B754AD7BA",
+        "ts": "1791267828.498535",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "0b79c",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Check."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "2f6e531ddee8",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/8d75c251541b_72.png",
+            "first_name": "Sophie",
+            "real_name": "Sophie Brouwer",
+            "display_name": "sophie",
+            "team": "T03TWRKUTR",
+            "name": "sophie.brouwer",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1791267048.365306",
+        "parent_user_id": "U01EE40CD49"
+    },
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "❌ Payment failed: €1,277.28 from Restaurantgroep De Gouden Leeuw BV for invoice 1D8E14BB-0032 (insufficient_funds)",
+        "ts": "1791269280.726536",
+        "bot_id": "B03STR1PE02",
+        "username": "Stripe",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03str1pe02_48.png"
+        }
+    },
+    {
+        "client_msg_id": "2298075d-c69e-4bf4-ac9b-15e3542f3724",
+        "type": "message",
+        "text": "Check.",
+        "user": "U0B754AD7BA",
+        "ts": "1791270048.010673",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "8ab90",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Check."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "2f6e531ddee8",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/8d75c251541b_72.png",
+            "first_name": "Sophie",
+            "real_name": "Sophie Brouwer",
+            "display_name": "sophie",
+            "team": "T03TWRKUTR",
+            "name": "sophie.brouwer",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1791267048.365306",
+        "parent_user_id": "U01EE40CD49"
+    },
+    {
+        "client_msg_id": "3402f55b-464f-4d80-a4ae-feb1234dc0ff",
+        "type": "message",
+        "text": "Van Dam Verhuizingen: PO-nummer ontvangen. 👍 (boekstuk 26784621)",
+        "user": "U0856E277BA",
+        "ts": "1791273210.278464",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "f54cb",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Van Dam Verhuizingen: PO-nummer ontvangen. 👍 (boekstuk 26784621)"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "a76132982ed3",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/2192d5f072f8_72.png",
+            "first_name": "Ruben",
+            "real_name": "Ruben Janssen",
+            "display_name": "ruben",
+            "team": "T03TWRKUTR",
+            "name": "ruben.janssen",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        }
+    },
+    {
+        "client_msg_id": "a460ab4e-b737-4ab3-ae32-ab9a93fc52fa",
+        "type": "message",
+        "text": "Brinkhuis Horeca vraagt een kopie van de factuur. 👍 (boekstuk 26757118)",
+        "user": "U0856E277BA",
+        "ts": "1791288090.555976",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "7de9b",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Brinkhuis Horeca vraagt een kopie van de factuur. 👍 (boekstuk 26757118)"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "a76132982ed3",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/2192d5f072f8_72.png",
+            "first_name": "Ruben",
+            "real_name": "Ruben Janssen",
+            "display_name": "ruben",
+            "team": "T03TWRKUTR",
+            "name": "ruben.janssen",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "reactions": [
+            {
+                "name": "heart",
+                "users": [
+                    "U0856E277BA",
+                    "U00779D7A76"
+                ],
+                "count": 2
+            }
+        ],
+        "replies": [
+            {
+                "user": "U0B754AD7BA",
+                "ts": "1791290850.709443"
+            },
+            {
+                "user": "U01EE40CD49",
+                "ts": "1791292710.221936"
+            }
+        ],
+        "thread_ts": "1791288090.555976",
+        "reply_count": 2,
+        "reply_users": [
+            "U0B754AD7BA",
+            "U01EE40CD49"
+        ],
+        "reply_users_count": 2,
+        "latest_reply": "1791292710.221936",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "a0588e1e-ed62-4fb4-ae56-33191010eb59",
+        "type": "message",
+        "text": "Check.",
+        "user": "U0B754AD7BA",
+        "ts": "1791290850.709443",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "ef197",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Check."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "2f6e531ddee8",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/8d75c251541b_72.png",
+            "first_name": "Sophie",
+            "real_name": "Sophie Brouwer",
+            "display_name": "sophie",
+            "team": "T03TWRKUTR",
+            "name": "sophie.brouwer",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1791288090.555976",
+        "parent_user_id": "U0856E277BA",
+        "reactions": [
+            {
+                "name": "+1",
+                "users": [
+                    "U0856E277BA"
+                ],
+                "count": 1
+            }
+        ]
+    },
+    {
+        "client_msg_id": "6ef32210-2468-4bec-ae1d-72b88e41e05e",
+        "type": "message",
+        "text": "Ik kijk morgen.",
+        "user": "U01EE40CD49",
+        "ts": "1791292710.221936",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "e1967",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Ik kijk morgen."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "134148e9ff05",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/b72a2cc70090_72.png",
+            "first_name": "Femke",
+            "real_name": "Femke Visser",
+            "display_name": "femke",
+            "team": "T03TWRKUTR",
+            "name": "femke.visser",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1791288090.555976",
+        "parent_user_id": "U0856E277BA"
+    },
+    {
+        "client_msg_id": "27920209-d5cd-484c-a4ba-b1cb6081eceb",
+        "type": "message",
+        "text": "Kan iemand de kostenplaats van Daan checken? FYI",
+        "user": "U0B754AD7BA",
+        "ts": "1791303792.625548",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "3a0fb",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Kan iemand de kostenplaats van Daan checken? FYI"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "2f6e531ddee8",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/8d75c251541b_72.png",
+            "first_name": "Sophie",
+            "real_name": "Sophie Brouwer",
+            "display_name": "sophie",
+            "team": "T03TWRKUTR",
+            "name": "sophie.brouwer",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "reactions": [
+            {
+                "name": "fire",
+                "users": [
+                    "U0D09516D09"
+                ],
+                "count": 1
+            }
+        ],
+        "replies": [
+            {
+                "user": "U0856E277BA",
+                "ts": "1791306612.625585"
+            },
+            {
+                "user": "U01EE40CD49",
+                "ts": "1791308352.095252"
+            },
+            {
+                "user": "U0856E277BA",
+                "ts": "1791311352.200200"
+            }
+        ],
+        "thread_ts": "1791303792.625548",
+        "reply_count": 3,
+        "reply_users": [
+            "U0856E277BA",
+            "U01EE40CD49"
+        ],
+        "reply_users_count": 2,
+        "latest_reply": "1791311352.200200",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "f7d20b27-7a34-4dab-a99c-a9bbb0d01a57",
+        "type": "message",
+        "text": "Check.",
+        "user": "U0856E277BA",
+        "ts": "1791306612.625585",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "2f1e7",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Check."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "a76132982ed3",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/2192d5f072f8_72.png",
+            "first_name": "Ruben",
+            "real_name": "Ruben Janssen",
+            "display_name": "ruben",
+            "team": "T03TWRKUTR",
+            "name": "ruben.janssen",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1791303792.625548",
+        "parent_user_id": "U0B754AD7BA",
+        "reactions": [
+            {
+                "name": "+1",
+                "users": [
+                    "U0B754AD7BA"
+                ],
+                "count": 1
+            }
+        ]
+    },
+    {
+        "client_msg_id": "f1d28a4a-ac76-458d-ac94-c474395c42cf",
+        "type": "message",
+        "text": "Thanks!",
+        "user": "U01EE40CD49",
+        "ts": "1791308352.095252",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "08eaa",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Thanks!"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "134148e9ff05",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/b72a2cc70090_72.png",
+            "first_name": "Femke",
+            "real_name": "Femke Visser",
+            "display_name": "femke",
+            "team": "T03TWRKUTR",
+            "name": "femke.visser",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1791303792.625548",
+        "parent_user_id": "U0B754AD7BA",
+        "reactions": [
+            {
+                "name": "+1",
+                "users": [
+                    "U0B754AD7BA"
+                ],
+                "count": 1
+            }
+        ]
+    },
+    {
+        "client_msg_id": "087af84c-9e1d-4e93-a5e2-4416c5535ba3",
+        "type": "message",
+        "text": "👍",
+        "user": "U0856E277BA",
+        "ts": "1791311352.200200",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "194ba",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "👍"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "a76132982ed3",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/2192d5f072f8_72.png",
+            "first_name": "Ruben",
+            "real_name": "Ruben Janssen",
+            "display_name": "ruben",
+            "team": "T03TWRKUTR",
+            "name": "ruben.janssen",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1791303792.625548",
+        "parent_user_id": "U0B754AD7BA"
+    }
+]

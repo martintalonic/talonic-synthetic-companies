@@ -1,0 +1,95 @@
+[
+    {
+        "client_msg_id": "5fd94cbd-931a-4a51-a4a9-3bcc905a8add",
+        "type": "message",
+        "text": "Who owns the cron for swap-service? It ran twice last night. @channel FYI",
+        "user": "U0BB2D7F7C3",
+        "ts": "1788601175.759117",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "92ea6",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Who owns the cron for swap-service? It ran twice last night. @channel FYI"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "8237711ad8df",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/ca15fa8d72d6_72.png",
+            "first_name": "Joost",
+            "real_name": "Joost Bakker",
+            "display_name": "joost",
+            "team": "T03TWRKUTR",
+            "name": "joost.bakker",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "replies": [
+            {
+                "user": "U0D09516D09",
+                "ts": "1788601955.433262"
+            }
+        ],
+        "thread_ts": "1788601175.759117",
+        "reply_count": 1,
+        "reply_users": [
+            "U0D09516D09"
+        ],
+        "reply_users_count": 1,
+        "latest_reply": "1788601955.433262",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "fa1fdaaa-20f6-4c55-af88-5fd2c5e41d9c",
+        "type": "message",
+        "text": "Kijk ik zo naar.",
+        "user": "U0D09516D09",
+        "ts": "1788601955.433262",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "e2381",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Kijk ik zo naar."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "a00982e93c56",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/08fea159084f_72.png",
+            "first_name": "Jesse",
+            "real_name": "Jesse Kok",
+            "display_name": "jesse",
+            "team": "T03TWRKUTR",
+            "name": "jesse.kok",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1788601175.759117",
+        "parent_user_id": "U0BB2D7F7C3"
+    }
+]

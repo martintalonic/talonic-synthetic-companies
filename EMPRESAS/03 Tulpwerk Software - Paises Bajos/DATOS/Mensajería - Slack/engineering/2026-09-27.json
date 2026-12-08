@@ -1,0 +1,305 @@
+[
+    {
+        "client_msg_id": "1383d923-46d1-4277-ab13-415a6d9db334",
+        "type": "message",
+        "text": "<@U0856E277BA> PR #4961 voor timeclock-sync staat klaar voor review. Kan iemand meekijken? (TW-4531)",
+        "user": "U026B6965C7",
+        "ts": "1790512467.656563",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "43525",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "<@U0856E277BA> PR #4961 voor timeclock-sync staat klaar voor review. Kan iemand meekijken? (TW-4531)"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "2911e10fac1c",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/796110da4547_72.png",
+            "first_name": "Bram",
+            "real_name": "Bram Vos",
+            "display_name": "bram",
+            "team": "T03TWRKUTR",
+            "name": "bram.vos",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "reactions": [
+            {
+                "name": "100",
+                "users": [
+                    "U01EE40CD49",
+                    "U01786C00A4",
+                    "U0CE9799799"
+                ],
+                "count": 3
+            }
+        ],
+        "files": [
+            {
+                "id": "F0394F1CDD1",
+                "created": 1790512467,
+                "timestamp": 1790512467,
+                "name": "export_09-27.csv",
+                "title": "export_09-27.csv",
+                "mimetype": "text/csv",
+                "filetype": "csv",
+                "user": "U026B6965C7",
+                "size": 71157,
+                "mode": "hosted",
+                "is_external": false,
+                "url_private": "https://files.slack.com/files-pri/T03TWRKUTR-F0394F1CDD1/x"
+            }
+        ],
+        "upload": false,
+        "replies": [
+            {
+                "user": "U0E67465B7A",
+                "ts": "1790515287.966556"
+            }
+        ],
+        "thread_ts": "1790512467.656563",
+        "reply_count": 1,
+        "reply_users": [
+            "U0E67465B7A"
+        ],
+        "reply_users_count": 1,
+        "latest_reply": "1790515287.966556",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "0ec4e206-74c6-4be2-ac5f-e21f6e3604be",
+        "type": "message",
+        "text": "Merged.",
+        "user": "U0E67465B7A",
+        "ts": "1790515287.966556",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "5cba7",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Merged."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "8cd42f72263d",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/33154ddd1b02_72.png",
+            "first_name": "Noor",
+            "real_name": "Noor Peters",
+            "display_name": "noor",
+            "team": "T03TWRKUTR",
+            "name": "noor.peters",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1790512467.656563",
+        "parent_user_id": "U026B6965C7"
+    },
+    {
+        "client_msg_id": "687bf667-3ea1-47f0-ad91-eaa4544e8100",
+        "type": "message",
+        "text": "PR #5434 voor mobile-bff staat klaar voor review. (TW-4819)",
+        "user": "U0D09516D09",
+        "ts": "1790536111.447105",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "c3a3e",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "PR #5434 voor mobile-bff staat klaar voor review. (TW-4819)"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "a00982e93c56",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/08fea159084f_72.png",
+            "first_name": "Jesse",
+            "real_name": "Jesse Kok",
+            "display_name": "jesse",
+            "team": "T03TWRKUTR",
+            "name": "jesse.kok",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "replies": [
+            {
+                "user": "U0D09516D09",
+                "ts": "1790538451.284664"
+            },
+            {
+                "user": "U0E67465B7A",
+                "ts": "1790541211.908340"
+            },
+            {
+                "user": "U0E67465B7A",
+                "ts": "1790542411.635887"
+            }
+        ],
+        "thread_ts": "1790536111.447105",
+        "reply_count": 3,
+        "reply_users": [
+            "U0D09516D09",
+            "U0E67465B7A"
+        ],
+        "reply_users_count": 2,
+        "latest_reply": "1790542411.635887",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "c5e99fab-a7c7-4317-aea3-177d981571a7",
+        "type": "message",
+        "text": "Approved, één nitpick.",
+        "user": "U0D09516D09",
+        "ts": "1790538451.284664",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "7ba30",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Approved, één nitpick."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "a00982e93c56",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/08fea159084f_72.png",
+            "first_name": "Jesse",
+            "real_name": "Jesse Kok",
+            "display_name": "jesse",
+            "team": "T03TWRKUTR",
+            "name": "jesse.kok",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1790536111.447105",
+        "parent_user_id": "U0D09516D09"
+    },
+    {
+        "client_msg_id": "b2f80ddc-9eb1-4905-acf0-80e513dd1d66",
+        "type": "message",
+        "text": "Merged.",
+        "user": "U0E67465B7A",
+        "ts": "1790541211.908340",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "85e14",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Merged."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "8cd42f72263d",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/33154ddd1b02_72.png",
+            "first_name": "Noor",
+            "real_name": "Noor Peters",
+            "display_name": "noor",
+            "team": "T03TWRKUTR",
+            "name": "noor.peters",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1790536111.447105",
+        "parent_user_id": "U0D09516D09"
+    },
+    {
+        "client_msg_id": "c3e82aea-1f9c-4f13-aa37-1c13e2c37b1e",
+        "type": "message",
+        "text": "Merged.",
+        "user": "U0E67465B7A",
+        "ts": "1790542411.635887",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "1d2d6",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Merged."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "8cd42f72263d",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/33154ddd1b02_72.png",
+            "first_name": "Noor",
+            "real_name": "Noor Peters",
+            "display_name": "noor",
+            "team": "T03TWRKUTR",
+            "name": "noor.peters",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1790536111.447105",
+        "parent_user_id": "U0D09516D09"
+    }
+]

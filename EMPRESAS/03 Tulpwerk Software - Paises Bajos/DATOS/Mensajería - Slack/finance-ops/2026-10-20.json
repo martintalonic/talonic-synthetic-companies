@@ -1,0 +1,144 @@
+[
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "💸 Payout of €270,784.56 has been paid to your bank account ending in 0366",
+        "ts": "1792468920.548198",
+        "bot_id": "B03STR1PE02",
+        "username": "Stripe",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03str1pe02_48.png"
+        }
+    },
+    {
+        "client_msg_id": "ac9c866f-b82b-4c46-a8b9-1b107c6c1918",
+        "type": "message",
+        "text": "Speelwijs vraagt om een betalingsregeling voor de factuur van augustus. Ik heb gezegd dat we het na hun begroting in november oppakken.",
+        "user": "U0B754AD7BA",
+        "ts": "1792485660.347048",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "34bf4",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Speelwijs vraagt om een betalingsregeling voor de factuur van augustus. Ik heb gezegd dat we het na hun begroting in november oppakken."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "2f6e531ddee8",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/8d75c251541b_72.png",
+            "first_name": "Sophie",
+            "real_name": "Sophie Brouwer",
+            "display_name": "sophie",
+            "team": "T03TWRKUTR",
+            "name": "sophie.brouwer",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        }
+    },
+    {
+        "client_msg_id": "4bc4c1c6-2418-45ef-af60-449b9616d133",
+        "type": "message",
+        "text": "Kuipers vraagt een kopie van de factuur. 👍",
+        "user": "U01EE40CD49",
+        "ts": "1792515011.435292",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "ee891",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Kuipers vraagt een kopie van de factuur. 👍"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "134148e9ff05",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/b72a2cc70090_72.png",
+            "first_name": "Femke",
+            "real_name": "Femke Visser",
+            "display_name": "femke",
+            "team": "T03TWRKUTR",
+            "name": "femke.visser",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "replies": [
+            {
+                "user": "U0B754AD7BA",
+                "ts": "1792515311.782320"
+            }
+        ],
+        "thread_ts": "1792515011.435292",
+        "reply_count": 1,
+        "reply_users": [
+            "U0B754AD7BA"
+        ],
+        "reply_users_count": 1,
+        "latest_reply": "1792515311.782320",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "e31ef52c-fe11-48d5-a202-5e5445666ecf",
+        "type": "message",
+        "text": "Ik kijk morgen.",
+        "user": "U0B754AD7BA",
+        "ts": "1792515311.782320",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "0bf4c",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Ik kijk morgen."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "2f6e531ddee8",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/8d75c251541b_72.png",
+            "first_name": "Sophie",
+            "real_name": "Sophie Brouwer",
+            "display_name": "sophie",
+            "team": "T03TWRKUTR",
+            "name": "sophie.brouwer",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1792515011.435292",
+        "parent_user_id": "U01EE40CD49"
+    }
+]

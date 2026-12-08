@@ -1,0 +1,75 @@
+[
+    {
+        "client_msg_id": "de891c57-2937-4e5c-a757-4e616c6320a4",
+        "type": "message",
+        "text": "Kristal Schoonmaak: verlengingsgesprek gehad, gaan door 👍",
+        "user": "U06D9CCB004",
+        "ts": "1782902400.759911",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "a942a",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Kristal Schoonmaak: verlengingsgesprek gehad, gaan door 👍"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "06f18906d6ff",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/2b6631225887_72.png",
+            "first_name": "Lisa",
+            "real_name": "Lisa van Leeuwen",
+            "display_name": "lisa",
+            "team": "T03TWRKUTR",
+            "name": "lisa.vanleeuwen",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        }
+    },
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "✅ Renewal closed won: *Ommelander Thuiszorg - verlenging 2026*",
+        "ts": "1782906120.576248",
+        "bot_id": "B03HUBSP0T1",
+        "username": "HubSpot",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03hubsp0t1_48.png"
+        },
+        "attachments": [
+            {
+                "fallback": "Ommelander Thuiszorg - verlenging 2026",
+                "color": "#00BDA5",
+                "title": "Ommelander Thuiszorg - verlenging 2026",
+                "fields": [
+                    {
+                        "title": "Amount",
+                        "value": "€92,309.76",
+                        "short": true
+                    },
+                    {
+                        "title": "Deal owner",
+                        "value": "Mehmet Yildiz",
+                        "short": true
+                    },
+                    {
+                        "title": "Stage",
+                        "value": "Closed won - verlengd",
+                        "short": true
+                    }
+                ]
+            }
+        ]
+    }
+]

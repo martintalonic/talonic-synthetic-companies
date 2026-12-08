@@ -1,0 +1,253 @@
+[
+    {
+        "client_msg_id": "8a617895-f74f-4e76-a998-f7804d7bfff0",
+        "type": "message",
+        "text": "Memory leak in mobile-bff gevonden, fix in #5356. Zie thread",
+        "user": "U0CE9799799",
+        "ts": "1789309644.176861",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "bbfeb",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Memory leak in mobile-bff gevonden, fix in #5356. Zie thread"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "7e034f98533c",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/5b238c9dad5c_72.png",
+            "first_name": "Yara",
+            "real_name": "Yara Haddou",
+            "display_name": "yara",
+            "team": "T03TWRKUTR",
+            "name": "yara.haddou",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "files": [
+            {
+                "id": "F0B62BC8BF8",
+                "created": 1789309644,
+                "timestamp": 1789309644,
+                "name": "notities_09-13.pdf",
+                "title": "notities_09-13.pdf",
+                "mimetype": "application/pdf",
+                "filetype": "pdf",
+                "user": "U0CE9799799",
+                "size": 379678,
+                "mode": "hosted",
+                "is_external": false,
+                "url_private": "https://files.slack.com/files-pri/T03TWRKUTR-F0B62BC8BF8/x"
+            }
+        ],
+        "upload": false,
+        "replies": [
+            {
+                "user": "U0D09516D09",
+                "ts": "1789310724.907696"
+            }
+        ],
+        "thread_ts": "1789309644.176861",
+        "reply_count": 1,
+        "reply_users": [
+            "U0D09516D09"
+        ],
+        "reply_users_count": 1,
+        "latest_reply": "1789310724.907696",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "3cf1837f-f5b1-4e13-a7e0-e85e7b9ec87d",
+        "type": "message",
+        "text": "Btw, hmm, bij mij lkoaal gaat het goed.",
+        "user": "U0D09516D09",
+        "ts": "1789310724.907696",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "04c76",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Btw, hmm, bij mij lkoaal gaat het goed."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "a00982e93c56",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/08fea159084f_72.png",
+            "first_name": "Jesse",
+            "real_name": "Jesse Kok",
+            "display_name": "jesse",
+            "team": "T03TWRKUTR",
+            "name": "jesse.kok",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1789309644.176861",
+        "parent_user_id": "U0CE9799799"
+    },
+    {
+        "client_msg_id": "e0945569-1714-4989-aadb-510033f7f793",
+        "type": "message",
+        "text": "PR #4160 voor timeclock-sync staat klaar voor review. (geen klantimpact) (TW-3702)",
+        "user": "U07753C90FF",
+        "ts": "1789311385.460900",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "88367",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "PR #4160 voor timeclock-sync staat klaar voor review. (geen klantimpact) (TW-3702)"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "1d7872a41944",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/196e750c28eb_72.png",
+            "first_name": "Sem",
+            "real_name": "Sem Hendriks",
+            "display_name": "sem",
+            "team": "T03TWRKUTR",
+            "name": "sem.hendriks",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "reactions": [
+            {
+                "name": "tulip",
+                "users": [
+                    "U026B6965C7",
+                    "U06D9CCB004"
+                ],
+                "count": 2
+            }
+        ]
+    },
+    {
+        "client_msg_id": "d83a787a-6730-42c2-a86f-a6427abebb6b",
+        "type": "message",
+        "text": "Who owns the cron for mobile-bff? It ran twice last night. (TW-1704)",
+        "user": "U0E67465B7A",
+        "ts": "1789318347.685633",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "f5363",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Who owns the cron for mobile-bff? It ran twice last night. (TW-1704)"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "8cd42f72263d",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/33154ddd1b02_72.png",
+            "first_name": "Noor",
+            "real_name": "Noor Peters",
+            "display_name": "noor",
+            "team": "T03TWRKUTR",
+            "name": "noor.peters",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "replies": [
+            {
+                "user": "U0CE9799799",
+                "ts": "1789318707.741321"
+            }
+        ],
+        "thread_ts": "1789318347.685633",
+        "reply_count": 1,
+        "reply_users": [
+            "U0CE9799799"
+        ],
+        "reply_users_count": 1,
+        "latest_reply": "1789318707.741321",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "ba37b619-e7c5-48af-ac93-8a05be692e7f",
+        "type": "message",
+        "text": "Volgens mij komt dat door de caching 🙏",
+        "user": "U0CE9799799",
+        "ts": "1789318707.741321",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "d37e0",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Volgens mij komt dat door de caching 🙏"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "7e034f98533c",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/5b238c9dad5c_72.png",
+            "first_name": "Yara",
+            "real_name": "Yara Haddou",
+            "display_name": "yara",
+            "team": "T03TWRKUTR",
+            "name": "yara.haddou",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1789318347.685633",
+        "parent_user_id": "U0E67465B7A"
+    }
+]

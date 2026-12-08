@@ -1,0 +1,100 @@
+[
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "🎫 New ticket (Normaal): Wachtwoord-reset werkt niet - Proef Bedrijfsrestaurants",
+        "ts": "1789196400.059468",
+        "bot_id": "B03HUBSP0T1",
+        "username": "HubSpot",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03hubsp0t1_48.png"
+        }
+    },
+    {
+        "client_msg_id": "331b18da-6bde-4522-a0f5-46446332a1e4",
+        "type": "message",
+        "text": "Ticket van Kempenhof: wachtwoord-reset mail komt niet aan. Iemand een idee?",
+        "user": "U07753C90FF",
+        "ts": "1789207210.912153",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "62a0e",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Ticket van Kempenhof: wachtwoord-reset mail komt niet aan. Iemand een idee?"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "1d7872a41944",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/196e750c28eb_72.png",
+            "first_name": "Sem",
+            "real_name": "Sem Hendriks",
+            "display_name": "sem",
+            "team": "T03TWRKUTR",
+            "name": "sem.hendriks",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "reactions": [
+            {
+                "name": "clap",
+                "users": [
+                    "U0CE9799799",
+                    "U0D1BFEB69C",
+                    "U0D09516D09"
+                ],
+                "count": 3
+            }
+        ]
+    },
+    {
+        "client_msg_id": "bd930eb9-7209-460d-a418-b32076eb8cd9",
+        "type": "message",
+        "text": "Kuipers meldt traagheid tussen 16:30 en 16:30. #48046",
+        "user": "U0CE9799799",
+        "ts": "1789232921.680055",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "fcfbb",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Kuipers meldt traagheid tussen 16:30 en 16:30. #48046"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "7e034f98533c",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/5b238c9dad5c_72.png",
+            "first_name": "Yara",
+            "real_name": "Yara Haddou",
+            "display_name": "yara",
+            "team": "T03TWRKUTR",
+            "name": "yara.haddou",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        }
+    }
+]

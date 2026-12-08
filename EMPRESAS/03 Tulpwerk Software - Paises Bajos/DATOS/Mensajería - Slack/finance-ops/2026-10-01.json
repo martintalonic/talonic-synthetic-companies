@@ -1,0 +1,144 @@
+[
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "❌ Payment failed: €2,028.81 from Polderpop Events BV for invoice 69EC9CB9-0044 (card_declined)",
+        "ts": "1790832900.258374",
+        "bot_id": "B03STR1PE02",
+        "username": "Stripe",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03str1pe02_48.png"
+        }
+    },
+    {
+        "client_msg_id": "6bc8ca77-62ac-468c-aabd-b466097c99b8",
+        "type": "message",
+        "text": "De Stripe-koppeling met Exact gaf vannacht 'authorization expired'. Token vernieuwd, draait weer.",
+        "user": "U0856E277BA",
+        "ts": "1790839320.327603",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "ab43d",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "De Stripe-koppeling met Exact gaf vannacht 'authorization expired'. Token vernieuwd, draait weer."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "a76132982ed3",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/2192d5f072f8_72.png",
+            "first_name": "Ruben",
+            "real_name": "Ruben Janssen",
+            "display_name": "ruben",
+            "team": "T03TWRKUTR",
+            "name": "ruben.janssen",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "replies": [
+            {
+                "user": "U0B754AD7BA",
+                "ts": "1790839800.098296"
+            }
+        ],
+        "thread_ts": "1790839320.327603",
+        "reply_count": 1,
+        "reply_users": [
+            "U0B754AD7BA"
+        ],
+        "reply_users_count": 1,
+        "latest_reply": "1790839800.098296",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "e77207ab-cd4f-4a48-a0f9-fed467ec79f9",
+        "type": "message",
+        "text": "👍",
+        "user": "U0B754AD7BA",
+        "ts": "1790839800.098296",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "17067",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "👍"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "2f6e531ddee8",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/8d75c251541b_72.png",
+            "first_name": "Sophie",
+            "real_name": "Sophie Brouwer",
+            "display_name": "sophie",
+            "team": "T03TWRKUTR",
+            "name": "sophie.brouwer",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1790839320.327603",
+        "parent_user_id": "U0856E277BA"
+    },
+    {
+        "client_msg_id": "cd929292-9149-4dec-aeda-203647ba794b",
+        "type": "message",
+        "text": "Declaraties graag voor de 22e indienen. (boekstuk 26661324)",
+        "user": "U0B754AD7BA",
+        "ts": "1790843233.490342",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "bb3b2",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Declaraties graag voor de 22e indienen. (boekstuk 26661324)"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "2f6e531ddee8",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/8d75c251541b_72.png",
+            "first_name": "Sophie",
+            "real_name": "Sophie Brouwer",
+            "display_name": "sophie",
+            "team": "T03TWRKUTR",
+            "name": "sophie.brouwer",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        }
+    }
+]

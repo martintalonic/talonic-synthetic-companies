@@ -1,0 +1,55 @@
+[
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "🎉 Deal won: *Kleine Reus Kinderopvang - nieuw*",
+        "ts": "1781609460.146813",
+        "bot_id": "B03HUBSP0T1",
+        "username": "HubSpot",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03hubsp0t1_48.png"
+        },
+        "attachments": [
+            {
+                "fallback": "Kleine Reus Kinderopvang - nieuw",
+                "color": "#00BDA5",
+                "title": "Kleine Reus Kinderopvang - nieuw",
+                "fields": [
+                    {
+                        "title": "Amount",
+                        "value": "€28,454.40",
+                        "short": true
+                    },
+                    {
+                        "title": "Deal owner",
+                        "value": "Fleur van der Linden",
+                        "short": true
+                    },
+                    {
+                        "title": "Pipeline",
+                        "value": "New Business",
+                        "short": true
+                    },
+                    {
+                        "title": "Close date",
+                        "value": "2026-06-16",
+                        "short": true
+                    }
+                ]
+            }
+        ],
+        "reactions": [
+            {
+                "name": "clap",
+                "users": [
+                    "U03700C2818",
+                    "U0D01421628",
+                    "U01EE40CD49",
+                    "U01E5874BF1",
+                    "U0D1BFEB69C"
+                ],
+                "count": 5
+            }
+        ]
+    }
+]

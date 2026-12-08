@@ -1,0 +1,187 @@
+[
+    {
+        "client_msg_id": "ff1c268c-20e6-4b90-a44c-cbd398c84b75",
+        "type": "message",
+        "text": "<@U0856E277BA> Rollback van web-app gedaan, kijken morgen verder. Zie thread (TW-2468)",
+        "user": "U0D09516D09",
+        "ts": "1783165392.487168",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "9518a",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "<@U0856E277BA> Rollback van web-app gedaan, kijken morgen verder. Zie thread (TW-2468)"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "a00982e93c56",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/08fea159084f_72.png",
+            "first_name": "Jesse",
+            "real_name": "Jesse Kok",
+            "display_name": "jesse",
+            "team": "T03TWRKUTR",
+            "name": "jesse.kok",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "reactions": [
+            {
+                "name": "+1",
+                "users": [
+                    "U0D09516D09"
+                ],
+                "count": 1
+            }
+        ]
+    },
+    {
+        "client_msg_id": "7d2edac6-49ba-4030-a172-4a8270943746",
+        "type": "message",
+        "text": "Load test op web-app: 10k requests/min zonder errors. Zie thread (TW-3472)",
+        "user": "U0D09516D09",
+        "ts": "1783188526.204577",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "5bb9d",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Load test op web-app: 10k requests/min zonder errors. Zie thread (TW-3472)"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "a00982e93c56",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/08fea159084f_72.png",
+            "first_name": "Jesse",
+            "real_name": "Jesse Kok",
+            "display_name": "jesse",
+            "team": "T03TWRKUTR",
+            "name": "jesse.kok",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "replies": [
+            {
+                "user": "U0D09516D09",
+                "ts": "1783188646.177563"
+            },
+            {
+                "user": "U026B6965C7",
+                "ts": "1783190566.712668"
+            }
+        ],
+        "thread_ts": "1783188526.204577",
+        "reply_count": 2,
+        "reply_users": [
+            "U0D09516D09",
+            "U026B6965C7"
+        ],
+        "reply_users_count": 2,
+        "latest_reply": "1783190566.712668",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "3da863b4-572c-42a7-a132-def0f3af72ab",
+        "type": "message",
+        "text": "Approved, één nitpick.",
+        "user": "U0D09516D09",
+        "ts": "1783188646.177563",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "10014",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Approved, één nitpick."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "a00982e93c56",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/08fea159084f_72.png",
+            "first_name": "Jesse",
+            "real_name": "Jesse Kok",
+            "display_name": "jesse",
+            "team": "T03TWRKUTR",
+            "name": "jesse.kok",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1783188526.204577",
+        "parent_user_id": "U0D09516D09"
+    },
+    {
+        "client_msg_id": "d1cfc7f5-64a5-49a3-a1e1-6fad2500d5dc",
+        "type": "message",
+        "text": "LGTM 👍",
+        "user": "U026B6965C7",
+        "ts": "1783190566.712668",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "9a8b3",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "LGTM 👍"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "2911e10fac1c",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/796110da4547_72.png",
+            "first_name": "Bram",
+            "real_name": "Bram Vos",
+            "display_name": "bram",
+            "team": "T03TWRKUTR",
+            "name": "bram.vos",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1783188526.204577",
+        "parent_user_id": "U0D09516D09"
+    }
+]

@@ -1,0 +1,110 @@
+[
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "🎫 New ticket (Normaal): Wachtwoord-reset werkt niet - Vlietlanden Zorg",
+        "ts": "1793523060.743380",
+        "bot_id": "B03HUBSP0T1",
+        "username": "HubSpot",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03hubsp0t1_48.png"
+        }
+    },
+    {
+        "client_msg_id": "f07e7321-d4d1-424c-abaf-91b592f35f33",
+        "type": "message",
+        "text": "Donau Logistik: toeslag zondag wordt dubbel berekend? Staat in HubSpot.",
+        "user": "U07753C90FF",
+        "ts": "1793555308.060956",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "62f9e",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Donau Logistik: toeslag zondag wordt dubbel berekend? Staat in HubSpot."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "1d7872a41944",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/196e750c28eb_72.png",
+            "first_name": "Sem",
+            "real_name": "Sem Hendriks",
+            "display_name": "sem",
+            "team": "T03TWRKUTR",
+            "name": "sem.hendriks",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "edited": {
+            "user": "U07753C90FF",
+            "ts": "1793555574.060956"
+        },
+        "replies": [
+            {
+                "user": "U0CE9799799",
+                "ts": "1793556088.216520"
+            }
+        ],
+        "thread_ts": "1793555308.060956",
+        "reply_count": 1,
+        "reply_users": [
+            "U0CE9799799"
+        ],
+        "reply_users_count": 1,
+        "latest_reply": "1793556088.216520",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "d64ac1e6-5700-45d1-a597-12ecac92857c",
+        "type": "message",
+        "text": "Kan ik niet reproduceren, vraag om een screenshot (ticket #31999)",
+        "user": "U0CE9799799",
+        "ts": "1793556088.216520",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "23b5b",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Kan ik niet reproduceren, vraag om een screenshot (ticket #31999)"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "7e034f98533c",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/5b238c9dad5c_72.png",
+            "first_name": "Yara",
+            "real_name": "Yara Haddou",
+            "display_name": "yara",
+            "team": "T03TWRKUTR",
+            "name": "yara.haddou",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1793555308.060956",
+        "parent_user_id": "U07753C90FF"
+    }
+]

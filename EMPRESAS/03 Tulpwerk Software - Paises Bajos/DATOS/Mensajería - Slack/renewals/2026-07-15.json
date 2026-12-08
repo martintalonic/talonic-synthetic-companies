@@ -1,0 +1,75 @@
+[
+    {
+        "client_msg_id": "e8fe49e3-f4eb-4b39-ae55-e7fdff0bd5a2",
+        "type": "message",
+        "text": "Stuwadoors Eemshaven: verlengingsgesprek gehad, gaan door 👍",
+        "user": "U0213ACA917",
+        "ts": "1784101200.060664",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "3ea72",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Stuwadoors Eemshaven: verlengingsgesprek gehad, gaan door 👍"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "3305087aa999",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/bc12f99dbfee_72.png",
+            "first_name": "Thijs",
+            "real_name": "Thijs de Boer",
+            "display_name": "thijs",
+            "team": "T03TWRKUTR",
+            "name": "thijs.deboer",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        }
+    },
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "✅ Renewal closed won: *Zorgboerderij Het Gulden Veld - verlenging 2026*",
+        "ts": "1784101800.474161",
+        "bot_id": "B03HUBSP0T1",
+        "username": "HubSpot",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03hubsp0t1_48.png"
+        },
+        "attachments": [
+            {
+                "fallback": "Zorgboerderij Het Gulden Veld - verlenging 2026",
+                "color": "#00BDA5",
+                "title": "Zorgboerderij Het Gulden Veld - verlenging 2026",
+                "fields": [
+                    {
+                        "title": "Amount",
+                        "value": "€178,029.00",
+                        "short": true
+                    },
+                    {
+                        "title": "Deal owner",
+                        "value": "Mehmet Yildiz",
+                        "short": true
+                    },
+                    {
+                        "title": "Stage",
+                        "value": "Closed won - verlengd",
+                        "short": true
+                    }
+                ]
+            }
+        ]
+    }
+]

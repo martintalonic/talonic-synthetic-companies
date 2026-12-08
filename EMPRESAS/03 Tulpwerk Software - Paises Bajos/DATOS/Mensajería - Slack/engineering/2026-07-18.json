@@ -1,0 +1,105 @@
+[
+    {
+        "client_msg_id": "ea498025-4c62-46e9-aee0-f3b447685a23",
+        "type": "message",
+        "text": "Rollback van payroll-export gedaan, kijken morgen verder. (TW-2400)",
+        "user": "U0E67465B7A",
+        "ts": "1784380071.054950",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "19e0a",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Rollback van payroll-export gedaan, kijken morgen verder. (TW-2400)"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "8cd42f72263d",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/33154ddd1b02_72.png",
+            "first_name": "Noor",
+            "real_name": "Noor Peters",
+            "display_name": "noor",
+            "team": "T03TWRKUTR",
+            "name": "noor.peters",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "reactions": [
+            {
+                "name": "muscle",
+                "users": [
+                    "U0C5EC84A7C",
+                    "U07753C90FF"
+                ],
+                "count": 2
+            }
+        ],
+        "replies": [
+            {
+                "user": "U0BB2D7F7C3",
+                "ts": "1784382711.614554"
+            }
+        ],
+        "thread_ts": "1784380071.054950",
+        "reply_count": 1,
+        "reply_users": [
+            "U0BB2D7F7C3"
+        ],
+        "reply_users_count": 1,
+        "latest_reply": "1784382711.614554",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "46f9678e-9ea1-4fbb-a398-8e37378b945c",
+        "type": "message",
+        "text": "LGTM 👍",
+        "user": "U0BB2D7F7C3",
+        "ts": "1784382711.614554",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "2f95c",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "LGTM 👍"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "8237711ad8df",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/ca15fa8d72d6_72.png",
+            "first_name": "Joost",
+            "real_name": "Joost Bakker",
+            "display_name": "joost",
+            "team": "T03TWRKUTR",
+            "name": "joost.bakker",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1784380071.054950",
+        "parent_user_id": "U0E67465B7A"
+    }
+]

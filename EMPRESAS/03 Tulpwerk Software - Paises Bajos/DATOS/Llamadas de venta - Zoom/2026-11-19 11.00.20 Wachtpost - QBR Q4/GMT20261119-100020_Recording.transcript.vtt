@@ -1,0 +1,1381 @@
+WEBVTT
+
+1
+00:00:02.000 --> 00:00:08.636
+Thijs de Boer: Oké, goedemiddag allemaal, fijn dat jullie er zijn. Horen jullie me goed?
+
+2
+00:00:11.936 --> 00:00:16.664
+Annelies van der Meer: Ja, prima. Even wachten, Dennis komt er ook nog bij.
+
+3
+00:00:19.964 --> 00:00:24.418
+Dennis Blom: Ja ja, ik ben er, sorry, vorige meeting liep uit.
+
+4
+00:00:25.318 --> 00:00:32.955
+Thijs de Boer: Geen probleem. Ik heb het gesprek opgenomen voor de verslaglegging, is dat oké hoor?
+
+5
+00:00:33.855 --> 00:00:35.855
+Annelies van der Meer: Ja hoor, geen bezwaar.
+
+6
+00:00:37.555 --> 00:00:48.464
+Thijs de Boer: Ja, top. Ik stel voor dat we eerst kort terugkijken, dan het belangrijkste onderwerp en dan de vervolgstappen, zeg maar.
+
+7
+00:00:50.164 --> 00:00:53.618
+Thijs de Boer: Goed, we hebben ongeveer een half uur.
+
+8
+00:00:56.918 --> 00:01:02.191
+Thijs de Boer: Zijn jullie al een beetje bijgekomen van de vakantie hoor?
+
+9
+00:01:04.691 --> 00:01:10.418
+Annelies van der Meer: Ja, prima, beetje druk met de planning voor de feestdagen hoor.
+
+10
+00:01:11.318 --> 00:01:13.118
+Thijs de Boer: Fijn om te horen.
+
+11
+00:01:16.418 --> 00:01:29.691
+Thijs de Boer: Hm, ik had voor vandaag op de agenda: het gebruik per locatie, support, de cijfers en het contract, de roadmap en vervolgstappen, als het goed is.
+
+12
+00:01:35.391 --> 00:01:40.027
+Thijs de Boer: Willen jullie daar nog iets aan toevoegen, denk ik?
+
+13
+00:01:42.527 --> 00:01:44.327
+Annelies van der Meer: Dat dekt het wel.
+
+14
+00:01:47.627 --> 00:01:58.355
+Thijs de Boer: Dan object Nijkerk: daar hebben jullie 77 medewerkers in het systeem en 60 procent gebruikt de app minstens wekelijks.
+
+15
+00:02:04.055 --> 00:02:10.691
+Dennis Blom: Eh, klopt. Nicole is daar de planner, die is er heel handig mee, snap je.
+
+16
+00:02:13.991 --> 00:02:18.627
+Thijs de Boer: Er zijn daar 35 ruilverzoeken geweest dit kwartaal.
+
+17
+00:02:21.127 --> 00:02:31.855
+Thijs de Boer: Dan object Houten: daar hebben jullie 239 medewerkers in het systeem en 68 procent gebruikt de app minstens wekelijks.
+
+18
+00:02:37.555 --> 00:02:43.009
+Dennis Blom: Klopt. Esther is daar de planner, die is er heel handig mee.
+
+19
+00:02:47.109 --> 00:02:54.655
+Thijs de Boer: Ja ja, ik zie 3 open diensten die nog niet gevuld zijn voor volgende week, snap je.
+
+20
+00:03:00.355 --> 00:03:11.173
+Thijs de Boer: Dan object Centrum: daar hebben jullie 145 medewerkers in het systeem en 65 procent gebruikt de app minstens wekelijks.
+
+21
+00:03:12.073 --> 00:03:19.255
+Dennis Blom: Op object Centrum hebben we in de zomer veel invallers gehad, dat zie je terug.
+
+22
+00:03:21.755 --> 00:03:30.936
+Thijs de Boer: Zeker, de gemiddelde tijd om een rooster te publiceren is daar 8 dagen voor de start van de week, ja.
+
+23
+00:03:34.236 --> 00:03:42.055
+Thijs de Boer: Ticket 42714: toeslag voor zondagnacht dubbel berekend. Dat was binnen 7 uur opgelost.
+
+24
+00:03:44.555 --> 00:03:48.282
+Annelies van der Meer: Daar hebben we niks meer van gemerkt, ja.
+
+25
+00:03:53.982 --> 00:04:00.891
+Thijs de Boer: Ticket 46343: feestdagen niet goed ingeladen. Dat was binnen 2 uur opgelost.
+
+26
+00:04:06.591 --> 00:04:08.391
+Annelies van der Meer: Ja, dat ging snel.
+
+27
+00:04:12.491 --> 00:04:18.855
+Dennis Blom: Wordt er al gewerkt aan zelf ruilen zonder goedkeuring onder vier uur?
+
+28
+00:04:19.755 --> 00:04:28.573
+Thijs de Boer: Voor zelf ruilen zonder goedkeuring onder vier uur hebben we een workaround, ik laat het zo zien.
+
+29
+00:04:34.273 --> 00:04:39.091
+Dennis Blom: Wordt er al gewerkt aan export van verlof naar Excel?
+
+30
+00:04:43.191 --> 00:04:50.464
+Thijs de Boer: Voor export van verlof naar Excel hebben we een workaround, ik laat het zo zien.
+
+31
+00:04:53.764 --> 00:04:59.309
+Dennis Blom: Wat Esther graag zou willen is roosters printen per afdeling.
+
+32
+00:05:04.209 --> 00:05:11.573
+Thijs de Boer: Voor roosters printen per afdeling hebben we een workaround, ik laat het zo zien.
+
+33
+00:05:15.673 --> 00:05:17.673
+Dennis Blom: Hebben jullie een API?
+
+34
+00:05:19.373 --> 00:05:28.555
+Thijs de Boer: Ja nee, ja, een REST-API met documentatie; voor jullie plan zijn 120 verzoeken per minuut toegestaan.
+
+35
+00:05:31.855 --> 00:05:35.491
+Dennis Blom: Ja ja, oké, dat is goed om te weten, hè.
+
+36
+00:05:40.391 --> 00:05:49.845
+Dennis Blom: Ja ja, kunnen we de koppeling met ons salarispakket ook dagelijks laten draaien in plaats van wekelijks?
+
+37
+00:05:55.545 --> 00:06:04.455
+Thijs de Boer: Ja, de export kan op elk tijdstip ingepland worden; de meeste klanten doen het 's nachts om 3 uur.
+
+38
+00:06:05.355 --> 00:06:15.991
+Thijs de Boer: Even de cijfers: jullie hebben nu 1.010 gebruikers op Tulpwerk Professional, tegen 5,57 euro per gebruiker per maand.
+
+39
+00:06:20.891 --> 00:06:24.800
+Thijs de Boer: Daarnaast Urenregistratie, Premium Support.
+
+40
+00:06:26.500 --> 00:06:29.864
+Annelies van der Meer: Ja nee, dat klopt met wat wij hebben.
+
+41
+00:06:32.364 --> 00:06:41.091
+Thijs de Boer: De jaarlijkse indexatie volgt jullie overeenkomst: de cao-loonindex van 2025-11 was 4,5 procent.
+
+42
+00:06:45.991 --> 00:06:47.991
+Annelies van der Meer: Dat zagen we aankomen.
+
+43
+00:06:49.691 --> 00:07:00.600
+Thijs de Boer: Dan object Vathorst: daar hebben jullie 109 medewerkers in het systeem en 81 procent gebruikt de app minstens wekelijks.
+
+44
+00:07:02.300 --> 00:07:09.573
+Dennis Blom: Daar zit nog een team dat liever papier heeft, Nicole gaat ze helpen, eigenlijk.
+
+45
+00:07:12.873 --> 00:07:22.055
+Thijs de Boer: De gemiddelde tijd om een rooster te publiceren is daar 3 dagen voor de start van de week, eigenlijk.
+
+46
+00:07:25.355 --> 00:07:36.173
+Thijs de Boer: Dan object Hoogland: daar hebben jullie 58 medewerkers in het systeem en 77 procent gebruikt de app minstens wekelijks.
+
+47
+00:07:37.073 --> 00:07:43.800
+Dennis Blom: Daar zit nog een team dat liever papier heeft, Youssef gaat ze helpen, ja.
+
+48
+00:07:47.900 --> 00:07:53.900
+Thijs de Boer: Daar zijn 15 medewerkers die nog nooit hebben ingelogd, eigenlijk.
+
+49
+00:07:57.200 --> 00:08:08.018
+Thijs de Boer: Dan object Nijkerk: daar hebben jullie 127 medewerkers in het systeem en 70 procent gebruikt de app minstens wekelijks.
+
+50
+00:08:08.918 --> 00:08:14.373
+Dennis Blom: Klopt. Esther is daar de planner, die is er heel handig mee.
+
+51
+00:08:18.473 --> 00:08:25.382
+Thijs de Boer: Precies, ik zie 6 open diensten die nog niet gevuld zijn voor volgende week.
+
+52
+00:08:31.082 --> 00:08:38.355
+Thijs de Boer: Ticket 47389: beschikbaarheid werd overschreven. Dat was binnen 19 uur opgelost.
+
+53
+00:08:41.655 --> 00:08:46.018
+Annelies van der Meer: Oké, dat heeft ons wel een middag gekost, toch?.
+
+54
+00:08:51.718 --> 00:08:59.627
+Thijs de Boer: Ticket 47064: toeslag voor zondagnacht dubbel berekend. Dat was binnen 12 uur opgelost.
+
+55
+00:09:02.927 --> 00:09:07.018
+Annelies van der Meer: Dat heeft ons wel een middag gekost, snap je.
+
+56
+00:09:10.318 --> 00:09:17.318
+Dennis Blom: Even kijken, wordt er al gewerkt aan meerdere rollen per medewerker, denk ik?
+
+57
+00:09:18.218 --> 00:09:24.036
+Thijs de Boer: Meerdere rollen per medewerker staat op de roadmap voor Q3 2027.
+
+58
+00:09:25.736 --> 00:09:30.918
+Dennis Blom: Een wens van de planners: push-melding bij open diensten.
+
+59
+00:09:32.618 --> 00:09:41.527
+Thijs de Boer: Klopt, voor push-melding bij open diensten hebben we een workaround, ik laat het zo zien, snap je.
+
+60
+00:09:42.427 --> 00:09:47.427
+Dennis Blom: Wat Nicole graag zou willen is notities bij een dienst.
+
+61
+00:09:53.127 --> 00:10:02.400
+Thijs de Boer: Hm, die neem ik mee naar ons productteam, het is de 8e keer dat we die vraag krijgen, als het goed is.
+
+62
+00:10:06.500 --> 00:10:11.591
+Dennis Blom: Eh, hoe lang bewaren jullie de gewerkte uren, eigenlijk?
+
+63
+00:10:12.491 --> 00:10:19.945
+Thijs de Boer: Zolang de overeenkomst loopt, en daarna nog dertig dagen voor de export, zeg maar.
+
+64
+00:10:24.845 --> 00:10:28.845
+Dennis Blom: Oké, oké, dat is goed om te weten, zeg maar.
+
+65
+00:10:31.345 --> 00:10:37.255
+Dennis Blom: Oké, kunnen we inloggen met onze Microsoft-accounts, in principe?
+
+66
+00:10:39.755 --> 00:10:47.118
+Thijs de Boer: Hm, ja, via SSO. Dat zit in Enterprise; bij Professional kan het als losse optie.
+
+67
+00:10:51.218 --> 00:10:53.018
+Dennis Blom: Prima.
+
+68
+00:10:58.718 --> 00:11:09.355
+Thijs de Boer: Even de cijfers: jullie hebben nu 1.010 gebruikers op Tulpwerk Professional, tegen 5,57 euro per gebruiker per maand.
+
+69
+00:11:14.255 --> 00:11:18.164
+Thijs de Boer: Daarnaast Urenregistratie, Premium Support.
+
+70
+00:11:19.864 --> 00:11:23.591
+Annelies van der Meer: Ja ja, dat klopt met wat wij hebben hoor.
+
+71
+00:11:29.291 --> 00:11:38.018
+Thijs de Boer: De jaarlijkse indexatie volgt jullie overeenkomst: de cao-loonindex van 2025-11 was 4,5 procent.
+
+72
+00:11:42.918 --> 00:11:44.918
+Annelies van der Meer: Dat zagen we aankomen.
+
+73
+00:11:46.618 --> 00:11:57.527
+Thijs de Boer: Dan object Hoogland: daar hebben jullie 170 medewerkers in het systeem en 64 procent gebruikt de app minstens wekelijks.
+
+74
+00:11:59.227 --> 00:12:06.500
+Dennis Blom: Goed, daar zit nog een team dat liever papier heeft, Youssef gaat ze helpen, hè.
+
+75
+00:12:09.800 --> 00:12:14.436
+Thijs de Boer: Er zijn daar 86 ruilverzoeken geweest dit kwartaal.
+
+76
+00:12:16.936 --> 00:12:27.664
+Thijs de Boer: Dan object Centrum: daar hebben jullie 43 medewerkers in het systeem en 59 procent gebruikt de app minstens wekelijks.
+
+77
+00:12:33.364 --> 00:12:40.364
+Dennis Blom: Klopt, daar zit nog een team dat liever papier heeft, Youssef gaat ze helpen.
+
+78
+00:12:41.264 --> 00:12:50.264
+Thijs de Boer: Precies, de gemiddelde tijd om een rooster te publiceren is daar 5 dagen voor de start van de week.
+
+79
+00:12:51.964 --> 00:13:02.964
+Thijs de Boer: Dan object Zielhorst: daar hebben jullie 185 medewerkers in het systeem en 95 procent gebruikt de app minstens wekelijks.
+
+80
+00:13:05.464 --> 00:13:13.191
+Dennis Blom: Ja nee, daar zit nog een team dat liever papier heeft, Youssef gaat ze helpen, toch?.
+
+81
+00:13:14.891 --> 00:13:23.618
+Thijs de Boer: Goed, de gemiddelde tijd om een rooster te publiceren is daar 8 dagen voor de start van de week.
+
+82
+00:13:28.518 --> 00:13:35.245
+Thijs de Boer: Ticket 42530: traagheid op maandagochtend. Dat was binnen 22 uur opgelost.
+
+83
+00:13:39.345 --> 00:13:41.982
+Annelies van der Meer: Klopt, Esther had dat gemeld.
+
+84
+00:13:43.682 --> 00:13:51.500
+Thijs de Boer: Ticket 40595: toeslag voor zondagnacht dubbel berekend. Dat was binnen 2 uur opgelost.
+
+85
+00:13:54.000 --> 00:13:58.545
+Annelies van der Meer: Eh, daar hebben we niks meer van gemerkt, denk ik.
+
+86
+00:14:00.245 --> 00:14:05.155
+Dennis Blom: Een wens van de planners: ruilen tussen twee locaties.
+
+87
+00:14:10.055 --> 00:14:17.236
+Thijs de Boer: Voor ruilen tussen twee locaties hebben we een workaround, ik laat het zo zien.
+
+88
+00:14:19.736 --> 00:14:25.464
+Dennis Blom: Wordt er al gewerkt aan beschikbaarheid voor zes weken vooruit?
+
+89
+00:14:26.364 --> 00:14:33.727
+Thijs de Boer: Die neem ik mee naar ons productteam, het is de 7e keer dat we die vraag krijgen.
+
+90
+00:14:37.827 --> 00:14:43.555
+Dennis Blom: Zeker, wordt er al gewerkt aan een donker thema in de app hoor?
+
+91
+00:14:44.455 --> 00:14:50.000
+Thijs de Boer: Dat kan al deels, via beheer. Ik stuur Esther de handleiding.
+
+92
+00:14:54.900 --> 00:14:58.627
+Dennis Blom: Ja, werkt de app ook op oudere telefoons?
+
+93
+00:15:04.327 --> 00:15:11.145
+Thijs de Boer: Vanaf Android 10 en iOS 17; daaronder krijgen mensen een melding, zeg maar.
+
+94
+00:15:16.045 --> 00:15:17.845
+Dennis Blom: Helder.
+
+95
+00:15:18.745 --> 00:15:20.745
+Dennis Blom: Hebben jullie een API?
+
+96
+00:15:22.445 --> 00:15:32.445
+Thijs de Boer: Precies, ja, een REST-API met documentatie; voor jullie plan zijn 60 verzoeken per minuut toegestaan, denk ik.
+
+97
+00:15:37.345 --> 00:15:40.982
+Dennis Blom: Oké, dat is goed om te weten, eigenlijk.
+
+98
+00:15:45.882 --> 00:15:56.518
+Thijs de Boer: Even de cijfers: jullie hebben nu 1.010 gebruikers op Tulpwerk Professional, tegen 5,57 euro per gebruiker per maand.
+
+99
+00:16:01.418 --> 00:16:05.327
+Thijs de Boer: Daarnaast Urenregistratie, Premium Support.
+
+100
+00:16:07.027 --> 00:16:13.209
+Annelies van der Meer: Oké, hoeveel actieve gebruikers waren dat vorige maand, in principe?
+
+101
+00:16:18.109 --> 00:16:26.836
+Thijs de Boer: De jaarlijkse indexatie volgt jullie overeenkomst: de cao-loonindex van 2025-11 was 4,5 procent.
+
+102
+00:16:31.736 --> 00:16:33.536
+Annelies van der Meer: Oké.
+
+103
+00:16:37.636 --> 00:16:48.818
+Thijs de Boer: Dan object Kattenbroek: daar hebben jullie 228 medewerkers in het systeem en 92 procent gebruikt de app minstens wekelijks.
+
+104
+00:16:52.918 --> 00:16:59.282
+Dennis Blom: object Kattenbroek loopt goed, alleen de nachtdiensten blijven lastig.
+
+105
+00:17:00.182 --> 00:17:08.727
+Thijs de Boer: De gemiddelde tijd om een rooster te publiceren is daar 9 dagen voor de start van de week, hè.
+
+106
+00:17:12.027 --> 00:17:22.664
+Thijs de Boer: Dan object Houten: daar hebben jullie 95 medewerkers in het systeem en 60 procent gebruikt de app minstens wekelijks.
+
+107
+00:17:27.564 --> 00:17:33.291
+Dennis Blom: Oké, klopt. Ilse is daar de planner, die is er heel handig mee.
+
+108
+00:17:34.191 --> 00:17:38.918
+Thijs de Boer: Er zijn daar 204 ruilverzoeken geweest dit kwartaal.
+
+109
+00:17:42.218 --> 00:17:53.127
+Thijs de Boer: Dan object Hoogland: daar hebben jullie 225 medewerkers in het systeem en 77 procent gebruikt de app minstens wekelijks.
+
+110
+00:17:54.827 --> 00:18:01.645
+Dennis Blom: Nou, daar zit nog een team dat liever papier heeft, Youssef gaat ze helpen.
+
+111
+00:18:06.545 --> 00:18:12.818
+Thijs de Boer: Oké, daar zijn 14 medewerkers die nog nooit hebben ingelogd, snap je.
+
+112
+00:18:18.518 --> 00:18:26.336
+Thijs de Boer: Ticket 42899: toeslag voor zondagnacht dubbel berekend. Dat was binnen 2 uur opgelost.
+
+113
+00:18:28.836 --> 00:18:33.473
+Annelies van der Meer: Ja, daar hebben we niks meer van gemerkt, zeg maar.
+
+114
+00:18:35.973 --> 00:18:43.427
+Thijs de Boer: Ticket 46844: nieuwe medewerker kon niet inloggen. Dat was binnen 16 uur opgelost.
+
+115
+00:18:48.327 --> 00:18:50.127
+Annelies van der Meer: Ja, dat ging snel.
+
+116
+00:18:54.227 --> 00:18:59.227
+Dennis Blom: Kan een koppeling met het toegangssysteem eigenlijk al?
+
+117
+00:19:04.927 --> 00:19:13.018
+Thijs de Boer: Voor een koppeling met het toegangssysteem hebben we een workaround, ik laat het zo zien.
+
+118
+00:19:17.918 --> 00:19:23.464
+Dennis Blom: Wat Youssef graag zou willen is pauzes automatisch berekenen.
+
+119
+00:19:28.364 --> 00:19:34.455
+Thijs de Boer: Nou, dat kan al deels, via beheer. Ik stuur Youssef de handleiding.
+
+120
+00:19:38.555 --> 00:19:43.191
+Dennis Blom: Kan goedkeuring door twee teamleiders eigenlijk al?
+
+121
+00:19:45.691 --> 00:19:54.418
+Thijs de Boer: Ja ja, die neem ik mee naar ons productteam, het is de 10e keer dat we die vraag krijgen, toch?.
+
+122
+00:19:59.318 --> 00:20:01.318
+Dennis Blom: Hebben jullie een API?
+
+123
+00:20:03.018 --> 00:20:13.382
+Thijs de Boer: Ja nee, ja, een REST-API met documentatie; voor jullie plan zijn 120 verzoeken per minuut toegestaan, in principe.
+
+124
+00:20:15.882 --> 00:20:20.064
+Dennis Blom: Oké, dat is goed om te weten, als het goed is.
+
+125
+00:20:24.164 --> 00:20:28.618
+Dennis Blom: Ja nee, hoe lang bewaren jullie de gewerkte uren?
+
+126
+00:20:29.518 --> 00:20:37.064
+Thijs de Boer: Zolang de overeenkomst loopt, en daarna nog dertig dagen voor de export, eigenlijk.
+
+127
+00:20:42.764 --> 00:20:46.491
+Dennis Blom: Oké, oké, dat is goed om te weten, toch?.
+
+128
+00:20:52.191 --> 00:21:03.282
+Thijs de Boer: Nou, even de cijfers: jullie hebben nu 1.010 gebruikers op Tulpwerk Professional, tegen 5,57 euro per gebruiker per maand.
+
+129
+00:21:06.582 --> 00:21:10.491
+Thijs de Boer: Daarnaast Urenregistratie, Premium Support.
+
+130
+00:21:12.191 --> 00:21:15.191
+Annelies van der Meer: Eh, dat klopt met wat wij hebben.
+
+131
+00:21:20.091 --> 00:21:29.182
+Thijs de Boer: Eh, de jaarlijkse indexatie volgt jullie overeenkomst: de cao-loonindex van 2025-11 was 4,5 procent.
+
+132
+00:21:31.682 --> 00:21:33.482
+Annelies van der Meer: Oké.
+
+133
+00:21:37.582 --> 00:21:48.582
+Thijs de Boer: Dan object Zielhorst: daar hebben jullie 177 medewerkers in het systeem en 90 procent gebruikt de app minstens wekelijks.
+
+134
+00:21:51.082 --> 00:21:57.173
+Dennis Blom: Hm, klopt. Ilse is daar de planner, die is er heel handig mee hoor.
+
+135
+00:22:01.273 --> 00:22:10.182
+Thijs de Boer: Ja nee, de gemiddelde tijd om een rooster te publiceren is daar 6 dagen voor de start van de week.
+
+136
+00:22:11.082 --> 00:22:21.991
+Thijs de Boer: Dan object Vathorst: daar hebben jullie 121 medewerkers in het systeem en 74 procent gebruikt de app minstens wekelijks.
+
+137
+00:22:23.691 --> 00:22:29.236
+Dennis Blom: object Vathorst loopt goed, alleen de avonden blijven lastig.
+
+138
+00:22:34.136 --> 00:22:39.409
+Thijs de Boer: Daar zijn 6 medewerkers die nog nooit hebben ingelogd, hè.
+
+139
+00:22:41.909 --> 00:22:52.727
+Thijs de Boer: Dan object Centrum: daar hebben jullie 166 medewerkers in het systeem en 76 procent gebruikt de app minstens wekelijks.
+
+140
+00:22:53.627 --> 00:22:59.173
+Dennis Blom: Klopt. Youssef is daar de planner, die is er heel handig mee.
+
+141
+00:23:04.073 --> 00:23:09.618
+Thijs de Boer: Daar zijn 2 medewerkers die nog nooit hebben ingelogd, toch?.
+
+142
+00:23:14.518 --> 00:23:21.518
+Thijs de Boer: Ticket 46386: feestdagen niet goed ingeladen. Dat was binnen 19 uur opgelost.
+
+143
+00:23:22.418 --> 00:23:26.873
+Annelies van der Meer: Ja nee, daar hebben we niks meer van gemerkt, hè.
+
+144
+00:23:27.773 --> 00:23:36.591
+Thijs de Boer: Ticket 45813: export naar de salarisadministratie mist een kolom. Dat was binnen 25 uur opgelost.
+
+145
+00:23:42.291 --> 00:23:44.091
+Annelies van der Meer: Ja, dat ging snel.
+
+146
+00:23:48.191 --> 00:23:53.918
+Dennis Blom: Wat Youssef graag zou willen is meerdere rollen per medewerker.
+
+147
+00:23:54.818 --> 00:24:02.636
+Thijs de Boer: Ja, voor meerdere rollen per medewerker hebben we een workaround, ik laat het zo zien.
+
+148
+00:24:05.136 --> 00:24:10.500
+Dennis Blom: Wat Youssef graag zou willen is dubbele diensten blokkeren.
+
+149
+00:24:13.800 --> 00:24:20.073
+Thijs de Boer: Klopt, dat kan al deels, via beheer. Ik stuur Youssef de handleiding.
+
+150
+00:24:25.773 --> 00:24:34.773
+Dennis Blom: Even kijken, kan een melding als iemand te veel uren dreigt te maken eigenlijk al, als het goed is?
+
+151
+00:24:36.473 --> 00:24:46.745
+Thijs de Boer: Voor een melding als iemand te veel uren dreigt te maken hebben we een workaround, ik laat het zo zien, zeg maar.
+
+152
+00:24:48.445 --> 00:24:57.991
+Annelies van der Meer: De export naar de salarisadministratie miste toeslaguren. Onze loonrun van 20 november was bijna mislukt.
+
+153
+00:24:58.891 --> 00:25:08.527
+Sem Hendriks: De fix gaat mee in de release van 24 november. Tot die tijd draaien we de export handmatig voor jullie na.
+
+154
+00:25:10.227 --> 00:25:18.318
+Annelies van der Meer: Goed. En verder: ons contract loopt eind dit jaar af, toch? Drie jaar vanaf januari 2024.
+
+155
+00:25:23.218 --> 00:25:29.491
+Thijs de Boer: Ik kijk het voor je na, ik meen dat het later was. Ik kom erop terug.
+
+156
+00:25:35.191 --> 00:25:40.373
+Annelies van der Meer: Graag, want we moeten de begroting voor 2027 rond hebben.
+
+157
+00:25:42.073 --> 00:25:48.436
+Dennis Blom: Wordt er al gewerkt aan zelf ruilen zonder goedkeuring onder vier uur?
+
+158
+00:25:49.336 --> 00:25:56.518
+Thijs de Boer: Zelf ruilen zonder goedkeuring onder vier uur staat op de roadmap voor Q1 2027.
+
+159
+00:25:59.018 --> 00:26:04.745
+Dennis Blom: Wordt er al gewerkt aan beschikbaarheid voor zes weken vooruit?
+
+160
+00:26:05.645 --> 00:26:13.645
+Thijs de Boer: Goed, die neem ik mee naar ons productteam, het is de 19e keer dat we die vraag krijgen.
+
+161
+00:26:17.745 --> 00:26:24.473
+Dennis Blom: Wat Marieke graag zou willen is een overzicht van overuren per medewerker.
+
+162
+00:26:28.573 --> 00:26:37.573
+Thijs de Boer: Oké, die neem ik mee naar ons productteam, het is de 6e keer dat we die vraag krijgen, in principe.
+
+163
+00:26:39.273 --> 00:26:44.091
+Dennis Blom: Een wens van de planners: dubbele diensten blokkeren.
+
+164
+00:26:48.191 --> 00:26:53.645
+Thijs de Boer: Dubbele diensten blokkeren staat op de roadmap voor Q3 2027.
+
+165
+00:26:57.745 --> 00:27:05.836
+Thijs de Boer: Ticket 42377: ruilverzoek bleef hangen bij de teamleider. Dat was binnen 13 uur opgelost.
+
+166
+00:27:10.736 --> 00:27:14.736
+Annelies van der Meer: Goed, klopt, Ilse had dat gemeld, eigenlijk.
+
+167
+00:27:17.236 --> 00:27:24.691
+Thijs de Boer: Ticket 46174: nieuwe medewerker kon niet inloggen. Dat was binnen 22 uur opgelost.
+
+168
+00:27:29.591 --> 00:27:31.391
+Annelies van der Meer: Ja, dat ging snel.
+
+169
+00:27:35.491 --> 00:27:41.582
+Dennis Blom: Kunnen teamleiders alleen hun eigen afdeling zien, als het goed is?
+
+170
+00:27:45.682 --> 00:27:50.864
+Thijs de Boer: Eh, ja, met rollen per afdeling. Dat stellen we samen in.
+
+171
+00:27:52.564 --> 00:27:56.382
+Dennis Blom: Ja, wat gebeurt er bij een storing, toch??
+
+172
+00:27:57.282 --> 00:28:06.282
+Thijs de Boer: Nou, dan staat het op onze statuspagina en krijgt de beheerder een mail; kritiek binnen 30 minuten.
+
+173
+00:28:07.982 --> 00:28:09.782
+Dennis Blom: Helder.
+
+174
+00:28:10.682 --> 00:28:17.864
+Thijs de Boer: Ticket 41089: beschikbaarheid werd overschreven. Dat was binnen 6 uur opgelost.
+
+175
+00:28:20.364 --> 00:28:23.455
+Annelies van der Meer: Ja ja, klopt, Ilse had dat gemeld.
+
+176
+00:28:29.155 --> 00:28:36.155
+Thijs de Boer: Ticket 48240: wachtwoord-reset komt niet aan. Dat was binnen 10 uur opgelost.
+
+177
+00:28:37.055 --> 00:28:39.691
+Annelies van der Meer: Klopt, Nicole had dat gemeld.
+
+178
+00:28:41.391 --> 00:28:52.209
+Thijs de Boer: Dan object Centrum: daar hebben jullie 155 medewerkers in het systeem en 93 procent gebruikt de app minstens wekelijks.
+
+179
+00:28:53.109 --> 00:28:59.382
+Dennis Blom: Ja nee, klopt. Youssef is daar de planner, die is er heel handig mee.
+
+180
+00:29:05.082 --> 00:29:15.536
+Thijs de Boer: Ja nee, de gemiddelde tijd om een rooster te publiceren is daar 7 dagen voor de start van de week, als het goed is.
+
+181
+00:29:18.836 --> 00:29:29.745
+Thijs de Boer: Dan object Hoogland: daar hebben jullie 160 medewerkers in het systeem en 94 procent gebruikt de app minstens wekelijks.
+
+182
+00:29:31.445 --> 00:29:39.082
+Dennis Blom: Hm, daar zit nog een team dat liever papier heeft, Ilse gaat ze helpen, in principe.
+
+183
+00:29:39.982 --> 00:29:48.527
+Thijs de Boer: Ja, de gemiddelde tijd om een rooster te publiceren is daar 9 dagen voor de start van de week.
+
+184
+00:29:51.827 --> 00:29:59.645
+Thijs de Boer: Goed, op de roadmap voor Q1 staat offline gebruik van de app in kelders en magazijnen.
+
+185
+00:30:02.145 --> 00:30:07.055
+Annelies van der Meer: Ja nee, willen jullie dat met ons testen, in principe?
+
+186
+00:30:11.955 --> 00:30:18.591
+Thijs de Boer: Op de roadmap voor Q2 staat slimmere suggesties bij open diensten, toch?.
+
+187
+00:30:21.891 --> 00:30:23.691
+Annelies van der Meer: Interessant.
+
+188
+00:30:28.591 --> 00:30:35.045
+Thijs de Boer: Goed, op de roadmap voor Q3 staat een rapport met verzuim per afdeling.
+
+189
+00:30:36.745 --> 00:30:40.836
+Annelies van der Meer: Zeker, willen jullie dat met ons testen hoor?
+
+190
+00:30:44.136 --> 00:30:52.591
+Thijs de Boer: Zeker, op de roadmap voor Q1 staat een nieuwe weergave voor medewerkers op meerdere locaties.
+
+191
+00:30:55.091 --> 00:30:58.273
+Annelies van der Meer: Hm, daar zijn we benieuwd naar, hè.
+
+192
+00:30:59.173 --> 00:31:07.445
+Thijs de Boer: Zeker, op de roadmap voor Q1 staat offline gebruik van de app in kelders en magazijnen, ja.
+
+193
+00:31:08.345 --> 00:31:11.527
+Annelies van der Meer: Ja nee, daar zijn we benieuwd naar.
+
+194
+00:31:12.427 --> 00:31:19.518
+Thijs de Boer: Precies, op de roadmap voor Q1 staat een rapport met verzuim per afdeling, ja.
+
+195
+00:31:21.218 --> 00:31:23.018
+Annelies van der Meer: Kost dat extra?
+
+196
+00:31:24.718 --> 00:31:29.627
+Dennis Blom: Sorry, er komt net iemand binnen, momentje, eigenlijk.
+
+197
+00:31:34.527 --> 00:31:36.327
+Thijs de Boer: Geen probleem.
+
+198
+00:31:37.227 --> 00:31:41.682
+Annelies van der Meer: Zeker, hoe groot is Tulpwerk nu eigenlijk, toch??
+
+199
+00:31:42.582 --> 00:31:46.855
+Thijs de Boer: Ja, klopt, vlak bij het Griftpark, in principe.
+
+200
+00:31:51.755 --> 00:31:58.391
+Dennis Blom: Klopt, wordt er al gewerkt aan push-melding bij open diensten, eigenlijk?
+
+201
+00:32:01.691 --> 00:32:09.873
+Thijs de Boer: Ja nee, voor push-melding bij open diensten hebben we een workaround, ik laat het zo zien.
+
+202
+00:32:15.573 --> 00:32:21.482
+Dennis Blom: Wat Esther graag zou willen is goedkeuring door twee teamleiders.
+
+203
+00:32:23.982 --> 00:32:29.527
+Thijs de Boer: Dat kan al deels, via beheer. Ik stuur Esther de handleiding.
+
+204
+00:32:34.427 --> 00:32:38.609
+Dennis Blom: Eh, ik moet om 15:30 weg, trouwens, eigenlijk.
+
+205
+00:32:42.709 --> 00:32:45.800
+Thijs de Boer: Ja nee, prima, we houden het kort.
+
+206
+00:32:51.500 --> 00:32:58.682
+Annelies van der Meer: Jullie zitten toch aan de Biltstraat? Daar heb ik vroeger gewoond, in principe.
+
+207
+00:33:01.182 --> 00:33:04.909
+Thijs de Boer: Zeker, ja, we staan er met een stand, hè.
+
+208
+00:33:10.609 --> 00:33:21.791
+Thijs de Boer: Dan object Kattenbroek: daar hebben jullie 112 medewerkers in het systeem en 73 procent gebruikt de app minstens wekelijks.
+
+209
+00:33:25.891 --> 00:33:32.436
+Dennis Blom: Eh, klopt. Ilse is daar de planner, die is er heel handig mee, zeg maar.
+
+210
+00:33:34.936 --> 00:33:42.755
+Thijs de Boer: Ja nee, ik zie 6 open diensten die nog niet gevuld zijn voor volgende week, eigenlijk.
+
+211
+00:33:45.255 --> 00:33:55.982
+Thijs de Boer: Dan object Houten: daar hebben jullie 153 medewerkers in het systeem en 72 procent gebruikt de app minstens wekelijks.
+
+212
+00:34:01.682 --> 00:34:10.318
+Dennis Blom: Ja nee, op object Houten hebben we in de zomer veel invallers gehad, dat zie je terug, snap je.
+
+213
+00:34:14.418 --> 00:34:19.145
+Thijs de Boer: Er zijn daar 190 ruilverzoeken geweest dit kwartaal.
+
+214
+00:34:22.445 --> 00:34:30.900
+Thijs de Boer: Eh, op de roadmap voor Q1 staat offline gebruik van de app in kelders en magazijnen, snap je.
+
+215
+00:34:33.400 --> 00:34:35.200
+Annelies van der Meer: Kost dat extra?
+
+216
+00:34:36.900 --> 00:34:44.264
+Thijs de Boer: Precies, op de roadmap voor Q4 staat de Duitse vertaling van de verlofmodule, ja.
+
+217
+00:34:48.364 --> 00:34:50.164
+Annelies van der Meer: Kost dat extra?
+
+218
+00:34:51.864 --> 00:34:58.773
+Thijs de Boer: Ticket 41146: wachtwoord-reset komt niet aan. Dat was binnen 1 uur opgelost.
+
+219
+00:35:04.473 --> 00:35:08.745
+Annelies van der Meer: Goed, daar hebben we niks meer van gemerkt, hè.
+
+220
+00:35:13.645 --> 00:35:20.645
+Thijs de Boer: Ticket 42217: feestdagen niet goed ingeladen. Dat was binnen 17 uur opgelost.
+
+221
+00:35:21.545 --> 00:35:25.818
+Annelies van der Meer: Nou, daar hebben we niks meer van gemerkt hoor.
+
+222
+00:35:30.718 --> 00:35:37.445
+Thijs de Boer: Ticket 48954: traagheid op maandagochtend. Dat was binnen 11 uur opgelost.
+
+223
+00:35:41.545 --> 00:35:43.345
+Annelies van der Meer: Ja, dat ging snel.
+
+224
+00:35:47.445 --> 00:35:54.445
+Thijs de Boer: Ticket 45955: wachtwoord-reset komt niet aan. Dat was binnen 21 uur opgelost.
+
+225
+00:35:55.345 --> 00:35:57.982
+Annelies van der Meer: Klopt, Esther had dat gemeld.
+
+226
+00:35:59.682 --> 00:36:05.955
+Thijs de Boer: Ja, op de roadmap voor Q2 staat een rapport met verzuim per afdeling.
+
+227
+00:36:11.655 --> 00:36:16.200
+Annelies van der Meer: Goed, daar zijn we benieuwd naar, als het goed is.
+
+228
+00:36:17.900 --> 00:36:24.355
+Thijs de Boer: Nou, op de roadmap voor Q1 staat slimmere suggesties bij open diensten.
+
+229
+00:36:26.055 --> 00:36:29.873
+Annelies van der Meer: Willen jullie dat met ons testen, snap je?
+
+230
+00:36:30.773 --> 00:36:37.500
+Thijs de Boer: Ticket 47914: traagheid op maandagochtend. Dat was binnen 11 uur opgelost.
+
+231
+00:36:41.600 --> 00:36:46.691
+Annelies van der Meer: Ja ja, dat heeft ons wel een middag gekost, in principe.
+
+232
+00:36:47.591 --> 00:36:55.227
+Thijs de Boer: Ticket 43035: app logt medewerkers uit na een update. Dat was binnen 7 uur opgelost.
+
+233
+00:36:56.127 --> 00:37:00.855
+Annelies van der Meer: Klopt, dat heeft ons wel een middag gekost, snap je.
+
+234
+00:37:04.155 --> 00:37:08.155
+Dennis Blom: Ja nee, ik moet om 15:30 weg, trouwens hoor.
+
+235
+00:37:10.655 --> 00:37:12.455
+Thijs de Boer: Geen probleem.
+
+236
+00:37:13.355 --> 00:37:16.991
+Annelies van der Meer: Oké, hoe groot is Tulpwerk nu eigenlijk?
+
+237
+00:37:21.891 --> 00:37:25.255
+Thijs de Boer: Zo'n honderdtwintig mensen inmiddels.
+
+238
+00:37:27.755 --> 00:37:34.755
+Thijs de Boer: Ticket 41747: feestdagen niet goed ingeladen. Dat was binnen 28 uur opgelost.
+
+239
+00:37:35.655 --> 00:37:40.745
+Annelies van der Meer: Ja nee, daar hebben we niks meer van gemerkt, eigenlijk.
+
+240
+00:37:41.645 --> 00:37:50.464
+Thijs de Boer: Ticket 48696: export naar de salarisadministratie mist een kolom. Dat was binnen 11 uur opgelost.
+
+241
+00:37:56.164 --> 00:38:01.618
+Annelies van der Meer: Even kijken, dat heeft ons wel een middag gekost, eigenlijk.
+
+242
+00:38:05.718 --> 00:38:11.173
+Dennis Blom: Wat Nicole graag zou willen is export van verlof naar Excel.
+
+243
+00:38:15.273 --> 00:38:24.182
+Thijs de Boer: Zeker, voor export van verlof naar Excel hebben we een workaround, ik laat het zo zien, eigenlijk.
+
+244
+00:38:25.082 --> 00:38:33.991
+Dennis Blom: Oké, wordt er al gewerkt aan een melding als iemand te veel uren dreigt te maken, als het goed is?
+
+245
+00:38:34.891 --> 00:38:41.891
+Thijs de Boer: Zeker, dat kan al deels, via beheer. Ik stuur Ilse de handleiding, eigenlijk.
+
+246
+00:38:42.791 --> 00:38:53.518
+Thijs de Boer: Dan object Centrum: daar hebben jullie 44 medewerkers in het systeem en 97 procent gebruikt de app minstens wekelijks.
+
+247
+00:38:59.218 --> 00:39:05.127
+Dennis Blom: Oké, klopt. Nicole is daar de planner, die is er heel handig mee.
+
+248
+00:39:07.627 --> 00:39:16.809
+Thijs de Boer: Ja, de gemiddelde tijd om een rooster te publiceren is daar 2 dagen voor de start van de week, toch?.
+
+249
+00:39:20.109 --> 00:39:30.927
+Thijs de Boer: Dan object Vathorst: daar hebben jullie 65 medewerkers in het systeem en 75 procent gebruikt de app minstens wekelijks.
+
+250
+00:39:31.827 --> 00:39:39.100
+Dennis Blom: Op object Vathorst hebben we in de zomer veel invallers gehad, dat zie je terug.
+
+251
+00:39:42.400 --> 00:39:47.127
+Thijs de Boer: Er zijn daar 134 ruilverzoeken geweest dit kwartaal.
+
+252
+00:39:50.427 --> 00:39:59.245
+Thijs de Boer: Zeker, op de roadmap voor Q2 staat offline gebruik van de app in kelders en magazijnen, zeg maar.
+
+253
+00:40:04.945 --> 00:40:06.745
+Annelies van der Meer: Kost dat extra?
+
+254
+00:40:08.445 --> 00:40:16.264
+Thijs de Boer: Even kijken, op de roadmap voor Q2 staat slimmere suggesties bij open diensten, toch?.
+
+255
+00:40:18.764 --> 00:40:22.127
+Annelies van der Meer: Ja, willen jullie dat met ons testen?
+
+256
+00:40:24.627 --> 00:40:31.355
+Thijs de Boer: Ja nee, op de roadmap voor Q3 staat slimmere suggesties bij open diensten.
+
+257
+00:40:35.455 --> 00:40:37.255
+Annelies van der Meer: Kost dat extra?
+
+258
+00:40:38.955 --> 00:40:45.500
+Thijs de Boer: Op de roadmap voor Q2 staat de Duitse vertaling van de verlofmodule, hè.
+
+259
+00:40:48.000 --> 00:40:51.818
+Annelies van der Meer: Oké, willen jullie dat met ons testen, hè?
+
+260
+00:40:52.718 --> 00:41:01.718
+Thijs de Boer: Precies, op de roadmap voor Q3 staat offline gebruik van de app in kelders en magazijnen, zeg maar.
+
+261
+00:41:03.418 --> 00:41:05.218
+Annelies van der Meer: Interessant.
+
+262
+00:41:10.118 --> 00:41:17.936
+Thijs de Boer: Op de roadmap voor Q4 staat een nieuwe weergave voor medewerkers op meerdere locaties.
+
+263
+00:41:20.436 --> 00:41:23.345
+Annelies van der Meer: Oké, daar zijn we benieuwd naar.
+
+264
+00:41:27.445 --> 00:41:35.173
+Thijs de Boer: Ticket 46087: rooster van verkeerde week gepubliceerd. Dat was binnen 1 uur opgelost.
+
+265
+00:41:36.873 --> 00:41:39.509
+Annelies van der Meer: Klopt, Nicole had dat gemeld.
+
+266
+00:41:41.209 --> 00:41:49.300
+Thijs de Boer: Ticket 43838: ruilverzoek bleef hangen bij de teamleider. Dat was binnen 23 uur opgelost.
+
+267
+00:41:54.200 --> 00:41:58.655
+Annelies van der Meer: Ja nee, dat heeft ons wel een middag gekost hoor.
+
+268
+00:41:59.555 --> 00:42:03.009
+Dennis Blom: Ja ja, wat gebeurt er bij een storing?
+
+269
+00:42:06.309 --> 00:42:16.036
+Thijs de Boer: Dan staat het op onze statuspagina en krijgt de beheerder een mail; kritiek binnen 30 minuten, in principe.
+
+270
+00:42:18.536 --> 00:42:21.718
+Dennis Blom: Dan nemen we dat mee met IT, toch?.
+
+271
+00:42:22.618 --> 00:42:26.800
+Dennis Blom: Precies, werkt de app ook op oudere telefoons?
+
+272
+00:42:30.900 --> 00:42:37.809
+Thijs de Boer: Klopt, vanaf Android 12 en iOS 16; daaronder krijgen mensen een melding, ja.
+
+273
+00:42:43.509 --> 00:42:53.145
+Dennis Blom: Eh, kunnen we de koppeling met ons salarispakket ook dagelijks laten draaien in plaats van wekelijks hoor?
+
+274
+00:42:54.845 --> 00:43:04.936
+Thijs de Boer: Ja, de export kan op elk tijdstip ingepland worden; de meeste klanten doen het 's nachts om 3 uur, in principe.
+
+275
+00:43:10.636 --> 00:43:14.000
+Dennis Blom: Ja nee, oké, dat is goed om te weten.
+
+276
+00:43:16.500 --> 00:43:20.591
+Dennis Blom: Eh, hoe lang bewaren jullie de gewerkte uren?
+
+277
+00:43:23.891 --> 00:43:31.618
+Thijs de Boer: Eh, zolang de overeenkomst loopt, en daarna nog dertig dagen voor de export, denk ik.
+
+278
+00:43:33.318 --> 00:43:36.682
+Dennis Blom: Hm, oké, dat is goed om te weten, hè.
+
+279
+00:43:39.182 --> 00:43:44.455
+Dennis Blom: Hm, hoe lang bewaren jullie de gewerkte uren, in principe?
+
+280
+00:43:46.955 --> 00:43:54.864
+Thijs de Boer: Goed, zolang de overeenkomst loopt, en daarna nog dertig dagen voor de export, snap je.
+
+281
+00:43:58.164 --> 00:43:59.964
+Dennis Blom: Prima.
+
+282
+00:44:05.664 --> 00:44:10.755
+Dennis Blom: Precies, kunnen we inloggen met onze Microsoft-accounts?
+
+283
+00:44:11.655 --> 00:44:19.018
+Thijs de Boer: Ja, via SSO. Dat zit in Enterprise; bij Professional kan het als losse optie, ja.
+
+284
+00:44:23.118 --> 00:44:26.573
+Dennis Blom: Zeker, ik moet om 14:30 weg, trouwens.
+
+285
+00:44:29.873 --> 00:44:31.673
+Thijs de Boer: Geen haast.
+
+286
+00:44:35.773 --> 00:44:41.227
+Annelies van der Meer: Gaan jullie trouwens ook naar ZorgTech in november, snap je?
+
+287
+00:44:45.327 --> 00:44:48.691
+Thijs de Boer: Zo'n honderdtwintig mensen inmiddels.
+
+288
+00:44:51.191 --> 00:44:55.827
+Dennis Blom: Oké, werkt de app ook op oudere telefoons, denk ik?
+
+289
+00:44:58.327 --> 00:45:04.236
+Thijs de Boer: Vanaf Android 11 en iOS 17; daaronder krijgen mensen een melding.
+
+290
+00:45:06.736 --> 00:45:10.282
+Dennis Blom: Zeker, dan nemen we dat mee met IT, ja.
+
+291
+00:45:14.382 --> 00:45:20.382
+Dennis Blom: Precies, kunnen we inloggen met onze Microsoft-accounts, zeg maar?
+
+292
+00:45:23.682 --> 00:45:31.500
+Thijs de Boer: Precies, ja, via SSO. Dat zit in Enterprise; bij Professional kan het als losse optie.
+
+293
+00:45:34.000 --> 00:45:35.800
+Dennis Blom: Prima.
+
+294
+00:45:41.500 --> 00:45:49.045
+Dennis Blom: Wat Esther graag zou willen is een melding als iemand te veel uren dreigt te maken.
+
+295
+00:45:54.745 --> 00:46:00.655
+Thijs de Boer: Dat kan al deels, via beheer. Ik stuur Esther de handleiding, hè.
+
+296
+00:46:03.155 --> 00:46:08.518
+Dennis Blom: Wat Ilse graag zou willen is roosters printen per afdeling.
+
+297
+00:46:11.818 --> 00:46:18.545
+Thijs de Boer: Eh, dat kan al deels, via beheer. Ik stuur Ilse de handleiding, eigenlijk.
+
+298
+00:46:22.645 --> 00:46:29.736
+Dennis Blom: Een wens van de planners: een melding als iemand te veel uren dreigt te maken.
+
+299
+00:46:31.436 --> 00:46:38.891
+Thijs de Boer: Die neem ik mee naar ons productteam, het is de 15e keer dat we die vraag krijgen.
+
+300
+00:46:43.791 --> 00:46:48.336
+Dennis Blom: Een wens van de planners: kleuren per dienstsoort.
+
+301
+00:46:50.036 --> 00:46:57.036
+Thijs de Boer: Nou, dat kan al deels, via beheer. Ik stuur Ilse de handleiding, in principe.
+
+302
+00:46:57.936 --> 00:47:03.209
+Dennis Blom: Eh, kunnen teamleiders alleen hun eigen afdeling zien, ja?
+
+303
+00:47:05.709 --> 00:47:10.982
+Thijs de Boer: Oké, ja, met rollen per afdeling. Dat stellen we samen in.
+
+304
+00:47:13.482 --> 00:47:15.282
+Dennis Blom: Helder.
+
+305
+00:47:16.182 --> 00:47:21.000
+Dennis Blom: Ja ja, werkt de app ook op oudere telefoons, snap je?
+
+306
+00:47:25.100 --> 00:47:33.191
+Thijs de Boer: Even kijken, vanaf Android 11 en iOS 17; daaronder krijgen mensen een melding, eigenlijk.
+
+307
+00:47:38.091 --> 00:47:45.909
+Thijs de Boer: Op de roadmap voor Q4 staat een nieuwe weergave voor medewerkers op meerdere locaties.
+
+308
+00:47:48.409 --> 00:47:50.209
+Annelies van der Meer: Kost dat extra?
+
+309
+00:47:51.909 --> 00:47:58.364
+Thijs de Boer: Nou, op de roadmap voor Q2 staat slimmere suggesties bij open diensten.
+
+310
+00:48:00.064 --> 00:48:01.864
+Annelies van der Meer: Interessant.
+
+311
+00:48:06.764 --> 00:48:13.400
+Thijs de Boer: Ticket 41385: traagheid op maandagochtend. Dat was binnen 7 uur opgelost.
+
+312
+00:48:16.700 --> 00:48:19.427
+Annelies van der Meer: Klopt, Marieke had dat gemeld.
+
+313
+00:48:21.927 --> 00:48:29.655
+Thijs de Boer: Ticket 42137: app logt medewerkers uit na een update. Dat was binnen 16 uur opgelost.
+
+314
+00:48:31.355 --> 00:48:33.155
+Annelies van der Meer: Ja, dat ging snel.
+
+315
+00:48:37.255 --> 00:48:42.800
+Dennis Blom: Wat Esther graag zou willen is roosters printen per afdeling.
+
+316
+00:48:47.700 --> 00:48:55.427
+Thijs de Boer: Klopt, dat kan al deels, via beheer. Ik stuur Esther de handleiding, als het goed is.
+
+317
+00:48:57.127 --> 00:49:01.764
+Dennis Blom: Kan export van verlof naar Excel eigenlijk al hoor?
+
+318
+00:49:04.264 --> 00:49:12.264
+Thijs de Boer: Eh, voor export van verlof naar Excel hebben we een workaround, ik laat het zo zien, hè.
+
+319
+00:49:16.364 --> 00:49:21.727
+Dennis Blom: Nou, kan verjaardagen in het rooster eigenlijk al, denk ik?
+
+320
+00:49:25.027 --> 00:49:33.391
+Thijs de Boer: Voor verjaardagen in het rooster hebben we een workaround, ik laat het zo zien, in principe.
+
+321
+00:49:35.091 --> 00:49:39.455
+Dennis Blom: Wordt er al gewerkt aan notities bij een dienst?
+
+322
+00:49:45.155 --> 00:49:52.882
+Thijs de Boer: Oké, voor notities bij een dienst hebben we een workaround, ik laat het zo zien hoor.
+
+323
+00:49:54.582 --> 00:49:59.400
+Dennis Blom: Oké, mijn verbinding hapert even, hoorden jullie dat?
+
+324
+00:50:03.500 --> 00:50:05.300
+Thijs de Boer: Geen haast.
+
+325
+00:50:09.400 --> 00:50:15.127
+Annelies van der Meer: Ja nee, gaan jullie trouwens ook naar ZorgTech in november, ja?
+
+326
+00:50:16.027 --> 00:50:19.118
+Thijs de Boer: Hm, ja, we staan er met een stand.
+
+327
+00:50:24.818 --> 00:50:30.636
+Dennis Blom: Nou, wordt er al gewerkt aan meerdere rollen per medewerker, hè?
+
+328
+00:50:32.336 --> 00:50:40.155
+Thijs de Boer: Ja nee, dat kan al deels, via beheer. Ik stuur Nicole de handleiding, als het goed is.
+
+329
+00:50:42.655 --> 00:50:49.655
+Dennis Blom: Even kijken, een wens van de planners: export van verlof naar Excel, denk ik.
+
+330
+00:50:50.555 --> 00:50:56.191
+Thijs de Boer: Export van verlof naar excel staat op de roadmap voor Q2 2027.
+
+331
+00:51:01.891 --> 00:51:12.709
+Thijs de Boer: Dan object Hoogland: daar hebben jullie 88 medewerkers in het systeem en 71 procent gebruikt de app minstens wekelijks.
+
+332
+00:51:13.609 --> 00:51:19.700
+Dennis Blom: object Hoogland loopt goed, alleen de nachtdiensten blijven lastig.
+
+333
+00:51:23.800 --> 00:51:29.709
+Thijs de Boer: Daar zijn 11 medewerkers die nog nooit hebben ingelogd, zeg maar.
+
+334
+00:51:32.209 --> 00:51:43.118
+Thijs de Boer: Dan object Vathorst: daar hebben jullie 134 medewerkers in het systeem en 55 procent gebruikt de app minstens wekelijks.
+
+335
+00:51:44.818 --> 00:51:50.364
+Dennis Blom: object Vathorst loopt goed, alleen de avonden blijven lastig.
+
+336
+00:51:55.264 --> 00:52:01.264
+Thijs de Boer: Klopt, daar zijn 8 medewerkers die nog nooit hebben ingelogd hoor.
+
+337
+00:52:04.564 --> 00:52:13.109
+Thijs de Boer: Volgende stappen: ik stuur vandaag de samenvatting, en we plannen een vervolg rond 03-12-2026.
+
+338
+00:52:16.409 --> 00:52:19.045
+Annelies van der Meer: Prima, zet maar in de agenda.
+
+339
+00:52:20.745 --> 00:52:25.836
+Thijs de Boer: Top. Ilse krijgt van mij ook de link naar de kennisbank.
+
+340
+00:52:26.736 --> 00:52:34.827
+Thijs de Boer: Goed, dan vat ik even samen wat we hebben afgesproken, dan zet ik dat ook in de mail, hè.
+
+341
+00:52:39.727 --> 00:52:41.527
+Annelies van der Meer: Graag.
+
+342
+00:52:47.227 --> 00:52:57.045
+Thijs de Boer: Ja nee, ik stuur jullie vandaag of morgen een samenvatting, en dan spreken we elkaar weer zoals afgesproken.
+
+343
+00:53:00.345 --> 00:53:04.164
+Annelies van der Meer: Ja, prima. Dank voor je tijd, in principe.
+
+344
+00:53:05.064 --> 00:53:07.882
+Dennis Blom: Hm, dank je wel, fijne dag nog.
+
+345
+00:53:11.182 --> 00:53:13.182
+Thijs de Boer: Jullie ook, tot ziens.

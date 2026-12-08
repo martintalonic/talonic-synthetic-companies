@@ -1,0 +1,296 @@
+[
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "💸 Payout of €4,748.19 has been paid to your bank account ending in 0366",
+        "ts": "1780977720.824700",
+        "bot_id": "B03STR1PE02",
+        "username": "Stripe",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03str1pe02_48.png"
+        }
+    },
+    {
+        "client_msg_id": "cb252668-4add-47db-a48e-67b5cb2adf79",
+        "type": "message",
+        "text": "Maandafsluiting staat op woensdag. (boekstuk 26845457)",
+        "user": "U01EE40CD49",
+        "ts": "1780988809.839405",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "b6405",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Maandafsluiting staat op woensdag. (boekstuk 26845457)"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "134148e9ff05",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/b72a2cc70090_72.png",
+            "first_name": "Femke",
+            "real_name": "Femke Visser",
+            "display_name": "femke",
+            "team": "T03TWRKUTR",
+            "name": "femke.visser",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "replies": [
+            {
+                "user": "U0856E277BA",
+                "ts": "1780991149.597313"
+            }
+        ],
+        "thread_ts": "1780988809.839405",
+        "reply_count": 1,
+        "reply_users": [
+            "U0856E277BA"
+        ],
+        "reply_users_count": 1,
+        "latest_reply": "1780991149.597313",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "3cfc421b-da45-4f53-af1d-639e1f9bde7e",
+        "type": "message",
+        "text": "<@U03A19F0B68> Huize Avondlicht: PO-nummer ontvangen.",
+        "user": "U01EE40CD49",
+        "ts": "1780990491.087639",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "e19aa",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "<@U03A19F0B68> Huize Avondlicht: PO-nummer ontvangen."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "134148e9ff05",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/b72a2cc70090_72.png",
+            "first_name": "Femke",
+            "real_name": "Femke Visser",
+            "display_name": "femke",
+            "team": "T03TWRKUTR",
+            "name": "femke.visser",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "reactions": [
+            {
+                "name": "thinking_face",
+                "users": [
+                    "U01E5874BF1",
+                    "U01786C00A4",
+                    "U0CE9799799",
+                    "U0D01421628"
+                ],
+                "count": 4
+            }
+        ]
+    },
+    {
+        "client_msg_id": "9459858e-3055-40cd-a364-fd0957b80639",
+        "type": "message",
+        "text": "Thanks!",
+        "user": "U0856E277BA",
+        "ts": "1780991149.597313",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "da661",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Thanks!"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "a76132982ed3",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/2192d5f072f8_72.png",
+            "first_name": "Ruben",
+            "real_name": "Ruben Janssen",
+            "display_name": "ruben",
+            "team": "T03TWRKUTR",
+            "name": "ruben.janssen",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1780988809.839405",
+        "parent_user_id": "U01EE40CD49",
+        "reactions": [
+            {
+                "name": "+1",
+                "users": [
+                    "U01EE40CD49"
+                ],
+                "count": 1
+            }
+        ]
+    },
+    {
+        "client_msg_id": "7171eff3-291c-4aef-a460-e26b48bfd8c0",
+        "type": "message",
+        "text": "Nieuw factuuradres voor WZC Ter Linde doorgevoerd in Stripe",
+        "user": "U0B754AD7BA",
+        "ts": "1781003520.717471",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "ec711",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Nieuw factuuradres voor WZC Ter Linde doorgevoerd in Stripe"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "2f6e531ddee8",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/8d75c251541b_72.png",
+            "first_name": "Sophie",
+            "real_name": "Sophie Brouwer",
+            "display_name": "sophie",
+            "team": "T03TWRKUTR",
+            "name": "sophie.brouwer",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        }
+    },
+    {
+        "client_msg_id": "631886c0-8340-4683-a1f6-d118cdf836a1",
+        "type": "message",
+        "text": "Revalidatie Twente-Zuid: PO-nummer ontvangen.",
+        "user": "U01EE40CD49",
+        "ts": "1781012576.902373",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "58575",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Revalidatie Twente-Zuid: PO-nummer ontvangen."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "134148e9ff05",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/b72a2cc70090_72.png",
+            "first_name": "Femke",
+            "real_name": "Femke Visser",
+            "display_name": "femke",
+            "team": "T03TWRKUTR",
+            "name": "femke.visser",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "replies": [
+            {
+                "user": "U0B754AD7BA",
+                "ts": "1781013116.578448"
+            }
+        ],
+        "thread_ts": "1781012576.902373",
+        "reply_count": 1,
+        "reply_users": [
+            "U0B754AD7BA"
+        ],
+        "reply_users_count": 1,
+        "latest_reply": "1781013116.578448",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "72251028-188a-4e7d-a931-72d321894b06",
+        "type": "message",
+        "text": "Ik kijk morgen.",
+        "user": "U0B754AD7BA",
+        "ts": "1781013116.578448",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "116dd",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Ik kijk morgen."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "2f6e531ddee8",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/8d75c251541b_72.png",
+            "first_name": "Sophie",
+            "real_name": "Sophie Brouwer",
+            "display_name": "sophie",
+            "team": "T03TWRKUTR",
+            "name": "sophie.brouwer",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1781012576.902373",
+        "parent_user_id": "U01EE40CD49"
+    }
+]

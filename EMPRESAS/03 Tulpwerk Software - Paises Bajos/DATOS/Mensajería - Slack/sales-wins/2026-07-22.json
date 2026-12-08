@@ -1,0 +1,52 @@
+[
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "🚀 Deal won: *FloraLink - uitbreiding 08-2026*",
+        "ts": "1784724180.051830",
+        "bot_id": "B03HUBSP0T1",
+        "username": "HubSpot",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03hubsp0t1_48.png"
+        },
+        "attachments": [
+            {
+                "fallback": "FloraLink - uitbreiding 08-2026",
+                "color": "#00BDA5",
+                "title": "FloraLink - uitbreiding 08-2026",
+                "fields": [
+                    {
+                        "title": "Amount",
+                        "value": "€25,381.20",
+                        "short": true
+                    },
+                    {
+                        "title": "Deal owner",
+                        "value": "Fleur van der Linden",
+                        "short": true
+                    },
+                    {
+                        "title": "Pipeline",
+                        "value": "Expansion",
+                        "short": true
+                    },
+                    {
+                        "title": "Close date",
+                        "value": "2026-07-22",
+                        "short": true
+                    }
+                ]
+            }
+        ],
+        "reactions": [
+            {
+                "name": "clap",
+                "users": [
+                    "U03A19F0B68",
+                    "U01E5874BF1"
+                ],
+                "count": 2
+            }
+        ]
+    }
+]

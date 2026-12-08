@@ -1,0 +1,816 @@
+[
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "⏰ Reminder sent: OF-2026-007 Fietsenhuis Brandsma (awaiting signature)",
+        "ts": "1789024140.290772",
+        "bot_id": "B03DOCUSG04",
+        "username": "DocuSign",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03docusg04_48.png"
+        }
+    },
+    {
+        "client_msg_id": "22d125b6-fbec-4a10-a9a6-e1645a0c4b1b",
+        "type": "message",
+        "text": "Offerte de deur uit voor een prospect met 2600 gebruikers. Ik hou jullie op de hoogte. (lead 18/9)",
+        "user": "U03A19F0B68",
+        "ts": "1789027875.917622",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "e9996",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Offerte de deur uit voor een prospect met 2600 gebruikers. Ik hou jullie op de hoogte. (lead 18/9)"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "41fa6134601c",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/4e7f14bb04d8_72.png",
+            "first_name": "Lotte",
+            "real_name": "Lotte Mulder",
+            "display_name": "lotte",
+            "team": "T03TWRKUTR",
+            "name": "lotte.mulder",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "reactions": [
+            {
+                "name": "100",
+                "users": [
+                    "U0F1287C54F",
+                    "U03700C2818"
+                ],
+                "count": 2
+            }
+        ],
+        "replies": [
+            {
+                "user": "U0D1BFEB69C",
+                "ts": "1789028415.390919"
+            },
+            {
+                "user": "U03700C2818",
+                "ts": "1789030035.126543"
+            },
+            {
+                "user": "U0D1BFEB69C",
+                "ts": "1789032495.407796"
+            }
+        ],
+        "thread_ts": "1789027875.917622",
+        "reply_count": 3,
+        "reply_users": [
+            "U0D1BFEB69C",
+            "U03700C2818"
+        ],
+        "reply_users_count": 2,
+        "latest_reply": "1789032495.407796",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "a8dd07d0-f974-4278-a672-2f43243c417c",
+        "type": "message",
+        "text": "Check met Lotte.",
+        "user": "U0D1BFEB69C",
+        "ts": "1789028415.390919",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "e2775",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Check met Lotte."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "ec9f2a786f58",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/dd29a8a08319_72.png",
+            "first_name": "Fleur",
+            "real_name": "Fleur van der Linden",
+            "display_name": "fleur",
+            "team": "T03TWRKUTR",
+            "name": "fleur.vanderlinden",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1789027875.917622",
+        "parent_user_id": "U03A19F0B68",
+        "reactions": [
+            {
+                "name": "+1",
+                "users": [
+                    "U03A19F0B68"
+                ],
+                "count": 1
+            }
+        ]
+    },
+    {
+        "client_msg_id": "ba899367-069a-4186-a6c4-47ea579928e0",
+        "type": "message",
+        "text": "<@U0213ACA917> Leads van de beurs zijn ingeladen in HubSpot.",
+        "user": "U03A19F0B68",
+        "ts": "1789028801.586843",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "39371",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "<@U0213ACA917> Leads van de beurs zijn ingeladen in HubSpot."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "41fa6134601c",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/4e7f14bb04d8_72.png",
+            "first_name": "Lotte",
+            "real_name": "Lotte Mulder",
+            "display_name": "lotte",
+            "team": "T03TWRKUTR",
+            "name": "lotte.mulder",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "reactions": [
+            {
+                "name": "thinking_face",
+                "users": [
+                    "U0D09516D09",
+                    "U0C5EC84A7C"
+                ],
+                "count": 2
+            }
+        ],
+        "replies": [
+            {
+                "user": "U03700C2818",
+                "ts": "1789030721.765761"
+            }
+        ],
+        "thread_ts": "1789028801.586843",
+        "reply_count": 1,
+        "reply_users": [
+            "U03700C2818"
+        ],
+        "reply_users_count": 1,
+        "latest_reply": "1789030721.765761",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "5bb2c3e4-a540-4b71-ab14-d77628203f04",
+        "type": "message",
+        "text": "Top!",
+        "user": "U03700C2818",
+        "ts": "1789030035.126543",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "12703",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Top!"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "49a3d1af85e6",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/15aeaa519a32_72.png",
+            "first_name": "Kevin",
+            "real_name": "Kevin Bosman",
+            "display_name": "kevin",
+            "team": "T03TWRKUTR",
+            "name": "kevin.bosman",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1789027875.917622",
+        "parent_user_id": "U03A19F0B68"
+    },
+    {
+        "client_msg_id": "a485415f-3605-43e4-a35b-02e7afa72ec7",
+        "type": "message",
+        "text": "Ik schuif aan.",
+        "user": "U03700C2818",
+        "ts": "1789030721.765761",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "fafb2",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Ik schuif aan."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "49a3d1af85e6",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/15aeaa519a32_72.png",
+            "first_name": "Kevin",
+            "real_name": "Kevin Bosman",
+            "display_name": "kevin",
+            "team": "T03TWRKUTR",
+            "name": "kevin.bosman",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1789028801.586843",
+        "parent_user_id": "U03A19F0B68"
+    },
+    {
+        "client_msg_id": "01759839-374c-472f-a2a1-1fa1298c4999",
+        "type": "message",
+        "text": "Top!",
+        "user": "U0D1BFEB69C",
+        "ts": "1789032495.407796",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "11624",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Top!"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "ec9f2a786f58",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/dd29a8a08319_72.png",
+            "first_name": "Fleur",
+            "real_name": "Fleur van der Linden",
+            "display_name": "fleur",
+            "team": "T03TWRKUTR",
+            "name": "fleur.vanderlinden",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1789027875.917622",
+        "parent_user_id": "U03A19F0B68"
+    },
+    {
+        "client_msg_id": "11d1020e-d498-41c0-ae1e-f3b208f94304",
+        "type": "message",
+        "text": "Offerte de deur uit voor een prospect met 800 gebruikers. 🙌 (deal 12/6)",
+        "user": "U03A19F0B68",
+        "ts": "1789041462.581990",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "4ebb1",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Offerte de deur uit voor een prospect met 800 gebruikers. 🙌 (deal 12/6)"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "41fa6134601c",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/4e7f14bb04d8_72.png",
+            "first_name": "Lotte",
+            "real_name": "Lotte Mulder",
+            "display_name": "lotte",
+            "team": "T03TWRKUTR",
+            "name": "lotte.mulder",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "reactions": [
+            {
+                "name": "100",
+                "users": [
+                    "U03A19F0B68",
+                    "U0D01421628",
+                    "U0E67465B7A"
+                ],
+                "count": 3
+            }
+        ],
+        "replies": [
+            {
+                "user": "U03A19F0B68",
+                "ts": "1789044402.901274"
+            }
+        ],
+        "thread_ts": "1789041462.581990",
+        "reply_count": 1,
+        "reply_users": [
+            "U03A19F0B68"
+        ],
+        "reply_users_count": 1,
+        "latest_reply": "1789044402.901274",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "c61712f9-55d7-4d8c-a127-b83e58f6a5e7",
+        "type": "message",
+        "text": "Ik schuif aan.",
+        "user": "U03A19F0B68",
+        "ts": "1789044402.901274",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "864ef",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Ik schuif aan."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "41fa6134601c",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/4e7f14bb04d8_72.png",
+            "first_name": "Lotte",
+            "real_name": "Lotte Mulder",
+            "display_name": "lotte",
+            "team": "T03TWRKUTR",
+            "name": "lotte.mulder",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1789041462.581990",
+        "parent_user_id": "U03A19F0B68"
+    },
+    {
+        "client_msg_id": "adca7461-6dbc-45ee-a7cf-2edc86057059",
+        "type": "message",
+        "text": "Btw, iemand ervaring m/ aanbestedingen in de zorg?",
+        "user": "U03700C2818",
+        "ts": "1789051679.837515",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "eb801",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Btw, iemand ervaring m/ aanbestedingen in de zorg?"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "49a3d1af85e6",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/15aeaa519a32_72.png",
+            "first_name": "Kevin",
+            "real_name": "Kevin Bosman",
+            "display_name": "kevin",
+            "team": "T03TWRKUTR",
+            "name": "kevin.bosman",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "reactions": [
+            {
+                "name": "white_check_mark",
+                "users": [
+                    "U0D1BFEB69C",
+                    "U0C5EC84A7C"
+                ],
+                "count": 2
+            }
+        ],
+        "replies": [
+            {
+                "user": "U03700C2818",
+                "ts": "1789053659.207855"
+            }
+        ],
+        "thread_ts": "1789051679.837515",
+        "reply_count": 1,
+        "reply_users": [
+            "U03700C2818"
+        ],
+        "reply_users_count": 1,
+        "latest_reply": "1789053659.207855",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "cdce0bc5-defd-4ae8-af6f-b66990383269",
+        "type": "message",
+        "text": "Belafspraak voor morgen 14:45, wil iemand meeluisteren? Graag input. (demo 13/11)",
+        "user": "U01786C00A4",
+        "ts": "1789053480.164142",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "e8ee4",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Belafspraak voor morgen 14:45, wil iemand meeluisteren? Graag input. (demo 13/11)"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "315f46f06047",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/2adad320a377_72.png",
+            "first_name": "Tim",
+            "real_name": "Tim Verhoeven",
+            "display_name": "tim",
+            "team": "T03TWRKUTR",
+            "name": "tim.verhoeven",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "reactions": [
+            {
+                "name": "raised_hands",
+                "users": [
+                    "U0C5EC84A7C",
+                    "U047A524C9E",
+                    "U0C55DF0315",
+                    "U01EE40CD49"
+                ],
+                "count": 4
+            }
+        ],
+        "edited": {
+            "user": "U01786C00A4",
+            "ts": "1789053764.164142"
+        },
+        "replies": [
+            {
+                "user": "U01786C00A4",
+                "ts": "1789055460.068698"
+            },
+            {
+                "user": "U0D1BFEB69C",
+                "ts": "1789056120.022375"
+            }
+        ],
+        "thread_ts": "1789053480.164142",
+        "reply_count": 2,
+        "reply_users": [
+            "U01786C00A4",
+            "U0D1BFEB69C"
+        ],
+        "reply_users_count": 2,
+        "latest_reply": "1789056120.022375",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "4de3e870-3f9d-4d30-afb4-7e1a3473e7f3",
+        "type": "message",
+        "text": "Top!",
+        "user": "U03700C2818",
+        "ts": "1789053659.207855",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "0ae9f",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Top!"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "49a3d1af85e6",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/15aeaa519a32_72.png",
+            "first_name": "Kevin",
+            "real_name": "Kevin Bosman",
+            "display_name": "kevin",
+            "team": "T03TWRKUTR",
+            "name": "kevin.bosman",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1789051679.837515",
+        "parent_user_id": "U03700C2818"
+    },
+    {
+        "client_msg_id": "98ab2b21-5464-42b7-a160-68d63ce5412d",
+        "type": "message",
+        "text": "Demo bij een prospect in de Waalhaven-hoek ging goed, volgende stap offerte. (lead 28/8)",
+        "user": "U03A19F0B68",
+        "ts": "1789054103.541661",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "a21c8",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Demo bij een prospect in de Waalhaven-hoek ging goed, volgende stap offerte. (lead 28/8)"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "41fa6134601c",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/4e7f14bb04d8_72.png",
+            "first_name": "Lotte",
+            "real_name": "Lotte Mulder",
+            "display_name": "lotte",
+            "team": "T03TWRKUTR",
+            "name": "lotte.mulder",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "replies": [
+            {
+                "user": "U01786C00A4",
+                "ts": "1789056683.477167"
+            },
+            {
+                "user": "U01E5874BF1",
+                "ts": "1789056983.671486"
+            }
+        ],
+        "thread_ts": "1789054103.541661",
+        "reply_count": 2,
+        "reply_users": [
+            "U01786C00A4",
+            "U01E5874BF1"
+        ],
+        "reply_users_count": 2,
+        "latest_reply": "1789056983.671486",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "c2786d2b-3fa5-4dd1-a8a9-b754eb6e0332",
+        "type": "message",
+        "text": "Succes!",
+        "user": "U01786C00A4",
+        "ts": "1789055460.068698",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "deeda",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Succes!"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "315f46f06047",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/2adad320a377_72.png",
+            "first_name": "Tim",
+            "real_name": "Tim Verhoeven",
+            "display_name": "tim",
+            "team": "T03TWRKUTR",
+            "name": "tim.verhoeven",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1789053480.164142",
+        "parent_user_id": "U01786C00A4"
+    },
+    {
+        "client_msg_id": "87fb5ec7-9e9a-4a61-aca0-befd60d47f33",
+        "type": "message",
+        "text": "Top!",
+        "user": "U0D1BFEB69C",
+        "ts": "1789056120.022375",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "91f5e",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Top!"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "ec9f2a786f58",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/dd29a8a08319_72.png",
+            "first_name": "Fleur",
+            "real_name": "Fleur van der Linden",
+            "display_name": "fleur",
+            "team": "T03TWRKUTR",
+            "name": "fleur.vanderlinden",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1789053480.164142",
+        "parent_user_id": "U01786C00A4"
+    },
+    {
+        "client_msg_id": "eab84ecc-0ddd-4ba6-a310-f7ff0f76200b",
+        "type": "message",
+        "text": "ik heb er een, DM vanmiddag nog",
+        "user": "U01786C00A4",
+        "ts": "1789056683.477167",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "6462a",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "ik heb er een, DM vanmiddag nog"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "315f46f06047",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/2adad320a377_72.png",
+            "first_name": "Tim",
+            "real_name": "Tim Verhoeven",
+            "display_name": "tim",
+            "team": "T03TWRKUTR",
+            "name": "tim.verhoeven",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1789054103.541661",
+        "parent_user_id": "U03A19F0B68"
+    },
+    {
+        "client_msg_id": "de70fa1e-7aa0-4278-aa3a-fff1e18b5dda",
+        "type": "message",
+        "text": "Succes!",
+        "user": "U01E5874BF1",
+        "ts": "1789056983.671486",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "24058",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Succes!"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "24558de2f3bd",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/9e461beb4535_72.png",
+            "first_name": "Daan",
+            "real_name": "Daan Smit",
+            "display_name": "daan",
+            "team": "T03TWRKUTR",
+            "name": "daan.smit",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1789054103.541661",
+        "parent_user_id": "U03A19F0B68"
+    }
+]

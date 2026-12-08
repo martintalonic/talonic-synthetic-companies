@@ -1,0 +1,100 @@
+[
+    {
+        "client_msg_id": "a06fcf93-deba-49f1-a021-5e797957369f",
+        "type": "message",
+        "text": "Bankafschriften Exact zijn ingelezen.",
+        "user": "U0B754AD7BA",
+        "ts": "1786687991.891904",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "d4ba8",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Bankafschriften Exact zijn ingelezen."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "2f6e531ddee8",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/8d75c251541b_72.png",
+            "first_name": "Sophie",
+            "real_name": "Sophie Brouwer",
+            "display_name": "sophie",
+            "team": "T03TWRKUTR",
+            "name": "sophie.brouwer",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "reactions": [
+            {
+                "name": "muscle",
+                "users": [
+                    "U0C5EC84A7C",
+                    "U07753C90FF",
+                    "U0D01421628"
+                ],
+                "count": 3
+            }
+        ]
+    },
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "❌ Payment failed: €1,277.28 from Restaurantgroep De Gouden Leeuw BV for invoice 1D8E14BB-0030 (insufficient_funds)",
+        "ts": "1786691700.829761",
+        "bot_id": "B03STR1PE02",
+        "username": "Stripe",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03str1pe02_48.png"
+        }
+    },
+    {
+        "client_msg_id": "534d1fbe-fe03-4231-af93-03b31a8ae8b6",
+        "type": "message",
+        "text": "Speelwijs: PO-nummer ontvangen. (boekstuk 26843133)",
+        "user": "U0856E277BA",
+        "ts": "1786692131.365863",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "977fb",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Speelwijs: PO-nummer ontvangen. (boekstuk 26843133)"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "a76132982ed3",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/2192d5f072f8_72.png",
+            "first_name": "Ruben",
+            "real_name": "Ruben Janssen",
+            "display_name": "ruben",
+            "team": "T03TWRKUTR",
+            "name": "ruben.janssen",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        }
+    }
+]

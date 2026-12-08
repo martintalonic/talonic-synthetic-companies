@@ -1,0 +1,155 @@
+[
+    {
+        "client_msg_id": "85881f6d-a175-4ac5-ae19-3d9645b6749e",
+        "type": "message",
+        "text": "Flaky test in leave-service again @channel FYI (TW-4609)",
+        "user": "U0D09516D09",
+        "ts": "1785690113.425181",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "ae1a1",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Flaky test in leave-service again @channel FYI (TW-4609)"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "a00982e93c56",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/08fea159084f_72.png",
+            "first_name": "Jesse",
+            "real_name": "Jesse Kok",
+            "display_name": "jesse",
+            "team": "T03TWRKUTR",
+            "name": "jesse.kok",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "reactions": [
+            {
+                "name": "clap",
+                "users": [
+                    "U0B754AD7BA",
+                    "U0C5EC84A7C"
+                ],
+                "count": 2
+            }
+        ],
+        "replies": [
+            {
+                "user": "U0BB2D7F7C3",
+                "ts": "1785691853.087850"
+            }
+        ],
+        "thread_ts": "1785690113.425181",
+        "reply_count": 1,
+        "reply_users": [
+            "U0BB2D7F7C3"
+        ],
+        "reply_users_count": 1,
+        "latest_reply": "1785691853.087850",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "290c4a09-e325-498a-a3b7-d6097f920e37",
+        "type": "message",
+        "text": "FYI: hmm, bij mij lokaal gaat het goed zie HUB-63193",
+        "user": "U0BB2D7F7C3",
+        "ts": "1785691853.087850",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "8bd46",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "FYI: hmm, bij mij lokaal gaat het goed zie HUB-63193"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "8237711ad8df",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/ca15fa8d72d6_72.png",
+            "first_name": "Joost",
+            "real_name": "Joost Bakker",
+            "display_name": "joost",
+            "team": "T03TWRKUTR",
+            "name": "joost.bakker",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1785690113.425181",
+        "parent_user_id": "U0D09516D09"
+    },
+    {
+        "client_msg_id": "8930cf7b-a062-42b3-a419-87714b3e9811",
+        "type": "message",
+        "text": "Kort: standup notes staan in Confluence.",
+        "user": "U0BB2D7F7C3",
+        "ts": "1785699615.329694",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "baa96",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Kort: standup notes staan in Confluence."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "8237711ad8df",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/ca15fa8d72d6_72.png",
+            "first_name": "Joost",
+            "real_name": "Joost Bakker",
+            "display_name": "joost",
+            "team": "T03TWRKUTR",
+            "name": "joost.bakker",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "reactions": [
+            {
+                "name": "heart",
+                "users": [
+                    "U0C5EC84A7C",
+                    "U0D01421628",
+                    "U0CE9799799",
+                    "U0E67465B7A"
+                ],
+                "count": 4
+            }
+        ]
+    }
+]

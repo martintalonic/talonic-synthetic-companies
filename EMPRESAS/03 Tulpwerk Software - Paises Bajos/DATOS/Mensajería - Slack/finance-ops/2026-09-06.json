@@ -1,0 +1,24 @@
+[
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "❌ Payment failed: €1,277.28 from Restaurantgroep De Gouden Leeuw BV for invoice 1D8E14BB-0031 (insufficient_funds)",
+        "ts": "1788676560.517143",
+        "bot_id": "B03STR1PE02",
+        "username": "Stripe",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03str1pe02_48.png"
+        }
+    },
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "❌ Payment failed: €2,921.04 from Zuidkust Horeca B.V. for invoice 14E3576A-0048 (debit_not_authorized)",
+        "ts": "1788678840.186374",
+        "bot_id": "B03STR1PE02",
+        "username": "Stripe",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03str1pe02_48.png"
+        }
+    }
+]

@@ -1,0 +1,993 @@
+WEBVTT
+
+1
+00:00:02.000 --> 00:00:10.091
+Daan Smit: Eh, goedemiddag allemaal, fijn dat jullie er zijn. Horen jullie me goed, als het goed is?
+
+2
+00:00:14.991 --> 00:00:19.718
+Pieter van der Wal: Ja, prima. Even wachten, Judith komt er ook nog bij.
+
+3
+00:00:23.018 --> 00:00:28.291
+Judith Nijland: Ja ja, ik ben er, sorry, vorige meeting liep uit, denk ik.
+
+4
+00:00:30.791 --> 00:00:38.336
+Daan Smit: Eh, geen probleem. Ik heb het gesprek opgenomen voor de verslaglegging, is dat oké?
+
+5
+00:00:44.036 --> 00:00:46.036
+Pieter van der Wal: Ja hoor, geen bezwaar.
+
+6
+00:00:47.736 --> 00:00:58.555
+Daan Smit: Eh, top. Ik stel voor dat we eerst kort terugkijken, dan het belangrijkste onderwerp en dan de vervolgstappen, snap je.
+
+7
+00:00:59.455 --> 00:01:03.364
+Daan Smit: We hebben ongeveer een half uur, eigenlijk.
+
+8
+00:01:05.064 --> 00:01:11.973
+Daan Smit: Ik zag dat jullie hal Houten hebben verbouwd, ziet er mooi uit op de foto's.
+
+9
+00:01:17.673 --> 00:01:22.309
+Pieter van der Wal: Rustig, gelukkig. Even geen storingen, dat scheelt.
+
+10
+00:01:24.809 --> 00:01:26.609
+Daan Smit: Fijn om te horen.
+
+11
+00:01:29.909 --> 00:01:41.273
+Daan Smit: Ik had voor vandaag op de agenda: het gebruik per locatie, support, de cijfers en het contract, de roadmap en vervolgstappen.
+
+12
+00:01:46.973 --> 00:01:52.427
+Daan Smit: Ja ja, willen jullie daar nog iets aan toevoegen, eigenlijk?
+
+13
+00:01:56.527 --> 00:01:58.327
+Pieter van der Wal: Nee, prima zo.
+
+14
+00:01:59.227 --> 00:02:09.591
+Daan Smit: Dan hal Houten: daar hebben jullie 59 medewerkers in het systeem en 83 procent gebruikt de app minstens wekelijks.
+
+15
+00:02:12.091 --> 00:02:18.545
+Judith Nijland: Daar zit nog een team dat liever papier heeft, Annelies gaat ze helpen.
+
+16
+00:02:20.245 --> 00:02:29.245
+Daan Smit: De gemiddelde tijd om een rooster te publiceren is daar 2 dagen voor de start van de week, denk ik.
+
+17
+00:02:30.945 --> 00:02:41.764
+Daan Smit: Dan hal Wageningen: daar hebben jullie 230 medewerkers in het systeem en 84 procent gebruikt de app minstens wekelijks.
+
+18
+00:02:42.664 --> 00:02:49.845
+Judith Nijland: Op hal Wageningen hebben we in de zomer veel invallers gehad, dat zie je terug.
+
+19
+00:02:52.345 --> 00:02:59.073
+Daan Smit: Ja ja, ik zie 4 open diensten die nog niet gevuld zijn voor volgende week.
+
+20
+00:03:03.173 --> 00:03:13.991
+Daan Smit: Dan hal Bunschoten: daar hebben jullie 137 medewerkers in het systeem en 73 procent gebruikt de app minstens wekelijks.
+
+21
+00:03:14.891 --> 00:03:20.891
+Judith Nijland: hal Bunschoten loopt goed, alleen de nachtdiensten blijven lastig.
+
+22
+00:03:24.191 --> 00:03:29.191
+Daan Smit: Daar zijn 11 medewerkers die nog nooit hebben ingelogd.
+
+23
+00:03:34.891 --> 00:03:41.618
+Daan Smit: Ticket 45584: traagheid op maandagochtend. Dat was binnen 26 uur opgelost.
+
+24
+00:03:45.718 --> 00:03:49.536
+Pieter van der Wal: Hm, klopt, Wouter had dat gemeld, denk ik.
+
+25
+00:03:50.436 --> 00:03:58.164
+Daan Smit: Ticket 48359: rooster van verkeerde week gepubliceerd. Dat was binnen 7 uur opgelost.
+
+26
+00:03:59.864 --> 00:04:05.227
+Pieter van der Wal: Even kijken, dat heeft ons wel een middag gekost, zeg maar.
+
+27
+00:04:08.527 --> 00:04:14.527
+Judith Nijland: Wordt er al gewerkt aan een overzicht van overuren per medewerker?
+
+28
+00:04:17.827 --> 00:04:24.645
+Daan Smit: Een overzicht van overuren per medewerker staat op de roadmap voor Q1 2027.
+
+29
+00:04:29.545 --> 00:04:35.818
+Judith Nijland: Wat Wouter graag zou willen is een koppeling met het toegangssysteem.
+
+30
+00:04:41.518 --> 00:04:47.064
+Daan Smit: Dat kan al deels, via beheer. Ik stuur Wouter de handleiding.
+
+31
+00:04:51.964 --> 00:04:57.055
+Judith Nijland: Kan beschikbaarheid voor zes weken vooruit eigenlijk al?
+
+32
+00:04:57.955 --> 00:05:04.500
+Daan Smit: Beschikbaarheid voor zes weken vooruit staat op de roadmap voor Q2 2027.
+
+33
+00:05:07.000 --> 00:05:09.000
+Judith Nijland: Hebben jullie een API?
+
+34
+00:05:10.700 --> 00:05:19.064
+Daan Smit: Ja, een REST-API met documentatie; voor jullie plan zijn 60 verzoeken per minuut toegestaan.
+
+35
+00:05:20.764 --> 00:05:25.673
+Judith Nijland: Zeker, kunnen we inloggen met onze Microsoft-accounts?
+
+36
+00:05:30.573 --> 00:05:38.755
+Daan Smit: Even kijken, ja, via SSO. Dat zit in Enterprise; bij Professional kan het als losse optie.
+
+37
+00:05:44.455 --> 00:05:47.000
+Judith Nijland: Dan nemen we dat mee met IT.
+
+38
+00:05:47.900 --> 00:05:58.355
+Daan Smit: Even de cijfers: jullie hebben nu 700 gebruikers op Tulpwerk Professional, tegen 5,63 euro per gebruiker per maand.
+
+39
+00:06:01.655 --> 00:06:04.018
+Daan Smit: Daarnaast Urenregistratie.
+
+40
+00:06:08.918 --> 00:06:11.100
+Pieter van der Wal: Ja, dat is het ongeveer.
+
+41
+00:06:14.400 --> 00:06:25.218
+Daan Smit: Dan hal Bunschoten: daar hebben jullie 245 medewerkers in het systeem en 83 procent gebruikt de app minstens wekelijks.
+
+42
+00:06:26.118 --> 00:06:31.573
+Judith Nijland: hal Bunschoten loopt goed, alleen de avonden blijven lastig.
+
+43
+00:06:35.673 --> 00:06:40.400
+Daan Smit: Er zijn daar 389 ruilverzoeken geweest dit kwartaal.
+
+44
+00:06:43.700 --> 00:06:54.518
+Daan Smit: Dan hal Wageningen: daar hebben jullie 210 medewerkers in het systeem en 68 procent gebruikt de app minstens wekelijks.
+
+45
+00:06:55.418 --> 00:07:02.145
+Judith Nijland: Zeker, daar zit nog een team dat liever papier heeft, Koen gaat ze helpen.
+
+46
+00:07:06.245 --> 00:07:12.336
+Daan Smit: Ik zie 3 open diensten die nog niet gevuld zijn voor volgende week.
+
+47
+00:07:16.436 --> 00:07:26.618
+Daan Smit: Dan hal Oost: daar hebben jullie 61 medewerkers in het systeem en 77 procent gebruikt de app minstens wekelijks.
+
+48
+00:07:27.518 --> 00:07:33.155
+Judith Nijland: Klopt. Annelies is daar de planner, die is er heel handig mee.
+
+49
+00:07:38.855 --> 00:07:43.764
+Daan Smit: Daar zijn 2 medewerkers die nog nooit hebben ingelogd.
+
+50
+00:07:48.664 --> 00:07:56.118
+Daan Smit: Ticket 43839: nieuwe medewerker kon niet inloggen. Dat was binnen 29 uur opgelost.
+
+51
+00:08:01.018 --> 00:08:05.655
+Pieter van der Wal: Goed, dat heeft ons wel een middag gekost, denk ik.
+
+52
+00:08:08.155 --> 00:08:16.245
+Daan Smit: Ticket 46093: ruilverzoek bleef hangen bij de teamleider. Dat was binnen 10 uur opgelost.
+
+53
+00:08:21.145 --> 00:08:22.945
+Pieter van der Wal: Ja, dat ging snel.
+
+54
+00:08:27.045 --> 00:08:32.409
+Judith Nijland: Kan een overzicht van overuren per medewerker eigenlijk al?
+
+55
+00:08:35.709 --> 00:08:43.073
+Daan Smit: Die neem ik mee naar ons productteam, het is de 5e keer dat we die vraag krijgen.
+
+56
+00:08:47.173 --> 00:08:51.445
+Judith Nijland: Kan roosters printen per afdeling eigenlijk al?
+
+57
+00:08:56.345 --> 00:09:02.073
+Daan Smit: Roosters printen per afdeling staat op de roadmap voor Q1 2027.
+
+58
+00:09:02.973 --> 00:09:08.336
+Judith Nijland: Wordt er al gewerkt aan een vaste weekpatroon per contract?
+
+59
+00:09:11.636 --> 00:09:19.455
+Daan Smit: Voor een vaste weekpatroon per contract hebben we een workaround, ik laat het zo zien.
+
+60
+00:09:21.955 --> 00:09:24.318
+Judith Nijland: Waar staan jullie servers?
+
+61
+00:09:29.218 --> 00:09:37.036
+Daan Smit: In twee datacenters in Nederland, met dagelijkse back-ups die 30 dagen bewaard worden.
+
+62
+00:09:39.536 --> 00:09:42.809
+Judith Nijland: Oké, wat gebeurt er bij een storing?
+
+63
+00:09:44.509 --> 00:09:53.418
+Daan Smit: Dan staat het op onze statuspagina en krijgt de beheerder een mail; kritiek binnen 30 minuten, hè.
+
+64
+00:09:54.318 --> 00:09:56.118
+Judith Nijland: Prima.
+
+65
+00:10:01.818 --> 00:10:12.273
+Daan Smit: Even de cijfers: jullie hebben nu 700 gebruikers op Tulpwerk Professional, tegen 5,63 euro per gebruiker per maand.
+
+66
+00:10:15.573 --> 00:10:17.936
+Daan Smit: Daarnaast Urenregistratie.
+
+67
+00:10:22.836 --> 00:10:27.382
+Pieter van der Wal: Hoeveel actieve gebruikers waren dat vorige maand?
+
+68
+00:10:29.082 --> 00:10:39.536
+Daan Smit: Dan hal Houten: daar hebben jullie 213 medewerkers in het systeem en 93 procent gebruikt de app minstens wekelijks.
+
+69
+00:10:42.836 --> 00:10:48.927
+Judith Nijland: Zeker, klopt. Wouter is daar de planner, die is er heel handig mee.
+
+70
+00:10:53.027 --> 00:11:01.664
+Daan Smit: Nou, de gemiddelde tijd om een rooster te publiceren is daar 2 dagen voor de start van de week.
+
+71
+00:11:05.764 --> 00:11:16.582
+Daan Smit: Dan hal Woudenberg: daar hebben jullie 152 medewerkers in het systeem en 65 procent gebruikt de app minstens wekelijks.
+
+72
+00:11:17.482 --> 00:11:24.664
+Judith Nijland: Op hal Woudenberg hebben we in de zomer veel invallers gehad, dat zie je terug.
+
+73
+00:11:27.164 --> 00:11:33.255
+Daan Smit: Ik zie 3 open diensten die nog niet gevuld zijn voor volgende week.
+
+74
+00:11:37.355 --> 00:11:48.173
+Daan Smit: Dan hal Bunschoten: daar hebben jullie 209 medewerkers in het systeem en 85 procent gebruikt de app minstens wekelijks.
+
+75
+00:11:49.073 --> 00:11:55.345
+Judith Nijland: Daar zit nog een team dat liever papier heeft, Wouter gaat ze helpen.
+
+76
+00:12:01.045 --> 00:12:07.136
+Daan Smit: Ik zie 5 open diensten die nog niet gevuld zijn voor volgende week.
+
+77
+00:12:11.236 --> 00:12:20.055
+Daan Smit: Ticket 46742: export naar de salarisadministratie mist een kolom. Dat was binnen 29 uur opgelost.
+
+78
+00:12:25.755 --> 00:12:31.027
+Pieter van der Wal: Even kijken, dat heeft ons wel een middag gekost, denk ik.
+
+79
+00:12:33.527 --> 00:12:40.164
+Daan Smit: Ticket 41682: traagheid op maandagochtend. Dat was binnen 1 uur opgelost.
+
+80
+00:12:43.464 --> 00:12:47.918
+Pieter van der Wal: Hm, dat heeft ons wel een middag gekost, denk ik.
+
+81
+00:12:48.818 --> 00:12:54.545
+Judith Nijland: Kan zelf ruilen zonder goedkeuring onder vier uur eigenlijk al?
+
+82
+00:12:55.445 --> 00:13:02.627
+Daan Smit: Zelf ruilen zonder goedkeuring onder vier uur staat op de roadmap voor Q1 2027.
+
+83
+00:13:05.127 --> 00:13:10.945
+Judith Nijland: Wat Koen graag zou willen is een vaste weekpatroon per contract.
+
+84
+00:13:12.645 --> 00:13:18.827
+Daan Smit: Een vaste weekpatroon per contract staat op de roadmap voor Q2 2027.
+
+85
+00:13:23.727 --> 00:13:30.000
+Judith Nijland: Kan een melding als iemand te veel uren dreigt te maken eigenlijk al?
+
+86
+00:13:35.700 --> 00:13:43.427
+Daan Smit: Een melding als iemand te veel uren dreigt te maken staat op de roadmap voor Q2 2027.
+
+87
+00:13:45.127 --> 00:13:47.127
+Judith Nijland: Hebben jullie een API?
+
+88
+00:13:48.827 --> 00:13:57.282
+Daan Smit: Ja, een REST-API met documentatie; voor jullie plan zijn 120 verzoeken per minuut toegestaan.
+
+89
+00:13:59.782 --> 00:14:01.582
+Judith Nijland: Prima.
+
+90
+00:14:07.282 --> 00:14:13.373
+Judith Nijland: Nou, kunnen flexkrachten ook in de app zonder volledig account, ja?
+
+91
+00:14:17.473 --> 00:14:26.836
+Daan Smit: Ja, met een gastaccount; die tellen mee als gebruiker als ze die maand ingepland zijn, als het goed is.
+
+92
+00:14:31.736 --> 00:14:42.191
+Daan Smit: Even de cijfers: jullie hebben nu 700 gebruikers op Tulpwerk Professional, tegen 5,63 euro per gebruiker per maand.
+
+93
+00:14:45.491 --> 00:14:47.855
+Daan Smit: Daarnaast Urenregistratie.
+
+94
+00:14:52.755 --> 00:14:56.936
+Pieter van der Wal: Dat klopt met wat wij hebben, als het goed is.
+
+95
+00:15:01.036 --> 00:15:11.309
+Daan Smit: Dan hal Oost: daar hebben jullie 221 medewerkers in het systeem en 71 procent gebruikt de app minstens wekelijks.
+
+96
+00:15:13.009 --> 00:15:18.100
+Judith Nijland: hal Oost loopt goed, alleen de weekenden blijven lastig.
+
+97
+00:15:19.000 --> 00:15:23.727
+Daan Smit: Er zijn daar 362 ruilverzoeken geweest dit kwartaal.
+
+98
+00:15:27.027 --> 00:15:37.845
+Daan Smit: Dan hal Bunschoten: daar hebben jullie 155 medewerkers in het systeem en 91 procent gebruikt de app minstens wekelijks.
+
+99
+00:15:38.745 --> 00:15:45.291
+Judith Nijland: Nou, daar zit nog een team dat liever papier heeft, Koen gaat ze helpen.
+
+100
+00:15:47.791 --> 00:15:55.973
+Daan Smit: De gemiddelde tijd om een rooster te publiceren is daar 9 dagen voor de start van de week.
+
+101
+00:16:01.673 --> 00:16:12.400
+Daan Smit: Dan hal Wageningen: daar hebben jullie 58 medewerkers in het systeem en 69 procent gebruikt de app minstens wekelijks.
+
+102
+00:16:18.100 --> 00:16:24.100
+Judith Nijland: hal Wageningen loopt goed, alleen de nachtdiensten blijven lastig.
+
+103
+00:16:27.400 --> 00:16:35.582
+Daan Smit: De gemiddelde tijd om een rooster te publiceren is daar 3 dagen voor de start van de week.
+
+104
+00:16:41.282 --> 00:16:51.100
+Pieter van der Wal: We hebben jullie offerte naast twee andere gelegd. Jullie zijn functioneel het sterkst, maar ook het duurst.
+
+105
+00:16:54.400 --> 00:16:56.855
+Daan Smit: Wat zou het verschil maken?
+
+106
+00:17:02.555 --> 00:17:07.918
+Pieter van der Wal: Korting op de abonnementsprijs en een lagere implementatie.
+
+107
+00:17:11.218 --> 00:17:17.764
+Daan Smit: Bij 24 maanden kan ik acht procent korting geven op de abonnementsprijs.
+
+108
+00:17:20.264 --> 00:17:26.991
+Daan Smit: De implementatie blijft € 12.000, daar zit de koppeling met jullie WMS in.
+
+109
+00:17:31.091 --> 00:17:34.727
+Judith Nijland: Hoe factureren jullie die implementatie?
+
+110
+00:17:39.627 --> 00:17:46.991
+Daan Smit: Eenmalig, bij de start. Het abonnement maandelijks via incasso vanaf 1 september.
+
+111
+00:17:51.091 --> 00:17:57.636
+Pieter van der Wal: Acht procent, 24 maanden, € 12.000 implementatie. Dat kan ik verdedigen.
+
+112
+00:18:00.136 --> 00:18:07.045
+Daan Smit: Ticket 47323: wachtwoord-reset komt niet aan. Dat was binnen 1 uur opgelost.
+
+113
+00:18:12.745 --> 00:18:16.473
+Pieter van der Wal: Daar hebben we niks meer van gemerkt, hè.
+
+114
+00:18:22.173 --> 00:18:29.991
+Daan Smit: Ticket 48737: rooster van verkeerde week gepubliceerd. Dat was binnen 10 uur opgelost.
+
+115
+00:18:32.491 --> 00:18:35.764
+Pieter van der Wal: Klopt, klopt, Wouter had dat gemeld.
+
+116
+00:18:37.464 --> 00:18:43.373
+Judith Nijland: Een wens van de planners: beschikbaarheid voor zes weken vooruit.
+
+117
+00:18:45.873 --> 00:18:51.236
+Daan Smit: Dat kan al deels, via beheer. Ik stuur Ilse de handleiding.
+
+118
+00:18:54.536 --> 00:18:59.445
+Judith Nijland: Een wens van de planners: verjaardagen in het rooster.
+
+119
+00:19:04.345 --> 00:19:09.891
+Daan Smit: Verjaardagen in het rooster staat op de roadmap voor Q3 2027.
+
+120
+00:19:14.791 --> 00:19:19.609
+Judith Nijland: Een wens van de planners: een donker thema in de app.
+
+121
+00:19:23.709 --> 00:19:30.800
+Daan Smit: Voor een donker thema in de app hebben we een workaround, ik laat het zo zien.
+
+122
+00:19:32.500 --> 00:19:37.409
+Judith Nijland: Kan dubbele diensten blokkeren eigenlijk al, zeg maar?
+
+123
+00:19:42.309 --> 00:19:50.945
+Daan Smit: Voor dubbele diensten blokkeren hebben we een workaround, ik laat het zo zien, als het goed is.
+
+124
+00:19:55.045 --> 00:20:03.136
+Daan Smit: Ticket 46800: ruilverzoek bleef hangen bij de teamleider. Dat was binnen 16 uur opgelost.
+
+125
+00:20:08.036 --> 00:20:13.400
+Pieter van der Wal: Nou, daar hebben we niks meer van gemerkt, als het goed is.
+
+126
+00:20:16.700 --> 00:20:24.518
+Daan Smit: Ticket 48278: rooster van verkeerde week gepubliceerd. Dat was binnen 10 uur opgelost.
+
+127
+00:20:27.018 --> 00:20:30.655
+Pieter van der Wal: Ja ja, klopt, Wouter had dat gemeld, ja.
+
+128
+00:20:35.555 --> 00:20:45.555
+Judith Nijland: Hm, kunnen we de koppeling met ons salarispakket ook dagelijks laten draaien in plaats van wekelijks, denk ik?
+
+129
+00:20:50.455 --> 00:20:59.364
+Daan Smit: Ja, de export kan op elk tijdstip ingepland worden; de meeste klanten doen het 's nachts om 3 uur.
+
+130
+00:21:00.264 --> 00:21:02.627
+Judith Nijland: Waar staan jullie servers?
+
+131
+00:21:07.527 --> 00:21:15.891
+Daan Smit: Goed, in twee datacenters in Nederland, met dagelijkse back-ups die 30 dagen bewaard worden.
+
+132
+00:21:17.591 --> 00:21:19.955
+Judith Nijland: Waar staan jullie servers?
+
+133
+00:21:24.855 --> 00:21:35.400
+Daan Smit: Even kijken, in twee datacenters in Nederland, met dagelijkse back-ups die 30 dagen bewaard worden, als het goed is.
+
+134
+00:21:39.500 --> 00:21:41.300
+Judith Nijland: Prima.
+
+135
+00:21:47.000 --> 00:21:54.364
+Judith Nijland: Goed, kunnen flexkrachten ook in de app zonder volledig account, als het goed is?
+
+136
+00:21:58.464 --> 00:22:06.645
+Daan Smit: Ja, ja, met een gastaccount; die tellen mee als gebruiker als ze die maand ingepland zijn.
+
+137
+00:22:12.345 --> 00:22:15.345
+Judith Nijland: Oké, dat is goed om te weten, hè.
+
+138
+00:22:20.245 --> 00:22:23.518
+Judith Nijland: Nou, wat gebeurt er bij een storing?
+
+139
+00:22:25.218 --> 00:22:35.218
+Daan Smit: Klopt, dan staat het op onze statuspagina en krijgt de beheerder een mail; kritiek binnen 30 minuten, snap je.
+
+140
+00:22:40.118 --> 00:22:44.209
+Judith Nijland: Dan nemen we dat mee met IT, als het goed is.
+
+141
+00:22:47.509 --> 00:22:49.509
+Judith Nijland: Hebben jullie een API?
+
+142
+00:22:51.209 --> 00:22:59.573
+Daan Smit: Ja, een REST-API met documentatie; voor jullie plan zijn 60 verzoeken per minuut toegestaan.
+
+143
+00:23:01.273 --> 00:23:05.909
+Judith Nijland: Hm, werkt de app ook op oudere telefoons, zeg maar?
+
+144
+00:23:08.409 --> 00:23:14.318
+Daan Smit: Vanaf Android 12 en iOS 16; daaronder krijgen mensen een melding.
+
+145
+00:23:16.818 --> 00:23:19.182
+Judith Nijland: Waar staan jullie servers?
+
+146
+00:23:24.082 --> 00:23:32.264
+Daan Smit: Ja, in twee datacenters in Nederland, met dagelijkse back-ups die 35 dagen bewaard worden.
+
+147
+00:23:37.964 --> 00:23:45.782
+Daan Smit: Ticket 40505: rooster van verkeerde week gepubliceerd. Dat was binnen 13 uur opgelost.
+
+148
+00:23:48.282 --> 00:23:52.464
+Pieter van der Wal: Precies, daar hebben we niks meer van gemerkt.
+
+149
+00:23:56.564 --> 00:24:05.382
+Daan Smit: Ticket 47291: export naar de salarisadministratie mist een kolom. Dat was binnen 28 uur opgelost.
+
+150
+00:24:11.082 --> 00:24:12.882
+Pieter van der Wal: Ja, dat ging snel.
+
+151
+00:24:16.982 --> 00:24:21.982
+Judith Nijland: Een wens van de planners: pauzes automatisch berekenen.
+
+152
+00:24:27.682 --> 00:24:35.045
+Daan Smit: Die neem ik mee naar ons productteam, het is de 9e keer dat we die vraag krijgen.
+
+153
+00:24:39.145 --> 00:24:44.055
+Judith Nijland: Nou, kan dubbele diensten blokkeren eigenlijk al hoor?
+
+154
+00:24:48.955 --> 00:24:56.318
+Daan Smit: Die neem ik mee naar ons productteam, het is de 4e keer dat we die vraag krijgen.
+
+155
+00:25:00.418 --> 00:25:06.600
+Daan Smit: Op de roadmap voor Q4 staat de Duitse vertaling van de verlofmodule.
+
+156
+00:25:11.500 --> 00:25:15.591
+Pieter van der Wal: Nou, daar zijn we benieuwd naar, in principe.
+
+157
+00:25:18.891 --> 00:25:27.800
+Daan Smit: Op de roadmap voor Q4 staat een budgetmodule waarmee je bezetting naast het personeelsbudget ziet.
+
+158
+00:25:28.700 --> 00:25:30.500
+Pieter van der Wal: Kost dat extra?
+
+159
+00:25:32.200 --> 00:25:38.200
+Judith Nijland: Nou, mijn verbinding hapert even, hoorden jullie dat, in principe?
+
+160
+00:25:41.500 --> 00:25:43.409
+Daan Smit: Ja, je viel even weg.
+
+161
+00:25:44.309 --> 00:25:51.855
+Pieter van der Wal: Jullie zitten toch aan de Biltstraat? Daar heb ik vroeger gewoond, als het goed is.
+
+162
+00:25:57.555 --> 00:26:01.645
+Daan Smit: Ja, klopt, vlak bij het Griftpark, eigenlijk.
+
+163
+00:26:04.945 --> 00:26:09.309
+Judith Nijland: Sorry, er komt net iemand binnen, momentje hoor.
+
+164
+00:26:15.009 --> 00:26:16.809
+Daan Smit: Geen haast.
+
+165
+00:26:20.909 --> 00:26:24.909
+Pieter van der Wal: Eh, hoe groot is Tulpwerk nu eigenlijk hoor?
+
+166
+00:26:27.409 --> 00:26:30.500
+Daan Smit: Hm, klopt, vlak bij het Griftpark.
+
+167
+00:26:36.200 --> 00:26:43.200
+Daan Smit: Ticket 48322: feestdagen niet goed ingeladen. Dat was binnen 14 uur opgelost.
+
+168
+00:26:44.100 --> 00:26:48.282
+Pieter van der Wal: Dat heeft ons wel een middag gekost, zeg maar.
+
+169
+00:26:52.382 --> 00:27:00.291
+Daan Smit: Ticket 48227: toeslag voor zondagnacht dubbel berekend. Dat was binnen 30 uur opgelost.
+
+170
+00:27:03.591 --> 00:27:05.391
+Pieter van der Wal: Ja, dat ging snel.
+
+171
+00:27:09.491 --> 00:27:20.309
+Daan Smit: Dan hal Woudenberg: daar hebben jullie 141 medewerkers in het systeem en 69 procent gebruikt de app minstens wekelijks.
+
+172
+00:27:21.209 --> 00:27:26.845
+Judith Nijland: Klopt. Annelies is daar de planner, die is er heel handig mee.
+
+173
+00:27:32.545 --> 00:27:41.455
+Daan Smit: Ja nee, de gemiddelde tijd om een rooster te publiceren is daar 8 dagen voor de start van de week.
+
+174
+00:27:42.355 --> 00:27:53.173
+Daan Smit: Dan hal Wageningen: daar hebben jullie 241 medewerkers in het systeem en 63 procent gebruikt de app minstens wekelijks.
+
+175
+00:27:54.073 --> 00:28:01.255
+Judith Nijland: Op hal Wageningen hebben we in de zomer veel invallers gehad, dat zie je terug.
+
+176
+00:28:03.755 --> 00:28:08.482
+Daan Smit: Er zijn daar 241 ruilverzoeken geweest dit kwartaal.
+
+177
+00:28:11.782 --> 00:28:17.509
+Judith Nijland: Wat Koen graag zou willen is goedkeuring door twee teamleiders.
+
+178
+00:28:18.409 --> 00:28:25.864
+Daan Smit: Die neem ik mee naar ons productteam, het is de 11e keer dat we die vraag krijgen.
+
+179
+00:28:30.764 --> 00:28:36.491
+Judith Nijland: Wat Annelies graag zou willen is roosters printen per afdeling.
+
+180
+00:28:37.391 --> 00:28:43.118
+Daan Smit: Roosters printen per afdeling staat op de roadmap voor Q2 2027.
+
+181
+00:28:44.018 --> 00:28:51.382
+Daan Smit: Ticket 44991: nieuwe medewerker kon niet inloggen. Dat was binnen 1 uur opgelost.
+
+182
+00:28:55.482 --> 00:28:59.936
+Pieter van der Wal: Ja, dat heeft ons wel een middag gekost, denk ik.
+
+183
+00:29:00.836 --> 00:29:09.655
+Daan Smit: Ticket 41600: export naar de salarisadministratie mist een kolom. Dat was binnen 20 uur opgelost.
+
+184
+00:29:15.355 --> 00:29:19.355
+Pieter van der Wal: Klopt, daar hebben we niks meer van gemerkt.
+
+185
+00:29:21.855 --> 00:29:30.582
+Daan Smit: Ticket 48210: export naar de salarisadministratie mist een kolom. Dat was binnen 6 uur opgelost.
+
+186
+00:29:35.482 --> 00:29:39.300
+Pieter van der Wal: Goed, dat heeft ons wel een middag gekost.
+
+187
+00:29:40.200 --> 00:29:48.109
+Daan Smit: Ticket 43148: toeslag voor zondagnacht dubbel berekend. Dat was binnen 13 uur opgelost.
+
+188
+00:29:51.409 --> 00:29:55.045
+Pieter van der Wal: Eh, dat heeft ons wel een middag gekost.
+
+189
+00:29:59.945 --> 00:30:07.036
+Daan Smit: Nou, op de roadmap voor Q3 staat slimmere suggesties bij open diensten, toch?.
+
+190
+00:30:08.736 --> 00:30:12.464
+Pieter van der Wal: Precies, daar zijn we benieuwd naar hoor.
+
+191
+00:30:18.164 --> 00:30:27.982
+Daan Smit: Op de roadmap voor Q1 staat een budgetmodule waarmee je bezetting naast het personeelsbudget ziet, zeg maar.
+
+192
+00:30:31.282 --> 00:30:33.082
+Pieter van der Wal: Interessant.
+
+193
+00:30:37.982 --> 00:30:44.982
+Daan Smit: Ticket 48340: wachtwoord-reset komt niet aan. Dat was binnen 19 uur opgelost.
+
+194
+00:30:45.882 --> 00:30:47.682
+Pieter van der Wal: Ja, dat ging snel.
+
+195
+00:30:51.782 --> 00:30:59.509
+Daan Smit: Ticket 44741: rooster van verkeerde week gepubliceerd. Dat was binnen 9 uur opgelost.
+
+196
+00:31:01.209 --> 00:31:03.009
+Pieter van der Wal: Ja, dat ging snel.
+
+197
+00:31:07.109 --> 00:31:15.927
+Daan Smit: Ticket 41494: export naar de salarisadministratie mist een kolom. Dat was binnen 30 uur opgelost.
+
+198
+00:31:21.627 --> 00:31:24.173
+Pieter van der Wal: Klopt, Joris had dat gemeld.
+
+199
+00:31:25.073 --> 00:31:32.073
+Daan Smit: Ticket 48132: wachtwoord-reset komt niet aan. Dat was binnen 27 uur opgelost.
+
+200
+00:31:32.973 --> 00:31:36.700
+Pieter van der Wal: Daar hebben we niks meer van gemerkt, ja.
+
+201
+00:31:42.400 --> 00:31:46.036
+Judith Nijland: Precies, wat gebeurt er bij een storing?
+
+202
+00:31:50.936 --> 00:32:00.845
+Daan Smit: Hm, dan staat het op onze statuspagina en krijgt de beheerder een mail; kritiek binnen 30 minuten, eigenlijk.
+
+203
+00:32:04.945 --> 00:32:08.400
+Judith Nijland: Oké, dat is goed om te weten, snap je.
+
+204
+00:32:11.700 --> 00:32:18.427
+Judith Nijland: Zeker, kunnen teamleiders alleen hun eigen afdeling zien, als het goed is?
+
+205
+00:32:22.527 --> 00:32:29.436
+Daan Smit: Goed, ja, met rollen per afdeling. Dat stellen we samen in, als het goed is.
+
+206
+00:32:35.136 --> 00:32:43.136
+Daan Smit: Ticket 43017: ruilverzoek bleef hangen bij de teamleider. Dat was binnen 3 uur opgelost.
+
+207
+00:32:47.236 --> 00:32:51.236
+Pieter van der Wal: Klopt, Annelies had dat gemeld, in principe.
+
+208
+00:32:53.736 --> 00:33:01.645
+Daan Smit: Ticket 45509: toeslag voor zondagnacht dubbel berekend. Dat was binnen 24 uur opgelost.
+
+209
+00:33:04.945 --> 00:33:06.745
+Pieter van der Wal: Ja, dat ging snel.
+
+210
+00:33:10.845 --> 00:33:17.391
+Judith Nijland: Wat Annelies graag zou willen is beschikbaarheid voor zes weken vooruit.
+
+211
+00:33:19.891 --> 00:33:26.255
+Daan Smit: Ja ja, dat kan al deels, via beheer. Ik stuur Annelies de handleiding.
+
+212
+00:33:27.155 --> 00:33:34.245
+Judith Nijland: Een wens van de planners: een melding als iemand te veel uren dreigt te maken.
+
+213
+00:33:35.945 --> 00:33:43.400
+Daan Smit: Die neem ik mee naar ons productteam, het is de 13e keer dat we die vraag krijgen.
+
+214
+00:33:48.300 --> 00:33:56.118
+Daan Smit: Ticket 41170: rooster van verkeerde week gepubliceerd. Dat was binnen 15 uur opgelost.
+
+215
+00:33:58.618 --> 00:34:01.073
+Pieter van der Wal: Klopt, Ilse had dat gemeld.
+
+216
+00:34:06.773 --> 00:34:14.682
+Daan Smit: Ticket 44849: toeslag voor zondagnacht dubbel berekend. Dat was binnen 25 uur opgelost.
+
+217
+00:34:17.982 --> 00:34:23.436
+Pieter van der Wal: Even kijken, daar hebben we niks meer van gemerkt, zeg maar.
+
+218
+00:34:27.536 --> 00:34:30.991
+Judith Nijland: Ja ja, wat gebeurt er bij een storing?
+
+219
+00:34:34.291 --> 00:34:44.018
+Daan Smit: Dan staat het op onze statuspagina en krijgt de beheerder een mail; kritiek binnen 30 minuten, in principe.
+
+220
+00:34:46.518 --> 00:34:51.973
+Judith Nijland: Precies, hoe lang bewaren jullie de gewerkte uren, zeg maar?
+
+221
+00:34:56.073 --> 00:35:04.618
+Daan Smit: Precies, zolang de overeenkomst loopt, en daarna nog dertig dagen voor de export, in principe.
+
+222
+00:35:07.918 --> 00:35:14.918
+Daan Smit: Ticket 44500: wachtwoord-reset komt niet aan. Dat was binnen 29 uur opgelost.
+
+223
+00:35:15.818 --> 00:35:20.091
+Pieter van der Wal: Oké, daar hebben we niks meer van gemerkt hoor.
+
+224
+00:35:24.991 --> 00:35:31.627
+Daan Smit: Ticket 43561: traagheid op maandagochtend. Dat was binnen 9 uur opgelost.
+
+225
+00:35:34.927 --> 00:35:36.727
+Pieter van der Wal: Ja, dat ging snel.
+
+226
+00:35:40.827 --> 00:35:43.645
+Judith Nijland: Ik moet om 14:30 weg, trouwens.
+
+227
+00:35:46.945 --> 00:35:48.745
+Daan Smit: Geen haast.
+
+228
+00:35:52.845 --> 00:35:59.482
+Pieter van der Wal: Ja ja, jullie zitten toch aan de Biltstraat? Daar heb ik vroeger gewoond.
+
+229
+00:36:02.782 --> 00:36:07.691
+Daan Smit: Zeker, ja, we staan er met een stand, als het goed is.
+
+230
+00:36:12.591 --> 00:36:18.500
+Daan Smit: Op de roadmap voor Q3 staat een rapport met verzuim per afdeling.
+
+231
+00:36:21.000 --> 00:36:22.800
+Pieter van der Wal: Interessant.
+
+232
+00:36:27.700 --> 00:36:33.700
+Daan Smit: Op de roadmap voor Q4 staat slimmere suggesties bij open diensten.
+
+233
+00:36:37.000 --> 00:36:38.800
+Pieter van der Wal: Interessant.
+
+234
+00:36:43.700 --> 00:36:53.336
+Judith Nijland: Precies, kunnen we de koppeling met ons salarispakket ook dagelijks laten draaien in plaats van wekelijks?
+
+235
+00:36:55.036 --> 00:37:03.945
+Daan Smit: Ja, de export kan op elk tijdstip ingepland worden; de meeste klanten doen het 's nachts om 1 uur.
+
+236
+00:37:04.845 --> 00:37:07.845
+Judith Nijland: Nou, dan nemen we dat mee met IT.
+
+237
+00:37:12.745 --> 00:37:16.291
+Judith Nijland: Ja, wat gebeurt er bij een storing, ja?
+
+238
+00:37:20.391 --> 00:37:30.300
+Daan Smit: Eh, dan staat het op onze statuspagina en krijgt de beheerder een mail; kritiek binnen 30 minuten, eigenlijk.
+
+239
+00:37:34.400 --> 00:37:36.200
+Judith Nijland: Prima.
+
+240
+00:37:41.900 --> 00:37:50.445
+Daan Smit: Volgende stappen: ik stuur vandaag de samenvatting, en we plannen een vervolg rond 28-08-2026.
+
+241
+00:37:53.745 --> 00:37:56.836
+Pieter van der Wal: Kan het in de week van 04-09-2026?
+
+242
+00:38:02.536 --> 00:38:07.809
+Daan Smit: Top. Wouter krijgt van mij ook de link naar de kennisbank.
+
+243
+00:38:10.309 --> 00:38:19.309
+Daan Smit: Zeker, dan vat ik even samen wat we hebben afgesproken, dan zet ik dat ook in de mail, in principe.
+
+244
+00:38:21.009 --> 00:38:22.809
+Pieter van der Wal: Graag.
+
+245
+00:38:28.509 --> 00:38:38.327
+Daan Smit: Ja nee, ik stuur jullie vandaag of morgen een samenvatting, en dan spreken we elkaar weer zoals afgesproken.
+
+246
+00:38:41.627 --> 00:38:44.536
+Pieter van der Wal: Zeker, prima. Dank voor je tijd.
+
+247
+00:38:48.636 --> 00:38:52.545
+Judith Nijland: Zeker, dank je wel, fijne dag nog, denk ik.
+
+248
+00:38:54.245 --> 00:38:56.245
+Daan Smit: Jullie ook, tot ziens.

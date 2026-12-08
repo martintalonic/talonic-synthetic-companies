@@ -1,0 +1,95 @@
+[
+    {
+        "client_msg_id": "030da783-38ed-4829-a243-b46d61b19561",
+        "type": "message",
+        "text": "Wie heeft maandag een plekje in de auto naar de klant in Hovenier Plus?",
+        "user": "U0C55DF0315",
+        "ts": "1782837578.364106",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "29bf5",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Wie heeft maandag een plekje in de auto naar de klant in Hovenier Plus?"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "bc06bba36bf9",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/7737e357caa8_72.png",
+            "first_name": "Eva",
+            "real_name": "Eva Meijer",
+            "display_name": "eva",
+            "team": "T03TWRKUTR",
+            "name": "eva.meijer",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "replies": [
+            {
+                "user": "U01EE40CD49",
+                "ts": "1782837938.866659"
+            }
+        ],
+        "thread_ts": "1782837578.364106",
+        "reply_count": 1,
+        "reply_users": [
+            "U01EE40CD49"
+        ],
+        "reply_users_count": 1,
+        "latest_reply": "1782837938.866659",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "517e0379-55ab-4281-a554-a1f9f43dc26c",
+        "type": "message",
+        "text": "🎉",
+        "user": "U01EE40CD49",
+        "ts": "1782837938.866659",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "12a72",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "🎉"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "134148e9ff05",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/b72a2cc70090_72.png",
+            "first_name": "Femke",
+            "real_name": "Femke Visser",
+            "display_name": "femke",
+            "team": "T03TWRKUTR",
+            "name": "femke.visser",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1782837578.364106",
+        "parent_user_id": "U0C55DF0315"
+    }
+]

@@ -1,0 +1,155 @@
+[
+    {
+        "client_msg_id": "f41c41f2-f960-42f0-a34f-353a9030e3cb",
+        "type": "message",
+        "text": "On-call handover: rustige nacht, 1 alert op payroll-export. 🙏 (TW-4045)",
+        "user": "U0CE9799799",
+        "ts": "1785066829.623828",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "fbb06",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "On-call handover: rustige nacht, 1 alert op payroll-export. 🙏 (TW-4045)"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "7e034f98533c",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/5b238c9dad5c_72.png",
+            "first_name": "Yara",
+            "real_name": "Yara Haddou",
+            "display_name": "yara",
+            "team": "T03TWRKUTR",
+            "name": "yara.haddou",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "reactions": [
+            {
+                "name": "100",
+                "users": [
+                    "U01EE40CD49",
+                    "U06D9CCB004"
+                ],
+                "count": 2
+            }
+        ]
+    },
+    {
+        "client_msg_id": "f1492850-d9bd-4f5f-ab4f-d979dd4435c4",
+        "type": "message",
+        "text": "Load test op payroll-export: 33k requests/min zonder errors. 🙏 (TW-3394)",
+        "user": "U0E67465B7A",
+        "ts": "1785068971.739896",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "fee07",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Load test op payroll-export: 33k requests/min zonder errors. 🙏 (TW-3394)"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "8cd42f72263d",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/33154ddd1b02_72.png",
+            "first_name": "Noor",
+            "real_name": "Noor Peters",
+            "display_name": "noor",
+            "team": "T03TWRKUTR",
+            "name": "noor.peters",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "reactions": [
+            {
+                "name": "muscle",
+                "users": [
+                    "U0C5EC84A7C",
+                    "U0063885E46",
+                    "U06D9CCB004",
+                    "U00779D7A76"
+                ],
+                "count": 4
+            }
+        ],
+        "replies": [
+            {
+                "user": "U0D09516D09",
+                "ts": "1785069871.452385"
+            }
+        ],
+        "thread_ts": "1785068971.739896",
+        "reply_count": 1,
+        "reply_users": [
+            "U0D09516D09"
+        ],
+        "reply_users_count": 1,
+        "latest_reply": "1785069871.452385",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "92e6fda5-7ce1-4eb8-a468-a4579986930e",
+        "type": "message",
+        "text": "Approved, één nitpick.",
+        "user": "U0D09516D09",
+        "ts": "1785069871.452385",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "8c8e2",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Approved, één nitpick."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "a00982e93c56",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/08fea159084f_72.png",
+            "first_name": "Jesse",
+            "real_name": "Jesse Kok",
+            "display_name": "jesse",
+            "team": "T03TWRKUTR",
+            "name": "jesse.kok",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1785068971.739896",
+        "parent_user_id": "U0E67465B7A"
+    }
+]

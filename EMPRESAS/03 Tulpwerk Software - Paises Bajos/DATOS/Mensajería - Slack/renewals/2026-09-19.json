@@ -1,0 +1,72 @@
+[
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "✅ Renewal closed won: *Pflegedienst Rheinaue - verlenging 2026*",
+        "ts": "1789811220.089172",
+        "bot_id": "B03HUBSP0T1",
+        "username": "HubSpot",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03hubsp0t1_48.png"
+        },
+        "attachments": [
+            {
+                "fallback": "Pflegedienst Rheinaue - verlenging 2026",
+                "color": "#00BDA5",
+                "title": "Pflegedienst Rheinaue - verlenging 2026",
+                "fields": [
+                    {
+                        "title": "Amount",
+                        "value": "€46,051.20",
+                        "short": true
+                    },
+                    {
+                        "title": "Deal owner",
+                        "value": "Mehmet Yildiz",
+                        "short": true
+                    },
+                    {
+                        "title": "Stage",
+                        "value": "Closed won - verlengd",
+                        "short": true
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "✅ Renewal closed won: *Korenaar Bakkers - verlenging 2026*",
+        "ts": "1789830060.532280",
+        "bot_id": "B03HUBSP0T1",
+        "username": "HubSpot",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03hubsp0t1_48.png"
+        },
+        "attachments": [
+            {
+                "fallback": "Korenaar Bakkers - verlenging 2026",
+                "color": "#00BDA5",
+                "title": "Korenaar Bakkers - verlenging 2026",
+                "fields": [
+                    {
+                        "title": "Amount",
+                        "value": "€15,753.60",
+                        "short": true
+                    },
+                    {
+                        "title": "Deal owner",
+                        "value": "Lisa van Leeuwen",
+                        "short": true
+                    },
+                    {
+                        "title": "Stage",
+                        "value": "Closed won - verlengd",
+                        "short": true
+                    }
+                ]
+            }
+        ]
+    }
+]

@@ -1,0 +1,54 @@
+[
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "🚀 Deal won: *Sonnenkinder Kita - uitbreiding 06-2026*",
+        "ts": "1780305780.758543",
+        "bot_id": "B03HUBSP0T1",
+        "username": "HubSpot",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03hubsp0t1_48.png"
+        },
+        "attachments": [
+            {
+                "fallback": "Sonnenkinder Kita - uitbreiding 06-2026",
+                "color": "#00BDA5",
+                "title": "Sonnenkinder Kita - uitbreiding 06-2026",
+                "fields": [
+                    {
+                        "title": "Amount",
+                        "value": "€2,948.40",
+                        "short": true
+                    },
+                    {
+                        "title": "Deal owner",
+                        "value": "Tim Verhoeven",
+                        "short": true
+                    },
+                    {
+                        "title": "Pipeline",
+                        "value": "Expansion",
+                        "short": true
+                    },
+                    {
+                        "title": "Close date",
+                        "value": "2026-06-01",
+                        "short": true
+                    }
+                ]
+            }
+        ],
+        "reactions": [
+            {
+                "name": "tada",
+                "users": [
+                    "U01EE40CD49",
+                    "U0D1BFEB69C",
+                    "U03700C2818",
+                    "U03A19F0B68"
+                ],
+                "count": 4
+            }
+        ]
+    }
+]

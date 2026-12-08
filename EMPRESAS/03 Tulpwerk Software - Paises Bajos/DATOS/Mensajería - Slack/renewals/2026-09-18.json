@@ -1,0 +1,37 @@
+[
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "✅ Renewal closed won: *Zuidkust Paviljoens - verlenging 2026*",
+        "ts": "1789733820.382412",
+        "bot_id": "B03HUBSP0T1",
+        "username": "HubSpot",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03hubsp0t1_48.png"
+        },
+        "attachments": [
+            {
+                "fallback": "Zuidkust Paviljoens - verlenging 2026",
+                "color": "#00BDA5",
+                "title": "Zuidkust Paviljoens - verlenging 2026",
+                "fields": [
+                    {
+                        "title": "Amount",
+                        "value": "€28,005.24",
+                        "short": true
+                    },
+                    {
+                        "title": "Deal owner",
+                        "value": "Thijs de Boer",
+                        "short": true
+                    },
+                    {
+                        "title": "Stage",
+                        "value": "Closed won - verlengd",
+                        "short": true
+                    }
+                ]
+            }
+        ]
+    }
+]

@@ -1,0 +1,338 @@
+[
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "💸 Payout of €412,481.67 has been paid to your bank account ending in 0366",
+        "ts": "1789444920.252668",
+        "bot_id": "B03STR1PE02",
+        "username": "Stripe",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03str1pe02_48.png"
+        }
+    },
+    {
+        "client_msg_id": "678ef774-3ccb-49ed-a5db-f42dd393a321",
+        "type": "message",
+        "text": "Kan iemand de kostenplaats van Fleur checken?",
+        "user": "U0B754AD7BA",
+        "ts": "1789470238.296297",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "661e7",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Kan iemand de kostenplaats van Fleur checken?"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "2f6e531ddee8",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/8d75c251541b_72.png",
+            "first_name": "Sophie",
+            "real_name": "Sophie Brouwer",
+            "display_name": "sophie",
+            "team": "T03TWRKUTR",
+            "name": "sophie.brouwer",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "edited": {
+            "user": "U0B754AD7BA",
+            "ts": "1789470340.296297"
+        },
+        "files": [
+            {
+                "id": "F06C0BF1076",
+                "created": 1789470238,
+                "timestamp": 1789470238,
+                "name": "export_09-15.csv",
+                "title": "export_09-15.csv",
+                "mimetype": "text/csv",
+                "filetype": "csv",
+                "user": "U0B754AD7BA",
+                "size": 179027,
+                "mode": "hosted",
+                "is_external": false,
+                "url_private": "https://files.slack.com/files-pri/T03TWRKUTR-F06C0BF1076/x"
+            }
+        ],
+        "upload": false,
+        "replies": [
+            {
+                "user": "U0B754AD7BA",
+                "ts": "1789470718.646641"
+            }
+        ],
+        "thread_ts": "1789470238.296297",
+        "reply_count": 1,
+        "reply_users": [
+            "U0B754AD7BA"
+        ],
+        "reply_users_count": 1,
+        "latest_reply": "1789470718.646641",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "b55bb194-5ad2-4434-a1a1-2a59a1ef2ad7",
+        "type": "message",
+        "text": "Ik kijk morgen.",
+        "user": "U0B754AD7BA",
+        "ts": "1789470718.646641",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "71b6b",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Ik kijk morgen."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "2f6e531ddee8",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/8d75c251541b_72.png",
+            "first_name": "Sophie",
+            "real_name": "Sophie Brouwer",
+            "display_name": "sophie",
+            "team": "T03TWRKUTR",
+            "name": "sophie.brouwer",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1789470238.296297",
+        "parent_user_id": "U0B754AD7BA"
+    },
+    {
+        "client_msg_id": "b69e20d7-8744-40e0-a23c-88f56678a6a7",
+        "type": "message",
+        "text": "<@U0213ACA917> Inkoopfacturen van deze week zijn geboekt.",
+        "user": "U0856E277BA",
+        "ts": "1789490268.385448",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "0e5e2",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "<@U0213ACA917> Inkoopfacturen van deze week zijn geboekt."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "a76132982ed3",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/2192d5f072f8_72.png",
+            "first_name": "Ruben",
+            "real_name": "Ruben Janssen",
+            "display_name": "ruben",
+            "team": "T03TWRKUTR",
+            "name": "ruben.janssen",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "reactions": [
+            {
+                "name": "thinking_face",
+                "users": [
+                    "U0F1287C54F",
+                    "U0C55DF0315",
+                    "U0213ACA917"
+                ],
+                "count": 3
+            }
+        ],
+        "replies": [
+            {
+                "user": "U0B754AD7BA",
+                "ts": "1789492548.612931"
+            },
+            {
+                "user": "U0856E277BA",
+                "ts": "1789494108.798419"
+            },
+            {
+                "user": "U0856E277BA",
+                "ts": "1789495668.864711"
+            }
+        ],
+        "thread_ts": "1789490268.385448",
+        "reply_count": 3,
+        "reply_users": [
+            "U0B754AD7BA",
+            "U0856E277BA"
+        ],
+        "reply_users_count": 2,
+        "latest_reply": "1789495668.864711",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "fe0318f6-a265-4ced-aea6-2cd0f488dd51",
+        "type": "message",
+        "text": "Gedaan.",
+        "user": "U0B754AD7BA",
+        "ts": "1789492548.612931",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "5957c",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Gedaan."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "2f6e531ddee8",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/8d75c251541b_72.png",
+            "first_name": "Sophie",
+            "real_name": "Sophie Brouwer",
+            "display_name": "sophie",
+            "team": "T03TWRKUTR",
+            "name": "sophie.brouwer",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1789490268.385448",
+        "parent_user_id": "U0856E277BA"
+    },
+    {
+        "client_msg_id": "c2be3ae8-642d-4492-a67d-59a4d3f98b05",
+        "type": "message",
+        "text": "Ik kijk morgen.",
+        "user": "U0856E277BA",
+        "ts": "1789494108.798419",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "f511c",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Ik kijk morgen."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "a76132982ed3",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/2192d5f072f8_72.png",
+            "first_name": "Ruben",
+            "real_name": "Ruben Janssen",
+            "display_name": "ruben",
+            "team": "T03TWRKUTR",
+            "name": "ruben.janssen",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1789490268.385448",
+        "parent_user_id": "U0856E277BA",
+        "reactions": [
+            {
+                "name": "+1",
+                "users": [
+                    "U0856E277BA"
+                ],
+                "count": 1
+            }
+        ]
+    },
+    {
+        "client_msg_id": "7c94738c-ff1a-4e39-ac2f-114407bb937e",
+        "type": "message",
+        "text": "Check.",
+        "user": "U0856E277BA",
+        "ts": "1789495668.864711",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "66608",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Check."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "a76132982ed3",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/2192d5f072f8_72.png",
+            "first_name": "Ruben",
+            "real_name": "Ruben Janssen",
+            "display_name": "ruben",
+            "team": "T03TWRKUTR",
+            "name": "ruben.janssen",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1789490268.385448",
+        "parent_user_id": "U0856E277BA",
+        "reactions": [
+            {
+                "name": "+1",
+                "users": [
+                    "U0856E277BA"
+                ],
+                "count": 1
+            }
+        ]
+    }
+]

@@ -1,0 +1,159 @@
+[
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "💸 Payout of €387,070.90 has been paid to your bank account ending in 0366",
+        "ts": "1787025720.435146",
+        "bot_id": "B03STR1PE02",
+        "username": "Stripe",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03str1pe02_48.png"
+        }
+    },
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "❌ Payment failed: €1,277.28 from Restaurantgroep De Gouden Leeuw BV for invoice 1D8E14BB-0030 (insufficient_funds)",
+        "ts": "1787042100.114155",
+        "bot_id": "B03STR1PE02",
+        "username": "Stripe",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03str1pe02_48.png"
+        }
+    },
+    {
+        "client_msg_id": "8c104420-1a8c-4815-a045-e90d917dc76d",
+        "type": "message",
+        "text": "Iemand een PO-nummer voor Netjes Facility? Hun crediteurenadministratie vraagt erom",
+        "user": "U0856E277BA",
+        "ts": "1787044380.177475",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "c0eb4",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Iemand een PO-nummer voor Netjes Facility? Hun crediteurenadministratie vraagt erom"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "a76132982ed3",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/2192d5f072f8_72.png",
+            "first_name": "Ruben",
+            "real_name": "Ruben Janssen",
+            "display_name": "ruben",
+            "team": "T03TWRKUTR",
+            "name": "ruben.janssen",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        }
+    },
+    {
+        "client_msg_id": "6e3ab82d-1572-43a9-a45d-d741b6432357",
+        "type": "message",
+        "text": "Declaraties graag voor de 11e indienen.",
+        "user": "U0B754AD7BA",
+        "ts": "1787047085.823769",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "7e8a7",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Declaraties graag voor de 11e indienen."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "2f6e531ddee8",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/8d75c251541b_72.png",
+            "first_name": "Sophie",
+            "real_name": "Sophie Brouwer",
+            "display_name": "sophie",
+            "team": "T03TWRKUTR",
+            "name": "sophie.brouwer",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "reactions": [
+            {
+                "name": "100",
+                "users": [
+                    "U07753C90FF",
+                    "U0CE9799799",
+                    "U026B6965C7",
+                    "U0F1287C54F"
+                ],
+                "count": 4
+            }
+        ]
+    },
+    {
+        "client_msg_id": "3950517b-a5a6-4032-aaf0-05ac26dba580",
+        "type": "message",
+        "text": "Nieuw factuuradres van Fietsen Vandamme verwerkt. ☕",
+        "user": "U0B754AD7BA",
+        "ts": "1787050141.672730",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "f9af4",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Nieuw factuuradres van Fietsen Vandamme verwerkt. ☕"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "2f6e531ddee8",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/8d75c251541b_72.png",
+            "first_name": "Sophie",
+            "real_name": "Sophie Brouwer",
+            "display_name": "sophie",
+            "team": "T03TWRKUTR",
+            "name": "sophie.brouwer",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "reactions": [
+            {
+                "name": "muscle",
+                "users": [
+                    "U0CE9799799"
+                ],
+                "count": 1
+            }
+        ]
+    }
+]

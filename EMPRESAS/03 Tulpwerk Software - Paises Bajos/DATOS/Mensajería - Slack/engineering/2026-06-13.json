@@ -1,0 +1,160 @@
+[
+    {
+        "client_msg_id": "1d860740-fdcd-4e67-add8-a3700f6650c8",
+        "type": "message",
+        "text": "Flaky test in timeclock-sync again (geen klantimpact)",
+        "user": "U07753C90FF",
+        "ts": "1781367904.627668",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "b70ea",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Flaky test in timeclock-sync again (geen klantimpact)"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "1d7872a41944",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/196e750c28eb_72.png",
+            "first_name": "Sem",
+            "real_name": "Sem Hendriks",
+            "display_name": "sem",
+            "team": "T03TWRKUTR",
+            "name": "sem.hendriks",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "files": [
+            {
+                "id": "F07E40EF69A",
+                "created": 1781367904,
+                "timestamp": 1781367904,
+                "name": "Screenshot 2026-06-13.png",
+                "title": "Screenshot 2026-06-13.png",
+                "mimetype": "image/png",
+                "filetype": "png",
+                "user": "U07753C90FF",
+                "size": 293896,
+                "mode": "hosted",
+                "is_external": false,
+                "url_private": "https://files.slack.com/files-pri/T03TWRKUTR-F07E40EF69A/x"
+            }
+        ],
+        "upload": false,
+        "replies": [
+            {
+                "user": "U0BB2D7F7C3",
+                "ts": "1781368384.880224"
+            }
+        ],
+        "thread_ts": "1781367904.627668",
+        "reply_count": 1,
+        "reply_users": [
+            "U0BB2D7F7C3"
+        ],
+        "reply_users_count": 1,
+        "latest_reply": "1781368384.880224",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "0e333fe5-bfcf-4512-aefe-35b1acf031a6",
+        "type": "message",
+        "text": "Merged.",
+        "user": "U0BB2D7F7C3",
+        "ts": "1781368384.880224",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "bbef3",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Merged."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "8237711ad8df",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/ca15fa8d72d6_72.png",
+            "first_name": "Joost",
+            "real_name": "Joost Bakker",
+            "display_name": "joost",
+            "team": "T03TWRKUTR",
+            "name": "joost.bakker",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1781367904.627668",
+        "parent_user_id": "U07753C90FF"
+    },
+    {
+        "client_msg_id": "a64d8e40-1bb9-415f-a292-9a72fdf82c89",
+        "type": "message",
+        "text": "Standup notes staan in Confluence. (geen klantimpact) (TW-4938)",
+        "user": "U0BB2D7F7C3",
+        "ts": "1781369168.558778",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "5c829",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Standup notes staan in Confluence. (geen klantimpact) (TW-4938)"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "8237711ad8df",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/ca15fa8d72d6_72.png",
+            "first_name": "Joost",
+            "real_name": "Joost Bakker",
+            "display_name": "joost",
+            "team": "T03TWRKUTR",
+            "name": "joost.bakker",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "reactions": [
+            {
+                "name": "fire",
+                "users": [
+                    "U0BB2D7F7C3",
+                    "U0063885E46"
+                ],
+                "count": 2
+            }
+        ]
+    }
+]

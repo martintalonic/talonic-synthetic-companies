@@ -1,0 +1,75 @@
+[
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "✅ Renewal closed won: *Zorggroep Kempen - verlenging 2026*",
+        "ts": "1785148740.279675",
+        "bot_id": "B03HUBSP0T1",
+        "username": "HubSpot",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03hubsp0t1_48.png"
+        },
+        "attachments": [
+            {
+                "fallback": "Zorggroep Kempen - verlenging 2026",
+                "color": "#00BDA5",
+                "title": "Zorggroep Kempen - verlenging 2026",
+                "fields": [
+                    {
+                        "title": "Amount",
+                        "value": "€38,080.80",
+                        "short": true
+                    },
+                    {
+                        "title": "Deal owner",
+                        "value": "Thijs de Boer",
+                        "short": true
+                    },
+                    {
+                        "title": "Stage",
+                        "value": "Closed won - verlengd",
+                        "short": true
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "client_msg_id": "728c7873-e70c-4806-a5c9-4efc07f5200f",
+        "type": "message",
+        "text": "De Vier Linden QBR gedaan, tevreden klant",
+        "user": "U0C5EC84A7C",
+        "ts": "1785156780.345302",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "50d5b",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "De Vier Linden QBR gedaan, tevreden klant"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "c101ba1f4f4b",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/16126a7d919e_72.png",
+            "first_name": "Mehmet",
+            "real_name": "Mehmet Yildiz",
+            "display_name": "mehmet",
+            "team": "T03TWRKUTR",
+            "name": "mehmet.yildiz",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        }
+    }
+]

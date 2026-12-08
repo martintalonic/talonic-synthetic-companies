@@ -1,0 +1,95 @@
+[
+    {
+        "client_msg_id": "7aa31a4e-ca58-453b-a026-e7a0c03b80f7",
+        "type": "message",
+        "text": "Welkom Daan's nieuwe collega in het team, zeg even hoi bij de koffie! Dank jullie!",
+        "user": "U0E67465B7A",
+        "ts": "1784038550.159252",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "d0b4e",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Welkom Daan's nieuwe collega in het team, zeg even hoi bij de koffie! Dank jullie!"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "8cd42f72263d",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/33154ddd1b02_72.png",
+            "first_name": "Noor",
+            "real_name": "Noor Peters",
+            "display_name": "noor",
+            "team": "T03TWRKUTR",
+            "name": "noor.peters",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "replies": [
+            {
+                "user": "U0063885E46",
+                "ts": "1784041130.049061"
+            }
+        ],
+        "thread_ts": "1784038550.159252",
+        "reply_count": 1,
+        "reply_users": [
+            "U0063885E46"
+        ],
+        "reply_users_count": 1,
+        "latest_reply": "1784041130.049061",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "5d1c63ec-959d-439b-ae9f-52f46823b5aa",
+        "type": "message",
+        "text": "Gefeliciteerd!",
+        "user": "U0063885E46",
+        "ts": "1784041130.049061",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "aedfd",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Gefeliciteerd!"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "1beaaa85f120",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/26082264e661_72.png",
+            "first_name": "Anouk",
+            "real_name": "Anouk Dekker",
+            "display_name": "anouk",
+            "team": "T03TWRKUTR",
+            "name": "anouk.dekker",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1784038550.159252",
+        "parent_user_id": "U0E67465B7A"
+    }
+]

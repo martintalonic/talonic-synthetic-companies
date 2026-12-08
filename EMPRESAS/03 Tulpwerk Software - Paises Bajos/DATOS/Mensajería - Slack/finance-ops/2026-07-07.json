@@ -1,0 +1,61 @@
+[
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "💸 Payout of €10,556.48 has been paid to your bank account ending in 0366",
+        "ts": "1783396920.365982",
+        "bot_id": "B03STR1PE02",
+        "username": "Stripe",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03str1pe02_48.png"
+        }
+    },
+    {
+        "client_msg_id": "d1de5ccd-8225-40cf-a23b-5491624d2682",
+        "type": "message",
+        "text": "Huize Avondlicht vraagt een kopie van de factuur. 👍",
+        "user": "U0856E277BA",
+        "ts": "1783406456.182931",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "0d9ac",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Huize Avondlicht vraagt een kopie van de factuur. 👍"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "a76132982ed3",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/2192d5f072f8_72.png",
+            "first_name": "Ruben",
+            "real_name": "Ruben Janssen",
+            "display_name": "ruben",
+            "team": "T03TWRKUTR",
+            "name": "ruben.janssen",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "reactions": [
+            {
+                "name": "100",
+                "users": [
+                    "U0856E277BA",
+                    "U0063885E46"
+                ],
+                "count": 2
+            }
+        ]
+    }
+]

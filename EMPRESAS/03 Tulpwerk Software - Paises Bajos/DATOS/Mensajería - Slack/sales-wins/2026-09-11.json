@@ -1,0 +1,90 @@
+[
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "🚀 Deal won: *Fietsenhuis Brandsma - uitbreiding 09-2026*",
+        "ts": "1789118700.243257",
+        "bot_id": "B03HUBSP0T1",
+        "username": "HubSpot",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03hubsp0t1_48.png"
+        },
+        "attachments": [
+            {
+                "fallback": "Fietsenhuis Brandsma - uitbreiding 09-2026",
+                "color": "#00BDA5",
+                "title": "Fietsenhuis Brandsma - uitbreiding 09-2026",
+                "fields": [
+                    {
+                        "title": "Amount",
+                        "value": "€10,411.20",
+                        "short": true
+                    },
+                    {
+                        "title": "Deal owner",
+                        "value": "Fleur van der Linden",
+                        "short": true
+                    },
+                    {
+                        "title": "Pipeline",
+                        "value": "Expansion",
+                        "short": true
+                    },
+                    {
+                        "title": "Close date",
+                        "value": "2026-09-11",
+                        "short": true
+                    }
+                ]
+            }
+        ],
+        "reactions": [
+            {
+                "name": "clap",
+                "users": [
+                    "U01EE40CD49",
+                    "U0C55DF0315"
+                ],
+                "count": 2
+            }
+        ]
+    },
+    {
+        "client_msg_id": "1d903119-ca0b-484c-a782-4ce7a0218e89",
+        "type": "message",
+        "text": "Brandsma +120 gebruikers per 15/9 (nieuwe vestigingen Drachten en Heerenveen). Stripe rekent naar rato tot einde contractjaar.",
+        "user": "U0D1BFEB69C",
+        "ts": "1789128300.994512",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "ec10f",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Brandsma +120 gebruikers per 15/9 (nieuwe vestigingen Drachten en Heerenveen). Stripe rekent naar rato tot einde contractjaar."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "ec9f2a786f58",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/dd29a8a08319_72.png",
+            "first_name": "Fleur",
+            "real_name": "Fleur van der Linden",
+            "display_name": "fleur",
+            "team": "T03TWRKUTR",
+            "name": "fleur.vanderlinden",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        }
+    }
+]

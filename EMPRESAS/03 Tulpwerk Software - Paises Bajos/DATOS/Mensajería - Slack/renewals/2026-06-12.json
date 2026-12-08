@@ -1,0 +1,175 @@
+[
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "✅ Renewal closed won: *Rijnstreek Zorg - verlenging 2026*",
+        "ts": "1781265960.287200",
+        "bot_id": "B03HUBSP0T1",
+        "username": "HubSpot",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03hubsp0t1_48.png"
+        },
+        "attachments": [
+            {
+                "fallback": "Rijnstreek Zorg - verlenging 2026",
+                "color": "#00BDA5",
+                "title": "Rijnstreek Zorg - verlenging 2026",
+                "fields": [
+                    {
+                        "title": "Amount",
+                        "value": "€72,595.20",
+                        "short": true
+                    },
+                    {
+                        "title": "Deal owner",
+                        "value": "Lisa van Leeuwen",
+                        "short": true
+                    },
+                    {
+                        "title": "Stage",
+                        "value": "Closed won - verlengd",
+                        "short": true
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "client_msg_id": "78d90a17-9bdd-47c1-a27b-036f7ac632ea",
+        "type": "message",
+        "text": "Duinrand zegt op per 31-08 (einde contract). Mail van hun HR-manager vanochtend, ze stappen over naar de roostermodule van hun nieuwe HR-pakket. Opzegtermijn is netjes gehaald.",
+        "user": "U06D9CCB004",
+        "ts": "1781266800.928341",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "67337",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Duinrand zegt op per 31-08 (einde contract). Mail van hun HR-manager vanochtend, ze stappen over naar de roostermodule van hun nieuwe HR-pakket. Opzegtermijn is netjes gehaald."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "06f18906d6ff",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/2b6631225887_72.png",
+            "first_name": "Lisa",
+            "real_name": "Lisa van Leeuwen",
+            "display_name": "lisa",
+            "team": "T03TWRKUTR",
+            "name": "lisa.vanleeuwen",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "replies": [
+            {
+                "user": "U0C55DF0315",
+                "ts": "1781267220.860634"
+            },
+            {
+                "user": "U06D9CCB004",
+                "ts": "1781267400.127668"
+            }
+        ],
+        "thread_ts": "1781266800.928341",
+        "reply_count": 2,
+        "reply_users": [
+            "U0C55DF0315",
+            "U06D9CCB004"
+        ],
+        "reply_users_count": 2,
+        "latest_reply": "1781267400.127668",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "aaecde67-3da1-4936-abea-4fde103e7b96",
+        "type": "message",
+        "text": "Jammer. Exit-gesprek plannen aub, en zorg dat ze hun data-export krijgen.",
+        "user": "U0C55DF0315",
+        "ts": "1781267220.860634",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "81815",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Jammer. Exit-gesprek plannen aub, en zorg dat ze hun data-export krijgen."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "bc06bba36bf9",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/7737e357caa8_72.png",
+            "first_name": "Eva",
+            "real_name": "Eva Meijer",
+            "display_name": "eva",
+            "team": "T03TWRKUTR",
+            "name": "eva.meijer",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1781266800.928341",
+        "parent_user_id": "U06D9CCB004"
+    },
+    {
+        "client_msg_id": "3adeac9e-0c56-4ad4-a9f4-2ad01fc2b5d1",
+        "type": "message",
+        "text": "Staat volgende week. Deal zet ik op closed lost.",
+        "user": "U06D9CCB004",
+        "ts": "1781267400.127668",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "5b309",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Staat volgende week. Deal zet ik op closed lost."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "06f18906d6ff",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/2b6631225887_72.png",
+            "first_name": "Lisa",
+            "real_name": "Lisa van Leeuwen",
+            "display_name": "lisa",
+            "team": "T03TWRKUTR",
+            "name": "lisa.vanleeuwen",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1781266800.928341",
+        "parent_user_id": "U06D9CCB004"
+    }
+]

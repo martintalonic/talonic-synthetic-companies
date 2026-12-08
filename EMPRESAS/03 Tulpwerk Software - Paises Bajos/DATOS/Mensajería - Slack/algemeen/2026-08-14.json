@@ -1,0 +1,95 @@
+[
+    {
+        "client_msg_id": "2d38d6cb-3690-4962-a4fe-b38c3ca1e5ea",
+        "type": "message",
+        "text": "<@U01786C00A4> Welkom Kevin's nieuwe collega in het team, zeg even hoi bij de koffie! 👏",
+        "user": "U03A19F0B68",
+        "ts": "1786702389.133636",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "028b9",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "<@U01786C00A4> Welkom Kevin's nieuwe collega in het team, zeg even hoi bij de koffie! 👏"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "41fa6134601c",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/4e7f14bb04d8_72.png",
+            "first_name": "Lotte",
+            "real_name": "Lotte Mulder",
+            "display_name": "lotte",
+            "team": "T03TWRKUTR",
+            "name": "lotte.mulder",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "replies": [
+            {
+                "user": "U0C55DF0315",
+                "ts": "1786703349.332968"
+            }
+        ],
+        "thread_ts": "1786702389.133636",
+        "reply_count": 1,
+        "reply_users": [
+            "U0C55DF0315"
+        ],
+        "reply_users_count": 1,
+        "latest_reply": "1786703349.332968",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "5f22d1c3-4b7a-40f5-a614-14c780fd7ca7",
+        "type": "message",
+        "text": "👍",
+        "user": "U0C55DF0315",
+        "ts": "1786703349.332968",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "19651",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "👍"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "bc06bba36bf9",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/7737e357caa8_72.png",
+            "first_name": "Eva",
+            "real_name": "Eva Meijer",
+            "display_name": "eva",
+            "team": "T03TWRKUTR",
+            "name": "eva.meijer",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1786702389.133636",
+        "parent_user_id": "U03A19F0B68"
+    }
+]

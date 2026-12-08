@@ -1,0 +1,1379 @@
+[
+    {
+        "client_msg_id": "10b13960-7578-4a16-a7f8-e0cc0513680b",
+        "type": "message",
+        "text": "Load test op payroll-export: 26k requests/min zonder errors. Kan iemand meekijken?",
+        "user": "U0D09516D09",
+        "ts": "1782972180.379851",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "45993",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Load test op payroll-export: 26k requests/min zonder errors. Kan iemand meekijken?"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "a00982e93c56",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/08fea159084f_72.png",
+            "first_name": "Jesse",
+            "real_name": "Jesse Kok",
+            "display_name": "jesse",
+            "team": "T03TWRKUTR",
+            "name": "jesse.kok",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "reactions": [
+            {
+                "name": "rocket",
+                "users": [
+                    "U0D1BFEB69C",
+                    "U01E5874BF1"
+                ],
+                "count": 2
+            }
+        ],
+        "replies": [
+            {
+                "user": "U0BB2D7F7C3",
+                "ts": "1782974580.080214"
+            }
+        ],
+        "thread_ts": "1782972180.379851",
+        "reply_count": 1,
+        "reply_users": [
+            "U0BB2D7F7C3"
+        ],
+        "reply_users_count": 1,
+        "latest_reply": "1782974580.080214",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "740c9444-d835-473b-afc0-18e5dfadee91",
+        "type": "message",
+        "text": "p95 van roster-api zit op 2282 ms sinds de laatste deploy. 🙏 (TW-3941)",
+        "user": "U0E67465B7A",
+        "ts": "1782973108.472266",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "e5fc4",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "p95 van roster-api zit op 2282 ms sinds de laatste deploy. 🙏 (TW-3941)"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "8cd42f72263d",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/33154ddd1b02_72.png",
+            "first_name": "Noor",
+            "real_name": "Noor Peters",
+            "display_name": "noor",
+            "team": "T03TWRKUTR",
+            "name": "noor.peters",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "files": [
+            {
+                "id": "F01031A9300",
+                "created": 1782973108,
+                "timestamp": 1782973108,
+                "name": "export_07-02.csv",
+                "title": "export_07-02.csv",
+                "mimetype": "text/csv",
+                "filetype": "csv",
+                "user": "U0E67465B7A",
+                "size": 513667,
+                "mode": "hosted",
+                "is_external": false,
+                "url_private": "https://files.slack.com/files-pri/T03TWRKUTR-F01031A9300/x"
+            }
+        ],
+        "upload": false,
+        "replies": [
+            {
+                "user": "U0CE9799799",
+                "ts": "1782975328.501212"
+            }
+        ],
+        "thread_ts": "1782973108.472266",
+        "reply_count": 1,
+        "reply_users": [
+            "U0CE9799799"
+        ],
+        "reply_users_count": 1,
+        "latest_reply": "1782975328.501212",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "cd83a66f-4ac7-4e19-a5c6-de2a2ec5555e",
+        "type": "message",
+        "text": "Hmm, bij mij loakal gaat het goed.",
+        "user": "U0BB2D7F7C3",
+        "ts": "1782974580.080214",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "0ee2a",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Hmm, bij mij loakal gaat het goed."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "8237711ad8df",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/ca15fa8d72d6_72.png",
+            "first_name": "Joost",
+            "real_name": "Joost Bakker",
+            "display_name": "joost",
+            "team": "T03TWRKUTR",
+            "name": "joost.bakker",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1782972180.379851",
+        "parent_user_id": "U0D09516D09"
+    },
+    {
+        "client_msg_id": "c3860510-8dcf-4a5e-ab6f-30630c8382ea",
+        "type": "message",
+        "text": "Ik pak hem op.",
+        "user": "U0CE9799799",
+        "ts": "1782975328.501212",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "a776c",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Ik pak hem op."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "7e034f98533c",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/5b238c9dad5c_72.png",
+            "first_name": "Yara",
+            "real_name": "Yara Haddou",
+            "display_name": "yara",
+            "team": "T03TWRKUTR",
+            "name": "yara.haddou",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1782973108.472266",
+        "parent_user_id": "U0E67465B7A"
+    },
+    {
+        "client_msg_id": "2527a94e-416f-45f3-a4fc-04e4c11ae38c",
+        "type": "message",
+        "text": "Wie heeft er ervaring met de timezone-handling in reporting? (geen klantimpact)",
+        "user": "U026B6965C7",
+        "ts": "1782976960.494058",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "a0cbb",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Wie heeft er ervaring met de timezone-handling in reporting? (geen klantimpact)"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "2911e10fac1c",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/796110da4547_72.png",
+            "first_name": "Bram",
+            "real_name": "Bram Vos",
+            "display_name": "bram",
+            "team": "T03TWRKUTR",
+            "name": "bram.vos",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        }
+    },
+    {
+        "client_msg_id": "492fd121-5902-4c6c-a720-0f041f83bec5",
+        "type": "message",
+        "text": "Dependency update voor timeclock-sync gemerged.",
+        "user": "U0BB2D7F7C3",
+        "ts": "1782982006.706746",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "c200d",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Dependency update voor timeclock-sync gemerged."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "8237711ad8df",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/ca15fa8d72d6_72.png",
+            "first_name": "Joost",
+            "real_name": "Joost Bakker",
+            "display_name": "joost",
+            "team": "T03TWRKUTR",
+            "name": "joost.bakker",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "reactions": [
+            {
+                "name": "eyes",
+                "users": [
+                    "U0C5EC84A7C",
+                    "U047A524C9E",
+                    "U0D09516D09"
+                ],
+                "count": 3
+            }
+        ]
+    },
+    {
+        "client_msg_id": "bb13b14b-a1bd-4006-aa5a-302c6bec3f7e",
+        "type": "message",
+        "text": "Can someone review #4636? Small change in web-app. @channel FYI",
+        "user": "U07753C90FF",
+        "ts": "1782982766.560465",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "e08b2",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Can someone review #4636? Small change in web-app. @channel FYI"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "1d7872a41944",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/196e750c28eb_72.png",
+            "first_name": "Sem",
+            "real_name": "Sem Hendriks",
+            "display_name": "sem",
+            "team": "T03TWRKUTR",
+            "name": "sem.hendriks",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "replies": [
+            {
+                "user": "U0D09516D09",
+                "ts": "1782984566.954956"
+            },
+            {
+                "user": "U0CE9799799",
+                "ts": "1782985406.117602"
+            },
+            {
+                "user": "U0E67465B7A",
+                "ts": "1782985946.678439"
+            }
+        ],
+        "thread_ts": "1782982766.560465",
+        "reply_count": 3,
+        "reply_users": [
+            "U0D09516D09",
+            "U0CE9799799",
+            "U0E67465B7A"
+        ],
+        "reply_users_count": 3,
+        "latest_reply": "1782985946.678439",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "0c3f7973-eaae-40b8-abfd-c78325ea0592",
+        "type": "message",
+        "text": "Done.",
+        "user": "U0D09516D09",
+        "ts": "1782984566.954956",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "3c61c",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Done."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "a00982e93c56",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/08fea159084f_72.png",
+            "first_name": "Jesse",
+            "real_name": "Jesse Kok",
+            "display_name": "jesse",
+            "team": "T03TWRKUTR",
+            "name": "jesse.kok",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1782982766.560465",
+        "parent_user_id": "U07753C90FF"
+    },
+    {
+        "client_msg_id": "644f0d1e-ac7d-44e8-a7f9-5862262c4956",
+        "type": "message",
+        "text": "Ik pak hem op.",
+        "user": "U0CE9799799",
+        "ts": "1782985406.117602",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "99333",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Ik pak hem op."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "7e034f98533c",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/5b238c9dad5c_72.png",
+            "first_name": "Yara",
+            "real_name": "Yara Haddou",
+            "display_name": "yara",
+            "team": "T03TWRKUTR",
+            "name": "yara.haddou",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1782982766.560465",
+        "parent_user_id": "U07753C90FF"
+    },
+    {
+        "client_msg_id": "cdc4f265-9e85-4eaf-af5b-ec978636aeac",
+        "type": "message",
+        "text": "Nou, hmm, bij mij lokaal gaat het goed.",
+        "user": "U0E67465B7A",
+        "ts": "1782985946.678439",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "ad1f0",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Nou, hmm, bij mij lokaal gaat het goed."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "8cd42f72263d",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/33154ddd1b02_72.png",
+            "first_name": "Noor",
+            "real_name": "Noor Peters",
+            "display_name": "noor",
+            "team": "T03TWRKUTR",
+            "name": "noor.peters",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1782982766.560465",
+        "parent_user_id": "U07753C90FF",
+        "reactions": [
+            {
+                "name": "+1",
+                "users": [
+                    "U07753C90FF"
+                ],
+                "count": 1
+            }
+        ]
+    },
+    {
+        "client_msg_id": "e9433bbe-badb-4e0f-a167-fbd487b808f6",
+        "type": "message",
+        "text": "Who owns the cron for web-app? It ran twice last night. Kan iemand meekijken?",
+        "user": "U07753C90FF",
+        "ts": "1782986461.117268",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "5b3cc",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Who owns the cron for web-app? It ran twice last night. Kan iemand meekijken?"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "1d7872a41944",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/196e750c28eb_72.png",
+            "first_name": "Sem",
+            "real_name": "Sem Hendriks",
+            "display_name": "sem",
+            "team": "T03TWRKUTR",
+            "name": "sem.hendriks",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "replies": [
+            {
+                "user": "U0BB2D7F7C3",
+                "ts": "1782988921.127281"
+            },
+            {
+                "user": "U0BB2D7F7C3",
+                "ts": "1782989461.998478"
+            },
+            {
+                "user": "U026B6965C7",
+                "ts": "1782990121.195286"
+            }
+        ],
+        "thread_ts": "1782986461.117268",
+        "reply_count": 3,
+        "reply_users": [
+            "U0BB2D7F7C3",
+            "U026B6965C7"
+        ],
+        "reply_users_count": 2,
+        "latest_reply": "1782990121.195286",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "ab390313-b287-481f-afa9-8bc6d181c373",
+        "type": "message",
+        "text": "Ik pak hem op.",
+        "user": "U0BB2D7F7C3",
+        "ts": "1782988921.127281",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "b9e4f",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Ik pak hem op."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "8237711ad8df",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/ca15fa8d72d6_72.png",
+            "first_name": "Joost",
+            "real_name": "Joost Bakker",
+            "display_name": "joost",
+            "team": "T03TWRKUTR",
+            "name": "joost.bakker",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1782986461.117268",
+        "parent_user_id": "U07753C90FF"
+    },
+    {
+        "client_msg_id": "a7246bef-45f0-4246-a752-0fe9c6096f37",
+        "type": "message",
+        "text": "Thanks!",
+        "user": "U0BB2D7F7C3",
+        "ts": "1782989461.998478",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "041e5",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Thanks!"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "8237711ad8df",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/ca15fa8d72d6_72.png",
+            "first_name": "Joost",
+            "real_name": "Joost Bakker",
+            "display_name": "joost",
+            "team": "T03TWRKUTR",
+            "name": "joost.bakker",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1782986461.117268",
+        "parent_user_id": "U07753C90FF"
+    },
+    {
+        "client_msg_id": "08a213ad-b065-4d8f-a677-bfe48459b062",
+        "type": "message",
+        "text": "Thanks!",
+        "user": "U026B6965C7",
+        "ts": "1782990121.195286",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "6fa35",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Thanks!"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "2911e10fac1c",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/796110da4547_72.png",
+            "first_name": "Bram",
+            "real_name": "Bram Vos",
+            "display_name": "bram",
+            "team": "T03TWRKUTR",
+            "name": "bram.vos",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1782986461.117268",
+        "parent_user_id": "U07753C90FF"
+    },
+    {
+        "client_msg_id": "eaf98442-2a2e-461b-aa0e-57d96c394434",
+        "type": "message",
+        "text": "<@U06D9CCB004> Rollback van swap-service gedaan, kijken morgen verder. (geen klantimpact)",
+        "user": "U07753C90FF",
+        "ts": "1783001651.475622",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "95763",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "<@U06D9CCB004> Rollback van swap-service gedaan, kijken morgen verder. (geen klantimpact)"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "1d7872a41944",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/196e750c28eb_72.png",
+            "first_name": "Sem",
+            "real_name": "Sem Hendriks",
+            "display_name": "sem",
+            "team": "T03TWRKUTR",
+            "name": "sem.hendriks",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "replies": [
+            {
+                "user": "U026B6965C7",
+                "ts": "1783001711.756311"
+            }
+        ],
+        "thread_ts": "1783001651.475622",
+        "reply_count": 1,
+        "reply_users": [
+            "U026B6965C7"
+        ],
+        "reply_users_count": 1,
+        "latest_reply": "1783001711.756311",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "eda6b7bb-804c-48a8-aed6-5552ef145a70",
+        "type": "message",
+        "text": "Kijk ik zo naar.",
+        "user": "U026B6965C7",
+        "ts": "1783001711.756311",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "cdd20",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Kijk ik zo naar."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "2911e10fac1c",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/796110da4547_72.png",
+            "first_name": "Bram",
+            "real_name": "Bram Vos",
+            "display_name": "bram",
+            "team": "T03TWRKUTR",
+            "name": "bram.vos",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1783001651.475622",
+        "parent_user_id": "U07753C90FF"
+    },
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "🚢 Deployed swap-service 26.12.1 to production by Bram Vos",
+        "ts": "1783002540.026110",
+        "bot_id": "B03DEPLOY05",
+        "username": "Deploybot",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03deploy05_48.png"
+        }
+    },
+    {
+        "client_msg_id": "812449d0-1c0f-4b5a-a821-fad5138157b9",
+        "type": "message",
+        "text": "Nieuwe feature flag voor de app staat aan op staging. 🙏",
+        "user": "U0D09516D09",
+        "ts": "1783005127.135178",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "cb726",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Nieuwe feature flag voor de app staat aan op staging. 🙏"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "a00982e93c56",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/08fea159084f_72.png",
+            "first_name": "Jesse",
+            "real_name": "Jesse Kok",
+            "display_name": "jesse",
+            "team": "T03TWRKUTR",
+            "name": "jesse.kok",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "replies": [
+            {
+                "user": "U07753C90FF",
+                "ts": "1783005667.433523"
+            },
+            {
+                "user": "U0E67465B7A",
+                "ts": "1783006267.143482"
+            },
+            {
+                "user": "U026B6965C7",
+                "ts": "1783007887.483654"
+            }
+        ],
+        "thread_ts": "1783005127.135178",
+        "reply_count": 3,
+        "reply_users": [
+            "U07753C90FF",
+            "U0E67465B7A",
+            "U026B6965C7"
+        ],
+        "reply_users_count": 3,
+        "latest_reply": "1783007887.483654",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "e7f85f09-4d93-4634-af6c-649a014feb0f",
+        "type": "message",
+        "text": "Who owns the cron for reporting? It ran twice last night. Zie thread (TW-3266)",
+        "user": "U0E67465B7A",
+        "ts": "1783005482.908327",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "056a5",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Who owns the cron for reporting? It ran twice last night. Zie thread (TW-3266)"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "8cd42f72263d",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/33154ddd1b02_72.png",
+            "first_name": "Noor",
+            "real_name": "Noor Peters",
+            "display_name": "noor",
+            "team": "T03TWRKUTR",
+            "name": "noor.peters",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "replies": [
+            {
+                "user": "U0D09516D09",
+                "ts": "1783007102.828160"
+            },
+            {
+                "user": "U0CE9799799",
+                "ts": "1783008842.425445"
+            },
+            {
+                "user": "U0BB2D7F7C3",
+                "ts": "1783010522.671054"
+            }
+        ],
+        "thread_ts": "1783005482.908327",
+        "reply_count": 3,
+        "reply_users": [
+            "U0D09516D09",
+            "U0CE9799799",
+            "U0BB2D7F7C3"
+        ],
+        "reply_users_count": 3,
+        "latest_reply": "1783010522.671054",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "8dd6b011-9bed-44f7-a8a1-e892c3666cec",
+        "type": "message",
+        "text": "Done.",
+        "user": "U07753C90FF",
+        "ts": "1783005667.433523",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "f65b4",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Done."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "1d7872a41944",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/196e750c28eb_72.png",
+            "first_name": "Sem",
+            "real_name": "Sem Hendriks",
+            "display_name": "sem",
+            "team": "T03TWRKUTR",
+            "name": "sem.hendriks",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1783005127.135178",
+        "parent_user_id": "U0D09516D09"
+    },
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "🚢 Deployed web-app 26.12.0 to production by Noor Peters",
+        "ts": "1783006020.462771",
+        "bot_id": "B03DEPLOY05",
+        "username": "Deploybot",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03deploy05_48.png"
+        }
+    },
+    {
+        "client_msg_id": "312d8cd9-99b3-485d-ac4b-7d8247927d69",
+        "type": "message",
+        "text": "Approved, één nitpick.",
+        "user": "U0E67465B7A",
+        "ts": "1783006267.143482",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "60d44",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Approved, één nitpick."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "8cd42f72263d",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/33154ddd1b02_72.png",
+            "first_name": "Noor",
+            "real_name": "Noor Peters",
+            "display_name": "noor",
+            "team": "T03TWRKUTR",
+            "name": "noor.peters",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1783005127.135178",
+        "parent_user_id": "U0D09516D09"
+    },
+    {
+        "client_msg_id": "604fdab7-08e4-4934-ae62-1d1e107d26f3",
+        "type": "message",
+        "text": "Approved, één nitpick.",
+        "user": "U0D09516D09",
+        "ts": "1783007102.828160",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "c184f",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Approved, één nitpick."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "a00982e93c56",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/08fea159084f_72.png",
+            "first_name": "Jesse",
+            "real_name": "Jesse Kok",
+            "display_name": "jesse",
+            "team": "T03TWRKUTR",
+            "name": "jesse.kok",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1783005482.908327",
+        "parent_user_id": "U0E67465B7A",
+        "reactions": [
+            {
+                "name": "+1",
+                "users": [
+                    "U0E67465B7A"
+                ],
+                "count": 1
+            }
+        ]
+    },
+    {
+        "client_msg_id": "4b57336f-cff5-4e24-a1e8-4fe82b66c689",
+        "type": "message",
+        "text": "Hmm, bij mij lokaal gaat het goed zie HUB-35482 (2e keer deze week)",
+        "user": "U026B6965C7",
+        "ts": "1783007887.483654",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "a47b5",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Hmm, bij mij lokaal gaat het goed zie HUB-35482 (2e keer deze week)"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "2911e10fac1c",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/796110da4547_72.png",
+            "first_name": "Bram",
+            "real_name": "Bram Vos",
+            "display_name": "bram",
+            "team": "T03TWRKUTR",
+            "name": "bram.vos",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1783005127.135178",
+        "parent_user_id": "U0D09516D09"
+    },
+    {
+        "client_msg_id": "74671f87-6de5-4062-a36d-33ad5be27d8b",
+        "type": "message",
+        "text": "p95 van roster-api zit op 138 ms sinds de laatste deploy. 🙏",
+        "user": "U07753C90FF",
+        "ts": "1783008099.906915",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "c4c4c",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "p95 van roster-api zit op 138 ms sinds de laatste deploy. 🙏"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "1d7872a41944",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/196e750c28eb_72.png",
+            "first_name": "Sem",
+            "real_name": "Sem Hendriks",
+            "display_name": "sem",
+            "team": "T03TWRKUTR",
+            "name": "sem.hendriks",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "replies": [
+            {
+                "user": "U0CE9799799",
+                "ts": "1783008399.279122"
+            }
+        ],
+        "thread_ts": "1783008099.906915",
+        "reply_count": 1,
+        "reply_users": [
+            "U0CE9799799"
+        ],
+        "reply_users_count": 1,
+        "latest_reply": "1783008399.279122",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "745d1ac6-55a0-4111-ac13-fc1241ae4256",
+        "type": "message",
+        "text": "Kan pas na de lunch vanmiddag nog",
+        "user": "U0CE9799799",
+        "ts": "1783008399.279122",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "80fbd",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Kan pas na de lunch vanmiddag nog"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "7e034f98533c",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/5b238c9dad5c_72.png",
+            "first_name": "Yara",
+            "real_name": "Yara Haddou",
+            "display_name": "yara",
+            "team": "T03TWRKUTR",
+            "name": "yara.haddou",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1783008099.906915",
+        "parent_user_id": "U07753C90FF"
+    },
+    {
+        "client_msg_id": "f11db9da-e0d9-4bba-a3ed-012054df2ce8",
+        "type": "message",
+        "text": "Ik pak hem op.",
+        "user": "U0CE9799799",
+        "ts": "1783008842.425445",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "90f89",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Ik pak hem op."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "7e034f98533c",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/5b238c9dad5c_72.png",
+            "first_name": "Yara",
+            "real_name": "Yara Haddou",
+            "display_name": "yara",
+            "team": "T03TWRKUTR",
+            "name": "yara.haddou",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1783005482.908327",
+        "parent_user_id": "U0E67465B7A",
+        "reactions": [
+            {
+                "name": "+1",
+                "users": [
+                    "U0E67465B7A"
+                ],
+                "count": 1
+            }
+        ]
+    },
+    {
+        "client_msg_id": "568d1d24-4b27-48a1-a7f3-85d015da7c3f",
+        "type": "message",
+        "text": "Approved, één nitpick.",
+        "user": "U0BB2D7F7C3",
+        "ts": "1783010522.671054",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "c575d",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Approved, één nitpick."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "8237711ad8df",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/ca15fa8d72d6_72.png",
+            "first_name": "Joost",
+            "real_name": "Joost Bakker",
+            "display_name": "joost",
+            "team": "T03TWRKUTR",
+            "name": "joost.bakker",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1783005482.908327",
+        "parent_user_id": "U0E67465B7A",
+        "reactions": [
+            {
+                "name": "+1",
+                "users": [
+                    "U0E67465B7A"
+                ],
+                "count": 1
+            }
+        ]
+    },
+    {
+        "client_msg_id": "27bbd5cf-71bd-4a57-a10b-a39a8c7e90d7",
+        "type": "message",
+        "text": "Flaky test in timeclock-sync again",
+        "user": "U0CE9799799",
+        "ts": "1783011050.554928",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "9a2b8",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Flaky test in timeclock-sync again"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "7e034f98533c",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/5b238c9dad5c_72.png",
+            "first_name": "Yara",
+            "real_name": "Yara Haddou",
+            "display_name": "yara",
+            "team": "T03TWRKUTR",
+            "name": "yara.haddou",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "reactions": [
+            {
+                "name": "rocket",
+                "users": [
+                    "U0F1287C54F"
+                ],
+                "count": 1
+            }
+        ],
+        "replies": [
+            {
+                "user": "U0BB2D7F7C3",
+                "ts": "1783012850.645112"
+            }
+        ],
+        "thread_ts": "1783011050.554928",
+        "reply_count": 1,
+        "reply_users": [
+            "U0BB2D7F7C3"
+        ],
+        "reply_users_count": 1,
+        "latest_reply": "1783012850.645112",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "5890198b-59ee-40b0-a308-83ec7cba697c",
+        "type": "message",
+        "text": "Kijk ik zo naar.",
+        "user": "U0BB2D7F7C3",
+        "ts": "1783012850.645112",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "7b356",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Kijk ik zo naar."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "8237711ad8df",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/ca15fa8d72d6_72.png",
+            "first_name": "Joost",
+            "real_name": "Joost Bakker",
+            "display_name": "joost",
+            "team": "T03TWRKUTR",
+            "name": "joost.bakker",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1783011050.554928",
+        "parent_user_id": "U0CE9799799"
+    }
+]

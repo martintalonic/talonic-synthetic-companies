@@ -1,0 +1,107 @@
+[
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "⚠️ Renewal closed lost: *Hotelgroep Duinrand - verlenging 2026*",
+        "ts": "1781507400.429202",
+        "bot_id": "B03HUBSP0T1",
+        "username": "HubSpot",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03hubsp0t1_48.png"
+        },
+        "attachments": [
+            {
+                "fallback": "Hotelgroep Duinrand - verlenging 2026",
+                "color": "#F2545B",
+                "title": "Hotelgroep Duinrand - verlenging 2026",
+                "fields": [
+                    {
+                        "title": "Amount",
+                        "value": "€35,280.00",
+                        "short": true
+                    },
+                    {
+                        "title": "Deal owner",
+                        "value": "Lisa van Leeuwen",
+                        "short": true
+                    },
+                    {
+                        "title": "Stage",
+                        "value": "Closed lost - opgezegd",
+                        "short": true
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "✅ Renewal closed won: *Stapper Schoenen - verlenging 2026*",
+        "ts": "1781515740.279148",
+        "bot_id": "B03HUBSP0T1",
+        "username": "HubSpot",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03hubsp0t1_48.png"
+        },
+        "attachments": [
+            {
+                "fallback": "Stapper Schoenen - verlenging 2026",
+                "color": "#00BDA5",
+                "title": "Stapper Schoenen - verlenging 2026",
+                "fields": [
+                    {
+                        "title": "Amount",
+                        "value": "€82,807.20",
+                        "short": true
+                    },
+                    {
+                        "title": "Deal owner",
+                        "value": "Lisa van Leeuwen",
+                        "short": true
+                    },
+                    {
+                        "title": "Stage",
+                        "value": "Closed won - verlengd",
+                        "short": true
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "✅ Renewal closed won: *Hôtel des Remparts - verlenging 2026*",
+        "ts": "1781529240.763914",
+        "bot_id": "B03HUBSP0T1",
+        "username": "HubSpot",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03hubsp0t1_48.png"
+        },
+        "attachments": [
+            {
+                "fallback": "Hôtel des Remparts - verlenging 2026",
+                "color": "#00BDA5",
+                "title": "Hôtel des Remparts - verlenging 2026",
+                "fields": [
+                    {
+                        "title": "Amount",
+                        "value": "€53,445.60",
+                        "short": true
+                    },
+                    {
+                        "title": "Deal owner",
+                        "value": "Thijs de Boer",
+                        "short": true
+                    },
+                    {
+                        "title": "Stage",
+                        "value": "Closed won - verlengd",
+                        "short": true
+                    }
+                ]
+            }
+        ]
+    }
+]

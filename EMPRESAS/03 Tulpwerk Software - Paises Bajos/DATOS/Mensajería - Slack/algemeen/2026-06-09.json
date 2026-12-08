@@ -1,0 +1,105 @@
+[
+    {
+        "client_msg_id": "86e48774-e52f-4479-aca1-ff007a97b5d5",
+        "type": "message",
+        "text": "Taart in de keuken voor de verjaardag van Thijs 🎂 Dank jullie! 😅",
+        "user": "U03A19F0B68",
+        "ts": "1781016947.949765",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "9d48f",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Taart in de keuken voor de verjaardag van Thijs 🎂 Dank jullie! 😅"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "41fa6134601c",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/4e7f14bb04d8_72.png",
+            "first_name": "Lotte",
+            "real_name": "Lotte Mulder",
+            "display_name": "lotte",
+            "team": "T03TWRKUTR",
+            "name": "lotte.mulder",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "reactions": [
+            {
+                "name": "pray",
+                "users": [
+                    "U0D09516D09",
+                    "U0D1BFEB69C"
+                ],
+                "count": 2
+            }
+        ],
+        "replies": [
+            {
+                "user": "U0BB2D7F7C3",
+                "ts": "1781018447.734127"
+            }
+        ],
+        "thread_ts": "1781016947.949765",
+        "reply_count": 1,
+        "reply_users": [
+            "U0BB2D7F7C3"
+        ],
+        "reply_users_count": 1,
+        "latest_reply": "1781018447.734127",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "2eb5bd0f-b821-42fb-a950-b1727442ef51",
+        "type": "message",
+        "text": "🎉",
+        "user": "U0BB2D7F7C3",
+        "ts": "1781018447.734127",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "55e42",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "🎉"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "8237711ad8df",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/ca15fa8d72d6_72.png",
+            "first_name": "Joost",
+            "real_name": "Joost Bakker",
+            "display_name": "joost",
+            "team": "T03TWRKUTR",
+            "name": "joost.bakker",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1781016947.949765",
+        "parent_user_id": "U03A19F0B68"
+    }
+]

@@ -1,0 +1,72 @@
+[
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "✅ Renewal closed won: *Woonzorg Lindewaerde - verlenging 2026*",
+        "ts": "1782130080.150361",
+        "bot_id": "B03HUBSP0T1",
+        "username": "HubSpot",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03hubsp0t1_48.png"
+        },
+        "attachments": [
+            {
+                "fallback": "Woonzorg Lindewaerde - verlenging 2026",
+                "color": "#00BDA5",
+                "title": "Woonzorg Lindewaerde - verlenging 2026",
+                "fields": [
+                    {
+                        "title": "Amount",
+                        "value": "€50,815.20",
+                        "short": true
+                    },
+                    {
+                        "title": "Deal owner",
+                        "value": "Lisa van Leeuwen",
+                        "short": true
+                    },
+                    {
+                        "title": "Stage",
+                        "value": "Closed won - verlengd",
+                        "short": true
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "✅ Renewal closed won: *Huize Avondlicht - verlenging 2026*",
+        "ts": "1782137460.187048",
+        "bot_id": "B03HUBSP0T1",
+        "username": "HubSpot",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03hubsp0t1_48.png"
+        },
+        "attachments": [
+            {
+                "fallback": "Huize Avondlicht - verlenging 2026",
+                "color": "#00BDA5",
+                "title": "Huize Avondlicht - verlenging 2026",
+                "fields": [
+                    {
+                        "title": "Amount",
+                        "value": "€67,894.92",
+                        "short": true
+                    },
+                    {
+                        "title": "Deal owner",
+                        "value": "Thijs de Boer",
+                        "short": true
+                    },
+                    {
+                        "title": "Stage",
+                        "value": "Closed won - verlengd",
+                        "short": true
+                    }
+                ]
+            }
+        ]
+    }
+]

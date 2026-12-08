@@ -1,0 +1,175 @@
+[
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "🎫 New ticket (Normaal): CSV-export geeft verkeerde datumnotatie - Logistiek Centrum Waalhaven",
+        "ts": "1788086460.536926",
+        "bot_id": "B03HUBSP0T1",
+        "username": "HubSpot",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03hubsp0t1_48.png"
+        }
+    },
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "🎫 New ticket (Normaal): Wachtwoord-reset werkt niet - Ommelander Thuiszorg",
+        "ts": "1788103440.184533",
+        "bot_id": "B03HUBSP0T1",
+        "username": "HubSpot",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03hubsp0t1_48.png"
+        }
+    },
+    {
+        "client_msg_id": "4eb2150e-0e82-4d5d-a4da-e972228cdbc4",
+        "type": "message",
+        "text": "Ticket van Transport Peeters: wachtwoord-reset mail komt niet aan. Staat in HubSpot.",
+        "user": "U026B6965C7",
+        "ts": "1788112172.728920",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "64d21",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Ticket van Transport Peeters: wachtwoord-reset mail komt niet aan. Staat in HubSpot."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "2911e10fac1c",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/796110da4547_72.png",
+            "first_name": "Bram",
+            "real_name": "Bram Vos",
+            "display_name": "bram",
+            "team": "T03TWRKUTR",
+            "name": "bram.vos",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "edited": {
+            "user": "U026B6965C7",
+            "ts": "1788112269.728920"
+        },
+        "replies": [
+            {
+                "user": "U026B6965C7",
+                "ts": "1788113072.232455"
+            },
+            {
+                "user": "U0CE9799799",
+                "ts": "1788115052.061170"
+            }
+        ],
+        "thread_ts": "1788112172.728920",
+        "reply_count": 2,
+        "reply_users": [
+            "U026B6965C7",
+            "U0CE9799799"
+        ],
+        "reply_users_count": 2,
+        "latest_reply": "1788115052.061170",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "bdabe9a7-e52c-497c-a89c-5296f414930d",
+        "type": "message",
+        "text": "Bekend issue, fix komt.",
+        "user": "U026B6965C7",
+        "ts": "1788113072.232455",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "eba6d",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Bekend issue, fix komt."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "2911e10fac1c",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/796110da4547_72.png",
+            "first_name": "Bram",
+            "real_name": "Bram Vos",
+            "display_name": "bram",
+            "team": "T03TWRKUTR",
+            "name": "bram.vos",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1788112172.728920",
+        "parent_user_id": "U026B6965C7"
+    },
+    {
+        "client_msg_id": "099a636b-cafa-4747-a727-5f661aa63c94",
+        "type": "message",
+        "text": "Opgelost, cache geleegd.",
+        "user": "U0CE9799799",
+        "ts": "1788115052.061170",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "be289",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Opgelost, cache geleegd."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "7e034f98533c",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/5b238c9dad5c_72.png",
+            "first_name": "Yara",
+            "real_name": "Yara Haddou",
+            "display_name": "yara",
+            "team": "T03TWRKUTR",
+            "name": "yara.haddou",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1788112172.728920",
+        "parent_user_id": "U026B6965C7",
+        "reactions": [
+            {
+                "name": "+1",
+                "users": [
+                    "U026B6965C7"
+                ],
+                "count": 1
+            }
+        ]
+    }
+]

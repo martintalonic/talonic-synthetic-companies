@@ -1,0 +1,110 @@
+[
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "✅ Renewal closed won: *Maasoever Zorg - verlenging 2026*",
+        "ts": "1789111920.167702",
+        "bot_id": "B03HUBSP0T1",
+        "username": "HubSpot",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03hubsp0t1_48.png"
+        },
+        "attachments": [
+            {
+                "fallback": "Maasoever Zorg - verlenging 2026",
+                "color": "#00BDA5",
+                "title": "Maasoever Zorg - verlenging 2026",
+                "fields": [
+                    {
+                        "title": "Amount",
+                        "value": "€56,086.08",
+                        "short": true
+                    },
+                    {
+                        "title": "Deal owner",
+                        "value": "Lisa van Leeuwen",
+                        "short": true
+                    },
+                    {
+                        "title": "Stage",
+                        "value": "Closed won - verlengd",
+                        "short": true
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "client_msg_id": "0799a81d-f80e-4f95-a61c-26ae62d2bd53",
+        "type": "message",
+        "text": "Kuipers vraagt om een offerte voor Urenregistratie",
+        "user": "U0C5EC84A7C",
+        "ts": "1789118580.548807",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "1a6ad",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Kuipers vraagt om een offerte voor Urenregistratie"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "c101ba1f4f4b",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/16126a7d919e_72.png",
+            "first_name": "Mehmet",
+            "real_name": "Mehmet Yildiz",
+            "display_name": "mehmet",
+            "team": "T03TWRKUTR",
+            "name": "mehmet.yildiz",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        }
+    },
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "✅ Renewal closed won: *Hoge Veluwe Recreatie - verlenging 2026*",
+        "ts": "1789127100.526174",
+        "bot_id": "B03HUBSP0T1",
+        "username": "HubSpot",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03hubsp0t1_48.png"
+        },
+        "attachments": [
+            {
+                "fallback": "Hoge Veluwe Recreatie - verlenging 2026",
+                "color": "#00BDA5",
+                "title": "Hoge Veluwe Recreatie - verlenging 2026",
+                "fields": [
+                    {
+                        "title": "Amount",
+                        "value": "€28,350.00",
+                        "short": true
+                    },
+                    {
+                        "title": "Deal owner",
+                        "value": "Lisa van Leeuwen",
+                        "short": true
+                    },
+                    {
+                        "title": "Stage",
+                        "value": "Closed won - verlengd",
+                        "short": true
+                    }
+                ]
+            }
+        ]
+    }
+]

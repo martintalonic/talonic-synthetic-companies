@@ -1,0 +1,256 @@
+[
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "❌ Payment failed: €1,277.28 from Restaurantgroep De Gouden Leeuw BV for invoice 1D8E14BB-0032 (insufficient_funds)",
+        "ts": "1791966060.741094",
+        "bot_id": "B03STR1PE02",
+        "username": "Stripe",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03str1pe02_48.png"
+        }
+    },
+    {
+        "client_msg_id": "c4ec87e3-bdfd-4b06-ad8d-3fa66dd88393",
+        "type": "message",
+        "text": "De Kroon klaagt over de indexatie op hun factuur van 1 oktober. In hun orderformulier staat prijs vast tot 1-10-2027. Ze hebben gelijk.",
+        "user": "U047A524C9E",
+        "ts": "1791970200.526576",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "8ca0a",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "De Kroon klaagt over de indexatie op hun factuur van 1 oktober. In hun orderformulier staat prijs vast tot 1-10-2027. Ze hebben gelijk."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "6c76cf696f73",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/ca49ab87f15b_72.png",
+            "first_name": "Milan",
+            "real_name": "Milan van Dijk",
+            "display_name": "milan",
+            "team": "T03TWRKUTR",
+            "name": "milan.vandijk",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "replies": [
+            {
+                "user": "U0856E277BA",
+                "ts": "1791971700.227606"
+            },
+            {
+                "user": "U047A524C9E",
+                "ts": "1791971880.003477"
+            }
+        ],
+        "thread_ts": "1791970200.526576",
+        "reply_count": 2,
+        "reply_users": [
+            "U0856E277BA",
+            "U047A524C9E"
+        ],
+        "reply_users_count": 2,
+        "latest_reply": "1791971880.003477",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "7d1f064d-c9e4-4c2e-a020-3fed27da0f40",
+        "type": "message",
+        "text": "Ik maak een creditnota voor het verschil.",
+        "user": "U0856E277BA",
+        "ts": "1791971700.227606",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "c2fad",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Ik maak een creditnota voor het verschil."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "a76132982ed3",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/2192d5f072f8_72.png",
+            "first_name": "Ruben",
+            "real_name": "Ruben Janssen",
+            "display_name": "ruben",
+            "team": "T03TWRKUTR",
+            "name": "ruben.janssen",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1791970200.526576",
+        "parent_user_id": "U047A524C9E"
+    },
+    {
+        "client_msg_id": "68f4882d-9b04-45aa-a3a8-97b69cf70f1e",
+        "type": "message",
+        "text": "Graag. En de prijs op het abonnement terugzetten.",
+        "user": "U047A524C9E",
+        "ts": "1791971880.003477",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "0fece",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Graag. En de prijs op het abonnement terugzetten."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "6c76cf696f73",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/ca49ab87f15b_72.png",
+            "first_name": "Milan",
+            "real_name": "Milan van Dijk",
+            "display_name": "milan",
+            "team": "T03TWRKUTR",
+            "name": "milan.vandijk",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1791970200.526576",
+        "parent_user_id": "U047A524C9E"
+    },
+    {
+        "client_msg_id": "0a3f434d-4596-4fca-a4be-26bde07f8e83",
+        "type": "message",
+        "text": "Bankafschriften Exact zijn ingelezen.",
+        "user": "U0B754AD7BA",
+        "ts": "1791974903.216002",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "c6d74",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Bankafschriften Exact zijn ingelezen."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "2f6e531ddee8",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/8d75c251541b_72.png",
+            "first_name": "Sophie",
+            "real_name": "Sophie Brouwer",
+            "display_name": "sophie",
+            "team": "T03TWRKUTR",
+            "name": "sophie.brouwer",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "reactions": [
+            {
+                "name": "clap",
+                "users": [
+                    "U0213ACA917",
+                    "U0D1BFEB69C",
+                    "U0C55DF0315",
+                    "U0B754AD7BA"
+                ],
+                "count": 4
+            }
+        ],
+        "replies": [
+            {
+                "user": "U01EE40CD49",
+                "ts": "1791976823.813827"
+            }
+        ],
+        "thread_ts": "1791974903.216002",
+        "reply_count": 1,
+        "reply_users": [
+            "U01EE40CD49"
+        ],
+        "reply_users_count": 1,
+        "latest_reply": "1791976823.813827",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "6e7fa594-ee5b-4d34-ae77-71d60e4201f7",
+        "type": "message",
+        "text": "Check.",
+        "user": "U01EE40CD49",
+        "ts": "1791976823.813827",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "ef9ae",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Check."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "134148e9ff05",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/b72a2cc70090_72.png",
+            "first_name": "Femke",
+            "real_name": "Femke Visser",
+            "display_name": "femke",
+            "team": "T03TWRKUTR",
+            "name": "femke.visser",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1791974903.216002",
+        "parent_user_id": "U0B754AD7BA"
+    }
+]

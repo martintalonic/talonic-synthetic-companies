@@ -1,0 +1,235 @@
+[
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "🚀 Deal won: *Thuiszorg Vechtstreek - uitbreiding 08-2026*",
+        "ts": "1784017320.499871",
+        "bot_id": "B03HUBSP0T1",
+        "username": "HubSpot",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03hubsp0t1_48.png"
+        },
+        "attachments": [
+            {
+                "fallback": "Thuiszorg Vechtstreek - uitbreiding 08-2026",
+                "color": "#00BDA5",
+                "title": "Thuiszorg Vechtstreek - uitbreiding 08-2026",
+                "fields": [
+                    {
+                        "title": "Amount",
+                        "value": "€46,554.00",
+                        "short": true
+                    },
+                    {
+                        "title": "Deal owner",
+                        "value": "Kevin Bosman",
+                        "short": true
+                    },
+                    {
+                        "title": "Pipeline",
+                        "value": "Expansion",
+                        "short": true
+                    },
+                    {
+                        "title": "Close date",
+                        "value": "2026-07-14",
+                        "short": true
+                    }
+                ]
+            }
+        ],
+        "reactions": [
+            {
+                "name": "clap",
+                "users": [
+                    "U01EE40CD49",
+                    "U01E5874BF1"
+                ],
+                "count": 2
+            }
+        ]
+    },
+    {
+        "client_msg_id": "2b3ce27a-6b86-4a7b-aad4-99335c086832",
+        "type": "message",
+        "text": "Vechtstreek heeft getekend voor de uitbreiding naar 1.250 gebruikers + Urenregistratie per 1 augustus 💪",
+        "user": "U0C5EC84A7C",
+        "ts": "1784034120.337396",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "9882e",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Vechtstreek heeft getekend voor de uitbreiding naar 1.250 gebruikers + Urenregistratie per 1 augustus 💪"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "c101ba1f4f4b",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/16126a7d919e_72.png",
+            "first_name": "Mehmet",
+            "real_name": "Mehmet Yildiz",
+            "display_name": "mehmet",
+            "team": "T03TWRKUTR",
+            "name": "mehmet.yildiz",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "replies": [
+            {
+                "user": "U03A19F0B68",
+                "ts": "1784035020.319057"
+            },
+            {
+                "user": "U01E5874BF1",
+                "ts": "1784035140.450340"
+            },
+            {
+                "user": "U0C5EC84A7C",
+                "ts": "1784037540.045688"
+            }
+        ],
+        "thread_ts": "1784034120.337396",
+        "reply_count": 3,
+        "reply_users": [
+            "U03A19F0B68",
+            "U01E5874BF1",
+            "U0C5EC84A7C"
+        ],
+        "reply_users_count": 3,
+        "latest_reply": "1784037540.045688",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "24529dea-dd91-4d50-a1ef-a229603fd15f",
+        "type": "message",
+        "text": "Lekker Mehmet!",
+        "user": "U03A19F0B68",
+        "ts": "1784035020.319057",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "b65e1",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Lekker Mehmet!"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "41fa6134601c",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/4e7f14bb04d8_72.png",
+            "first_name": "Lotte",
+            "real_name": "Lotte Mulder",
+            "display_name": "lotte",
+            "team": "T03TWRKUTR",
+            "name": "lotte.mulder",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1784034120.337396",
+        "parent_user_id": "U0C5EC84A7C"
+    },
+    {
+        "client_msg_id": "9bbaa77e-3333-4afb-abd0-413de4aa568e",
+        "type": "message",
+        "text": "@Mehmet zet jij het door naar finance voor Stripe?",
+        "user": "U01E5874BF1",
+        "ts": "1784035140.450340",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "fb17c",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "@Mehmet zet jij het door naar finance voor Stripe?"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "24558de2f3bd",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/9e461beb4535_72.png",
+            "first_name": "Daan",
+            "real_name": "Daan Smit",
+            "display_name": "daan",
+            "team": "T03TWRKUTR",
+            "name": "daan.smit",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1784034120.337396",
+        "parent_user_id": "U0C5EC84A7C"
+    },
+    {
+        "client_msg_id": "65cc5ead-f2f2-459d-a5cb-e01b3f8411d2",
+        "type": "message",
+        "text": "Ja, doe ik.",
+        "user": "U0C5EC84A7C",
+        "ts": "1784037540.045688",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "d103d",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Ja, doe ik."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "c101ba1f4f4b",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/16126a7d919e_72.png",
+            "first_name": "Mehmet",
+            "real_name": "Mehmet Yildiz",
+            "display_name": "mehmet",
+            "team": "T03TWRKUTR",
+            "name": "mehmet.yildiz",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1784034120.337396",
+        "parent_user_id": "U0C5EC84A7C"
+    }
+]

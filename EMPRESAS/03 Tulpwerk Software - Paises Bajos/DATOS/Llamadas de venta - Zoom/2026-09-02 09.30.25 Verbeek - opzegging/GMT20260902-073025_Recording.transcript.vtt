@@ -1,0 +1,621 @@
+WEBVTT
+
+1
+00:00:02.000 --> 00:00:09.000
+Mehmet Yildiz: Goedemiddag allemaal, fijn dat jullie er zijn. Horen jullie me goed, denk ik?
+
+2
+00:00:09.900 --> 00:00:14.627
+Ilse de Groot: Ja, prima. Even wachten, Saskia komt er ook nog bij.
+
+3
+00:00:17.927 --> 00:00:23.291
+Saskia Jacobs: Ja ja, ik ben er, sorry, vorige meeting liep uit, zeg maar.
+
+4
+00:00:26.591 --> 00:00:34.409
+Mehmet Yildiz: Ja ja, geen probleem. Ik heb het gesprek opgenomen voor de verslaglegging, is dat oké?
+
+5
+00:00:36.909 --> 00:00:38.909
+Ilse de Groot: Ja hoor, geen bezwaar.
+
+6
+00:00:40.609 --> 00:00:51.700
+Mehmet Yildiz: Ja ja, top. Ik stel voor dat we eerst kort terugkijken, dan het belangrijkste onderwerp en dan de vervolgstappen, denk ik.
+
+7
+00:00:55.000 --> 00:00:58.727
+Mehmet Yildiz: We hebben ongeveer een half uur, snap je.
+
+8
+00:01:04.427 --> 00:01:06.518
+Mehmet Yildiz: Hoe was jullie weekend?
+
+9
+00:01:09.018 --> 00:01:15.291
+Ilse de Groot: Ja, filiaal Woudenberg is net klaar, de medewerkers zijn er blij mee.
+
+10
+00:01:20.991 --> 00:01:22.791
+Mehmet Yildiz: Dat geloof ik.
+
+11
+00:01:23.691 --> 00:01:32.418
+Mehmet Yildiz: Ik had voor vandaag op de agenda: wat er gebeurd is, de impact bij jullie en hoe we verder gaan.
+
+12
+00:01:37.318 --> 00:01:43.227
+Mehmet Yildiz: Even kijken, willen jullie daar nog iets aan toevoegen, zeg maar?
+
+13
+00:01:45.727 --> 00:01:47.527
+Ilse de Groot: Nee, prima zo.
+
+14
+00:01:48.427 --> 00:01:59.245
+Mehmet Yildiz: Dan filiaal Rhenen: daar hebben jullie 114 medewerkers in het systeem en 61 procent gebruikt de app minstens wekelijks.
+
+15
+00:02:00.145 --> 00:02:07.327
+Saskia Jacobs: Op filiaal Rhenen hebben we in de zomer veel invallers gehad, dat zie je terug.
+
+16
+00:02:09.827 --> 00:02:19.100
+Mehmet Yildiz: Ja ja, de gemiddelde tijd om een rooster te publiceren is daar 3 dagen voor de start van de week hoor.
+
+17
+00:02:23.200 --> 00:02:34.291
+Mehmet Yildiz: Dan filiaal Veenendaal: daar hebben jullie 68 medewerkers in het systeem en 57 procent gebruikt de app minstens wekelijks.
+
+18
+00:02:37.591 --> 00:02:45.136
+Saskia Jacobs: Op filiaal Veenendaal hebben we in de zomer veel invallers gehad, dat zie je terug.
+
+19
+00:02:50.836 --> 00:02:55.564
+Mehmet Yildiz: Er zijn daar 224 ruilverzoeken geweest dit kwartaal.
+
+20
+00:02:58.864 --> 00:03:09.955
+Mehmet Yildiz: Dan filiaal Kruiskamp: daar hebben jullie 150 medewerkers in het systeem en 73 procent gebruikt de app minstens wekelijks.
+
+21
+00:03:13.255 --> 00:03:19.255
+Saskia Jacobs: Daar zit nog een team dat liever papier heeft, Bas gaat ze helpen.
+
+22
+00:03:22.555 --> 00:03:31.918
+Mehmet Yildiz: Even kijken, de gemiddelde tijd om een rooster te publiceren is daar 4 dagen voor de start van de week.
+
+23
+00:03:36.818 --> 00:03:45.545
+Mehmet Yildiz: Ticket 41266: export naar de salarisadministratie mist een kolom. Dat was binnen 7 uur opgelost.
+
+24
+00:03:50.445 --> 00:03:54.900
+Ilse de Groot: Precies, dat heeft ons wel een middag gekost, ja.
+
+25
+00:03:55.800 --> 00:04:03.073
+Mehmet Yildiz: Ticket 40621: beschikbaarheid werd overschreven. Dat was binnen 25 uur opgelost.
+
+26
+00:04:06.373 --> 00:04:10.736
+Ilse de Groot: Ja, daar hebben we niks meer van gemerkt, toch?.
+
+27
+00:04:16.436 --> 00:04:22.436
+Saskia Jacobs: Wordt er al gewerkt aan een overzicht van overuren per medewerker?
+
+28
+00:04:25.736 --> 00:04:33.191
+Mehmet Yildiz: Die neem ik mee naar ons productteam, het is de 15e keer dat we die vraag krijgen.
+
+29
+00:04:38.091 --> 00:04:42.636
+Saskia Jacobs: Een wens van de planners: notities bij een dienst.
+
+30
+00:04:44.336 --> 00:04:51.700
+Mehmet Yildiz: Die neem ik mee naar ons productteam, het is de 9e keer dat we die vraag krijgen.
+
+31
+00:04:55.800 --> 00:05:00.982
+Saskia Jacobs: Wat Joris graag zou willen is een donker thema in de app.
+
+32
+00:05:02.682 --> 00:05:08.136
+Mehmet Yildiz: Dat kan al deels, via beheer. Ik stuur Joris de handleiding.
+
+33
+00:05:12.236 --> 00:05:14.236
+Saskia Jacobs: Hebben jullie een API?
+
+34
+00:05:15.936 --> 00:05:26.300
+Mehmet Yildiz: Eh, ja, een REST-API met documentatie; voor jullie plan zijn 120 verzoeken per minuut toegestaan, als het goed is.
+
+35
+00:05:28.800 --> 00:05:30.600
+Saskia Jacobs: Helder.
+
+36
+00:05:31.500 --> 00:05:40.682
+Saskia Jacobs: Kunnen we de koppeling met ons salarispakket ook dagelijks laten draaien in plaats van wekelijks, hè?
+
+37
+00:05:43.982 --> 00:05:52.891
+Mehmet Yildiz: Ja, de export kan op elk tijdstip ingepland worden; de meeste klanten doen het 's nachts om 2 uur.
+
+38
+00:05:53.791 --> 00:05:58.155
+Saskia Jacobs: Goed, oké, dat is goed om te weten, in principe.
+
+39
+00:06:03.855 --> 00:06:14.945
+Mehmet Yildiz: Dan filiaal Kruiskamp: daar hebben jullie 251 medewerkers in het systeem en 56 procent gebruikt de app minstens wekelijks.
+
+40
+00:06:18.245 --> 00:06:23.973
+Saskia Jacobs: filiaal Kruiskamp loopt goed, alleen de avonden blijven lastig.
+
+41
+00:06:24.873 --> 00:06:30.964
+Mehmet Yildiz: Ja ja, daar zijn 12 medewerkers die nog nooit hebben ingelogd hoor.
+
+42
+00:06:35.064 --> 00:06:45.882
+Mehmet Yildiz: Dan filiaal Rhenen: daar hebben jullie 166 medewerkers in het systeem en 89 procent gebruikt de app minstens wekelijks.
+
+43
+00:06:46.782 --> 00:06:52.691
+Saskia Jacobs: Klopt. Marieke is daar de planner, die is er heel handig mee, hè.
+
+44
+00:06:55.191 --> 00:06:59.918
+Mehmet Yildiz: Er zijn daar 203 ruilverzoeken geweest dit kwartaal.
+
+45
+00:07:03.218 --> 00:07:14.400
+Mehmet Yildiz: Dan filiaal Woudenberg: daar hebben jullie 189 medewerkers in het systeem en 71 procent gebruikt de app minstens wekelijks.
+
+46
+00:07:18.500 --> 00:07:26.045
+Saskia Jacobs: Op filiaal Woudenberg hebben we in de zomer veel invallers gehad, dat zie je terug.
+
+47
+00:07:31.745 --> 00:07:37.927
+Mehmet Yildiz: Ik zie 10 open diensten die nog niet gevuld zijn voor volgende week.
+
+48
+00:07:42.827 --> 00:07:49.827
+Mehmet Yildiz: Ticket 44762: feestdagen niet goed ingeladen. Dat was binnen 11 uur opgelost.
+
+49
+00:07:50.727 --> 00:07:54.727
+Ilse de Groot: Daar hebben we niks meer van gemerkt, toch?.
+
+50
+00:07:57.227 --> 00:08:05.227
+Mehmet Yildiz: Ticket 45471: ruilverzoek bleef hangen bij de teamleider. Dat was binnen 1 uur opgelost.
+
+51
+00:08:09.327 --> 00:08:14.691
+Ilse de Groot: Even kijken, daar hebben we niks meer van gemerkt, snap je.
+
+52
+00:08:17.991 --> 00:08:21.718
+Saskia Jacobs: Kan notities bij een dienst eigenlijk al?
+
+53
+00:08:27.418 --> 00:08:35.782
+Mehmet Yildiz: Nou, die neem ik mee naar ons productteam, het is de 11e keer dat we die vraag krijgen hoor.
+
+54
+00:08:37.482 --> 00:08:43.118
+Saskia Jacobs: Wordt er al gewerkt aan een koppeling met het toegangssysteem?
+
+55
+00:08:48.818 --> 00:08:55.273
+Mehmet Yildiz: Een koppeling met het toegangssysteem staat op de roadmap voor Q1 2027.
+
+56
+00:08:56.973 --> 00:09:03.064
+Saskia Jacobs: Wat Bas graag zou willen is beschikbaarheid voor zes weken vooruit.
+
+57
+00:09:07.164 --> 00:09:14.527
+Mehmet Yildiz: Die neem ik mee naar ons productteam, het is de 3e keer dat we die vraag krijgen.
+
+58
+00:09:18.627 --> 00:09:22.355
+Saskia Jacobs: Werkt de app ook op oudere telefoons, ja?
+
+59
+00:09:28.055 --> 00:09:34.691
+Mehmet Yildiz: Ja nee, vanaf Android 11 en iOS 16; daaronder krijgen mensen een melding.
+
+60
+00:09:37.991 --> 00:09:42.718
+Saskia Jacobs: Oké, kunnen we inloggen met onze Microsoft-accounts?
+
+61
+00:09:46.018 --> 00:09:53.836
+Mehmet Yildiz: Precies, ja, via SSO. Dat zit in Enterprise; bij Professional kan het als losse optie.
+
+62
+00:09:56.336 --> 00:10:07.427
+Mehmet Yildiz: Dan filiaal Woudenberg: daar hebben jullie 50 medewerkers in het systeem en 66 procent gebruikt de app minstens wekelijks.
+
+63
+00:10:10.727 --> 00:10:18.273
+Saskia Jacobs: Op filiaal Woudenberg hebben we in de zomer veel invallers gehad, dat zie je terug.
+
+64
+00:10:23.973 --> 00:10:32.609
+Mehmet Yildiz: Nou, de gemiddelde tijd om een rooster te publiceren is daar 4 dagen voor de start van de week.
+
+65
+00:10:36.709 --> 00:10:47.800
+Mehmet Yildiz: Dan filiaal Kruiskamp: daar hebben jullie 157 medewerkers in het systeem en 73 procent gebruikt de app minstens wekelijks.
+
+66
+00:10:51.100 --> 00:10:58.555
+Saskia Jacobs: Op filiaal Kruiskamp hebben we in de zomer veel invallers gehad, dat zie je terug.
+
+67
+00:11:03.455 --> 00:11:08.182
+Mehmet Yildiz: Er zijn daar 193 ruilverzoeken geweest dit kwartaal.
+
+68
+00:11:11.482 --> 00:11:22.209
+Mehmet Yildiz: Dan filiaal Rhenen: daar hebben jullie 72 medewerkers in het systeem en 82 procent gebruikt de app minstens wekelijks.
+
+69
+00:11:27.909 --> 00:11:33.545
+Saskia Jacobs: filiaal Rhenen loopt goed, alleen de weekenden blijven lastig.
+
+70
+00:11:39.245 --> 00:11:45.427
+Mehmet Yildiz: Daar zijn 12 medewerkers die nog nooit hebben ingelogd, in principe.
+
+71
+00:11:50.327 --> 00:11:59.327
+Ilse de Groot: We hebben op 20 augustus opgezegd en nu krijgen we een brief dat het contract een jaar verlengd is.
+
+72
+00:12:01.027 --> 00:12:03.573
+Ilse de Groot: Dat vinden we niet redelijk.
+
+73
+00:12:04.473 --> 00:12:18.382
+Milan van Dijk: Ik begrijp de frustratie. Het contract heeft een opzegtermijn van twee maanden voor het einde, dus de opzegging had uiterlijk 31 juli binnen moeten zijn.
+
+74
+00:12:24.082 --> 00:12:30.991
+Ilse de Groot: Wij gingen ervan uit dat het per maand opzegbaar was na de eerste drie jaar.
+
+75
+00:12:36.691 --> 00:12:46.145
+Milan van Dijk: Nee, na de initiële looptijd wordt het steeds met twaalf maanden verlengd, artikel 9 van de voorwaarden.
+
+76
+00:12:51.845 --> 00:12:54.936
+Saskia Jacobs: Kunnen we niet halverwege stoppen?
+
+77
+00:13:00.636 --> 00:13:10.455
+Mehmet Yildiz: We kunnen kijken naar minder gebruikers bij de herberekening, maar het contract loopt tot 30 september 2027.
+
+78
+00:13:13.755 --> 00:13:18.755
+Ilse de Groot: Dan betalen we de factuur niet voordat dit is opgelost.
+
+79
+00:13:24.455 --> 00:13:33.182
+Mehmet Yildiz: Ticket 41171: export naar de salarisadministratie mist een kolom. Dat was binnen 4 uur opgelost.
+
+80
+00:13:38.082 --> 00:13:41.809
+Ilse de Groot: Oké, dat heeft ons wel een middag gekost.
+
+81
+00:13:47.509 --> 00:13:54.964
+Mehmet Yildiz: Ticket 46766: nieuwe medewerker kon niet inloggen. Dat was binnen 15 uur opgelost.
+
+82
+00:13:59.864 --> 00:14:01.664
+Ilse de Groot: Ja, dat ging snel.
+
+83
+00:14:05.764 --> 00:14:10.764
+Saskia Jacobs: Klopt, mijn verbinding hapert even, hoorden jullie dat?
+
+84
+00:14:16.464 --> 00:14:18.827
+Mehmet Yildiz: Prima, we houden het kort.
+
+85
+00:14:23.727 --> 00:14:27.364
+Ilse de Groot: Oké, hoe groot is Tulpwerk nu eigenlijk?
+
+86
+00:14:32.264 --> 00:14:35.627
+Mehmet Yildiz: Klopt, vlak bij het Griftpark, toch?.
+
+87
+00:14:38.127 --> 00:14:45.855
+Mehmet Yildiz: Ticket 42902: app logt medewerkers uit na een update. Dat was binnen 19 uur opgelost.
+
+88
+00:14:47.555 --> 00:14:51.282
+Ilse de Groot: Nou, dat heeft ons wel een middag gekost.
+
+89
+00:14:56.982 --> 00:15:03.982
+Mehmet Yildiz: Ticket 43625: wachtwoord-reset komt niet aan. Dat was binnen 24 uur opgelost.
+
+90
+00:15:04.882 --> 00:15:08.882
+Ilse de Groot: Klopt, daar hebben we niks meer van gemerkt.
+
+91
+00:15:11.382 --> 00:15:17.564
+Mehmet Yildiz: Op de roadmap voor Q1 staat de Duitse vertaling van de verlofmodule.
+
+92
+00:15:22.464 --> 00:15:24.264
+Ilse de Groot: Interessant.
+
+93
+00:15:29.164 --> 00:15:37.527
+Mehmet Yildiz: Even kijken, op de roadmap voor Q3 staat slimmere suggesties bij open diensten, in principe.
+
+94
+00:15:39.227 --> 00:15:42.318
+Ilse de Groot: Zeker, daar zijn we benieuwd naar.
+
+95
+00:15:48.018 --> 00:15:59.109
+Mehmet Yildiz: Dan filiaal Woudenberg: daar hebben jullie 97 medewerkers in het systeem en 67 procent gebruikt de app minstens wekelijks.
+
+96
+00:16:02.409 --> 00:16:07.591
+Saskia Jacobs: Klopt. Bas is daar de planner, die is er heel handig mee.
+
+97
+00:16:09.291 --> 00:16:17.473
+Mehmet Yildiz: De gemiddelde tijd om een rooster te publiceren is daar 6 dagen voor de start van de week.
+
+98
+00:16:23.173 --> 00:16:34.264
+Mehmet Yildiz: Dan filiaal Kruiskamp: daar hebben jullie 190 medewerkers in het systeem en 86 procent gebruikt de app minstens wekelijks.
+
+99
+00:16:37.564 --> 00:16:42.927
+Saskia Jacobs: Klopt. Joris is daar de planner, die is er heel handig mee.
+
+100
+00:16:46.227 --> 00:16:51.136
+Mehmet Yildiz: Daar zijn 2 medewerkers die nog nooit hebben ingelogd.
+
+101
+00:16:56.036 --> 00:17:01.309
+Saskia Jacobs: Wat Ilse graag zou willen is pauzes automatisch berekenen.
+
+102
+00:17:03.809 --> 00:17:11.082
+Mehmet Yildiz: Voor pauzes automatisch berekenen hebben we een workaround, ik laat het zo zien.
+
+103
+00:17:14.382 --> 00:17:21.836
+Saskia Jacobs: Even kijken, kan een overzicht van overuren per medewerker eigenlijk al, zeg maar?
+
+104
+00:17:26.736 --> 00:17:33.555
+Mehmet Yildiz: Een overzicht van overuren per medewerker staat op de roadmap voor Q2 2027.
+
+105
+00:17:38.455 --> 00:17:49.273
+Mehmet Yildiz: Dan filiaal Rhenen: daar hebben jullie 184 medewerkers in het systeem en 71 procent gebruikt de app minstens wekelijks.
+
+106
+00:17:50.173 --> 00:17:57.355
+Saskia Jacobs: Op filiaal Rhenen hebben we in de zomer veel invallers gehad, dat zie je terug.
+
+107
+00:17:59.855 --> 00:18:07.309
+Mehmet Yildiz: Goed, ik zie 1 open diensten die nog niet gevuld zijn voor volgende week, denk ik.
+
+108
+00:18:12.209 --> 00:18:23.391
+Mehmet Yildiz: Dan filiaal Veenendaal: daar hebben jullie 154 medewerkers in het systeem en 93 procent gebruikt de app minstens wekelijks.
+
+109
+00:18:27.491 --> 00:18:33.673
+Saskia Jacobs: Ja ja, klopt. Marieke is daar de planner, die is er heel handig mee.
+
+110
+00:18:38.573 --> 00:18:47.936
+Mehmet Yildiz: Eh, de gemiddelde tijd om een rooster te publiceren is daar 4 dagen voor de start van de week, snap je.
+
+111
+00:18:52.836 --> 00:19:00.564
+Mehmet Yildiz: Ticket 41912: app logt medewerkers uit na een update. Dat was binnen 23 uur opgelost.
+
+112
+00:19:02.264 --> 00:19:05.991
+Ilse de Groot: Oké, dat heeft ons wel een middag gekost.
+
+113
+00:19:11.691 --> 00:19:19.509
+Mehmet Yildiz: Ticket 41628: rooster van verkeerde week gepubliceerd. Dat was binnen 24 uur opgelost.
+
+114
+00:19:22.009 --> 00:19:23.809
+Ilse de Groot: Ja, dat ging snel.
+
+115
+00:19:27.909 --> 00:19:33.545
+Saskia Jacobs: Wordt er al gewerkt aan een koppeling met het toegangssysteem?
+
+116
+00:19:39.245 --> 00:19:47.336
+Mehmet Yildiz: Voor een koppeling met het toegangssysteem hebben we een workaround, ik laat het zo zien.
+
+117
+00:19:52.236 --> 00:19:56.509
+Saskia Jacobs: Kan roosters printen per afdeling eigenlijk al?
+
+118
+00:20:01.409 --> 00:20:08.864
+Mehmet Yildiz: Die neem ik mee naar ons productteam, het is de 18e keer dat we die vraag krijgen.
+
+119
+00:20:13.764 --> 00:20:19.491
+Saskia Jacobs: Ja nee, kan verjaardagen in het rooster eigenlijk al, zeg maar?
+
+120
+00:20:20.391 --> 00:20:27.573
+Mehmet Yildiz: Voor verjaardagen in het rooster hebben we een workaround, ik laat het zo zien.
+
+121
+00:20:30.073 --> 00:20:35.527
+Saskia Jacobs: Een wens van de planners: goedkeuring door twee teamleiders.
+
+122
+00:20:39.627 --> 00:20:47.082
+Mehmet Yildiz: Die neem ik mee naar ons productteam, het is de 17e keer dat we die vraag krijgen.
+
+123
+00:20:51.982 --> 00:20:56.527
+Saskia Jacobs: Sorry, er komt net iemand binnen, momentje, toch?.
+
+124
+00:20:58.227 --> 00:21:01.045
+Mehmet Yildiz: Nou, prima, we houden het kort.
+
+125
+00:21:04.345 --> 00:21:08.164
+Ilse de Groot: Zeker, hoe groot is Tulpwerk nu eigenlijk?
+
+126
+00:21:09.064 --> 00:21:12.882
+Mehmet Yildiz: Oké, klopt, vlak bij het Griftpark, toch?.
+
+127
+00:21:13.782 --> 00:21:19.782
+Mehmet Yildiz: Op de roadmap voor Q4 staat slimmere suggesties bij open diensten.
+
+128
+00:21:23.082 --> 00:21:27.082
+Ilse de Groot: Zeker, willen jullie dat met ons testen, hè?
+
+129
+00:21:29.582 --> 00:21:37.400
+Mehmet Yildiz: Op de roadmap voor Q1 staat een nieuwe weergave voor medewerkers op meerdere locaties.
+
+130
+00:21:39.900 --> 00:21:43.536
+Ilse de Groot: Klopt, willen jullie dat met ons testen?
+
+131
+00:21:48.436 --> 00:21:56.073
+Mehmet Yildiz: Ticket 42652: app logt medewerkers uit na een update. Dat was binnen 7 uur opgelost.
+
+132
+00:21:56.973 --> 00:21:58.773
+Ilse de Groot: Ja, dat ging snel.
+
+133
+00:22:02.873 --> 00:22:10.055
+Mehmet Yildiz: Ticket 45545: beschikbaarheid werd overschreven. Dat was binnen 3 uur opgelost.
+
+134
+00:22:12.555 --> 00:22:14.355
+Ilse de Groot: Ja, dat ging snel.
+
+135
+00:22:18.455 --> 00:22:20.455
+Saskia Jacobs: Hebben jullie een API?
+
+136
+00:22:22.155 --> 00:22:31.518
+Mehmet Yildiz: Klopt, ja, een REST-API met documentatie; voor jullie plan zijn 60 verzoeken per minuut toegestaan, hè.
+
+137
+00:22:36.418 --> 00:22:40.873
+Saskia Jacobs: Ja ja, oké, dat is goed om te weten, in principe.
+
+138
+00:22:41.773 --> 00:22:44.136
+Saskia Jacobs: Waar staan jullie servers?
+
+139
+00:22:49.036 --> 00:22:58.127
+Mehmet Yildiz: Oké, in twee datacenters in Nederland, met dagelijkse back-ups die 30 dagen bewaard worden, denk ik.
+
+140
+00:23:00.627 --> 00:23:02.427
+Saskia Jacobs: Prima.
+
+141
+00:23:08.127 --> 00:23:19.127
+Mehmet Yildiz: Dan filiaal Kruiskamp: daar hebben jullie 61 medewerkers in het systeem en 93 procent gebruikt de app minstens wekelijks.
+
+142
+00:23:21.627 --> 00:23:27.900
+Saskia Jacobs: Daar zit nog een team dat liever papier heeft, Nicole gaat ze helpen.
+
+143
+00:23:33.600 --> 00:23:38.327
+Mehmet Yildiz: Er zijn daar 122 ruilverzoeken geweest dit kwartaal.
+
+144
+00:23:41.627 --> 00:23:52.718
+Mehmet Yildiz: Dan filiaal Woudenberg: daar hebben jullie 67 medewerkers in het systeem en 87 procent gebruikt de app minstens wekelijks.
+
+145
+00:23:56.018 --> 00:24:02.018
+Saskia Jacobs: Nou, klopt. Marieke is daar de planner, die is er heel handig mee.
+
+146
+00:24:05.318 --> 00:24:14.227
+Mehmet Yildiz: Ja, de gemiddelde tijd om een rooster te publiceren is daar 3 dagen voor de start van de week, hè.
+
+147
+00:24:15.127 --> 00:24:23.673
+Mehmet Yildiz: Volgende stappen: ik stuur vandaag de samenvatting, en we plannen een vervolg rond 08-09-2026.
+
+148
+00:24:26.973 --> 00:24:31.336
+Ilse de Groot: Nou, goed, dan neem ik het intern door, denk ik.
+
+149
+00:24:37.036 --> 00:24:42.036
+Mehmet Yildiz: Top. Bas krijgt van mij ook de link naar de kennisbank.
+
+150
+00:24:47.736 --> 00:24:55.282
+Mehmet Yildiz: Ja, dan vat ik even samen wat we hebben afgesproken, dan zet ik dat ook in de mail.
+
+151
+00:25:00.982 --> 00:25:02.782
+Ilse de Groot: Graag.
+
+152
+00:25:08.482 --> 00:25:18.573
+Mehmet Yildiz: Ik stuur jullie vandaag of morgen een samenvatting, en dan spreken we elkaar weer zoals afgesproken, eigenlijk.
+
+153
+00:25:24.273 --> 00:25:27.091
+Ilse de Groot: Goed, prima. Dank voor je tijd.
+
+154
+00:25:30.391 --> 00:25:34.845
+Saskia Jacobs: Even kijken, dank je wel, fijne dag nog, snap je.
+
+155
+00:25:35.745 --> 00:25:37.745
+Mehmet Yildiz: Jullie ook, tot ziens.

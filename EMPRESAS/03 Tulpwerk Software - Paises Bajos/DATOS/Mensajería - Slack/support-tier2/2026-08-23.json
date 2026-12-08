@@ -1,0 +1,115 @@
+[
+    {
+        "client_msg_id": "74b3b146-a6d7-4896-a451-925ec656c0ef",
+        "type": "message",
+        "text": "De Groene Hoek: gebruiker ziet oude roosters na publicatie.",
+        "user": "U0CE9799799",
+        "ts": "1787490882.143265",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "31d84",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "De Groene Hoek: gebruiker ziet oude roosters na publicatie."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "7e034f98533c",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/5b238c9dad5c_72.png",
+            "first_name": "Yara",
+            "real_name": "Yara Haddou",
+            "display_name": "yara",
+            "team": "T03TWRKUTR",
+            "name": "yara.haddou",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "reactions": [
+            {
+                "name": "tulip",
+                "users": [
+                    "U07753C90FF",
+                    "U026B6965C7",
+                    "U0213ACA917"
+                ],
+                "count": 3
+            }
+        ],
+        "replies": [
+            {
+                "user": "U0CE9799799",
+                "ts": "1787491842.236604"
+            }
+        ],
+        "thread_ts": "1787490882.143265",
+        "reply_count": 1,
+        "reply_users": [
+            "U0CE9799799"
+        ],
+        "reply_users_count": 1,
+        "latest_reply": "1787491842.236604",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "33cedf79-6ea7-46df-a23f-2f4fcaa94ecf",
+        "type": "message",
+        "text": "Bekend issue, fix komt.",
+        "user": "U0CE9799799",
+        "ts": "1787491842.236604",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "0dedc",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Bekend issue, fix komt."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "7e034f98533c",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/5b238c9dad5c_72.png",
+            "first_name": "Yara",
+            "real_name": "Yara Haddou",
+            "display_name": "yara",
+            "team": "T03TWRKUTR",
+            "name": "yara.haddou",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1787490882.143265",
+        "parent_user_id": "U0CE9799799",
+        "reactions": [
+            {
+                "name": "+1",
+                "users": [
+                    "U0CE9799799"
+                ],
+                "count": 1
+            }
+        ]
+    }
+]

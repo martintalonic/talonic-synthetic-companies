@@ -1,0 +1,113 @@
+[
+    {
+        "client_msg_id": "2af2a752-929b-4892-acdd-3975a4fef6aa",
+        "type": "message",
+        "text": "Rijnstreek verlengd 🎉 (deal 'Verlenging Rijnstreek Zorg 2026-2027')",
+        "user": "U06D9CCB004",
+        "ts": "1782819840.570874",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "ceb4f",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Rijnstreek verlengd 🎉 (deal 'Verlenging Rijnstreek Zorg 2026-2027')"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "06f18906d6ff",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/2b6631225887_72.png",
+            "first_name": "Lisa",
+            "real_name": "Lisa van Leeuwen",
+            "display_name": "lisa",
+            "team": "T03TWRKUTR",
+            "name": "lisa.vanleeuwen",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        }
+    },
+    {
+        "client_msg_id": "6c057f0e-7281-4b2b-acdf-e650ce395921",
+        "type": "message",
+        "text": "Niederrhein Logistik vraagt om een offerte voor Urenregistratie",
+        "user": "U06D9CCB004",
+        "ts": "1782824280.997647",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "4d3b5",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Niederrhein Logistik vraagt om een offerte voor Urenregistratie"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "06f18906d6ff",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/2b6631225887_72.png",
+            "first_name": "Lisa",
+            "real_name": "Lisa van Leeuwen",
+            "display_name": "lisa",
+            "team": "T03TWRKUTR",
+            "name": "lisa.vanleeuwen",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        }
+    },
+    {
+        "type": "message",
+        "subtype": "bot_message",
+        "text": "✅ Renewal closed won: *Verlenging Rijnstreek Zorg 2026-2027*",
+        "ts": "1782825780.497853",
+        "bot_id": "B03HUBSP0T1",
+        "username": "HubSpot",
+        "icons": {
+            "image_48": "https://slack-files2.s3-us-west-2.amazonaws.com/avatars/2024-03-01/b03hubsp0t1_48.png"
+        },
+        "attachments": [
+            {
+                "fallback": "Verlenging Rijnstreek Zorg 2026-2027",
+                "color": "#00BDA5",
+                "title": "Verlenging Rijnstreek Zorg 2026-2027",
+                "fields": [
+                    {
+                        "title": "Amount",
+                        "value": "€72,595.20",
+                        "short": true
+                    },
+                    {
+                        "title": "Deal owner",
+                        "value": "Lisa van Leeuwen",
+                        "short": true
+                    },
+                    {
+                        "title": "Stage",
+                        "value": "Closed won - verlengd",
+                        "short": true
+                    }
+                ]
+            }
+        ]
+    }
+]

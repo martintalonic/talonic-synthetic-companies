@@ -1,0 +1,1033 @@
+WEBVTT
+
+1
+00:00:02.000 --> 00:00:09.455
+Mehmet Yildiz: Ja, goedemiddag allemaal, fijn dat jullie er zijn. Horen jullie me goed, zeg maar?
+
+2
+00:00:14.355 --> 00:00:19.264
+Koen van Vliet: Ja, prima. Even wachten, Gert-Jan komt er ook nog bij.
+
+3
+00:00:24.164 --> 00:00:29.618
+Gert-Jan Willems: Even kijken, ik ben er, sorry, vorige meeting liep uit hoor.
+
+4
+00:00:33.718 --> 00:00:41.264
+Mehmet Yildiz: Eh, geen probleem. Ik heb het gesprek opgenomen voor de verslaglegging, is dat oké?
+
+5
+00:00:46.964 --> 00:00:48.964
+Koen van Vliet: Ja hoor, geen bezwaar.
+
+6
+00:00:50.664 --> 00:01:01.573
+Mehmet Yildiz: Klopt, top. Ik stel voor dat we eerst kort terugkijken, dan het belangrijkste onderwerp en dan de vervolgstappen, toch?.
+
+7
+00:01:03.273 --> 00:01:06.727
+Mehmet Yildiz: Goed, we hebben ongeveer een half uur.
+
+8
+00:01:10.027 --> 00:01:14.391
+Mehmet Yildiz: Lukte het een beetje met het verkeer vanochtend?
+
+9
+00:01:20.091 --> 00:01:25.636
+Koen van Vliet: Zeker, prima, beetje druk met de planning voor de feestdagen.
+
+10
+00:01:30.536 --> 00:01:32.336
+Mehmet Yildiz: Herkenbaar.
+
+11
+00:01:36.436 --> 00:01:48.982
+Mehmet Yildiz: Precies, ik had voor vandaag op de agenda: het gebruik per locatie, support, de cijfers en het contract, de roadmap en vervolgstappen, ja.
+
+12
+00:01:53.882 --> 00:01:58.700
+Mehmet Yildiz: Willen jullie daar nog iets aan toevoegen, eigenlijk?
+
+13
+00:02:02.800 --> 00:02:07.618
+Koen van Vliet: Misschien aan het eind nog iets over Urenregistratie.
+
+14
+00:02:11.718 --> 00:02:22.445
+Mehmet Yildiz: Dan object Rhenen: daar hebben jullie 185 medewerkers in het systeem en 65 procent gebruikt de app minstens wekelijks.
+
+15
+00:02:28.145 --> 00:02:33.691
+Gert-Jan Willems: Eh, klopt. Bas is daar de planner, die is er heel handig mee.
+
+16
+00:02:38.591 --> 00:02:45.227
+Mehmet Yildiz: Goed, daar zijn 2 medewerkers die nog nooit hebben ingelogd, in principe.
+
+17
+00:02:48.527 --> 00:02:59.164
+Mehmet Yildiz: Dan object Houten: daar hebben jullie 75 medewerkers in het systeem en 92 procent gebruikt de app minstens wekelijks.
+
+18
+00:03:04.064 --> 00:03:10.518
+Gert-Jan Willems: Daar zit nog een team dat liever papier heeft, Bas gaat ze helpen hoor.
+
+19
+00:03:12.218 --> 00:03:17.764
+Mehmet Yildiz: Daar zijn 5 medewerkers die nog nooit hebben ingelogd, toch?.
+
+20
+00:03:22.664 --> 00:03:33.391
+Mehmet Yildiz: Dan object Vianen: daar hebben jullie 208 medewerkers in het systeem en 95 procent gebruikt de app minstens wekelijks.
+
+21
+00:03:39.091 --> 00:03:44.818
+Gert-Jan Willems: Oké, klopt. Ilse is daar de planner, die is er heel handig mee.
+
+22
+00:03:45.718 --> 00:03:52.627
+Mehmet Yildiz: Ik zie 9 open diensten die nog niet gevuld zijn voor volgende week, denk ik.
+
+23
+00:03:58.327 --> 00:04:05.327
+Mehmet Yildiz: Ticket 41215: wachtwoord-reset komt niet aan. Dat was binnen 19 uur opgelost.
+
+24
+00:04:06.227 --> 00:04:11.318
+Koen van Vliet: Goed, daar hebben we niks meer van gemerkt, in principe.
+
+25
+00:04:12.218 --> 00:04:19.673
+Mehmet Yildiz: Ticket 48649: nieuwe medewerker kon niet inloggen. Dat was binnen 13 uur opgelost.
+
+26
+00:04:24.573 --> 00:04:30.118
+Koen van Vliet: Klopt, daar hebben we niks meer van gemerkt, als het goed is.
+
+27
+00:04:35.018 --> 00:04:39.745
+Gert-Jan Willems: Kan een vaste weekpatroon per contract eigenlijk al?
+
+28
+00:04:43.045 --> 00:04:49.409
+Mehmet Yildiz: Ja ja, dat kan al deels, via beheer. Ik stuur Annelies de handleiding.
+
+29
+00:04:50.309 --> 00:04:56.673
+Gert-Jan Willems: Wordt er al gewerkt aan zelf ruilen zonder goedkeuring onder vier uur?
+
+30
+00:04:57.573 --> 00:05:04.027
+Mehmet Yildiz: Oké, dat kan al deels, via beheer. Ik stuur Ilse de handleiding, toch?.
+
+31
+00:05:05.727 --> 00:05:11.636
+Gert-Jan Willems: Ja, een wens van de planners: notities bij een dienst, eigenlijk.
+
+32
+00:05:14.136 --> 00:05:20.955
+Mehmet Yildiz: Voor notities bij een dienst hebben we een workaround, ik laat het zo zien.
+
+33
+00:05:25.855 --> 00:05:27.855
+Gert-Jan Willems: Hebben jullie een API?
+
+34
+00:05:29.555 --> 00:05:38.373
+Mehmet Yildiz: Hm, ja, een REST-API met documentatie; voor jullie plan zijn 120 verzoeken per minuut toegestaan.
+
+35
+00:05:44.073 --> 00:05:45.873
+Gert-Jan Willems: Helder.
+
+36
+00:05:46.773 --> 00:05:53.136
+Gert-Jan Willems: Even kijken, kunnen we inloggen met onze Microsoft-accounts, zeg maar?
+
+37
+00:05:54.036 --> 00:06:02.855
+Mehmet Yildiz: Klopt, ja, via SSO. Dat zit in Enterprise; bij Professional kan het als losse optie, in principe.
+
+38
+00:06:08.555 --> 00:06:19.191
+Mehmet Yildiz: Even de cijfers: jullie hebben nu 1.150 gebruikers op Tulpwerk Professional, tegen 3,92 euro per gebruiker per maand.
+
+39
+00:06:24.091 --> 00:06:26.455
+Mehmet Yildiz: Daarnaast Urenregistratie.
+
+40
+00:06:31.355 --> 00:06:34.536
+Koen van Vliet: Ja, ja, dat is het ongeveer, toch?.
+
+41
+00:06:35.436 --> 00:06:43.255
+Mehmet Yildiz: De jaarlijkse indexatie volgt jullie overeenkomst: de CPI van 2026-09 was 2,5 procent.
+
+42
+00:06:45.755 --> 00:06:51.755
+Koen van Vliet: Oké, daar heeft onze controller al naar gevraagd, als het goed is.
+
+43
+00:06:55.055 --> 00:07:06.145
+Mehmet Yildiz: Dan object Woudenberg: daar hebben jullie 229 medewerkers in het systeem en 92 procent gebruikt de app minstens wekelijks.
+
+44
+00:07:09.445 --> 00:07:14.991
+Gert-Jan Willems: Klopt. Hendrik is daar de planner, die is er heel handig mee.
+
+45
+00:07:19.891 --> 00:07:24.527
+Mehmet Yildiz: Er zijn daar 58 ruilverzoeken geweest dit kwartaal.
+
+46
+00:07:27.027 --> 00:07:37.664
+Mehmet Yildiz: Dan object Rhenen: daar hebben jullie 57 medewerkers in het systeem en 56 procent gebruikt de app minstens wekelijks.
+
+47
+00:07:42.564 --> 00:07:48.473
+Gert-Jan Willems: object Rhenen loopt goed, alleen de nachtdiensten blijven lastig.
+
+48
+00:07:50.973 --> 00:07:55.700
+Mehmet Yildiz: Er zijn daar 293 ruilverzoeken geweest dit kwartaal.
+
+49
+00:07:59.000 --> 00:08:09.727
+Mehmet Yildiz: Dan object Houten: daar hebben jullie 222 medewerkers in het systeem en 72 procent gebruikt de app minstens wekelijks.
+
+50
+00:08:15.427 --> 00:08:20.973
+Gert-Jan Willems: Klopt. Hendrik is daar de planner, die is er heel handig mee.
+
+51
+00:08:25.873 --> 00:08:35.055
+Mehmet Yildiz: De gemiddelde tijd om een rooster te publiceren is daar 3 dagen voor de start van de week, eigenlijk.
+
+52
+00:08:38.355 --> 00:08:45.627
+Mehmet Yildiz: Ticket 44605: beschikbaarheid werd overschreven. Dat was binnen 16 uur opgelost.
+
+53
+00:08:48.927 --> 00:08:52.655
+Koen van Vliet: Eh, daar hebben we niks meer van gemerkt.
+
+54
+00:08:58.355 --> 00:09:06.082
+Mehmet Yildiz: Ticket 41338: rooster van verkeerde week gepubliceerd. Dat was binnen 7 uur opgelost.
+
+55
+00:09:07.782 --> 00:09:09.582
+Koen van Vliet: Ja, dat ging snel.
+
+56
+00:09:13.682 --> 00:09:19.045
+Gert-Jan Willems: Wat Hendrik graag zou willen is een donker thema in de app.
+
+57
+00:09:22.345 --> 00:09:29.800
+Mehmet Yildiz: Die neem ik mee naar ons productteam, het is de 19e keer dat we die vraag krijgen.
+
+58
+00:09:34.700 --> 00:09:40.064
+Gert-Jan Willems: Wat Bas graag zou willen is push-melding bij open diensten.
+
+59
+00:09:43.364 --> 00:09:49.182
+Mehmet Yildiz: Push-melding bij open diensten staat op de roadmap voor Q3 2027.
+
+60
+00:09:50.882 --> 00:09:55.609
+Gert-Jan Willems: Wordt er al gewerkt aan verjaardagen in het rooster?
+
+61
+00:09:58.909 --> 00:10:04.182
+Mehmet Yildiz: Dat kan al deels, via beheer. Ik stuur Bas de handleiding.
+
+62
+00:10:06.682 --> 00:10:08.682
+Gert-Jan Willems: Hebben jullie een API?
+
+63
+00:10:10.382 --> 00:10:18.836
+Mehmet Yildiz: Ja, een REST-API met documentatie; voor jullie plan zijn 300 verzoeken per minuut toegestaan.
+
+64
+00:10:21.336 --> 00:10:23.136
+Gert-Jan Willems: Helder.
+
+65
+00:10:24.036 --> 00:10:26.400
+Gert-Jan Willems: Waar staan jullie servers?
+
+66
+00:10:31.300 --> 00:10:39.845
+Mehmet Yildiz: Ja, in twee datacenters in Nederland, met dagelijkse back-ups die 35 dagen bewaard worden, hè.
+
+67
+00:10:43.145 --> 00:10:47.055
+Gert-Jan Willems: Ja ja, oké, dat is goed om te weten, toch?.
+
+68
+00:10:48.755 --> 00:10:59.391
+Mehmet Yildiz: Even de cijfers: jullie hebben nu 1.150 gebruikers op Tulpwerk Professional, tegen 3,92 euro per gebruiker per maand.
+
+69
+00:11:04.291 --> 00:11:06.655
+Mehmet Yildiz: Daarnaast Urenregistratie.
+
+70
+00:11:11.555 --> 00:11:14.555
+Koen van Vliet: Ja, ja, dat is het ongeveer hoor.
+
+71
+00:11:19.455 --> 00:11:28.091
+Mehmet Yildiz: De jaarlijkse indexatie volgt jullie overeenkomst: de CPI van 2026-09 was 2,5 procent, denk ik.
+
+72
+00:11:32.191 --> 00:11:33.991
+Koen van Vliet: Oké.
+
+73
+00:11:38.091 --> 00:11:48.545
+Mehmet Yildiz: Dan object Zuid: daar hebben jullie 48 medewerkers in het systeem en 63 procent gebruikt de app minstens wekelijks.
+
+74
+00:11:51.845 --> 00:11:58.300
+Gert-Jan Willems: Eh, daar zit nog een team dat liever papier heeft, Ilse gaat ze helpen.
+
+75
+00:11:60.000 --> 00:12:04.727
+Mehmet Yildiz: Er zijn daar 311 ruilverzoeken geweest dit kwartaal.
+
+76
+00:12:08.027 --> 00:12:19.118
+Mehmet Yildiz: Dan object Woudenberg: daar hebben jullie 105 medewerkers in het systeem en 83 procent gebruikt de app minstens wekelijks.
+
+77
+00:12:22.418 --> 00:12:28.055
+Gert-Jan Willems: Klopt. Annelies is daar de planner, die is er heel handig mee.
+
+78
+00:12:33.755 --> 00:12:42.300
+Mehmet Yildiz: Eh, de gemiddelde tijd om een rooster te publiceren is daar 4 dagen voor de start van de week.
+
+79
+00:12:45.600 --> 00:12:56.509
+Mehmet Yildiz: Dan object Hoogland: daar hebben jullie 110 medewerkers in het systeem en 61 procent gebruikt de app minstens wekelijks.
+
+80
+00:12:58.209 --> 00:13:04.300
+Gert-Jan Willems: object Hoogland loopt goed, alleen de nachtdiensten blijven lastig.
+
+81
+00:13:08.400 --> 00:13:13.673
+Mehmet Yildiz: Ja, daar zijn 9 medewerkers die nog nooit hebben ingelogd.
+
+82
+00:13:16.173 --> 00:13:23.082
+Mehmet Yildiz: Ticket 46044: wachtwoord-reset komt niet aan. Dat was binnen 1 uur opgelost.
+
+83
+00:13:28.782 --> 00:13:31.509
+Koen van Vliet: Klopt, Hendrik had dat gemeld.
+
+84
+00:13:34.009 --> 00:13:41.464
+Mehmet Yildiz: Ticket 44450: nieuwe medewerker kon niet inloggen. Dat was binnen 20 uur opgelost.
+
+85
+00:13:46.364 --> 00:13:50.545
+Koen van Vliet: Daar hebben we niks meer van gemerkt, denk ik.
+
+86
+00:13:54.645 --> 00:14:01.009
+Gert-Jan Willems: Even kijken, een wens van de planners: meerdere rollen per medewerker.
+
+87
+00:14:01.909 --> 00:14:10.727
+Mehmet Yildiz: Precies, die neem ik mee naar ons productteam, het is de 9e keer dat we die vraag krijgen, toch?.
+
+88
+00:14:16.427 --> 00:14:22.155
+Gert-Jan Willems: Wordt er al gewerkt aan een vaste weekpatroon per contract, ja?
+
+89
+00:14:23.055 --> 00:14:32.418
+Mehmet Yildiz: Hm, voor een vaste weekpatroon per contract hebben we een workaround, ik laat het zo zien, in principe.
+
+90
+00:14:37.318 --> 00:14:43.318
+Gert-Jan Willems: Ja ja, kan een overzicht van overuren per medewerker eigenlijk al?
+
+91
+00:14:46.618 --> 00:14:55.073
+Mehmet Yildiz: Voor een overzicht van overuren per medewerker hebben we een workaround, ik laat het zo zien.
+
+92
+00:14:57.573 --> 00:15:01.573
+Gert-Jan Willems: Zeker, werkt de app ook op oudere telefoons?
+
+93
+00:15:04.073 --> 00:15:09.982
+Mehmet Yildiz: Vanaf Android 11 en iOS 17; daaronder krijgen mensen een melding.
+
+94
+00:15:12.482 --> 00:15:19.936
+Gert-Jan Willems: Even kijken, kunnen flexkrachten ook in de app zonder volledig account, eigenlijk?
+
+95
+00:15:24.836 --> 00:15:33.018
+Mehmet Yildiz: Hm, ja, met een gastaccount; die tellen mee als gebruiker als ze die maand ingepland zijn.
+
+96
+00:15:38.718 --> 00:15:40.518
+Gert-Jan Willems: Prima.
+
+97
+00:15:46.218 --> 00:15:56.855
+Mehmet Yildiz: Even de cijfers: jullie hebben nu 1.150 gebruikers op Tulpwerk Professional, tegen 3,92 euro per gebruiker per maand.
+
+98
+00:16:01.755 --> 00:16:04.118
+Mehmet Yildiz: Daarnaast Urenregistratie.
+
+99
+00:16:09.018 --> 00:16:12.018
+Koen van Vliet: Eh, dat klopt met wat wij hebben.
+
+100
+00:16:16.918 --> 00:16:26.100
+Mehmet Yildiz: Goed, de jaarlijkse indexatie volgt jullie overeenkomst: de CPI van 2026-09 was 2,5 procent, denk ik.
+
+101
+00:16:29.400 --> 00:16:33.764
+Koen van Vliet: Hm, daar heeft onze controller al naar gevraagd.
+
+102
+00:16:39.464 --> 00:16:50.191
+Mehmet Yildiz: Dan object Houten: daar hebben jullie 140 medewerkers in het systeem en 89 procent gebruikt de app minstens wekelijks.
+
+103
+00:16:55.891 --> 00:17:03.527
+Gert-Jan Willems: Daar zit nog een team dat liever papier heeft, Ilse gaat ze helpen, als het goed is.
+
+104
+00:17:04.427 --> 00:17:09.700
+Mehmet Yildiz: Eh, daar zijn 9 medewerkers die nog nooit hebben ingelogd.
+
+105
+00:17:12.200 --> 00:17:22.745
+Mehmet Yildiz: Dan object West: daar hebben jullie 185 medewerkers in het systeem en 82 procent gebruikt de app minstens wekelijks.
+
+106
+00:17:26.845 --> 00:17:33.755
+Gert-Jan Willems: Op object West hebben we in de zomer veel invallers gehad, dat zie je terug.
+
+107
+00:17:39.455 --> 00:17:45.545
+Mehmet Yildiz: Ik zie 6 open diensten die nog niet gevuld zijn voor volgende week.
+
+108
+00:17:49.645 --> 00:18:00.555
+Mehmet Yildiz: Dan object Hoogland: daar hebben jullie 177 medewerkers in het systeem en 88 procent gebruikt de app minstens wekelijks.
+
+109
+00:18:02.255 --> 00:18:08.618
+Gert-Jan Willems: Even kijken, klopt. Bas is daar de planner, die is er heel handig mee.
+
+110
+00:18:09.518 --> 00:18:16.336
+Mehmet Yildiz: Ja nee, ik zie 8 open diensten die nog niet gevuld zijn voor volgende week.
+
+111
+00:18:21.236 --> 00:18:30.691
+Mehmet Yildiz: Jullie verlengen per 1 november. Ik zie dat jullie het afgelopen jaar flink gegroeid zijn in gebruikers.
+
+112
+00:18:36.391 --> 00:18:45.300
+Koen van Vliet: Klopt, we hebben twee nieuwe ziekenhuiscontracten. De schoonmakers daar plannen we ook via jullie.
+
+113
+00:18:46.200 --> 00:18:53.836
+Mehmet Yildiz: Dan nemen we het hoogste aantal van de laatste drie maanden mee in de herberekening.
+
+114
+00:18:54.736 --> 00:18:59.918
+Gert-Jan Willems: De jaarfactuur graag weer naar ons algemene factuuradres.
+
+115
+00:19:01.618 --> 00:19:08.709
+Mehmet Yildiz: Hm, op de roadmap voor Q1 staat een rapport met verzuim per afdeling, snap je.
+
+116
+00:19:10.409 --> 00:19:12.209
+Koen van Vliet: Interessant.
+
+117
+00:19:17.109 --> 00:19:24.836
+Mehmet Yildiz: Op de roadmap voor Q4 staat de Duitse vertaling van de verlofmodule, als het goed is.
+
+118
+00:19:26.536 --> 00:19:28.336
+Koen van Vliet: Kost dat extra?
+
+119
+00:19:30.036 --> 00:19:37.309
+Gert-Jan Willems: Wat Bas graag zou willen is een melding als iemand te veel uren dreigt te maken.
+
+120
+00:19:40.609 --> 00:19:45.882
+Mehmet Yildiz: Dat kan al deels, via beheer. Ik stuur Bas de handleiding.
+
+121
+00:19:48.382 --> 00:19:54.109
+Gert-Jan Willems: Wordt er al gewerkt aan beschikbaarheid voor zes weken vooruit?
+
+122
+00:19:55.009 --> 00:20:01.555
+Mehmet Yildiz: Beschikbaarheid voor zes weken vooruit staat op de roadmap voor Q1 2027.
+
+123
+00:20:04.055 --> 00:20:15.055
+Mehmet Yildiz: Dan object Culemborg: daar hebben jullie 162 medewerkers in het systeem en 71 procent gebruikt de app minstens wekelijks.
+
+124
+00:20:17.555 --> 00:20:23.736
+Gert-Jan Willems: object Culemborg loopt goed, alleen de nachtdiensten blijven lastig.
+
+125
+00:20:28.636 --> 00:20:33.273
+Mehmet Yildiz: Er zijn daar 30 ruilverzoeken geweest dit kwartaal.
+
+126
+00:20:35.773 --> 00:20:46.227
+Mehmet Yildiz: Dan object Zuid: daar hebben jullie 66 medewerkers in het systeem en 69 procent gebruikt de app minstens wekelijks.
+
+127
+00:20:49.527 --> 00:20:55.073
+Gert-Jan Willems: Klopt. Youssef is daar de planner, die is er heel handig mee.
+
+128
+00:20:59.973 --> 00:21:09.700
+Mehmet Yildiz: Ja, de gemiddelde tijd om een rooster te publiceren is daar 2 dagen voor de start van de week, in principe.
+
+129
+00:21:12.200 --> 00:21:15.745
+Gert-Jan Willems: Eh, ik moet om 16:30 weg, trouwens, hè.
+
+130
+00:21:19.845 --> 00:21:21.645
+Mehmet Yildiz: Geen probleem.
+
+131
+00:21:22.545 --> 00:21:27.909
+Koen van Vliet: Ja ja, hoe groot is Tulpwerk nu eigenlijk, als het goed is?
+
+132
+00:21:31.209 --> 00:21:35.482
+Mehmet Yildiz: Goed, ja, we staan er met een stand, eigenlijk.
+
+133
+00:21:40.382 --> 00:21:45.927
+Gert-Jan Willems: Even kijken, kan dubbele diensten blokkeren eigenlijk al, hè?
+
+134
+00:21:50.827 --> 00:21:58.191
+Mehmet Yildiz: Die neem ik mee naar ons productteam, het is de 6e keer dat we die vraag krijgen.
+
+135
+00:22:02.291 --> 00:22:08.018
+Gert-Jan Willems: Klopt, kan beschikbaarheid voor zes weken vooruit eigenlijk al?
+
+136
+00:22:08.918 --> 00:22:15.464
+Mehmet Yildiz: Beschikbaarheid voor zes weken vooruit staat op de roadmap voor Q2 2027.
+
+137
+00:22:17.964 --> 00:22:24.964
+Mehmet Yildiz: Op de roadmap voor Q2 staat de Duitse vertaling van de verlofmodule, snap je.
+
+138
+00:22:25.864 --> 00:22:28.682
+Koen van Vliet: Hm, daar zijn we benieuwd naar.
+
+139
+00:22:31.982 --> 00:22:41.255
+Mehmet Yildiz: Op de roadmap voor Q4 staat een budgetmodule waarmee je bezetting naast het personeelsbudget ziet, hè.
+
+140
+00:22:45.355 --> 00:22:47.155
+Koen van Vliet: Interessant.
+
+141
+00:22:52.055 --> 00:22:59.873
+Mehmet Yildiz: Op de roadmap voor Q2 staat een nieuwe weergave voor medewerkers op meerdere locaties.
+
+142
+00:23:02.373 --> 00:23:06.282
+Koen van Vliet: Nou, willen jullie dat met ons testen hoor?
+
+143
+00:23:07.982 --> 00:23:15.164
+Mehmet Yildiz: Even kijken, op de roadmap voor Q4 staat slimmere suggesties bij open diensten.
+
+144
+00:23:17.664 --> 00:23:21.936
+Koen van Vliet: Klopt, willen jullie dat met ons testen, toch??
+
+145
+00:23:26.836 --> 00:23:30.018
+Gert-Jan Willems: Hm, ik moet om 15:30 weg, trouwens.
+
+146
+00:23:30.918 --> 00:23:34.282
+Mehmet Yildiz: Oké, ja, je viel even weg, eigenlijk.
+
+147
+00:23:36.782 --> 00:23:41.509
+Koen van Vliet: Hoe groot is Tulpwerk nu eigenlijk, als het goed is?
+
+148
+00:23:44.809 --> 00:23:48.082
+Mehmet Yildiz: Goed, klopt, vlak bij het Griftpark.
+
+149
+00:23:49.782 --> 00:23:55.418
+Gert-Jan Willems: Wat Bas graag zou willen is goedkeuring door twee teamleiders.
+
+150
+00:24:01.118 --> 00:24:07.209
+Mehmet Yildiz: Goedkeuring door twee teamleiders staat op de roadmap voor Q2 2027.
+
+151
+00:24:11.309 --> 00:24:15.491
+Gert-Jan Willems: Kan pauzes automatisch berekenen eigenlijk al?
+
+152
+00:24:19.591 --> 00:24:25.227
+Mehmet Yildiz: Dat kan al deels, via beheer. Ik stuur Youssef de handleiding.
+
+153
+00:24:30.927 --> 00:24:37.291
+Mehmet Yildiz: Hm, op de roadmap voor Q1 staat slimmere suggesties bij open diensten.
+
+154
+00:24:38.191 --> 00:24:39.991
+Koen van Vliet: Interessant.
+
+155
+00:24:44.891 --> 00:24:53.073
+Mehmet Yildiz: Oké, op de roadmap voor Q4 staat de Duitse vertaling van de verlofmodule, als het goed is.
+
+156
+00:24:58.773 --> 00:25:00.573
+Koen van Vliet: Interessant.
+
+157
+00:25:05.473 --> 00:25:09.836
+Gert-Jan Willems: Hm, ik moet om 16:30 weg, trouwens, in principe.
+
+158
+00:25:15.536 --> 00:25:17.336
+Mehmet Yildiz: Geen probleem.
+
+159
+00:25:18.236 --> 00:25:25.418
+Koen van Vliet: Goed, jullie zitten toch aan de Biltstraat? Daar heb ik vroeger gewoond, toch?.
+
+160
+00:25:27.918 --> 00:25:31.282
+Mehmet Yildiz: Zo'n honderdtwintig mensen inmiddels.
+
+161
+00:25:33.782 --> 00:25:37.055
+Gert-Jan Willems: Ik moet om 15:30 weg, trouwens hoor.
+
+162
+00:25:38.755 --> 00:25:41.845
+Mehmet Yildiz: Eh, prima, we houden het kort, ja.
+
+163
+00:25:47.545 --> 00:25:54.091
+Koen van Vliet: Ja, gaan jullie trouwens ook naar ZorgTech in november, als het goed is?
+
+164
+00:25:56.591 --> 00:25:59.955
+Mehmet Yildiz: Zo'n honderdtwintig mensen inmiddels.
+
+165
+00:26:02.455 --> 00:26:08.818
+Mehmet Yildiz: Op de roadmap voor Q3 staat slimmere suggesties bij open diensten, hè.
+
+166
+00:26:09.718 --> 00:26:14.264
+Koen van Vliet: Ja nee, willen jullie dat met ons testen, denk ik?
+
+167
+00:26:15.964 --> 00:26:25.509
+Mehmet Yildiz: Op de roadmap voor Q1 staat een budgetmodule waarmee je bezetting naast het personeelsbudget ziet, toch?.
+
+168
+00:26:26.409 --> 00:26:28.209
+Koen van Vliet: Kost dat extra?
+
+169
+00:26:29.909 --> 00:26:40.636
+Mehmet Yildiz: Dan object Houten: daar hebben jullie 251 medewerkers in het systeem en 93 procent gebruikt de app minstens wekelijks.
+
+170
+00:26:46.336 --> 00:26:53.064
+Gert-Jan Willems: Daar zit nog een team dat liever papier heeft, Hendrik gaat ze helpen, hè.
+
+171
+00:26:57.164 --> 00:27:06.436
+Mehmet Yildiz: Klopt, de gemiddelde tijd om een rooster te publiceren is daar 6 dagen voor de start van de week hoor.
+
+172
+00:27:10.536 --> 00:27:21.536
+Mehmet Yildiz: Dan object Woudenberg: daar hebben jullie 40 medewerkers in het systeem en 76 procent gebruikt de app minstens wekelijks.
+
+173
+00:27:24.036 --> 00:27:29.764
+Gert-Jan Willems: object Woudenberg loopt goed, alleen de avonden blijven lastig.
+
+174
+00:27:30.664 --> 00:27:35.573
+Mehmet Yildiz: Daar zijn 4 medewerkers die nog nooit hebben ingelogd.
+
+175
+00:27:40.473 --> 00:27:47.745
+Gert-Jan Willems: Zeker, wordt er al gewerkt aan een overzicht van overuren per medewerker, toch??
+
+176
+00:27:51.045 --> 00:27:56.682
+Mehmet Yildiz: Dat kan al deels, via beheer. Ik stuur Hendrik de handleiding.
+
+177
+00:28:02.382 --> 00:28:07.655
+Gert-Jan Willems: Eh, kan kleuren per dienstsoort eigenlijk al, in principe?
+
+178
+00:28:10.155 --> 00:28:17.700
+Mehmet Yildiz: Ja ja, dat kan al deels, via beheer. Ik stuur Annelies de handleiding, in principe.
+
+179
+00:28:23.400 --> 00:28:30.400
+Mehmet Yildiz: Ticket 47919: wachtwoord-reset komt niet aan. Dat was binnen 18 uur opgelost.
+
+180
+00:28:31.300 --> 00:28:33.100
+Koen van Vliet: Ja, dat ging snel.
+
+181
+00:28:37.200 --> 00:28:45.109
+Mehmet Yildiz: Ticket 41413: toeslag voor zondagnacht dubbel berekend. Dat was binnen 30 uur opgelost.
+
+182
+00:28:48.409 --> 00:28:53.409
+Koen van Vliet: Zeker, klopt, Annelies had dat gemeld, als het goed is.
+
+183
+00:28:59.109 --> 00:29:03.745
+Gert-Jan Willems: Kunnen we inloggen met onze Microsoft-accounts, hè?
+
+184
+00:29:06.245 --> 00:29:13.882
+Mehmet Yildiz: Klopt, ja, via SSO. Dat zit in Enterprise; bij Professional kan het als losse optie.
+
+185
+00:29:14.782 --> 00:29:16.582
+Gert-Jan Willems: Prima.
+
+186
+00:29:22.282 --> 00:29:28.736
+Gert-Jan Willems: Even kijken, kunnen flexkrachten ook in de app zonder volledig account?
+
+187
+00:29:30.436 --> 00:29:40.164
+Mehmet Yildiz: Ja nee, ja, met een gastaccount; die tellen mee als gebruiker als ze die maand ingepland zijn, in principe.
+
+188
+00:29:42.664 --> 00:29:47.391
+Gert-Jan Willems: Even kijken, oké, dat is goed om te weten, zeg maar.
+
+189
+00:29:50.691 --> 00:30:01.236
+Mehmet Yildiz: Dan object West: daar hebben jullie 157 medewerkers in het systeem en 63 procent gebruikt de app minstens wekelijks.
+
+190
+00:30:05.336 --> 00:30:11.700
+Gert-Jan Willems: Daar zit nog een team dat liever papier heeft, Youssef gaat ze helpen.
+
+191
+00:30:12.600 --> 00:30:17.327
+Mehmet Yildiz: Er zijn daar 151 ruilverzoeken geweest dit kwartaal.
+
+192
+00:30:20.627 --> 00:30:31.355
+Mehmet Yildiz: Dan object Houten: daar hebben jullie 236 medewerkers in het systeem en 81 procent gebruikt de app minstens wekelijks.
+
+193
+00:30:37.055 --> 00:30:44.145
+Gert-Jan Willems: Op object Houten hebben we in de zomer veel invallers gehad, dat zie je terug.
+
+194
+00:30:45.845 --> 00:30:50.755
+Mehmet Yildiz: Daar zijn 7 medewerkers die nog nooit hebben ingelogd.
+
+195
+00:30:55.655 --> 00:31:04.382
+Mehmet Yildiz: Ticket 47939: export naar de salarisadministratie mist een kolom. Dat was binnen 4 uur opgelost.
+
+196
+00:31:09.282 --> 00:31:11.082
+Koen van Vliet: Ja, dat ging snel.
+
+197
+00:31:15.182 --> 00:31:23.273
+Mehmet Yildiz: Ticket 47681: ruilverzoek bleef hangen bij de teamleider. Dat was binnen 30 uur opgelost.
+
+198
+00:31:28.173 --> 00:31:29.973
+Koen van Vliet: Ja, dat ging snel.
+
+199
+00:31:34.073 --> 00:31:38.436
+Gert-Jan Willems: Kan meerdere rollen per medewerker eigenlijk al?
+
+200
+00:31:44.136 --> 00:31:49.773
+Mehmet Yildiz: Dat kan al deels, via beheer. Ik stuur Youssef de handleiding.
+
+201
+00:31:55.473 --> 00:32:01.109
+Gert-Jan Willems: Een wens van de planners: pauzes automatisch berekenen, toch?.
+
+202
+00:32:06.809 --> 00:32:12.445
+Mehmet Yildiz: Pauzes automatisch berekenen staat op de roadmap voor Q3 2027.
+
+203
+00:32:18.145 --> 00:32:20.964
+Gert-Jan Willems: Ik moet om 14:30 weg, trouwens.
+
+204
+00:32:24.264 --> 00:32:26.064
+Mehmet Yildiz: Geen haast.
+
+205
+00:32:30.164 --> 00:32:36.800
+Koen van Vliet: Klopt, jullie zitten toch aan de Biltstraat? Daar heb ik vroeger gewoond.
+
+206
+00:32:40.100 --> 00:32:45.191
+Mehmet Yildiz: Even kijken, klopt, vlak bij het Griftpark, in principe.
+
+207
+00:32:46.091 --> 00:32:50.727
+Gert-Jan Willems: Wacht, ik moet even mijn camera aanzetten, snap je.
+
+208
+00:32:53.227 --> 00:32:55.027
+Mehmet Yildiz: Geen haast.
+
+209
+00:32:59.127 --> 00:33:05.582
+Koen van Vliet: Nou, jullie zitten toch aan de Biltstraat? Daar heb ik vroeger gewoond.
+
+210
+00:33:07.282 --> 00:33:10.645
+Mehmet Yildiz: Zo'n honderdtwintig mensen inmiddels.
+
+211
+00:33:13.145 --> 00:33:20.600
+Mehmet Yildiz: Ticket 42313: nieuwe medewerker kon niet inloggen. Dat was binnen 16 uur opgelost.
+
+212
+00:33:25.500 --> 00:33:27.864
+Koen van Vliet: Klopt, Bas had dat gemeld.
+
+213
+00:33:32.764 --> 00:33:40.491
+Mehmet Yildiz: Ticket 40357: app logt medewerkers uit na een update. Dat was binnen 21 uur opgelost.
+
+214
+00:33:42.191 --> 00:33:43.991
+Koen van Vliet: Ja, dat ging snel.
+
+215
+00:33:48.091 --> 00:33:54.545
+Gert-Jan Willems: Hm, kunnen flexkrachten ook in de app zonder volledig account, snap je?
+
+216
+00:33:56.245 --> 00:34:05.336
+Mehmet Yildiz: Hm, ja, met een gastaccount; die tellen mee als gebruiker als ze die maand ingepland zijn, zeg maar.
+
+217
+00:34:07.836 --> 00:34:11.291
+Gert-Jan Willems: Oké, dat is goed om te weten, denk ik.
+
+218
+00:34:14.591 --> 00:34:19.500
+Gert-Jan Willems: Werkt de app ook op oudere telefoons, als het goed is?
+
+219
+00:34:24.400 --> 00:34:30.309
+Mehmet Yildiz: Vanaf Android 11 en iOS 17; daaronder krijgen mensen een melding.
+
+220
+00:34:32.809 --> 00:34:39.718
+Mehmet Yildiz: Goed, op de roadmap voor Q3 staat slimmere suggesties bij open diensten, ja.
+
+221
+00:34:45.418 --> 00:34:47.218
+Koen van Vliet: Interessant.
+
+222
+00:34:52.118 --> 00:35:01.118
+Mehmet Yildiz: Even kijken, op de roadmap voor Q3 staat een nieuwe weergave voor medewerkers op meerdere locaties.
+
+223
+00:35:02.818 --> 00:35:06.182
+Koen van Vliet: Eh, willen jullie dat met ons testen?
+
+224
+00:35:08.682 --> 00:35:13.864
+Gert-Jan Willems: Een wens van de planners: push-melding bij open diensten.
+
+225
+00:35:15.564 --> 00:35:23.927
+Mehmet Yildiz: Goed, voor push-melding bij open diensten hebben we een workaround, ik laat het zo zien, hè.
+
+226
+00:35:25.627 --> 00:35:30.264
+Gert-Jan Willems: Kan goedkeuring door twee teamleiders eigenlijk al?
+
+227
+00:35:32.764 --> 00:35:40.218
+Mehmet Yildiz: Die neem ik mee naar ons productteam, het is de 14e keer dat we die vraag krijgen.
+
+228
+00:35:45.118 --> 00:35:54.845
+Mehmet Yildiz: Hm, op de roadmap voor Q1 staat een nieuwe weergave voor medewerkers op meerdere locaties, als het goed is.
+
+229
+00:35:57.345 --> 00:35:59.145
+Koen van Vliet: Kost dat extra?
+
+230
+00:36:00.845 --> 00:36:07.845
+Mehmet Yildiz: Ja ja, op de roadmap voor Q3 staat slimmere suggesties bij open diensten, hè.
+
+231
+00:36:08.745 --> 00:36:11.836
+Koen van Vliet: Daar zijn we benieuwd naar, toch?.
+
+232
+00:36:17.536 --> 00:36:22.445
+Gert-Jan Willems: Klopt, sorry, er komt net iemand binnen, momentje, hè.
+
+233
+00:36:27.345 --> 00:36:29.145
+Mehmet Yildiz: Geen probleem.
+
+234
+00:36:30.045 --> 00:36:36.864
+Koen van Vliet: Nou, jullie zitten toch aan de Biltstraat? Daar heb ik vroeger gewoond, hè.
+
+235
+00:36:41.764 --> 00:36:45.127
+Mehmet Yildiz: Zo'n honderdtwintig mensen inmiddels.
+
+236
+00:36:47.627 --> 00:36:53.355
+Gert-Jan Willems: Kan zelf ruilen zonder goedkeuring onder vier uur eigenlijk al?
+
+237
+00:36:54.255 --> 00:37:03.073
+Mehmet Yildiz: Voor zelf ruilen zonder goedkeuring onder vier uur hebben we een workaround, ik laat het zo zien.
+
+238
+00:37:08.773 --> 00:37:14.318
+Gert-Jan Willems: Wat Youssef graag zou willen is pauzes automatisch berekenen.
+
+239
+00:37:19.218 --> 00:37:24.855
+Mehmet Yildiz: Dat kan al deels, via beheer. Ik stuur Youssef de handleiding.
+
+240
+00:37:30.555 --> 00:37:35.282
+Gert-Jan Willems: Kan push-melding bij open diensten eigenlijk al, hè?
+
+241
+00:37:38.582 --> 00:37:44.400
+Mehmet Yildiz: Push-melding bij open diensten staat op de roadmap voor Q1 2027.
+
+242
+00:37:46.100 --> 00:37:54.009
+Gert-Jan Willems: Ja, wordt er al gewerkt aan een melding als iemand te veel uren dreigt te maken, toch??
+
+243
+00:37:57.309 --> 00:38:06.673
+Mehmet Yildiz: Voor een melding als iemand te veel uren dreigt te maken hebben we een workaround, ik laat het zo zien.
+
+244
+00:38:11.573 --> 00:38:22.300
+Mehmet Yildiz: Dan object Houten: daar hebben jullie 140 medewerkers in het systeem en 55 procent gebruikt de app minstens wekelijks.
+
+245
+00:38:28.000 --> 00:38:35.091
+Gert-Jan Willems: Op object Houten hebben we in de zomer veel invallers gehad, dat zie je terug.
+
+246
+00:38:36.791 --> 00:38:45.791
+Mehmet Yildiz: Precies, de gemiddelde tijd om een rooster te publiceren is daar 8 dagen voor de start van de week.
+
+247
+00:38:47.491 --> 00:38:58.491
+Mehmet Yildiz: Dan object Culemborg: daar hebben jullie 227 medewerkers in het systeem en 65 procent gebruikt de app minstens wekelijks.
+
+248
+00:39:00.991 --> 00:39:07.264
+Gert-Jan Willems: Klopt, klopt. Annelies is daar de planner, die is er heel handig mee.
+
+249
+00:39:12.964 --> 00:39:21.236
+Mehmet Yildiz: Ja ja, ik zie 6 open diensten die nog niet gevuld zijn voor volgende week, als het goed is.
+
+250
+00:39:22.136 --> 00:39:30.682
+Mehmet Yildiz: Volgende stappen: ik stuur vandaag de samenvatting, en we plannen een vervolg rond 21-10-2026.
+
+251
+00:39:33.982 --> 00:39:37.073
+Koen van Vliet: Kan het in de week van 28-10-2026?
+
+252
+00:39:42.773 --> 00:39:48.136
+Mehmet Yildiz: Top. Hendrik krijgt van mij ook de link naar de kennisbank.
+
+253
+00:39:51.436 --> 00:39:59.436
+Mehmet Yildiz: Nou, dan vat ik even samen wat we hebben afgesproken, dan zet ik dat ook in de mail, hè.
+
+254
+00:40:03.536 --> 00:40:05.336
+Koen van Vliet: Graag.
+
+255
+00:40:11.036 --> 00:40:21.036
+Mehmet Yildiz: Ik stuur jullie vandaag of morgen een samenvatting, en dan spreken we elkaar weer zoals afgesproken, zeg maar.
+
+256
+00:40:25.936 --> 00:40:29.482
+Koen van Vliet: Nou, prima. Dank voor je tijd, denk ik.
+
+257
+00:40:33.582 --> 00:40:37.582
+Gert-Jan Willems: Dank je wel, fijne dag nog, als het goed is.
+
+258
+00:40:40.082 --> 00:40:42.082
+Mehmet Yildiz: Jullie ook, tot ziens.

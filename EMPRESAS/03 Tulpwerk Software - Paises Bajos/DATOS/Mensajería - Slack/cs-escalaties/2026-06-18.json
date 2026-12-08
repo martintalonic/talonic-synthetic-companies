@@ -1,0 +1,185 @@
+[
+    {
+        "client_msg_id": "a85c17cb-fb76-4279-a160-4596561e5581",
+        "type": "message",
+        "text": "Eemhorst weer: dienstruil tussen locaties werkt niet sinds de release van dinsdag. Urgent volgens hen, ze draaien de zomerplanning.",
+        "user": "U0213ACA917",
+        "ts": "1781769720.308823",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "cf13b",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Eemhorst weer: dienstruil tussen locaties werkt niet sinds de release van dinsdag. Urgent volgens hen, ze draaien de zomerplanning."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "3305087aa999",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/bc12f99dbfee_72.png",
+            "first_name": "Thijs",
+            "real_name": "Thijs de Boer",
+            "display_name": "thijs",
+            "team": "T03TWRKUTR",
+            "name": "thijs.deboer",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "replies": [
+            {
+                "user": "U07753C90FF",
+                "ts": "1781770800.447246"
+            },
+            {
+                "user": "U0C55DF0315",
+                "ts": "1781773200.031148"
+            },
+            {
+                "user": "U0BB2D7F7C3",
+                "ts": "1781774520.675731"
+            }
+        ],
+        "thread_ts": "1781769720.308823",
+        "reply_count": 3,
+        "reply_users": [
+            "U07753C90FF",
+            "U0C55DF0315",
+            "U0BB2D7F7C3"
+        ],
+        "reply_users_count": 3,
+        "latest_reply": "1781774520.675731",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "0b21d488-7c83-44b6-a002-9517a7f08052",
+        "type": "message",
+        "text": "Bevestigd, regressie. Rollback van de ruilmodule vanavond.",
+        "user": "U07753C90FF",
+        "ts": "1781770800.447246",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "41338",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Bevestigd, regressie. Rollback van de ruilmodule vanavond."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "1d7872a41944",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/196e750c28eb_72.png",
+            "first_name": "Sem",
+            "real_name": "Sem Hendriks",
+            "display_name": "sem",
+            "team": "T03TWRKUTR",
+            "name": "sem.hendriks",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1781769720.308823",
+        "parent_user_id": "U0213ACA917"
+    },
+    {
+        "client_msg_id": "1960a06b-bea7-4717-a3f7-92be5f7f327b",
+        "type": "message",
+        "text": "Dit is de tweede in twee weken. Ik plan een gesprek met hun bestuur, @Joost wil jij aansluiten?",
+        "user": "U0C55DF0315",
+        "ts": "1781773200.031148",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "06e24",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Dit is de tweede in twee weken. Ik plan een gesprek met hun bestuur, @Joost wil jij aansluiten?"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "bc06bba36bf9",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/7737e357caa8_72.png",
+            "first_name": "Eva",
+            "real_name": "Eva Meijer",
+            "display_name": "eva",
+            "team": "T03TWRKUTR",
+            "name": "eva.meijer",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1781769720.308823",
+        "parent_user_id": "U0213ACA917"
+    },
+    {
+        "client_msg_id": "3fa9389d-a0d7-4994-a15b-5707db8e7fba",
+        "type": "message",
+        "text": "Ja, zet maar in mijn agenda. We moeten de testdekking voor multi-locatie ophogen.",
+        "user": "U0BB2D7F7C3",
+        "ts": "1781774520.675731",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "a8339",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Ja, zet maar in mijn agenda. We moeten de testdekking voor multi-locatie ophogen."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "8237711ad8df",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/ca15fa8d72d6_72.png",
+            "first_name": "Joost",
+            "real_name": "Joost Bakker",
+            "display_name": "joost",
+            "team": "T03TWRKUTR",
+            "name": "joost.bakker",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1781769720.308823",
+        "parent_user_id": "U0213ACA917"
+    }
+]

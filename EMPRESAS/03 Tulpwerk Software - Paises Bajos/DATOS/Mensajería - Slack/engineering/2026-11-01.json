@@ -1,0 +1,142 @@
+[
+    {
+        "client_msg_id": "2adb6dfc-297d-4953-abdb-58df4a2bf2c9",
+        "type": "message",
+        "text": "p95 van roster-api zit op 269 ms sinds de laatste deploy.",
+        "user": "U07753C90FF",
+        "ts": "1793526634.055313",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "23fc0",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "p95 van roster-api zit op 269 ms sinds de laatste deploy."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "1d7872a41944",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/196e750c28eb_72.png",
+            "first_name": "Sem",
+            "real_name": "Sem Hendriks",
+            "display_name": "sem",
+            "team": "T03TWRKUTR",
+            "name": "sem.hendriks",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "reactions": [
+            {
+                "name": "+1",
+                "users": [
+                    "U0F1287C54F"
+                ],
+                "count": 1
+            }
+        ]
+    },
+    {
+        "client_msg_id": "df50b3ac-126d-467d-a92f-a798e84c247c",
+        "type": "message",
+        "text": "Wie heeft er ervaring met de timezone-handling in timeclock-sync? 🙏 (TW-4167)",
+        "user": "U0BB2D7F7C3",
+        "ts": "1793536126.174099",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "26560",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Wie heeft er ervaring met de timezone-handling in timeclock-sync? 🙏 (TW-4167)"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "8237711ad8df",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/ca15fa8d72d6_72.png",
+            "first_name": "Joost",
+            "real_name": "Joost Bakker",
+            "display_name": "joost",
+            "team": "T03TWRKUTR",
+            "name": "joost.bakker",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "replies": [
+            {
+                "user": "U026B6965C7",
+                "ts": "1793539066.757157"
+            }
+        ],
+        "thread_ts": "1793536126.174099",
+        "reply_count": 1,
+        "reply_users": [
+            "U026B6965C7"
+        ],
+        "reply_users_count": 1,
+        "latest_reply": "1793539066.757157",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "9e9c2b08-1651-4142-ab4a-0842bebe1a00",
+        "type": "message",
+        "text": "Vlogens mij komt dat door de caching ✌️",
+        "user": "U026B6965C7",
+        "ts": "1793539066.757157",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "90e34",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Vlogens mij komt dat door de caching ✌️"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "2911e10fac1c",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/796110da4547_72.png",
+            "first_name": "Bram",
+            "real_name": "Bram Vos",
+            "display_name": "bram",
+            "team": "T03TWRKUTR",
+            "name": "bram.vos",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1793536126.174099",
+        "parent_user_id": "U0BB2D7F7C3"
+    }
+]

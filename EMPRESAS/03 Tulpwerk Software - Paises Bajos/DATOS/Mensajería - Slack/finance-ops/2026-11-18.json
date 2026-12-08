@@ -1,0 +1,116 @@
+[
+    {
+        "client_msg_id": "f734c34e-2b46-4ac3-a213-ae437519de7d",
+        "type": "message",
+        "text": "Herinneringsrun gedaan.",
+        "user": "U0B754AD7BA",
+        "ts": "1795013417.975001",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "d03d0",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "Herinneringsrun gedaan."
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "2f6e531ddee8",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/8d75c251541b_72.png",
+            "first_name": "Sophie",
+            "real_name": "Sophie Brouwer",
+            "display_name": "sophie",
+            "team": "T03TWRKUTR",
+            "name": "sophie.brouwer",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "reactions": [
+            {
+                "name": "eyes",
+                "users": [
+                    "U0D01421628",
+                    "U0D1BFEB69C",
+                    "U0C5EC84A7C",
+                    "U0C55DF0315"
+                ],
+                "count": 4
+            }
+        ],
+        "replies": [
+            {
+                "user": "U0B754AD7BA",
+                "ts": "1795014677.546926"
+            }
+        ],
+        "thread_ts": "1795013417.975001",
+        "reply_count": 1,
+        "reply_users": [
+            "U0B754AD7BA"
+        ],
+        "reply_users_count": 1,
+        "latest_reply": "1795014677.546926",
+        "is_locked": false,
+        "subscribed": false
+    },
+    {
+        "client_msg_id": "81c16847-50e0-4cd8-a6a3-29f03d54f50f",
+        "type": "message",
+        "text": "👍",
+        "user": "U0B754AD7BA",
+        "ts": "1795014677.546926",
+        "blocks": [
+            {
+                "type": "rich_text",
+                "block_id": "bc38a",
+                "elements": [
+                    {
+                        "type": "rich_text_section",
+                        "elements": [
+                            {
+                                "type": "text",
+                                "text": "👍"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "team": "T03TWRKUTR",
+        "user_team": "T03TWRKUTR",
+        "source_team": "T03TWRKUTR",
+        "user_profile": {
+            "avatar_hash": "2f6e531ddee8",
+            "image_72": "https://avatars.slack-edge.com/2024-01-15/8d75c251541b_72.png",
+            "first_name": "Sophie",
+            "real_name": "Sophie Brouwer",
+            "display_name": "sophie",
+            "team": "T03TWRKUTR",
+            "name": "sophie.brouwer",
+            "is_restricted": false,
+            "is_ultra_restricted": false
+        },
+        "thread_ts": "1795013417.975001",
+        "parent_user_id": "U0B754AD7BA",
+        "reactions": [
+            {
+                "name": "+1",
+                "users": [
+                    "U0B754AD7BA"
+                ],
+                "count": 1
+            }
+        ]
+    }
+]
