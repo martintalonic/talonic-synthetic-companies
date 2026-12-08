@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ns3:RicevutaConsegna xmlns:ns3="http://ivaservizi.agenziaentrate.gov.it/docs/xsd/messaggi/v1.0" xmlns:ds="http://www.w3.org/2000/09/xmldsig#" versione="1.0">
+  <IdentificativoSdI>18921555527</IdentificativoSdI>
+  <NomeFile>IT04182730376_010NF.xml</NomeFile>
+  <Hash>f71ab3834f20b5aaac7dd5e0c3bd8c5cb08fd8e984e4f5944b3498f76cc3ef8e</Hash>
+  <DataOraRicezione>2026-10-12T10:05:06.000+02:00</DataOraRicezione>
+  <DataOraConsegna>2026-10-12T10:10:06.000+02:00</DataOraConsegna>
+  <Destinatario>
+    <Codice>PV3T7H</Codice>
+    <Descrizione>IRCCS Istituto Ortopedico Villa Aldrovandi</Descrizione>
+  </Destinatario>
+  <MessageId>469390121625</MessageId>
+  <ds:Signature Id="Signature1">
+    <ds:SignedInfo>
+      <ds:CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/>
+      <ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"/>
+      <ds:Reference URI="">
+        <ds:Transforms>
+          <ds:Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/>
+        </ds:Transforms>
+        <ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/>
+        <ds:DigestValue>kjaOUZF/fSG/cn5e+egIEpO8IXKEORnByDPtN+hq3SM=</ds:DigestValue>
+      </ds:Reference>
+    </ds:SignedInfo>
+    <ds:SignatureValue>AMe+r44+aWaSc+ej6+BvzuvfJoNKaDLwPDsDTXUKHzXX52XwOywOlxNjUQvpeaqJqnOXJutf2Hnpjy/5Kv7lJwM1COEvrcZT+BEWePzTn4mZ159B+dhwZLnT7vuOQPhdiKzzIUomizfBu53K29e0aC05Ead+bYt7ZnPRDyCPllbnyPsIw7jK4YXAaT3NHKwNu+ZItXGOD8W9R0AO8pbCKFzwu+zkhwEFkU8FPm2S27eQvqchdcg7Zf7WGg4LaKmLokHUOSS7AZ0WJtpik1T8y1ZAJa1BjfymrgVApjKmGmIKvIh1HkS2YslBMPPL0KCSD/2cgIg3sRoAVE831UvMZw==</ds:SignatureValue>
+    <ds:KeyInfo>
+      <ds:X509Data>
+        <ds:X509Certificate>MIIDvjCCAqagAwIBAgIDQ0qqMA0GCSqGSIb3DQEBCwUAMHcxCzAJBgNVBAYTAklUMS4wLAYDVQQKDCVBZ2VuemlhIGRlbGxlIEVudHJhdGUgKHRlc3QgZml0dGl6aW8pMTgwNgYDVQQDDC9TaXN0ZW1hIGRpIEludGVyc2NhbWJpbyAtIGZpcm1hIHJpY2V2dXRlICh0ZXN0KTAeFw0yNjEyMDgwOTU3NTZaFw0zNjEyMDUwOTU3NTZaMHcxCzAJBgNVBAYTAklUMS4wLAYDVQQKDCVBZ2VuemlhIGRlbGxlIEVudHJhdGUgKHRlc3QgZml0dGl6aW8pMTgwNgYDVQQDDC9TaXN0ZW1hIGRpIEludGVyc2NhbWJpbyAtIGZpcm1hIHJpY2V2dXRlICh0ZXN0KTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAMxVBVl9BBYpR6bgm0RFn4Yqi6bO+UrIg84sgYzHRInryeqba+tD0DQPEESY9Q29FGtv1FFex5wkSrM1RNwwhZtFQVX2ZfFC8sBTAkCCkHZD/aF9OATxS3LKPz+dzhIm6nVy9UIJ3aqsAqLWnpmbKCY/vlWceWDAvZpzP9qF1CKzvygRsr9f9g4rbY6lp4vHK01/4FTX+BOsiHyOX30N/xaXfMBa82URtCFTgikqpETTgAG35wanKErI/kZgiUQaZpbRyXtBSDalpPNRGbb8TvDx7N4CDGk5ckhMDEZ00FwDVC/QB9rKBiUfx1rUxikpApL1YvZMBCIrnaT49FD5o38CAwEAAaNTMFEwHQYDVR0OBBYEFBVCK1ELLBIFQILrUIcnTngndHbdMB8GA1UdIwQYMBaAFBVCK1ELLBIFQILrUIcnTngndHbdMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcNAQELBQADggEBAITi67+jXkyQMs2g4cPHLKhJz/HyMvOy8pS4hAMzxHWmOWKc9JKGacxtDuEBVmu1YS6h4NK6AqHMeCS4ZbqD6fUv7sWfERHEbbfFCyT6VvWLtkogzYkuR3/ogUxJZ2ijVpN8jZgbMyq1mx96jTWcGVenYbp/CuapjIIqmzN+L1Bup7j6f8pdB1GgPkyR70nGvscgY+kU3aETk7mGUSduhBhYJiJmWj2iyIBEMdANlvXBPoL+gwH8fAJLr3J/BtUpq+R8UFatfEaq8ttZlqE8tuanS/2JjvlKWt56Z6dz7r133ziqoNa+cYZl3ymDWSYiTWd9kjHlh9HjMWHt5qq8o/0=</ds:X509Certificate>
+      </ds:X509Data>
+    </ds:KeyInfo>
+  </ds:Signature>
+</ns3:RicevutaConsegna>

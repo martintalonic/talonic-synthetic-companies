@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ns3:RicevutaConsegna xmlns:ns3="http://ivaservizi.agenziaentrate.gov.it/docs/xsd/messaggi/v1.0" xmlns:ds="http://www.w3.org/2000/09/xmldsig#" versione="1.0">
+  <IdentificativoSdI>18940299556</IdentificativoSdI>
+  <NomeFile>IT04182730376_010PS.xml</NomeFile>
+  <Hash>ca91f6caee5b6d941c9a41213ac0317810e06792b3e9b0bf413f5048d27c58f6</Hash>
+  <DataOraRicezione>2026-11-13T14:34:07.000+01:00</DataOraRicezione>
+  <DataOraConsegna>2026-11-13T15:07:07.000+01:00</DataOraConsegna>
+  <Destinatario>
+    <Codice>9WL9LF</Codice>
+    <Descrizione>Azienda Unità Sanitaria Locale Pianura Estense</Descrizione>
+  </Destinatario>
+  <MessageId>490421094589</MessageId>
+  <ds:Signature Id="Signature1">
+    <ds:SignedInfo>
+      <ds:CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/>
+      <ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"/>
+      <ds:Reference URI="">
+        <ds:Transforms>
+          <ds:Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/>
+        </ds:Transforms>
+        <ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/>
+        <ds:DigestValue>7iZzuGHkkWBk6nERhRnW1C7Z7Ns/TGuI83We8C95PH4=</ds:DigestValue>
+      </ds:Reference>
+    </ds:SignedInfo>
+    <ds:SignatureValue>TX+YHEQSLFCgkvKXs0JvhTyBX52c3xEFXW15dq9Pk3Lt+vVj2SRMpvMjI37R5975wFDuIHbVBngmbc0QX+O7o134hjPfYN5QzoRdiw2fEhcGbnBzeKnjorfwc8LAg12U3/DzPsNO8OOlLKnoRwyQL4bpNDblZZ1twwLiLy0FbNhjWZXwBmjAw0Dni0Nq+tqCOzVGDl71CWiTaPZZWAFSmtxpwMCKMltqMhJk1JQ6rKg5lsJLkjAMEdjj+dRXF+pg0IoUb4gHVJkGqlQXjfLel/fyLE9k9WQgjN1WjGTda5HJ83OTmX3I0u7SAkmb8M1tFpsdhx6z1wnJG1M1Qd3dCw==</ds:SignatureValue>
+    <ds:KeyInfo>
+      <ds:X509Data>
+        <ds:X509Certificate>MIIDvjCCAqagAwIBAgIDQ0qqMA0GCSqGSIb3DQEBCwUAMHcxCzAJBgNVBAYTAklUMS4wLAYDVQQKDCVBZ2VuemlhIGRlbGxlIEVudHJhdGUgKHRlc3QgZml0dGl6aW8pMTgwNgYDVQQDDC9TaXN0ZW1hIGRpIEludGVyc2NhbWJpbyAtIGZpcm1hIHJpY2V2dXRlICh0ZXN0KTAeFw0yNjEyMDgwOTU3NTZaFw0zNjEyMDUwOTU3NTZaMHcxCzAJBgNVBAYTAklUMS4wLAYDVQQKDCVBZ2VuemlhIGRlbGxlIEVudHJhdGUgKHRlc3QgZml0dGl6aW8pMTgwNgYDVQQDDC9TaXN0ZW1hIGRpIEludGVyc2NhbWJpbyAtIGZpcm1hIHJpY2V2dXRlICh0ZXN0KTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAMxVBVl9BBYpR6bgm0RFn4Yqi6bO+UrIg84sgYzHRInryeqba+tD0DQPEESY9Q29FGtv1FFex5wkSrM1RNwwhZtFQVX2ZfFC8sBTAkCCkHZD/aF9OATxS3LKPz+dzhIm6nVy9UIJ3aqsAqLWnpmbKCY/vlWceWDAvZpzP9qF1CKzvygRsr9f9g4rbY6lp4vHK01/4FTX+BOsiHyOX30N/xaXfMBa82URtCFTgikqpETTgAG35wanKErI/kZgiUQaZpbRyXtBSDalpPNRGbb8TvDx7N4CDGk5ckhMDEZ00FwDVC/QB9rKBiUfx1rUxikpApL1YvZMBCIrnaT49FD5o38CAwEAAaNTMFEwHQYDVR0OBBYEFBVCK1ELLBIFQILrUIcnTngndHbdMB8GA1UdIwQYMBaAFBVCK1ELLBIFQILrUIcnTngndHbdMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcNAQELBQADggEBAITi67+jXkyQMs2g4cPHLKhJz/HyMvOy8pS4hAMzxHWmOWKc9JKGacxtDuEBVmu1YS6h4NK6AqHMeCS4ZbqD6fUv7sWfERHEbbfFCyT6VvWLtkogzYkuR3/ogUxJZ2ijVpN8jZgbMyq1mx96jTWcGVenYbp/CuapjIIqmzN+L1Bup7j6f8pdB1GgPkyR70nGvscgY+kU3aETk7mGUSduhBhYJiJmWj2iyIBEMdANlvXBPoL+gwH8fAJLr3J/BtUpq+R8UFatfEaq8ttZlqE8tuanS/2JjvlKWt56Z6dz7r133ziqoNa+cYZl3ymDWSYiTWd9kjHlh9HjMWHt5qq8o/0=</ds:X509Certificate>
+      </ds:X509Data>
+    </ds:KeyInfo>
+  </ds:Signature>
+</ns3:RicevutaConsegna>

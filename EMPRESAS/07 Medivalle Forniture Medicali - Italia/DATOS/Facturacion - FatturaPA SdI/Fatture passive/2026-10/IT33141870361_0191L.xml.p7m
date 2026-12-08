@@ -1,0 +1,297 @@
+0Ç2Ä	*ÜHÜ˜†Ç2q0Ç2m10	`ÜHe0Ç-	*ÜHÜ˜†Ç,ÚÇ,Ó<?xml version='1.0' encoding='UTF-8'?>
+<p:FatturaElettronica xmlns:ds="http://www.w3.org/2000/09/xmldsig#" xmlns:p="http://ivaservizi.agenziaentrate.gov.it/docs/xsd/fatture/v1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" versione="FPR12" xsi:schemaLocation="http://ivaservizi.agenziaentrate.gov.it/docs/xsd/fatture/v1.2 http://www.fatturapa.gov.it/export/fatturazione/sdi/fatturapa/v1.2/Schema_del_file_xml_FatturaPA_versione_1.2.xsd">
+  <FatturaElettronicaHeader>
+    <DatiTrasmissione>
+      <IdTrasmittente>
+        <IdPaese>IT</IdPaese>
+        <IdCodice>33141870361</IdCodice>
+      </IdTrasmittente>
+      <ProgressivoInvio>0191L</ProgressivoInvio>
+      <FormatoTrasmissione>FPR12</FormatoTrasmissione>
+      <CodiceDestinatario>T04ZHR3</CodiceDestinatario>
+    </DatiTrasmissione>
+    <CedentePrestatore>
+      <DatiAnagrafici>
+        <IdFiscaleIVA>
+          <IdPaese>IT</IdPaese>
+          <IdCodice>33141870361</IdCodice>
+        </IdFiscaleIVA>
+        <CodiceFiscale>33141870361</CodiceFiscale>
+        <Anagrafica>
+          <Denominazione>Arnoldi Dispositivi S.r.l.</Denominazione>
+        </Anagrafica>
+        <RegimeFiscale>RF01</RegimeFiscale>
+      </DatiAnagrafici>
+      <Sede>
+        <Indirizzo>Via per Concordia 51</Indirizzo>
+        <CAP>41037</CAP>
+        <Comune>Mirandola</Comune>
+        <Provincia>MO</Provincia>
+        <Nazione>IT</Nazione>
+      </Sede>
+      <IscrizioneREA>
+        <Ufficio>MO</Ufficio>
+        <NumeroREA>337782</NumeroREA>
+        <StatoLiquidazione>LN</StatoLiquidazione>
+      </IscrizioneREA>
+    </CedentePrestatore>
+    <CessionarioCommittente>
+      <DatiAnagrafici>
+        <IdFiscaleIVA>
+          <IdPaese>IT</IdPaese>
+          <IdCodice>04182730376</IdCodice>
+        </IdFiscaleIVA>
+        <CodiceFiscale>04182730376</CodiceFiscale>
+        <Anagrafica>
+          <Denominazione>Medivalle Forniture Medicali S.r.l.</Denominazione>
+        </Anagrafica>
+      </DatiAnagrafici>
+      <Sede>
+        <Indirizzo>Via Ferruccio Parri 14</Indirizzo>
+        <CAP>40128</CAP>
+        <Comune>Bologna</Comune>
+        <Provincia>BO</Provincia>
+        <Nazione>IT</Nazione>
+      </Sede>
+    </CessionarioCommittente>
+  </FatturaElettronicaHeader>
+  <FatturaElettronicaBody>
+    <DatiGenerali>
+      <DatiGeneraliDocumento>
+        <TipoDocumento>TD01</TipoDocumento>
+        <Divisa>EUR</Divisa>
+        <Data>2026-10-12</Data>
+        <Numero>2374</Numero>
+        <ImportoTotaleDocumento>59185.07</ImportoTotaleDocumento>
+        <Causale>Vendita dispositivi medici come da DDT</Causale>
+      </DatiGeneraliDocumento>
+      <DatiDDT>
+        <NumeroDDT>4053/26</NumeroDDT>
+        <DataDDT>2026-10-12</DataDDT>
+        <RiferimentoNumeroLinea>1</RiferimentoNumeroLinea>
+        <RiferimentoNumeroLinea>2</RiferimentoNumeroLinea>
+        <RiferimentoNumeroLinea>3</RiferimentoNumeroLinea>
+        <RiferimentoNumeroLinea>4</RiferimentoNumeroLinea>
+        <RiferimentoNumeroLinea>5</RiferimentoNumeroLinea>
+        <RiferimentoNumeroLinea>6</RiferimentoNumeroLinea>
+        <RiferimentoNumeroLinea>7</RiferimentoNumeroLinea>
+        <RiferimentoNumeroLinea>8</RiferimentoNumeroLinea>
+        <RiferimentoNumeroLinea>9</RiferimentoNumeroLinea>
+      </DatiDDT>
+    </DatiGenerali>
+    <DatiBeniServizi>
+      <DettaglioLinee>
+        <NumeroLinea>1</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>COD.FORN.</CodiceTipo>
+          <CodiceValore>AR-S25LL</CodiceValore>
+        </CodiceArticolo>
+        <CodiceArticolo>
+          <CodiceTipo>DM1</CodiceTipo>
+          <CodiceValore>2001909</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>AR-S25LL Siringa monouso 2,5 ml luer lock senza ago, sterile - LOTTO A26-4565</Descrizione>
+        <Quantita>89800.00</Quantita>
+        <UnitaMisura>PZ</UnitaMisura>
+        <PrezzoUnitario>0.0317</PrezzoUnitario>
+        <PrezzoTotale>2846.66</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+        <AltriDatiGestionali>
+          <TipoDato>LOTTO</TipoDato>
+          <RiferimentoTesto>A26-4565</RiferimentoTesto>
+        </AltriDatiGestionali>
+      </DettaglioLinee>
+      <DettaglioLinee>
+        <NumeroLinea>2</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>COD.FORN.</CodiceTipo>
+          <CodiceValore>AR-S50LL</CodiceValore>
+        </CodiceArticolo>
+        <CodiceArticolo>
+          <CodiceTipo>DM1</CodiceTipo>
+          <CodiceValore>1731431</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>AR-S50LL Siringa monouso 5 ml luer lock senza ago, sterile - LOTTO A26-2878</Descrizione>
+        <Quantita>259900.00</Quantita>
+        <UnitaMisura>PZ</UnitaMisura>
+        <PrezzoUnitario>0.0363</PrezzoUnitario>
+        <PrezzoTotale>9434.37</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+        <AltriDatiGestionali>
+          <TipoDato>LOTTO</TipoDato>
+          <RiferimentoTesto>A26-2878</RiferimentoTesto>
+        </AltriDatiGestionali>
+      </DettaglioLinee>
+      <DettaglioLinee>
+        <NumeroLinea>3</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>COD.FORN.</CodiceTipo>
+          <CodiceValore>AR-S100LL</CodiceValore>
+        </CodiceArticolo>
+        <CodiceArticolo>
+          <CodiceTipo>DM1</CodiceTipo>
+          <CodiceValore>1695564</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>AR-S100LL Siringa monouso 10 ml luer lock senza ago, sterile - LOTTO A26-1533</Descrizione>
+        <Quantita>249800.00</Quantita>
+        <UnitaMisura>PZ</UnitaMisura>
+        <PrezzoUnitario>0.0475</PrezzoUnitario>
+        <PrezzoTotale>11865.50</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+        <AltriDatiGestionali>
+          <TipoDato>LOTTO</TipoDato>
+          <RiferimentoTesto>A26-1533</RiferimentoTesto>
+        </AltriDatiGestionali>
+      </DettaglioLinee>
+      <DettaglioLinee>
+        <NumeroLinea>4</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>COD.FORN.</CodiceTipo>
+          <CodiceValore>AR-S200LL</CodiceValore>
+        </CodiceArticolo>
+        <CodiceArticolo>
+          <CodiceTipo>DM1</CodiceTipo>
+          <CodiceValore>1726703</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>AR-S200LL Siringa monouso 20 ml luer lock senza ago, sterile - LOTTO A26-2076</Descrizione>
+        <Quantita>59600.00</Quantita>
+        <UnitaMisura>PZ</UnitaMisura>
+        <PrezzoUnitario>0.0779</PrezzoUnitario>
+        <PrezzoTotale>4642.84</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+        <AltriDatiGestionali>
+          <TipoDato>LOTTO</TipoDato>
+          <RiferimentoTesto>A26-2076</RiferimentoTesto>
+        </AltriDatiGestionali>
+      </DettaglioLinee>
+      <DettaglioLinee>
+        <NumeroLinea>5</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>COD.FORN.</CodiceTipo>
+          <CodiceValore>AR-S500PS</CodiceValore>
+        </CodiceArticolo>
+        <CodiceArticolo>
+          <CodiceTipo>DM1</CodiceTipo>
+          <CodiceValore>1789312</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>AR-S500PS Siringa 50 ml luer lock per pompa a siringa, sterile - LOTTO A26-2067</Descrizione>
+        <Quantita>21775.00</Quantita>
+        <UnitaMisura>PZ</UnitaMisura>
+        <PrezzoUnitario>0.2944</PrezzoUnitario>
+        <PrezzoTotale>6410.56</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+        <AltriDatiGestionali>
+          <TipoDato>LOTTO</TipoDato>
+          <RiferimentoTesto>A26-2067</RiferimentoTesto>
+        </AltriDatiGestionali>
+      </DettaglioLinee>
+      <DettaglioLinee>
+        <NumeroLinea>6</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>COD.FORN.</CodiceTipo>
+          <CodiceValore>AR-A2140</CodiceValore>
+        </CodiceArticolo>
+        <CodiceArticolo>
+          <CodiceTipo>DM1</CodiceTipo>
+          <CodiceValore>1856135</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>AR-A2140 Ago ipodermico 21G x 40 mm, sterile - LOTTO A26-1299</Descrizione>
+        <Quantita>305100.00</Quantita>
+        <UnitaMisura>PZ</UnitaMisura>
+        <PrezzoUnitario>0.0139</PrezzoUnitario>
+        <PrezzoTotale>4240.89</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+        <AltriDatiGestionali>
+          <TipoDato>LOTTO</TipoDato>
+          <RiferimentoTesto>A26-1299</RiferimentoTesto>
+        </AltriDatiGestionali>
+      </DettaglioLinee>
+      <DettaglioLinee>
+        <NumeroLinea>7</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>COD.FORN.</CodiceTipo>
+          <CodiceValore>AR-A2330</CodiceValore>
+        </CodiceArticolo>
+        <CodiceArticolo>
+          <CodiceTipo>DM1</CodiceTipo>
+          <CodiceValore>1788343</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>AR-A2330 Ago ipodermico 23G x 30 mm, sterile - LOTTO A26-3023</Descrizione>
+        <Quantita>99200.00</Quantita>
+        <UnitaMisura>PZ</UnitaMisura>
+        <PrezzoUnitario>0.0139</PrezzoUnitario>
+        <PrezzoTotale>1378.88</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+        <AltriDatiGestionali>
+          <TipoDato>LOTTO</TipoDato>
+          <RiferimentoTesto>A26-3023</RiferimentoTesto>
+        </AltriDatiGestionali>
+      </DettaglioLinee>
+      <DettaglioLinee>
+        <NumeroLinea>8</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>COD.FORN.</CodiceTipo>
+          <CodiceValore>AR-R3V</CodiceValore>
+        </CodiceArticolo>
+        <CodiceArticolo>
+          <CodiceTipo>DM1</CodiceTipo>
+          <CodiceValore>1899167</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>AR-R3V Rubinetto a tre vie luer lock rotante, sterile - LOTTO A26-3708</Descrizione>
+        <Quantita>27650.00</Quantita>
+        <UnitaMisura>PZ</UnitaMisura>
+        <PrezzoUnitario>0.1798</PrezzoUnitario>
+        <PrezzoTotale>4971.47</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+        <AltriDatiGestionali>
+          <TipoDato>LOTTO</TipoDato>
+          <RiferimentoTesto>A26-3708</RiferimentoTesto>
+        </AltriDatiGestionali>
+      </DettaglioLinee>
+      <DettaglioLinee>
+        <NumeroLinea>9</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>COD.FORN.</CodiceTipo>
+          <CodiceValore>AR-P150</CodiceValore>
+        </CodiceArticolo>
+        <CodiceArticolo>
+          <CodiceTipo>DM1</CodiceTipo>
+          <CodiceValore>1657283</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>AR-P150 Prolunga per infusione 150 cm luer lock maschio/femmina, sterile - LOTTO A26-2745</Descrizione>
+        <Quantita>11550.00</Quantita>
+        <UnitaMisura>PZ</UnitaMisura>
+        <PrezzoUnitario>0.2356</PrezzoUnitario>
+        <PrezzoTotale>2721.18</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+        <AltriDatiGestionali>
+          <TipoDato>LOTTO</TipoDato>
+          <RiferimentoTesto>A26-2745</RiferimentoTesto>
+        </AltriDatiGestionali>
+      </DettaglioLinee>
+      <DatiRiepilogo>
+        <AliquotaIVA>22.00</AliquotaIVA>
+        <ImponibileImporto>48512.35</ImponibileImporto>
+        <Imposta>10672.72</Imposta>
+        <EsigibilitaIVA>I</EsigibilitaIVA>
+      </DatiRiepilogo>
+    </DatiBeniServizi>
+    <DatiPagamento>
+      <CondizioniPagamento>TP02</CondizioniPagamento>
+      <DettaglioPagamento>
+        <ModalitaPagamento>MP05</ModalitaPagamento>
+        <DataScadenzaPagamento>2026-12-31</DataScadenzaPagamento>
+        <ImportoPagamento>59185.07</ImportoPagamento>
+        <IBAN>IT12H0675280524002291435854</IBAN>
+      </DettaglioPagamento>
+    </DatiPagamento>
+  </FatturaElettronicaBody>
+</p:FatturaElettronica>
+†Ç∞0Ç¨0Çî†CJ¶0	*ÜHÜ˜ 0n10	UIT1#0!U
+Arnoldi Dispositivi S.r.l.10UARNOLDI GIANLUCA10UTINIT-RNLGLC70E21F240K0261208095755Z361205095755Z0n10	UIT1#0!U
+Arnoldi Dispositivi S.r.l.10UARNOLDI GIANLUCA10UTINIT-RNLGLC70E21F240K0Ç"0	*ÜHÜ˜ Ç 0Ç
+Ç ∞†£∞≠b„pnsßE˘”∞õ!ﬁ[”(}A”|H∆wÛzŒèçco≈À‚-4Èzuó≤îU
+VlÊ"÷∞(zD··ÑZâ¸œôõDÂì¢@m≠ÓÁ√è∂»áÁZP|π&%pm$óY£6{fï(¿ºbWq-·ÍŸ˜fäâ˙ƒ€*˝Õ"Ÿˇ…L†Ë°“JÈqw®Ôà9¡∏Ω∑Ó z"∑yƒ´üÑ†ŸLÃõ˚HÔ†ÔæŒLä#˛¢√4¬7˜Ú7ŒïE÷È/â‘Öô√ﬁ˝aü∂∏éY©≈mÏ‘«eUàßˇö≠?∑êò⁄mBÒ[k6¨®ÒjAjMEks;· £S0Q0U— ‹ç~©ág’πcûy±è0U#0Ä— ‹ç~©ág’πcûy±è0Uˇ0ˇ0	*ÜHÜ˜ Ç ã¸õ˜ÿä¿Œ8≥©Vœ˝∏«xÉiç#∏ßÑPFfÁ2ù¸*BL …R#¿Xë (Ê?`ª?˝\ıè5"¨mV9‰ï∞Sûâäˇå.pø
+ÿM6˘œå∫j]ìRD„£~Â‹˝≈?U“„¯…„ô&ıÈ!ΩEç≥´]ãv
+xCÛ“¥j>.‚Ã÷î‹$NëüS?≈}I°g˛ã†˙8(-˝çJ‡NFπ˘V<,⁄•“¿	ØL?'ô)m;60Üfwñã˝†mò™j+8;l/Ã†`ﬂ 02e)®gM7ïß»W1n≈vB1wâ b4è¶Î—iíı7eU1Çû0Çö0u0n10	UIT1#0!U
+Arnoldi Dispositivi S.r.l.10UARNOLDI GIANLUCA10UTINIT-RNLGLC70E21F240KCJ¶0	`ÜHe0	*ÜHÜ˜ Ç ñ›RT!»Õ)ªO}ÏÍ∑Aä©./?ã©Ø ¶fÏ7sÈzm∆K¬º“Ù‡≠ò‰ß‰ÑH∫˜S’:óúä˝€q>Ñpï|xpÕvk@zwÆÄûÒŸXÒ†Ä˚Ùîfn∞=T]¯˝√˘Ø-ïä˘Û±≤ ¡Æ‡ÌUQÑÓ`Tz°B¬ÆÎ¶ØÎ÷ü∑âpY+¨ÀWígP7Bóü@ÔùI#eÕ˝wÍCZÿ±'j.1∑Ï≠®}"fËÀÑ‰,TÈÖ]&ÅVÇ&Ñ”jT„l7ç«˛˜aÓWpãîÑ◊Uäõ∏öG'ô¸=˜≤˚Ür#fê¢“˘®ç}á$¬

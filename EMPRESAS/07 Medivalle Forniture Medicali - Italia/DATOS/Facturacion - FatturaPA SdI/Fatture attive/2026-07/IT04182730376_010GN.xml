@@ -1,0 +1,140 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<p:FatturaElettronica xmlns:ds="http://www.w3.org/2000/09/xmldsig#" xmlns:p="http://ivaservizi.agenziaentrate.gov.it/docs/xsd/fatture/v1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" versione="FPA12" xsi:schemaLocation="http://ivaservizi.agenziaentrate.gov.it/docs/xsd/fatture/v1.2 http://www.fatturapa.gov.it/export/fatturazione/sdi/fatturapa/v1.2/Schema_del_file_xml_FatturaPA_versione_1.2.xsd">
+  <FatturaElettronicaHeader>
+    <DatiTrasmissione>
+      <IdTrasmittente>
+        <IdPaese>IT</IdPaese>
+        <IdCodice>04182730376</IdCodice>
+      </IdTrasmittente>
+      <ProgressivoInvio>010GN</ProgressivoInvio>
+      <FormatoTrasmissione>FPA12</FormatoTrasmissione>
+      <CodiceDestinatario>T12Z8L</CodiceDestinatario>
+      <ContattiTrasmittente>
+        <Email>amministrazione@medivalle-forniture.it</Email>
+      </ContattiTrasmittente>
+    </DatiTrasmissione>
+    <CedentePrestatore>
+      <DatiAnagrafici>
+        <IdFiscaleIVA>
+          <IdPaese>IT</IdPaese>
+          <IdCodice>04182730376</IdCodice>
+        </IdFiscaleIVA>
+        <CodiceFiscale>04182730376</CodiceFiscale>
+        <Anagrafica>
+          <Denominazione>Medivalle Forniture Medicali S.r.l.</Denominazione>
+        </Anagrafica>
+        <RegimeFiscale>RF01</RegimeFiscale>
+      </DatiAnagrafici>
+      <Sede>
+        <Indirizzo>Via Ferruccio Parri 14</Indirizzo>
+        <CAP>40128</CAP>
+        <Comune>Bologna</Comune>
+        <Provincia>BO</Provincia>
+        <Nazione>IT</Nazione>
+      </Sede>
+      <IscrizioneREA>
+        <Ufficio>BO</Ufficio>
+        <NumeroREA>361204</NumeroREA>
+        <CapitaleSociale>520000.00</CapitaleSociale>
+        <SocioUnico>SU</SocioUnico>
+        <StatoLiquidazione>LN</StatoLiquidazione>
+      </IscrizioneREA>
+      <Contatti>
+        <Telefono>0516384410</Telefono>
+        <Email>amministrazione@medivalle-forniture.it</Email>
+      </Contatti>
+    </CedentePrestatore>
+    <CessionarioCommittente>
+      <DatiAnagrafici>
+        <IdFiscaleIVA>
+          <IdPaese>IT</IdPaese>
+          <IdCodice>22128850371</IdCodice>
+        </IdFiscaleIVA>
+        <CodiceFiscale>22128850371</CodiceFiscale>
+        <Anagrafica>
+          <Denominazione>Azienda Unità Sanitaria Locale Valle del Reno</Denominazione>
+        </Anagrafica>
+      </DatiAnagrafici>
+      <Sede>
+        <Indirizzo>Via Porrettana 360</Indirizzo>
+        <CAP>40033</CAP>
+        <Comune>Casalecchio di Reno</Comune>
+        <Provincia>BO</Provincia>
+        <Nazione>IT</Nazione>
+      </Sede>
+    </CessionarioCommittente>
+  </FatturaElettronicaHeader>
+  <FatturaElettronicaBody>
+    <DatiGenerali>
+      <DatiGeneraliDocumento>
+        <TipoDocumento>TD01</TipoDocumento>
+        <Divisa>EUR</Divisa>
+        <Data>2026-07-16</Data>
+        <Numero>275/PA</Numero>
+        <ImportoTotaleDocumento>22437.14</ImportoTotaleDocumento>
+        <Causale>Fornitura di dispositivi medici - contratto lotto 2 CIG 6E10683EC4 - ordine NSO AVR-ORD-2026-00346 del 15/07/2026</Causale>
+      </DatiGeneraliDocumento>
+      <DatiOrdineAcquisto>
+        <IdDocumento>AVR-ORD-2026-00346</IdDocumento>
+        <Data>2026-07-15</Data>
+        <CodiceCIG>6E10683EC4</CodiceCIG>
+      </DatiOrdineAcquisto>
+      <DatiDDT>
+        <NumeroDDT>3207</NumeroDDT>
+        <DataDDT>2026-07-16</DataDDT>
+        <RiferimentoNumeroLinea>1</RiferimentoNumeroLinea>
+      </DatiDDT>
+      <DatiTrasporto>
+        <CausaleTrasporto>Vendita</CausaleTrasporto>
+        <TipoResa>DAP</TipoResa>
+      </DatiTrasporto>
+    </DatiGenerali>
+    <DatiBeniServizi>
+      <DettaglioLinee>
+        <NumeroLinea>1</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>INTERNO</CodiceTipo>
+          <CodiceValore>MV-MED-AG10</CodiceValore>
+        </CodiceArticolo>
+        <CodiceArticolo>
+          <CodiceTipo>DM1</CodiceTipo>
+          <CodiceValore>1709101</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>Medicazione in schiuma di poliuretano all'argento 10 x 10 cm, sterile - REF KW-AGF-1010 - Lotto KW2661080 Scad. 31/03/2029</Descrizione>
+        <Quantita>3290.00</Quantita>
+        <UnitaMisura>PZ</UnitaMisura>
+        <PrezzoUnitario>5.59</PrezzoUnitario>
+        <PrezzoTotale>18391.10</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+        <AltriDatiGestionali>
+          <TipoDato>LOTTO</TipoDato>
+          <RiferimentoTesto>KW2661080</RiferimentoTesto>
+          <RiferimentoData>2029-03-31</RiferimentoData>
+        </AltriDatiGestionali>
+        <AltriDatiGestionali>
+          <TipoDato>UDI-DI</TipoDato>
+          <RiferimentoTesto>04049863295853</RiferimentoTesto>
+        </AltriDatiGestionali>
+      </DettaglioLinee>
+      <DatiRiepilogo>
+        <AliquotaIVA>22.00</AliquotaIVA>
+        <ImponibileImporto>18391.10</ImponibileImporto>
+        <Imposta>4046.04</Imposta>
+        <EsigibilitaIVA>S</EsigibilitaIVA>
+        <RiferimentoNormativo>Scissione dei pagamenti art. 17-ter DPR 633/1972</RiferimentoNormativo>
+      </DatiRiepilogo>
+    </DatiBeniServizi>
+    <DatiPagamento>
+      <CondizioniPagamento>TP02</CondizioniPagamento>
+      <DettaglioPagamento>
+        <Beneficiario>Medivalle Forniture Medicali S.r.l.</Beneficiario>
+        <ModalitaPagamento>MP05</ModalitaPagamento>
+        <DataScadenzaPagamento>2026-09-14</DataScadenzaPagamento>
+        <ImportoPagamento>18391.10</ImportoPagamento>
+        <IstitutoFinanziario>Credito Felsineo S.p.A.</IstitutoFinanziario>
+        <IBAN>IT71Z0331802411000010472815</IBAN>
+        <BIC>CFELITB1XXX</BIC>
+      </DettaglioPagamento>
+    </DatiPagamento>
+  </FatturaElettronicaBody>
+</p:FatturaElettronica>

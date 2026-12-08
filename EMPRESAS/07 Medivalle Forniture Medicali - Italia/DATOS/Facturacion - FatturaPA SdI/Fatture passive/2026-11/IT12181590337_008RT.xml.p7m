@@ -1,0 +1,280 @@
+0Ç0=	*ÜHÜ˜†Ç0.0Ç0*10	`ÜHe0Ç*~	*ÜHÜ˜†Ç*oÇ*k<?xml version='1.0' encoding='UTF-8'?>
+<p:FatturaElettronica xmlns:ds="http://www.w3.org/2000/09/xmldsig#" xmlns:p="http://ivaservizi.agenziaentrate.gov.it/docs/xsd/fatture/v1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" versione="FPR12" xsi:schemaLocation="http://ivaservizi.agenziaentrate.gov.it/docs/xsd/fatture/v1.2 http://www.fatturapa.gov.it/export/fatturazione/sdi/fatturapa/v1.2/Schema_del_file_xml_FatturaPA_versione_1.2.xsd">
+  <FatturaElettronicaHeader>
+    <DatiTrasmissione>
+      <IdTrasmittente>
+        <IdPaese>IT</IdPaese>
+        <IdCodice>12181590337</IdCodice>
+      </IdTrasmittente>
+      <ProgressivoInvio>008RT</ProgressivoInvio>
+      <FormatoTrasmissione>FPR12</FormatoTrasmissione>
+      <CodiceDestinatario>T04ZHR3</CodiceDestinatario>
+    </DatiTrasmissione>
+    <CedentePrestatore>
+      <DatiAnagrafici>
+        <IdFiscaleIVA>
+          <IdPaese>IT</IdPaese>
+          <IdCodice>12181590337</IdCodice>
+        </IdFiscaleIVA>
+        <CodiceFiscale>12181590337</CodiceFiscale>
+        <Anagrafica>
+          <Denominazione>Valtrebbia Biomedica S.p.A.</Denominazione>
+        </Anagrafica>
+        <RegimeFiscale>RF01</RegimeFiscale>
+      </DatiAnagrafici>
+      <Sede>
+        <Indirizzo>Strada Agazzana 112</Indirizzo>
+        <CAP>29122</CAP>
+        <Comune>Piacenza</Comune>
+        <Provincia>PC</Provincia>
+        <Nazione>IT</Nazione>
+      </Sede>
+      <IscrizioneREA>
+        <Ufficio>PC</Ufficio>
+        <NumeroREA>216641</NumeroREA>
+        <CapitaleSociale>2500000.00</CapitaleSociale>
+        <StatoLiquidazione>LN</StatoLiquidazione>
+      </IscrizioneREA>
+    </CedentePrestatore>
+    <CessionarioCommittente>
+      <DatiAnagrafici>
+        <IdFiscaleIVA>
+          <IdPaese>IT</IdPaese>
+          <IdCodice>04182730376</IdCodice>
+        </IdFiscaleIVA>
+        <CodiceFiscale>04182730376</CodiceFiscale>
+        <Anagrafica>
+          <Denominazione>Medivalle Forniture Medicali S.r.l.</Denominazione>
+        </Anagrafica>
+      </DatiAnagrafici>
+      <Sede>
+        <Indirizzo>Via Ferruccio Parri 14</Indirizzo>
+        <CAP>40128</CAP>
+        <Comune>Bologna</Comune>
+        <Provincia>BO</Provincia>
+        <Nazione>IT</Nazione>
+      </Sede>
+    </CessionarioCommittente>
+  </FatturaElettronicaHeader>
+  <FatturaElettronicaBody>
+    <DatiGenerali>
+      <DatiGeneraliDocumento>
+        <TipoDocumento>TD01</TipoDocumento>
+        <Divisa>EUR</Divisa>
+        <Data>2026-10-30</Data>
+        <Numero>4522/E</Numero>
+        <ImportoTotaleDocumento>109883.70</ImportoTotaleDocumento>
+        <Causale>Vendita dispositivi medici come da DDT</Causale>
+      </DatiGeneraliDocumento>
+      <DatiDDT>
+        <NumeroDDT>6336/26</NumeroDDT>
+        <DataDDT>2026-10-30</DataDDT>
+        <RiferimentoNumeroLinea>1</RiferimentoNumeroLinea>
+        <RiferimentoNumeroLinea>2</RiferimentoNumeroLinea>
+        <RiferimentoNumeroLinea>3</RiferimentoNumeroLinea>
+        <RiferimentoNumeroLinea>4</RiferimentoNumeroLinea>
+        <RiferimentoNumeroLinea>5</RiferimentoNumeroLinea>
+        <RiferimentoNumeroLinea>6</RiferimentoNumeroLinea>
+        <RiferimentoNumeroLinea>7</RiferimentoNumeroLinea>
+        <RiferimentoNumeroLinea>8</RiferimentoNumeroLinea>
+      </DatiDDT>
+    </DatiGenerali>
+    <DatiBeniServizi>
+      <DettaglioLinee>
+        <NumeroLinea>1</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>COD.FORN.</CodiceTipo>
+          <CodiceValore>VT-CV2-7020</CodiceValore>
+        </CodiceArticolo>
+        <CodiceArticolo>
+          <CodiceTipo>DM1</CodiceTipo>
+          <CodiceValore>1892647</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>VT-CV2-7020 Catetere venoso centrale 2 lumi 7 Fr 20 cm in poliuretano, kit Seldinger - LOTTO VT26J9173</Descrizione>
+        <Quantita>1060.00</Quantita>
+        <UnitaMisura>PZ</UnitaMisura>
+        <PrezzoUnitario>23.87</PrezzoUnitario>
+        <PrezzoTotale>25302.20</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+        <AltriDatiGestionali>
+          <TipoDato>LOTTO</TipoDato>
+          <RiferimentoTesto>VT26J9173</RiferimentoTesto>
+        </AltriDatiGestionali>
+      </DettaglioLinee>
+      <DettaglioLinee>
+        <NumeroLinea>2</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>COD.FORN.</CodiceTipo>
+          <CodiceValore>VT-CV3-7020</CodiceValore>
+        </CodiceArticolo>
+        <CodiceArticolo>
+          <CodiceTipo>DM1</CodiceTipo>
+          <CodiceValore>1705774</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>VT-CV3-7020 Catetere venoso centrale 3 lumi 7 Fr 20 cm in poliuretano, kit Seldinger - LOTTO VT26K8877</Descrizione>
+        <Quantita>630.00</Quantita>
+        <UnitaMisura>PZ</UnitaMisura>
+        <PrezzoUnitario>27.84</PrezzoUnitario>
+        <PrezzoTotale>17537.94</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+        <AltriDatiGestionali>
+          <TipoDato>LOTTO</TipoDato>
+          <RiferimentoTesto>VT26K8877</RiferimentoTesto>
+        </AltriDatiGestionali>
+      </DettaglioLinee>
+      <DettaglioLinee>
+        <NumeroLinea>3</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>COD.FORN.</CodiceTipo>
+          <CodiceValore>VT-CV1-5013</CodiceValore>
+        </CodiceArticolo>
+        <CodiceArticolo>
+          <CodiceTipo>DM1</CodiceTipo>
+          <CodiceValore>1730449</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>VT-CV1-5013 Catetere venoso centrale pediatrico 1 lume 5 Fr 13 cm - LOTTO VT26H5217</Descrizione>
+        <Quantita>110.00</Quantita>
+        <UnitaMisura>PZ</UnitaMisura>
+        <PrezzoUnitario>25.54</PrezzoUnitario>
+        <PrezzoTotale>2809.84</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+        <AltriDatiGestionali>
+          <TipoDato>LOTTO</TipoDato>
+          <RiferimentoTesto>VT26H5217</RiferimentoTesto>
+        </AltriDatiGestionali>
+      </DettaglioLinee>
+      <DettaglioLinee>
+        <NumeroLinea>4</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>COD.FORN.</CodiceTipo>
+          <CodiceValore>VT-AC-1845S</CodiceValore>
+        </CodiceArticolo>
+        <CodiceArticolo>
+          <CodiceTipo>DM1</CodiceTipo>
+          <CodiceValore>1962421</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>VT-AC-1845S Ago cannula periferico di sicurezza 18G 45 mm con alette e valvola - LOTTO VT26H9328</Descrizione>
+        <Quantita>10750.00</Quantita>
+        <UnitaMisura>PZ</UnitaMisura>
+        <PrezzoUnitario>0.3968</PrezzoUnitario>
+        <PrezzoTotale>4265.60</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+        <AltriDatiGestionali>
+          <TipoDato>LOTTO</TipoDato>
+          <RiferimentoTesto>VT26H9328</RiferimentoTesto>
+        </AltriDatiGestionali>
+      </DettaglioLinee>
+      <DettaglioLinee>
+        <NumeroLinea>5</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>COD.FORN.</CodiceTipo>
+          <CodiceValore>VT-AC-2032S</CodiceValore>
+        </CodiceArticolo>
+        <CodiceArticolo>
+          <CodiceTipo>DM1</CodiceTipo>
+          <CodiceValore>1822208</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>VT-AC-2032S Ago cannula periferico di sicurezza 20G 32 mm con alette e valvola - LOTTO VT26H6135</Descrizione>
+        <Quantita>31150.00</Quantita>
+        <UnitaMisura>PZ</UnitaMisura>
+        <PrezzoUnitario>0.3712</PrezzoUnitario>
+        <PrezzoTotale>11562.88</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+        <AltriDatiGestionali>
+          <TipoDato>LOTTO</TipoDato>
+          <RiferimentoTesto>VT26H6135</RiferimentoTesto>
+        </AltriDatiGestionali>
+      </DettaglioLinee>
+      <DettaglioLinee>
+        <NumeroLinea>6</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>COD.FORN.</CodiceTipo>
+          <CodiceValore>VT-AC-2225S</CodiceValore>
+        </CodiceArticolo>
+        <CodiceArticolo>
+          <CodiceTipo>DM1</CodiceTipo>
+          <CodiceValore>1956789</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>VT-AC-2225S Ago cannula periferico di sicurezza 22G 25 mm con alette e valvola - LOTTO VT26J3984</Descrizione>
+        <Quantita>22800.00</Quantita>
+        <UnitaMisura>PZ</UnitaMisura>
+        <PrezzoUnitario>0.3712</PrezzoUnitario>
+        <PrezzoTotale>8463.36</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+        <AltriDatiGestionali>
+          <TipoDato>LOTTO</TipoDato>
+          <RiferimentoTesto>VT26J3984</RiferimentoTesto>
+        </AltriDatiGestionali>
+      </DettaglioLinee>
+      <DettaglioLinee>
+        <NumeroLinea>7</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>COD.FORN.</CodiceTipo>
+          <CodiceValore>VT-IS-180G</CodiceValore>
+        </CodiceArticolo>
+        <CodiceArticolo>
+          <CodiceTipo>DM1</CodiceTipo>
+          <CodiceValore>1964672</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>VT-IS-180G Set per infusione a gravit√† 180 cm con regolatore di flusso, senza PVC - LOTTO VT26H3093</Descrizione>
+        <Quantita>26800.00</Quantita>
+        <UnitaMisura>PZ</UnitaMisura>
+        <PrezzoUnitario>0.4662</PrezzoUnitario>
+        <PrezzoTotale>12494.16</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+        <AltriDatiGestionali>
+          <TipoDato>LOTTO</TipoDato>
+          <RiferimentoTesto>VT26H3093</RiferimentoTesto>
+        </AltriDatiGestionali>
+      </DettaglioLinee>
+      <DettaglioLinee>
+        <NumeroLinea>8</NumeroLinea>
+        <CodiceArticolo>
+          <CodiceTipo>COD.FORN.</CodiceTipo>
+          <CodiceValore>VT-IS-250P</CodiceValore>
+        </CodiceArticolo>
+        <CodiceArticolo>
+          <CodiceTipo>DM1</CodiceTipo>
+          <CodiceValore>1672201</CodiceValore>
+        </CodiceArticolo>
+        <Descrizione>VT-IS-250P Set per infusione per pompa volumetrica 250 cm con filtro 15 micron - LOTTO VT26H6112</Descrizione>
+        <Quantita>3250.00</Quantita>
+        <UnitaMisura>PZ</UnitaMisura>
+        <PrezzoUnitario>2.35</PrezzoUnitario>
+        <PrezzoTotale>7632.63</PrezzoTotale>
+        <AliquotaIVA>22.00</AliquotaIVA>
+        <AltriDatiGestionali>
+          <TipoDato>LOTTO</TipoDato>
+          <RiferimentoTesto>VT26H6112</RiferimentoTesto>
+        </AltriDatiGestionali>
+      </DettaglioLinee>
+      <DatiRiepilogo>
+        <AliquotaIVA>22.00</AliquotaIVA>
+        <ImponibileImporto>90068.61</ImponibileImporto>
+        <Imposta>19815.09</Imposta>
+        <EsigibilitaIVA>I</EsigibilitaIVA>
+      </DatiRiepilogo>
+    </DatiBeniServizi>
+    <DatiPagamento>
+      <CondizioniPagamento>TP02</CondizioniPagamento>
+      <DettaglioPagamento>
+        <ModalitaPagamento>MP05</ModalitaPagamento>
+        <DataScadenzaPagamento>2027-01-31</DataScadenzaPagamento>
+        <ImportoPagamento>109883.70</ImportoPagamento>
+        <IBAN>IT33T0623612365001513066402</IBAN>
+      </DettaglioPagamento>
+    </DatiPagamento>
+  </FatturaElettronicaBody>
+</p:FatturaElettronica>
+†Ç⁄0Ç÷0Çæ†CJ•0	*ÜHÜ˜ 0ÅÇ10	UIT1$0"U
+Valtrebbia Biomedica S.p.A.10UFERRARI PAOLO10UTINIT-FRRPLA68C12G535X10UProcuratore0261208095755Z361205095755Z0ÅÇ10	UIT1$0"U
+Valtrebbia Biomedica S.p.A.10UFERRARI PAOLO10UTINIT-FRRPLA68C12G535X10UProcuratore0Ç"0	*ÜHÜ˜ Ç 0Ç
+Ç ≠æ%ı¥⁄Kü+Ù[tI08kkç_wî"Õ£ÙWV^ÿM¢Î∏∑X''⁄ES˙˛™g d‡Ω2It™(ç
+&>vÑ·«œËˆ)s˘:5µã}ƒõjmeÊNt3–2ã¢’ƒi¢∫›µ.¸Ü‰ë	GñÊÿú˜$Mh™’ôÖ^Ïo⁄5'xÅ‘jŒ¥ôrZœ∏ @X◊∫wÿ´é—!PÃ™≥”;Üò6˛ú…bàçCZ.,›9;∞°◊ˇN”ºì˙1c"@2Ò‡µ°XzcWDØ≤™KÙD]Ú”oÀÓ‹„ÍZB«X∂RMy›ûãÃ(+±¨≠w€ £S0Q0Uª®
+&·E‡oo“$√Ê≥»≈ˆï¡0U#0Äª®
+&·E‡oo“$√Ê≥»≈ˆï¡0Uˇ0ˇ0	*ÜHÜ˜ Ç ÜöÅø K®ª>»æ¢9¥t…-'‚¥ÚS∏˙XIˆ»õ¥ÒM*∞3zÍ—“`ÀØÊ∞◊÷ó],#Z4˜%œs)≥lº;êg°óå„/6øˆàñu¿	ògÈyÅπMÛMWãp:ƒ/¶=€_>wùW˚ ÓHëâ»¯⁄\ôÃèxµÓzqO,®, ±:õ>0ä
+∏'67˘C "Æï\Œ?=_C#ÒïΩ<(/ÏùAät•™+D%O¢πÔK”Œ)Ÿé_0ŒﬁX&Â
+E&n@ ∫é≤çˆ†ˆê∏ÀoW+<Â
+uPÑ–Ê0§LèM≥ †]Ä›Ω⁄KÙï¬1ı1Ç¥0Ç∞0Åä0ÅÇ10	UIT1$0"U
+Valtrebbia Biomedica S.p.A.10UFERRARI PAOLO10UTINIT-FRRPLA68C12G535X10UProcuratoreCJ•0	`ÜHe0	*ÜHÜ˜ Ç '≤é£/Ì˜<Å¯ﬁºí˜ŸÅ˙†Ó"ãÏÉ&è…GÇf«´>”p|⁄ßE˚{ø„]âlÇ|Hˆª J@ÂÿÔZ◊Rán•-Í8q=¸cº˜ñä‰èìmgÑgg÷NJ'/d€¯5ﬁ6…Ü”Qt√ê”Q^.;ˆŸo~±∂,Î1h
+Üz∂øÅ˝ìˆ;ÑÂ îµ‡êÛ˜⁄äB‘kk¨3‹∞ìã«e®5ªıä‚±â)/áÚ BMV=ÇıY%2Ë¯kEëø∞v—VSZ≥√„ÌÿkV˝›„æ”“SRå‹°dZfKDûÄéN˜ê©d˚Y-ò¸°`≈”$“ zﬂ'
