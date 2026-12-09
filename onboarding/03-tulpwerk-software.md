@@ -11,9 +11,9 @@
 | Employees · currency | 120 · EUR |
 | Documents written in | Dutch, English |
 | Data period · "today" | Jun – Nov 2026 · 2026-12-07 |
-| Office tools | Google Workspace |
+| Office tools (fictional) | Google Workspace |
 
-Sign up as one of these people (their org chart: [`organigrama_y_personas.md`](../EMPRESAS/03%20Tulpwerk%20Software%20-%20Paises%20Bajos/_CONTROL/organigrama_y_personas.md)):
+Create a new Talonic workspace with the company name, signed up as one of these people. They are fictional, so use an email you control, such as a `+` alias of your own (`you+tulpwerk@yourcompany.com`). Their org chart: [`organigrama_y_personas.md`](../EMPRESAS/03%20Tulpwerk%20Software%20-%20Paises%20Bajos/_CONTROL/organigrama_y_personas.md).
 
 | | Person | Access | Connects first | First question (the wow moment) | Must not see |
 |---|---|---|---|---|---|
@@ -23,34 +23,44 @@ Sign up as one of these people (their org chart: [`organigrama_y_personas.md`](.
 
 ## 2. Connect the sources
 
-Each folder of the export needs a real home before Talonic can connect it. Section 3 of the [onboarding guide](README.md) explains the accounts and the scripts.
+Nothing real stands behind these systems, so [`connect.py`](scripts/connect.py) stands in for the connectors: each folder of the export becomes a Talonic source with the same name, and its files are uploaded into it. The *real customer* column says which connector the company would use if it existed.
 
-| Source in the export | Lives in | Talonic connector | Load with | Files | Pages ≈ | Full ingest ≈ |
-|---|---|---|---|---:|---:|---:|
-| [Archivos - Google Drive](../EMPRESAS/03%20Tulpwerk%20Software%20-%20Paises%20Bajos/DATOS/Archivos%20-%20Google%20Drive) | Google Drive | Google Drive | `upload_files.py` (rclone) | 89 | 221 | €22 |
-| [CRM - HubSpot](../EMPRESAS/03%20Tulpwerk%20Software%20-%20Paises%20Bajos/DATOS/CRM%20-%20HubSpot) | SQL database `c03_crm_hubspot` | SQL database | `sql_load.py` | 6 | 135 | €14 |
-| [Cobros - Stripe](../EMPRESAS/03%20Tulpwerk%20Software%20-%20Paises%20Bajos/DATOS/Cobros%20-%20Stripe) | SQL database `c03_cobros_stripe` | SQL database | `sql_load.py` | 226 | 365 | €36 |
-| [Contabilidad - Exact Online](../EMPRESAS/03%20Tulpwerk%20Software%20-%20Paises%20Bajos/DATOS/Contabilidad%20-%20Exact%20Online) | SQL database `c03_contabilidad_exact_online` | SQL database | `sql_load.py` | 15 | 198 | €20 |
-| [Contratos - DocuSign](../EMPRESAS/03%20Tulpwerk%20Software%20-%20Paises%20Bajos/DATOS/Contratos%20-%20DocuSign) | Google Drive › Contratos - DocuSign | Google Drive | `upload_files.py` (rclone) | 471 | 1,449 | €145 |
-| [Correo - Gmail](../EMPRESAS/03%20Tulpwerk%20Software%20-%20Paises%20Bajos/DATOS/Correo%20-%20Gmail) | Gmail mailbox | Gmail | `mail_import.py` | 540 | 672 | €67 |
-| [Llamadas de venta - Zoom](../EMPRESAS/03%20Tulpwerk%20Software%20-%20Paises%20Bajos/DATOS/Llamadas%20de%20venta%20-%20Zoom) | Google Drive › Llamadas de venta - Zoom | Google Drive | `upload_files.py` (rclone) | 34 | 192 | €19 |
-| [Mensajería - Slack](../EMPRESAS/03%20Tulpwerk%20Software%20-%20Paises%20Bajos/DATOS/Mensajer%C3%ADa%20-%20Slack) | Slack workspace | Slack | `slack_export.py`, then Slack › Import | 1,203 | 6,842 | €684 |
-| **All** | | | | | **10,074** | **€1,007** |
+| Source (folder of the export) | System | Real customer | Documents | Pages ≈ | Full ingest ≈ |
+|---|---|---|---:|---:|---:|
+| [Archivos - Google Drive](../EMPRESAS/03%20Tulpwerk%20Software%20-%20Paises%20Bajos/DATOS/Archivos%20-%20Google%20Drive) | Google Drive | Google Drive | 89 | 221 | €22 |
+| [CRM - HubSpot](../EMPRESAS/03%20Tulpwerk%20Software%20-%20Paises%20Bajos/DATOS/CRM%20-%20HubSpot) | HubSpot Sales and Service Hub | HubSpot | 6 | 135 | €14 |
+| [Cobros - Stripe](../EMPRESAS/03%20Tulpwerk%20Software%20-%20Paises%20Bajos/DATOS/Cobros%20-%20Stripe) | Stripe Billing | Upload | 226 | 365 | €36 |
+| [Contabilidad - Exact Online](../EMPRESAS/03%20Tulpwerk%20Software%20-%20Paises%20Bajos/DATOS/Contabilidad%20-%20Exact%20Online) | Exact Online | Upload | 15 | 198 | €20 |
+| [Contratos - DocuSign](../EMPRESAS/03%20Tulpwerk%20Software%20-%20Paises%20Bajos/DATOS/Contratos%20-%20DocuSign) | DocuSign | Upload | 471 | 1,449 | €145 |
+| [Correo - Gmail](../EMPRESAS/03%20Tulpwerk%20Software%20-%20Paises%20Bajos/DATOS/Correo%20-%20Gmail) | Google Workspace | Gmail | 457 | 672 | €67 |
+| [Llamadas de venta - Zoom](../EMPRESAS/03%20Tulpwerk%20Software%20-%20Paises%20Bajos/DATOS/Llamadas%20de%20venta%20-%20Zoom) | Zoom cloud recordings | Upload | 34 | 192 | €19 |
+| [Mensajería - Slack](../EMPRESAS/03%20Tulpwerk%20Software%20-%20Paises%20Bajos/DATOS/Mensajer%C3%ADa%20-%20Slack) | Slack (Business+) | Slack | 1,203 | 6,842 | €684 |
+| **All** | | | **2,501** | **10,074** | **€1,007** |
 
 Notes:
 
-- **No Talonic connector** for Contratos - DocuSign, Llamadas de venta - Zoom: their files go to folders of the company Google Drive, the way small companies keep exports, and come in through the Google Drive connector.
-- **CRM - HubSpot**: Best: a free HubSpot portal, importing these CSVs (Import › Companies / Contacts / Deals) and connecting HubSpot. Fallback: the same tables in this SQL database.
-- **Cobros - Stripe**: its 217 files that are not tables (PDF and others) go to Google Drive › Cobros - Stripe.
-- **Contabilidad - Exact Online**: its 4 files that are not tables (PDF and others) go to Google Drive › Contabilidad - Exact Online.
-- **Correo - Gmail**: 536 messages from 4 mailboxes (eva.meijer@tulpwerk.nl, finance@tulpwerk.nl, lotte.mulder@tulpwerk.nl, milan.vandijk@tulpwerk.nl); each becomes a folder of the test mailbox.
-- **Mensajería - Slack**: The folder is a Slack export: zip it and import it into a new free workspace (Import data).
+- **Correo - Gmail**: 457 messages from 4 mailboxes (eva.meijer@tulpwerk.nl, finance@tulpwerk.nl, lotte.mulder@tulpwerk.nl, milan.vandijk@tulpwerk.nl); 615 copies of a message already sent are left out.
+- **Llamadas de venta - Zoom**: 17 files (.vtt, .ofx, .n43, .se) go in as text.
 
-SQL login for this company: user `c03_reader` (read-only, sees only these databases: `c03_crm_hubspot`, `c03_cobros_stripe`, `c03_contabilidad_exact_online`). Password: from whoever ran `sql_load.py`.
+From the repository root, with the workspace's API key in `TALONIC_API_KEY` (see the [guide](README.md)):
+
+```bash
+python3 onboarding/scripts/connect.py --company 03 --list
+python3 onboarding/scripts/connect.py --company 03 --cheapest --dry-run
+python3 onboarding/scripts/connect.py --company 03 --cheapest
+```
 
 ## 3. Start small
 
-Ingesting everything costs about **€1,007** at real-time rates (€504 in batch), by the estimate in the guide. Connect only what the first questions need:
+Ingesting everything costs about **€1,007** at real-time rates (€504 in batch), by the estimate in the guide. Start with the cheapest questions (`--cheapest`):
+
+| Question | Needs | Pages ≈ | Cost ≈ |
+|---|---|---:|---:|
+| [Q10](#q10) · Sample question | Contabilidad - Exact Online | 198 | €20 |
+| [Q14](#q14) · Sample question | Contabilidad - Exact Online | 198 | €20 |
+| [Q05](#q05) · Sample question | Cobros - Stripe | 365 | €36 |
+
+Then the questions each persona asks first, their wow moment (`--first`):
 
 | Question | Needs | Pages ≈ | Cost ≈ |
 |---|---|---:|---:|
@@ -58,7 +68,7 @@ Ingesting everything costs about **€1,007** at real-time rates (€504 in batc
 | [Q02](#q02) · Persona C — Milan van Dijk | Archivos - Google Drive, Cobros - Stripe, Contratos - DocuSign | 2,035 | €204 |
 | [Q03](#q03) · Persona B — Eva Meijer | CRM - HubSpot, Cobros - Stripe, Contratos - DocuSign | 1,949 | €195 |
 
-Cheaper still: load mail from one month only (`mail_import.py --since`), copy only the sources a question needs (`upload_files.py --only`), and leave big tables out of the first ingest.
+Cheaper still: `--batch` halves the price (results within 48 hours), `--since 2026-11-01` sends mail from that day on only, and `--question Q07` connects just what one question needs.
 
 ## 4. Ask the agent
 

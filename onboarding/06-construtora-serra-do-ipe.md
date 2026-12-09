@@ -11,9 +11,9 @@
 | Employees · currency | 150 · BRL |
 | Documents written in | Portuguese |
 | Data period · "today" | Jun – Nov 2026 · end of the period |
-| Office tools | Google Workspace |
+| Office tools (fictional) | Google Workspace |
 
-Sign up as one of these people (their org chart: [`organigrama_y_personas.md`](../EMPRESAS/06%20Construtora%20Serra%20do%20Ipe%20-%20Brasil/_CONTROL/organigrama_y_personas.md)):
+Create a new Talonic workspace with the company name, signed up as one of these people. They are fictional, so use an email you control, such as a `+` alias of your own (`you+construtora@yourcompany.com`). Their org chart: [`organigrama_y_personas.md`](../EMPRESAS/06%20Construtora%20Serra%20do%20Ipe%20-%20Brasil/_CONTROL/organigrama_y_personas.md).
 
 | | Person | Access | Connects first | First question (the wow moment) | Must not see |
 |---|---|---|---|---|---|
@@ -23,29 +23,44 @@ Sign up as one of these people (their org chart: [`organigrama_y_personas.md`](.
 
 ## 2. Connect the sources
 
-Each folder of the export needs a real home before Talonic can connect it. Section 3 of the [onboarding guide](README.md) explains the accounts and the scripts.
+Nothing real stands behind these systems, so [`connect.py`](scripts/connect.py) stands in for the connectors: each folder of the export becomes a Talonic source with the same name, and its files are uploaded into it. The *real customer* column says which connector the company would use if it existed.
 
-| Source in the export | Lives in | Talonic connector | Load with | Files | Pages ≈ | Full ingest ≈ |
-|---|---|---|---|---:|---:|---:|
-| [Archivos - Google Drive](../EMPRESAS/06%20Construtora%20Serra%20do%20Ipe%20-%20Brasil/DATOS/Archivos%20-%20Google%20Drive) | Google Drive | Google Drive | `upload_files.py` (rclone) | 277 | 386 | €39 |
-| [Banco - Extratos](../EMPRESAS/06%20Construtora%20Serra%20do%20Ipe%20-%20Brasil/DATOS/Banco%20-%20Extratos) | Google Drive › Banco - Extratos | Google Drive | `upload_files.py` (rclone) | 12 | 38 | €3.80 |
-| [Correo - Gmail](../EMPRESAS/06%20Construtora%20Serra%20do%20Ipe%20-%20Brasil/DATOS/Correo%20-%20Gmail) | Gmail mailbox | Gmail | `mail_import.py` | 4 | 1,692 | €169 |
-| [ERP - Sienge](../EMPRESAS/06%20Construtora%20Serra%20do%20Ipe%20-%20Brasil/DATOS/ERP%20-%20Sienge) | SQL database `c06_erp_sienge` | SQL database | `sql_load.py` | 6 | 89 | €8.90 |
-| [Escaneos - Diário de obra](../EMPRESAS/06%20Construtora%20Serra%20do%20Ipe%20-%20Brasil/DATOS/Escaneos%20-%20Di%C3%A1rio%20de%20obra) | Google Drive › Escaneos - Diário de obra | Google Drive | `upload_files.py` (rclone) | 189 | 441 | €44 |
-| [Facturacion - NF-e NFS-e](../EMPRESAS/06%20Construtora%20Serra%20do%20Ipe%20-%20Brasil/DATOS/Facturacion%20-%20NF-e%20NFS-e) | Google Drive › Facturacion - NF-e NFS-e | Google Drive | `upload_files.py` (rclone) | 469 | 820 | €82 |
-| [Mensajería - WhatsApp](../EMPRESAS/06%20Construtora%20Serra%20do%20Ipe%20-%20Brasil/DATOS/Mensajer%C3%ADa%20-%20WhatsApp) | Google Drive › Mensajería - WhatsApp | Google Drive | `upload_files.py` (rclone) | 734 | 671 | €67 |
-| **All** | | | | | **4,137** | **€414** |
+| Source (folder of the export) | System | Real customer | Documents | Pages ≈ | Full ingest ≈ |
+|---|---|---|---:|---:|---:|
+| [Archivos - Google Drive](../EMPRESAS/06%20Construtora%20Serra%20do%20Ipe%20-%20Brasil/DATOS/Archivos%20-%20Google%20Drive) | Google Drive | Google Drive | 277 | 386 | €39 |
+| [Banco - Extratos](../EMPRESAS/06%20Construtora%20Serra%20do%20Ipe%20-%20Brasil/DATOS/Banco%20-%20Extratos) | Banco Inconfidência (fictional) | Upload | 12 | 38 | €3.80 |
+| [Correo - Gmail](../EMPRESAS/06%20Construtora%20Serra%20do%20Ipe%20-%20Brasil/DATOS/Correo%20-%20Gmail) | Google Workspace mail | Gmail | 677 | 1,692 | €169 |
+| [ERP - Sienge](../EMPRESAS/06%20Construtora%20Serra%20do%20Ipe%20-%20Brasil/DATOS/ERP%20-%20Sienge) | Sienge (construction ERP) | Upload | 6 | 89 | €8.90 |
+| [Escaneos - Diário de obra](../EMPRESAS/06%20Construtora%20Serra%20do%20Ipe%20-%20Brasil/DATOS/Escaneos%20-%20Di%C3%A1rio%20de%20obra) | Paper site diary (RDO) | Upload | 189 | 441 | €44 |
+| [Facturacion - NF-e NFS-e](../EMPRESAS/06%20Construtora%20Serra%20do%20Ipe%20-%20Brasil/DATOS/Facturacion%20-%20NF-e%20NFS-e) | NFS-e (national standard, Belo Horizonte) / NF-e (SEFAZ-MG) and NFS-e from suppliers | Upload | 469 | 820 | €82 |
+| [Mensajería - WhatsApp](../EMPRESAS/06%20Construtora%20Serra%20do%20Ipe%20-%20Brasil/DATOS/Mensajer%C3%ADa%20-%20WhatsApp) | WhatsApp groups | Upload | 424 | 671 | €67 |
+| **All** | | | **2,054** | **4,137** | **€414** |
 
 Notes:
 
-- **No Talonic connector** for Banco - Extratos, Escaneos - Diário de obra, Facturacion - NF-e NFS-e, Mensajería - WhatsApp: their files go to folders of the company Google Drive, the way small companies keep exports, and come in through the Google Drive connector.
-- **Correo - Gmail**: 684 messages from 4 mailboxes (compras@construtoraserradoipe.com.br, fernanda.costa@construtoraserradoipe.com.br, financeiro@construtoraserradoipe.com.br, medicoes@construtoraserradoipe.com.br); each becomes a folder of the test mailbox.
+- **Banco - Extratos**: 6 files (.vtt, .ofx, .n43, .se) go in as text.
+- **Correo - Gmail**: 677 messages from 4 mailboxes (compras@construtoraserradoipe.com.br, fernanda.costa@construtoraserradoipe.com.br, financeiro@construtoraserradoipe.com.br, medicoes@construtoraserradoipe.com.br); 677 messages come out of Google Takeout .mbox files as .eml; 7 copies of a message already sent are left out.
+- **Mensajería - WhatsApp**: 310 voice notes (.opus) are left out: Talonic does not read audio.
 
-SQL login for this company: user `c06_reader` (read-only, sees only these databases: `c06_erp_sienge`). Password: from whoever ran `sql_load.py`.
+From the repository root, with the workspace's API key in `TALONIC_API_KEY` (see the [guide](README.md)):
+
+```bash
+python3 onboarding/scripts/connect.py --company 06 --list
+python3 onboarding/scripts/connect.py --company 06 --cheapest --dry-run
+python3 onboarding/scripts/connect.py --company 06 --cheapest
+```
 
 ## 3. Start small
 
-Ingesting everything costs about **€414** at real-time rates (€207 in batch), by the estimate in the guide. Connect only what the first questions need:
+Ingesting everything costs about **€414** at real-time rates (€207 in batch), by the estimate in the guide. Start with the cheapest questions (`--cheapest`):
+
+| Question | Needs | Pages ≈ | Cost ≈ |
+|---|---|---:|---:|
+| [Q18](#q18) · Sample question | Banco - Extratos | 38 | €3.80 |
+| [Q20](#q20) · Sample question | Banco - Extratos | 38 | €3.80 |
+| [Q05](#q05) · Sample question | Archivos - Google Drive | 386 | €39 |
+
+Then the questions each persona asks first, their wow moment (`--first`):
 
 | Question | Needs | Pages ≈ | Cost ≈ |
 |---|---|---:|---:|
@@ -54,7 +69,7 @@ Ingesting everything costs about **€414** at real-time rates (€207 in batch)
 | [Q03](#q03) · Persona C — Patrícia Lima | Correo - Gmail, ERP - Sienge, Facturacion - NF-e NFS-e | 2,601 | €260 |
 | [Q22](#q22) · Persona A — Carlos Pereira | Correo - Gmail | 1,692 | €169 |
 
-Cheaper still: load mail from one month only (`mail_import.py --since`), copy only the sources a question needs (`upload_files.py --only`), and leave big tables out of the first ingest.
+Cheaper still: `--batch` halves the price (results within 48 hours), `--since 2026-11-01` sends mail from that day on only, and `--question Q07` connects just what one question needs.
 
 ## 4. Ask the agent
 

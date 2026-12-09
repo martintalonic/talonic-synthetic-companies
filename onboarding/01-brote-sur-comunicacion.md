@@ -11,9 +11,9 @@
 | Employees · currency | 15 · ARS |
 | Documents written in | Spanish |
 | Data period · "today" | Jan 2025 – Nov 2026 · 2026-12-07 |
-| Office tools | Google Workspace |
+| Office tools (fictional) | Google Workspace |
 
-Sign up as one of these people (their org chart: [`organigrama_y_personas.md`](../EMPRESAS/01%20Brote%20Sur%20Comunicacion%20-%20Argentina/_CONTROL/organigrama_y_personas.md)):
+Create a new Talonic workspace with the company name, signed up as one of these people. They are fictional, so use an email you control, such as a `+` alias of your own (`you+brote@yourcompany.com`). Their org chart: [`organigrama_y_personas.md`](../EMPRESAS/01%20Brote%20Sur%20Comunicacion%20-%20Argentina/_CONTROL/organigrama_y_personas.md).
 
 | | Person | Access | Connects first | First question (the wow moment) | Must not see |
 |---|---|---|---|---|---|
@@ -23,36 +23,48 @@ Sign up as one of these people (their org chart: [`organigrama_y_personas.md`](.
 
 ## 2. Connect the sources
 
-Each folder of the export needs a real home before Talonic can connect it. Section 3 of the [onboarding guide](README.md) explains the accounts and the scripts.
+Nothing real stands behind these systems, so [`connect.py`](scripts/connect.py) stands in for the connectors: each folder of the export becomes a Talonic source with the same name, and its files are uploaded into it. The *real customer* column says which connector the company would use if it existed.
 
-| Source in the export | Lives in | Talonic connector | Load with | Files | Pages ≈ | Full ingest ≈ |
-|---|---|---|---|---:|---:|---:|
-| [Archivos - Google Drive](../EMPRESAS/01%20Brote%20Sur%20Comunicacion%20-%20Argentina/DATOS/Archivos%20-%20Google%20Drive) | Google Drive | Google Drive | `upload_files.py` (rclone) | 1,417 | 4,224 | €422 |
-| [Contabilidad - Colppy](../EMPRESAS/01%20Brote%20Sur%20Comunicacion%20-%20Argentina/DATOS/Contabilidad%20-%20Colppy) | SQL database `c01_contabilidad_colppy` | SQL database | `sql_load.py` | 9 | 220 | €22 |
-| [Correo - Gmail](../EMPRESAS/01%20Brote%20Sur%20Comunicacion%20-%20Argentina/DATOS/Correo%20-%20Gmail) | Gmail mailbox | Gmail | `mail_import.py` | 2,140 | 5,541 | €554 |
-| [Facturacion - ARCA](../EMPRESAS/01%20Brote%20Sur%20Comunicacion%20-%20Argentina/DATOS/Facturacion%20-%20ARCA) | Google Drive › Facturacion - ARCA | Google Drive | `upload_files.py` (rclone) | 515 | 1,196 | €120 |
-| [Pagos - Mercado Pago](../EMPRESAS/01%20Brote%20Sur%20Comunicacion%20-%20Argentina/DATOS/Pagos%20-%20Mercado%20Pago) | SQL database `c01_pagos_mercado_pago` | SQL database | `sql_load.py` | 23 | 53 | €5.30 |
-| [Reuniones - Google Meet](../EMPRESAS/01%20Brote%20Sur%20Comunicacion%20-%20Argentina/DATOS/Reuniones%20-%20Google%20Meet) | Google Drive › Meet Recordings | Google Drive | `upload_files.py` (rclone) | 90 | 214 | €21 |
-| **All** | | | | | **11,448** | **€1,145** |
+| Source (folder of the export) | System | Real customer | Documents | Pages ≈ | Full ingest ≈ |
+|---|---|---|---:|---:|---:|
+| [Archivos - Google Drive](../EMPRESAS/01%20Brote%20Sur%20Comunicacion%20-%20Argentina/DATOS/Archivos%20-%20Google%20Drive) | Drive / Google Sheets | Google Drive | 1,417 | 4,224 | €422 |
+| [Contabilidad - Colppy](../EMPRESAS/01%20Brote%20Sur%20Comunicacion%20-%20Argentina/DATOS/Contabilidad%20-%20Colppy) | Colppy | Upload | 9 | 220 | €22 |
+| [Correo - Gmail](../EMPRESAS/01%20Brote%20Sur%20Comunicacion%20-%20Argentina/DATOS/Correo%20-%20Gmail) | Google Workspace mail | Gmail | 1,965 | 5,541 | €554 |
+| [Facturacion - ARCA](../EMPRESAS/01%20Brote%20Sur%20Comunicacion%20-%20Argentina/DATOS/Facturacion%20-%20ARCA) | ARCA, the tax agency's online invoicing service (*Comprobantes en línea*) | Upload | 515 | 1,196 | €120 |
+| [Pagos - Mercado Pago](../EMPRESAS/01%20Brote%20Sur%20Comunicacion%20-%20Argentina/DATOS/Pagos%20-%20Mercado%20Pago) | Mercado Pago | Upload | 23 | 53 | €5.30 |
+| [Reuniones - Google Meet](../EMPRESAS/01%20Brote%20Sur%20Comunicacion%20-%20Argentina/DATOS/Reuniones%20-%20Google%20Meet) | Google Meet | Google Drive (Meet saves its transcripts there) | 90 | 214 | €21 |
+| **All** | | | **4,019** | **11,448** | **€1,145** |
 
 Notes:
 
-- **No Talonic connector** for Facturacion - ARCA: their files go to folders of the company Google Drive, the way small companies keep exports, and come in through the Google Drive connector.
-- **Big table**: `Planillas/Horas por cliente.xlsx` in Archivos - Google Drive has 10,402 rows (≈ 166 pages, €17, if read as a document).
-- **Correo - Gmail**: 2,137 messages from 3 mailboxes (administracion@brotesur.com.ar, julieta@brotesur.com.ar, valeria@brotesur.com.ar); each becomes a folder of the test mailbox.
-- **Reuniones - Google Meet**: Meet saves transcripts as Google Docs in the organiser's Drive; upload with conversion to Docs.
+- **Big table**: `Planillas/Horas por cliente.xlsx` in Archivos - Google Drive has 10,402 rows (≈ 166 pages, €17).
+- **Correo - Gmail**: 1,965 messages from 3 mailboxes (administracion@brotesur.com.ar, julieta@brotesur.com.ar, valeria@brotesur.com.ar); 2,309 copies of a message already sent are left out.
 
-SQL login for this company: user `c01_reader` (read-only, sees only these databases: `c01_contabilidad_colppy`, `c01_pagos_mercado_pago`). Password: from whoever ran `sql_load.py`.
+From the repository root, with the workspace's API key in `TALONIC_API_KEY` (see the [guide](README.md)):
+
+```bash
+python3 onboarding/scripts/connect.py --company 01 --list
+python3 onboarding/scripts/connect.py --company 01 --cheapest --dry-run
+python3 onboarding/scripts/connect.py --company 01 --cheapest
+```
 
 ## 3. Start small
 
-Ingesting everything costs about **€1,145** at real-time rates (€572 in batch), by the estimate in the guide. Connect only what the first questions need:
+Ingesting everything costs about **€1,145** at real-time rates (€572 in batch), by the estimate in the guide. Start with the cheapest questions (`--cheapest`):
+
+| Question | Needs | Pages ≈ | Cost ≈ |
+|---|---|---:|---:|
+| [Q10](#q10) · Sample question | Archivos - Google Drive | 4,224 | €422 |
+| [Q14](#q14) · Sample question | Archivos - Google Drive | 4,224 | €422 |
+| [Q16](#q16) · Sample question | Archivos - Google Drive | 4,224 | €422 |
+
+Then the questions each persona asks first, their wow moment (`--first`):
 
 | Question | Needs | Pages ≈ | Cost ≈ |
 |---|---|---:|---:|
 | [Q01](#q01) · Sample question | Archivos - Google Drive, Facturacion - ARCA, Pagos - Mercado Pago | 5,473 | €547 |
 
-Cheaper still: load mail from one month only (`mail_import.py --since`), copy only the sources a question needs (`upload_files.py --only`), and leave big tables out of the first ingest.
+Cheaper still: `--batch` halves the price (results within 48 hours), `--since 2026-11-01` sends mail from that day on only, and `--question Q07` connects just what one question needs.
 
 ## 4. Ask the agent
 

@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Build onboarding/companies.json: everything needed to set up a company in Talonic.
 
-For each company: name, location, the three onboarding personas, and every source
-with where it should live so it can be connected (a mailbox, a drive, a SQL
-database...), the Talonic connector, how to load it and what a full ingest costs.
-For each test case (onboarding/test-cases/NN.json, if present): the sources it
-needs and what ingesting them costs.
+For each company: name, location, the three onboarding personas, every source (the
+system it stands for, the connector a real customer would use, what connect.py sends
+and what that costs), the first questions to ask
+and the cheapest ones. For each test case
+(onboarding/test-cases/NN.json, if present): the sources it needs and what
+ingesting them costs.
 
 Reads:  EMPRESAS/NN */README.md, _CONTROL/organigrama_y_personas.md,
         onboarding/inventory.json (from inventory.py), onboarding/test-cases/NN.json
@@ -19,28 +20,9 @@ import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(Path(__file__).parent))
-import mail_import  # noqa: E402
 EMP = ROOT / "EMPRESAS"
 OB = ROOT / "onboarding"
 EUR_PER_PAGE = 0.10  # talonic_get_pricing: page_ingest, real time; batch is half
-
-# Exports of business systems that become tables in a SQL database (one database per
-# system). Their non-table files (PDF invoices, payslips...) go to the company drive.
-SQL_SOURCES = {
-    "01": ["Contabilidad - Colppy", "Pagos - Mercado Pago"],
-    "02": ["ERP - SAP Business One", "Contabilidad - DATEV", "RRHH - Personio", "CRM - HubSpot"],
-    "03": ["Contabilidad - Exact Online", "Cobros - Stripe", "CRM - HubSpot"],
-    "04": ["Contabilidad - Pennylane", "Horas - Harvest", "RRHH - PayFit"],
-    "05": ["TMS - KursPlan", "GPS - Lokator", "Combustible y peajes", "ERP - Comarch Optima"],
-    "06": ["ERP - Sienge"],
-    "07": ["ERP - TeamSystem"],
-    "08": ["Contabilidad - Xero", "Gestion - Arthur Online", "Mantenimiento - Fixflo"],
-    "09": ["DE / ERP - SAP", "SE / ERP - Fortnox", "UK / Contabilidad - Sage"],
-    "10": ["Contabilidad - Holded", "Tienda - PrestaShop"],
-}
-TABLE_EXT = {"csv", "xlsx"}
-
 
 def slug(s):
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
@@ -67,45 +49,20 @@ def personas(cdir):
     return out
 
 
-def mailboxes(cdir, src_path):
-    d = ROOT / src_path
-    return sorted(p.name for p in d.iterdir() if p.is_dir() or p.suffix.lower() == ".mbox")
+def mailboxes(src_path):
+    return sorted(p.name for p in (ROOT / src_path).iterdir() if p.is_dir())
 
 
-def home(cid, s, stack):
-    """Where the source should live so Talonic can connect it, and how to load it there."""
-    label, conn, system = s["source"], s["connector"], s["system"]
-    drive = "Google Drive" if stack == "google" else "SharePoint"
-    folder = label.replace(" / ", " - ")
-    if label in SQL_SOURCES.get(cid, []):
-        others = sum(n for x, n in s["types"].items() if x not in TABLE_EXT)
-        h = {"home": "SQL database", "connector": "SQL database", "load": "sql_load.py",
-             "database": f"c{cid}_{slug(label)}"}
-        if others:
-            h["note"] = f"its {others} files that are not tables (PDF and others) go to {drive} › {folder}"
-        if "HubSpot" in label:
-            h["note"] = ("Best: a free HubSpot portal, importing these CSVs (Import › Companies / Contacts / Deals) "
-                         "and connecting HubSpot. Fallback: the same tables in this SQL database.")
-        return h
-    if conn == "Gmail":
-        return {"home": "Gmail mailbox", "connector": "Gmail", "load": "mail_import.py"}
-    if conn == "Outlook":
-        return {"home": "Outlook mailbox (Microsoft 365)", "connector": "Outlook", "load": "mail_import.py"}
-    if conn.startswith("Google Drive (Meet"):
-        return {"home": "Google Drive › Meet Recordings", "connector": "Google Drive", "load": "rclone",
-                "note": "Meet saves transcripts as Google Docs in the organiser's Drive; upload with conversion to Docs"}
-    if conn in ("Google Drive", "SharePoint", "OneDrive"):
-        root = label.split(" / ")[-1].startswith("Archivos")
-        return {"home": conn if root else f"{conn} › {folder}", "connector": conn, "load": "rclone"}
-    if conn == "Microsoft Teams":
-        return {"home": f"OneDrive › Recordings", "connector": "OneDrive", "load": "rclone",
-                "note": ("Teams keeps transcripts with real meetings, which cannot be imported. Teams saves recordings "
-                         "and transcripts in the organiser's OneDrive › Recordings, so they go there.")}
-    if conn == "Slack":
-        return {"home": "Slack workspace", "connector": "Slack", "load": "slack_export.py",
-                "note": "The folder is a Slack export: zip it and import it into a new free workspace (Import data)."}
-    return {"home": f"{drive} › {folder}", "connector": drive, "load": "rclone",
-            "no_connector": True}
+def first_cases(cases):
+    """Q01 and the first question of each persona: section 3 of the card, connect.py --first."""
+    out, seen = [], set()
+    for x in cases:
+        m = re.match(r"Persona ([ABC])", x.get("asked_by") or "")
+        if x["id"] == "Q01" or (m and m.group(1) not in seen):
+            if m:
+                seen.add(m.group(1))
+            out.append(x["id"])
+    return out
 
 
 def evidence_sources(ev, srcs):
@@ -163,15 +120,11 @@ def main():
                 "document_languages": facts.get("Document languages"), "period": facts.get("Period covered"),
                 "personas": personas(cdir), "sources": []}
         for s in srcs:
-            e = {k: s[k] for k in ("source", "path", "system", "files", "pages")}
-            e["types"] = s["types"]
-            e["connector_in_readme"] = s["connector"]
-            e.update(home(cid, s, stack))
+            e = {k: s[k] for k in ("source", "path", "system", "connector", "files", "documents", "pages",
+                                   "messages", "converted", "skipped", "types")}
             if e["connector"] in ("Gmail", "Outlook"):
-                e["mailboxes"] = mailboxes(cdir, s["path"])
-                e["messages"] = sum(1 for _ in mail_import.messages(e))  # what mail_import.py appends
-            if e["home"] == "SQL database":
-                e["table_files"] = sum(n for x, n in s["types"].items() if x in TABLE_EXT)
+                e["mailboxes"] = mailboxes(s["path"])
+            if s["table_rows"]:
                 e["table_rows"] = s["table_rows"]
             if s["big_tables"]:
                 e["big_tables"] = s["big_tables"]
@@ -184,6 +137,7 @@ def main():
         if tc.exists():
             cases = json.loads(tc.read_text())["cases"]
             pages = {s["source"]: s["pages"] for s in srcs}
+            comp["first_cases"] = first_cases(cases)
             comp["cases"] = []
             for c in cases:
                 need = set()
@@ -197,6 +151,9 @@ def main():
                 comp["cases"].append({"id": c["id"], "asked_by": c.get("asked_by"), "sources": need,
                                       "pages": sum(pages[x] for x in need),
                                       "cost_eur": round(sum(pages[x] for x in need) * EUR_PER_PAGE, 2)})
+            # the three cheapest questions to try (connect.py --cheapest)
+            comp["cheapest_cases"] = [x["id"] for x in sorted((x for x in comp["cases"] if x["sources"]),
+                                                              key=lambda x: (x["cost_eur"], x["id"]))[:3]]
         out.append(comp)
         print(cid, name, stack, comp["full_ingest"])
     (OB / "companies.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")

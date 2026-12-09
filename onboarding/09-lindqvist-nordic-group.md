@@ -11,9 +11,9 @@
 | Employees · currency | 600 · SEK · EUR · GBP |
 | Documents written in | Swedish, English, German, Spanish |
 | Data period · "today" | Jun – Nov 2026 · 2026-12-07 |
-| Office tools | Microsoft 365 |
+| Office tools (fictional) | Microsoft 365 |
 
-Sign up as one of these people (their org chart: [`organigrama_y_personas.md`](../EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia/_CONTROL/organigrama_y_personas.md)):
+Create a new Talonic workspace with the company name, signed up as one of these people. They are fictional, so use an email you control, such as a `+` alias of your own (`you+lindqvist@yourcompany.com`). Their org chart: [`organigrama_y_personas.md`](../EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia/_CONTROL/organigrama_y_personas.md).
 
 | | Person | Access | Connects first | First question (the wow moment) | Must not see |
 |---|---|---|---|---|---|
@@ -23,36 +23,48 @@ Sign up as one of these people (their org chart: [`organigrama_y_personas.md`](.
 
 ## 2. Connect the sources
 
-Each folder of the export needs a real home before Talonic can connect it. Section 3 of the [onboarding guide](README.md) explains the accounts and the scripts.
+Nothing real stands behind these systems, so [`connect.py`](scripts/connect.py) stands in for the connectors: each folder of the export becomes a Talonic source with the same name, and its files are uploaded into it. The *real customer* column says which connector the company would use if it existed.
 
-| Source in the export | Lives in | Talonic connector | Load with | Files | Pages ≈ | Full ingest ≈ |
-|---|---|---|---|---:|---:|---:|
-| [DE / Correo - Outlook](../EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia/DATOS/DE%20-%20Lindqvist%20Deutschland%20GmbH/Correo%20-%20Outlook) | Outlook mailbox (Microsoft 365) | Outlook | `mail_import.py` | 268 | 545 | €54 |
-| [DE / ERP - SAP](../EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia/DATOS/DE%20-%20Lindqvist%20Deutschland%20GmbH/ERP%20-%20SAP) | SQL database `c09_de_erp_sap` | SQL database | `sql_load.py` | 19 | 508 | €51 |
-| [ES / Documentación enviada (PDF)](../EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia/DATOS/ES%20-%20Lindqvist%20Ib%C3%A9rica%20S.L./Documentaci%C3%B3n%20enviada%20%28PDF%29) | SharePoint › ES - Documentación enviada (PDF) | SharePoint | `upload_files.py` (rclone) | 77 | 95 | €9.50 |
-| [Intercompany](../EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia/DATOS/Intercompany) | SharePoint › Intercompany | SharePoint | `upload_files.py` (rclone) | 134 | 166 | €17 |
-| [SE / Archivos - SharePoint](../EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia/DATOS/SE%20-%20Lindqvist%20Nordic%20Group%20AB%20och%20Lindqvist%20Sverige%20AB/Archivos%20-%20SharePoint) | SharePoint | SharePoint | `upload_files.py` (rclone) | 19 | 114 | €11 |
-| [SE / Correo - Outlook](../EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia/DATOS/SE%20-%20Lindqvist%20Nordic%20Group%20AB%20och%20Lindqvist%20Sverige%20AB/Correo%20-%20Outlook) | Outlook mailbox (Microsoft 365) | Outlook | `mail_import.py` | 562 | 778 | €78 |
-| [SE / ERP - Fortnox](../EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia/DATOS/SE%20-%20Lindqvist%20Nordic%20Group%20AB%20och%20Lindqvist%20Sverige%20AB/ERP%20-%20Fortnox) | SQL database `c09_se_erp_fortnox` | SQL database | `sql_load.py` | 400 | 716 | €72 |
-| [SE / Konsolidering - Excel](../EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia/DATOS/SE%20-%20Lindqvist%20Nordic%20Group%20AB%20och%20Lindqvist%20Sverige%20AB/Konsolidering%20-%20Excel) | SharePoint › SE - Konsolidering - Excel | SharePoint | `upload_files.py` (rclone) | 8 | 42 | €4.20 |
-| [UK / Archivos - OneDrive](../EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia/DATOS/UK%20-%20Lindqvist%20UK%20Ltd/Archivos%20-%20OneDrive) | OneDrive | OneDrive | `upload_files.py` (rclone) | 13 | 13 | €1.30 |
-| [UK / Contabilidad - Sage](../EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia/DATOS/UK%20-%20Lindqvist%20UK%20Ltd/Contabilidad%20-%20Sage) | SQL database `c09_uk_contabilidad_sage` | SQL database | `sql_load.py` | 24 | 106 | €11 |
-| **All** | | | | | **3,083** | **€308** |
+| Source (folder of the export) | System | Real customer | Documents | Pages ≈ | Full ingest ≈ |
+|---|---|---|---:|---:|---:|
+| [DE / Correo - Outlook](../EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia/DATOS/DE%20-%20Lindqvist%20Deutschland%20GmbH/Correo%20-%20Outlook) | Microsoft 365 | Outlook | 268 | 545 | €54 |
+| [DE / ERP - SAP](../EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia/DATOS/DE%20-%20Lindqvist%20Deutschland%20GmbH/ERP%20-%20SAP) | SAP S/4HANA, company code LQDE | Upload | 19 | 508 | €51 |
+| [ES / Documentación enviada (PDF)](../EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia/DATOS/ES%20-%20Lindqvist%20Ib%C3%A9rica%20S.L./Documentaci%C3%B3n%20enviada%20%28PDF%29) | None: what Carmen Ruiz sends by email or drops in the shared folder | Upload | 77 | 95 | €9.50 |
+| [Intercompany](../EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia/DATOS/Intercompany) | Shared folder of group finance | Upload | 134 | 166 | €17 |
+| [SE / Archivos - SharePoint](../EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia/DATOS/SE%20-%20Lindqvist%20Nordic%20Group%20AB%20och%20Lindqvist%20Sverige%20AB/Archivos%20-%20SharePoint) | SharePoint (*Ekonomi*) | SharePoint | 19 | 114 | €11 |
+| [SE / Correo - Outlook](../EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia/DATOS/SE%20-%20Lindqvist%20Nordic%20Group%20AB%20och%20Lindqvist%20Sverige%20AB/Correo%20-%20Outlook) | Microsoft 365 | Outlook | 520 | 778 | €78 |
+| [SE / ERP - Fortnox](../EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia/DATOS/SE%20-%20Lindqvist%20Nordic%20Group%20AB%20och%20Lindqvist%20Sverige%20AB/ERP%20-%20Fortnox) | Fortnox, one company each for NG and SE | Upload | 400 | 716 | €72 |
+| [SE / Konsolidering - Excel](../EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia/DATOS/SE%20-%20Lindqvist%20Nordic%20Group%20AB%20och%20Lindqvist%20Sverige%20AB/Konsolidering%20-%20Excel) | Excel on SharePoint | SharePoint | 8 | 42 | €4.20 |
+| [UK / Archivos - OneDrive](../EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia/DATOS/UK%20-%20Lindqvist%20UK%20Ltd/Archivos%20-%20OneDrive) | OneDrive (Amy Collins) | OneDrive | 13 | 13 | €1.30 |
+| [UK / Contabilidad - Sage](../EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia/DATOS/UK%20-%20Lindqvist%20UK%20Ltd/Contabilidad%20-%20Sage) | Sage 50 Accounts | Upload | 24 | 106 | €11 |
+| **All** | | | **1,482** | **3,083** | **€308** |
 
 Notes:
 
-- **No Talonic connector** for ES / Documentación enviada (PDF), Intercompany: their files go to folders of the company SharePoint, the way small companies keep exports, and come in through the SharePoint connector.
-- **DE / Correo - Outlook**: 268 messages from 2 mailboxes (Claudia Richter, buchhaltung (Gruppenpostfach)); each becomes a folder of the test mailbox.
-- **DE / ERP - SAP**: its 8 files that are not tables (PDF and others) go to SharePoint › DE - ERP - SAP.
-- **Big table**: `Hauptbuch Einzelposten FAGLL03 LQDE GJ2026 Periode 01-06.xlsx` in DE / ERP - SAP has 5,886 rows (≈ 322 pages, €32, if read as a document).
-- **SE / Correo - Outlook**: 562 messages from 4 mailboxes (Erik Johansson, Karin Andersson, Maria Nilsson, ekonomi (delad brevlåda)); each becomes a folder of the test mailbox.
-- **SE / ERP - Fortnox**: its 388 files that are not tables (PDF and others) go to SharePoint › SE - ERP - Fortnox.
+- **DE / Correo - Outlook**: 268 messages from 2 mailboxes (Claudia Richter, buchhaltung (Gruppenpostfach)).
+- **Big table**: `Hauptbuch Einzelposten FAGLL03 LQDE GJ2026 Periode 01-06.xlsx` in DE / ERP - SAP has 5,886 rows (≈ 322 pages, €32).
+- **SE / Correo - Outlook**: 520 messages from 4 mailboxes (Erik Johansson, Karin Andersson, Maria Nilsson, ekonomi (delad brevlåda)); 42 copies of a message already sent are left out.
+- **SE / ERP - Fortnox**: 2 files (.vtt, .ofx, .n43, .se) go in as text.
 
-SQL login for this company: user `c09_reader` (read-only, sees only these databases: `c09_de_erp_sap`, `c09_se_erp_fortnox`, `c09_uk_contabilidad_sage`). Password: from whoever ran `sql_load.py`.
+From the repository root, with the workspace's API key in `TALONIC_API_KEY` (see the [guide](README.md)):
+
+```bash
+python3 onboarding/scripts/connect.py --company 09 --list
+python3 onboarding/scripts/connect.py --company 09 --cheapest --dry-run
+python3 onboarding/scripts/connect.py --company 09 --cheapest
+```
 
 ## 3. Start small
 
-Ingesting everything costs about **€308** at real-time rates (€154 in batch), by the estimate in the guide. Connect only what the first questions need:
+Ingesting everything costs about **€308** at real-time rates (€154 in batch), by the estimate in the guide. Start with the cheapest questions (`--cheapest`):
+
+| Question | Needs | Pages ≈ | Cost ≈ |
+|---|---|---:|---:|
+| [Q12](#q12) · Sample question | SE / Konsolidering - Excel | 42 | €4.20 |
+| [Q11](#q11) · Sample question | ES / Documentación enviada (PDF) | 95 | €9.50 |
+| [Q20](#q20) · Sample question | ES / Documentación enviada (PDF) | 95 | €9.50 |
+
+Then the questions each persona asks first, their wow moment (`--first`):
 
 | Question | Needs | Pages ≈ | Cost ≈ |
 |---|---|---:|---:|
@@ -61,7 +73,7 @@ Ingesting everything costs about **€308** at real-time rates (€154 in batch)
 | [Q03](#q03) · Persona B — Carmen Ruiz | DE / Correo - Outlook, ES / Documentación enviada (PDF), SE / Correo - Outlook | 1,418 | €142 |
 | [Q04](#q04) · Persona C — Johan Lindqvist | Intercompany, UK / Archivos - OneDrive | 179 | €18 |
 
-Cheaper still: load mail from one month only (`mail_import.py --since`), copy only the sources a question needs (`upload_files.py --only`), and leave big tables out of the first ingest.
+Cheaper still: `--batch` halves the price (results within 48 hours), `--since 2026-11-01` sends mail from that day on only, and `--question Q07` connects just what one question needs.
 
 ## 4. Ask the agent
 

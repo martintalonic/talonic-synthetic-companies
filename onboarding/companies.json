@@ -50,8 +50,13 @@
     "source": "Archivos - Google Drive",
     "path": "EMPRESAS/01 Brote Sur Comunicacion - Argentina/DATOS/Archivos - Google Drive",
     "system": "Drive / Google Sheets",
+    "connector": "Google Drive",
     "files": 1417,
+    "documents": 1417,
     "pages": 4224,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "pdf": 980,
      "jpg": 101,
@@ -59,10 +64,7 @@
      "xlsx": 296,
      "docx": 14
     },
-    "connector_in_readme": "Google Drive",
-    "home": "Google Drive",
-    "connector": "Google Drive",
-    "load": "rclone",
+    "table_rows": 21863,
     "big_tables": [
      {
       "file": "Planillas/Horas por cliente.xlsx",
@@ -76,17 +78,16 @@
     "source": "Contabilidad - Colppy",
     "path": "EMPRESAS/01 Brote Sur Comunicacion - Argentina/DATOS/Contabilidad - Colppy",
     "system": "Colppy",
+    "connector": "Upload",
     "files": 9,
+    "documents": 9,
     "pages": 220,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "xlsx": 9
     },
-    "connector_in_readme": "Upload",
-    "home": "SQL database",
-    "connector": "SQL database",
-    "load": "sql_load.py",
-    "database": "c01_contabilidad_colppy",
-    "table_files": 9,
     "table_rows": 5787,
     "cost_eur": 22.0
    },
@@ -94,56 +95,58 @@
     "source": "Correo - Gmail",
     "path": "EMPRESAS/01 Brote Sur Comunicacion - Argentina/DATOS/Correo - Gmail",
     "system": "Google Workspace mail",
+    "connector": "Gmail",
     "files": 2140,
+    "documents": 1965,
     "pages": 5541,
+    "messages": 1965,
+    "converted": {},
+    "skipped": {
+     "same message already sent": 2309
+    },
     "types": {
      "mbox": 3,
      "eml": 2137
     },
-    "connector_in_readme": "Gmail",
-    "home": "Gmail mailbox",
-    "connector": "Gmail",
-    "load": "mail_import.py",
     "mailboxes": [
      "administracion@brotesur.com.ar",
      "julieta@brotesur.com.ar",
      "valeria@brotesur.com.ar"
     ],
-    "messages": 2137,
     "cost_eur": 554.1
    },
    {
     "source": "Facturacion - ARCA",
     "path": "EMPRESAS/01 Brote Sur Comunicacion - Argentina/DATOS/Facturacion - ARCA",
     "system": "ARCA, the tax agency's online invoicing service (*Comprobantes en línea*)",
+    "connector": "Upload",
     "files": 515,
+    "documents": 515,
     "pages": 1196,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "pdf": 511,
      "xlsx": 4
     },
-    "connector_in_readme": "Upload",
-    "home": "Google Drive › Facturacion - ARCA",
-    "connector": "Google Drive",
-    "load": "rclone",
-    "no_connector": true,
+    "table_rows": 627,
     "cost_eur": 119.6
    },
    {
     "source": "Pagos - Mercado Pago",
     "path": "EMPRESAS/01 Brote Sur Comunicacion - Argentina/DATOS/Pagos - Mercado Pago",
     "system": "Mercado Pago",
+    "connector": "Upload",
     "files": 23,
+    "documents": 23,
     "pages": 53,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "csv": 23
     },
-    "connector_in_readme": "Upload",
-    "home": "SQL database",
-    "connector": "SQL database",
-    "load": "sql_load.py",
-    "database": "c01_pagos_mercado_pago",
-    "table_files": 23,
     "table_rows": 699,
     "cost_eur": 5.3
    },
@@ -151,16 +154,16 @@
     "source": "Reuniones - Google Meet",
     "path": "EMPRESAS/01 Brote Sur Comunicacion - Argentina/DATOS/Reuniones - Google Meet",
     "system": "Google Meet",
+    "connector": "Google Drive (Meet saves its transcripts there)",
     "files": 90,
+    "documents": 90,
     "pages": 214,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "docx": 90
     },
-    "connector_in_readme": "Google Drive (Meet saves its transcripts there)",
-    "home": "Google Drive › Meet Recordings",
-    "connector": "Google Drive",
-    "load": "rclone",
-    "note": "Meet saves transcripts as Google Docs in the organiser's Drive; upload with conversion to Docs",
     "cost_eur": 21.4
    }
   ],
@@ -169,6 +172,9 @@
    "eur": 1144.8,
    "eur_batch": 572.4
   },
+  "first_cases": [
+   "Q01"
+  ],
   "cases": [
    {
     "id": "Q01",
@@ -391,6 +397,11 @@
     "pages": 5420,
     "cost_eur": 542.0
    }
+  ],
+  "cheapest_cases": [
+   "Q10",
+   "Q14",
+   "Q16"
   ]
  },
  {
@@ -444,35 +455,35 @@
     "source": "Archivos - SharePoint",
     "path": "EMPRESAS/02 Kleinert Vogt Praezisionsteile - Alemania/DATOS/Archivos - SharePoint",
     "system": "SharePoint",
+    "connector": "SharePoint",
     "files": 430,
+    "documents": 430,
     "pages": 769,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "xlsx": 103,
      "pdf": 317,
      "docx": 10
     },
-    "connector_in_readme": "SharePoint",
-    "home": "SharePoint",
-    "connector": "SharePoint",
-    "load": "rclone",
+    "table_rows": 3438,
     "cost_eur": 76.9
    },
    {
     "source": "CRM - HubSpot",
     "path": "EMPRESAS/02 Kleinert Vogt Praezisionsteile - Alemania/DATOS/CRM - HubSpot",
     "system": "HubSpot",
+    "connector": "HubSpot",
     "files": 4,
+    "documents": 4,
     "pages": 209,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "csv": 4
     },
-    "connector_in_readme": "HubSpot",
-    "home": "SQL database",
-    "connector": "SQL database",
-    "load": "sql_load.py",
-    "database": "c02_crm_hubspot",
-    "note": "Best: a free HubSpot portal, importing these CSVs (Import › Companies / Contacts / Deals) and connecting HubSpot. Fallback: the same tables in this SQL database.",
-    "table_files": 4,
     "table_rows": 2871,
     "cost_eur": 20.9
    },
@@ -480,18 +491,17 @@
     "source": "Contabilidad - DATEV",
     "path": "EMPRESAS/02 Kleinert Vogt Praezisionsteile - Alemania/DATOS/Contabilidad - DATEV",
     "system": "DATEV accounting (chart of accounts SKR04)",
+    "connector": "Upload",
     "files": 50,
+    "documents": 50,
     "pages": 1189,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "csv": 25,
      "xlsx": 25
     },
-    "connector_in_readme": "Upload",
-    "home": "SQL database",
-    "connector": "SQL database",
-    "load": "sql_load.py",
-    "database": "c02_contabilidad_datev",
-    "table_files": 50,
     "table_rows": 15540,
     "cost_eur": 118.9
    },
@@ -499,15 +509,18 @@
     "source": "Correo - Outlook",
     "path": "EMPRESAS/02 Kleinert Vogt Praezisionsteile - Alemania/DATOS/Correo - Outlook",
     "system": "Microsoft 365",
+    "connector": "Outlook",
     "files": 1156,
+    "documents": 973,
     "pages": 2372,
+    "messages": 973,
+    "converted": {},
+    "skipped": {
+     "same message already sent": 183
+    },
     "types": {
      "eml": 1156
     },
-    "connector_in_readme": "Outlook",
-    "home": "Outlook mailbox (Microsoft 365)",
-    "connector": "Outlook",
-    "load": "mail_import.py",
     "mailboxes": [
      "florian.neumann@kv-praezision.de",
      "joerg.hofmann@kv-praezision.de",
@@ -518,24 +531,22 @@
      "sabine.vogt@kv-praezision.de",
      "thomas.becker@kv-praezision.de"
     ],
-    "messages": 1156,
     "cost_eur": 237.2
    },
    {
     "source": "ERP - SAP Business One",
     "path": "EMPRESAS/02 Kleinert Vogt Praezisionsteile - Alemania/DATOS/ERP - SAP Business One",
     "system": "SAP Business One",
+    "connector": "Upload",
     "files": 22,
+    "documents": 22,
     "pages": 1854,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "csv": 22
     },
-    "connector_in_readme": "Upload",
-    "home": "SQL database",
-    "connector": "SQL database",
-    "load": "sql_load.py",
-    "database": "c02_erp_sap_business_one",
-    "table_files": 22,
     "table_rows": 57824,
     "big_tables": [
      {
@@ -560,35 +571,34 @@
     "source": "Facturacion - XRechnung ZUGFeRD",
     "path": "EMPRESAS/02 Kleinert Vogt Praezisionsteile - Alemania/DATOS/Facturacion - XRechnung ZUGFeRD",
     "system": "E-invoice archive",
+    "connector": "Upload",
     "files": 667,
+    "documents": 667,
     "pages": 1523,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "pdf": 315,
      "xml": 352
     },
-    "connector_in_readme": "Upload",
-    "home": "SharePoint › Facturacion - XRechnung ZUGFeRD",
-    "connector": "SharePoint",
-    "load": "rclone",
-    "no_connector": true,
     "cost_eur": 152.3
    },
    {
     "source": "RRHH - Personio",
     "path": "EMPRESAS/02 Kleinert Vogt Praezisionsteile - Alemania/DATOS/RRHH - Personio",
     "system": "Personio",
+    "connector": "Upload",
     "files": 3,
+    "documents": 3,
     "pages": 234,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "csv": 1,
      "xlsx": 2
     },
-    "connector_in_readme": "Upload",
-    "home": "SQL database",
-    "connector": "SQL database",
-    "load": "sql_load.py",
-    "database": "c02_rrhh_personio",
-    "table_files": 3,
     "table_rows": 5954,
     "cost_eur": 23.4
    },
@@ -596,17 +606,19 @@
     "source": "Reuniones - Teams",
     "path": "EMPRESAS/02 Kleinert Vogt Praezisionsteile - Alemania/DATOS/Reuniones - Teams",
     "system": "Microsoft Teams",
+    "connector": "Microsoft Teams",
     "files": 56,
+    "documents": 56,
     "pages": 372,
+    "messages": 0,
+    "converted": {
+     "as-text": 28
+    },
+    "skipped": {},
     "types": {
      "vtt": 28,
      "docx": 28
     },
-    "connector_in_readme": "Microsoft Teams",
-    "home": "OneDrive › Recordings",
-    "connector": "OneDrive",
-    "load": "rclone",
-    "note": "Teams keeps transcripts with real meetings, which cannot be imported. Teams saves recordings and transcripts in the organiser's OneDrive › Recordings, so they go there.",
     "cost_eur": 37.2
    }
   ],
@@ -615,6 +627,11 @@
    "eur": 852.2,
    "eur_batch": 426.1
   },
+  "first_cases": [
+   "Q01",
+   "Q06",
+   "Q13"
+  ],
   "cases": [
    {
     "id": "Q01",
@@ -826,6 +843,11 @@
     "pages": 0,
     "cost_eur": 0.0
    }
+  ],
+  "cheapest_cases": [
+   "Q14",
+   "Q03",
+   "Q07"
   ]
  },
  {
@@ -879,35 +901,35 @@
     "source": "Archivos - Google Drive",
     "path": "EMPRESAS/03 Tulpwerk Software - Paises Bajos/DATOS/Archivos - Google Drive",
     "system": "Google Drive",
+    "connector": "Google Drive",
     "files": 89,
+    "documents": 89,
     "pages": 221,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "xlsx": 7,
      "docx": 22,
      "pdf": 60
     },
-    "connector_in_readme": "Google Drive",
-    "home": "Google Drive",
-    "connector": "Google Drive",
-    "load": "rclone",
+    "table_rows": 348,
     "cost_eur": 22.1
    },
    {
     "source": "CRM - HubSpot",
     "path": "EMPRESAS/03 Tulpwerk Software - Paises Bajos/DATOS/CRM - HubSpot",
     "system": "HubSpot Sales and Service Hub",
+    "connector": "HubSpot",
     "files": 6,
+    "documents": 6,
     "pages": 135,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "csv": 6
     },
-    "connector_in_readme": "HubSpot",
-    "home": "SQL database",
-    "connector": "SQL database",
-    "load": "sql_load.py",
-    "database": "c03_crm_hubspot",
-    "note": "Best: a free HubSpot portal, importing these CSVs (Import › Companies / Contacts / Deals) and connecting HubSpot. Fallback: the same tables in this SQL database.",
-    "table_files": 6,
     "table_rows": 2211,
     "cost_eur": 13.5
    },
@@ -915,19 +937,17 @@
     "source": "Cobros - Stripe",
     "path": "EMPRESAS/03 Tulpwerk Software - Paises Bajos/DATOS/Cobros - Stripe",
     "system": "Stripe Billing",
+    "connector": "Upload",
     "files": 226,
+    "documents": 226,
     "pages": 365,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "pdf": 217,
      "csv": 9
     },
-    "connector_in_readme": "Upload",
-    "home": "SQL database",
-    "connector": "SQL database",
-    "load": "sql_load.py",
-    "database": "c03_cobros_stripe",
-    "note": "its 217 files that are not tables (PDF and others) go to Google Drive › Cobros - Stripe",
-    "table_files": 9,
     "table_rows": 1512,
     "cost_eur": 36.5
    },
@@ -935,19 +955,17 @@
     "source": "Contabilidad - Exact Online",
     "path": "EMPRESAS/03 Tulpwerk Software - Paises Bajos/DATOS/Contabilidad - Exact Online",
     "system": "Exact Online",
+    "connector": "Upload",
     "files": 15,
+    "documents": 15,
     "pages": 198,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "pdf": 4,
      "xlsx": 11
     },
-    "connector_in_readme": "Upload",
-    "home": "SQL database",
-    "connector": "SQL database",
-    "load": "sql_load.py",
-    "database": "c03_contabilidad_exact_online",
-    "note": "its 4 files that are not tables (PDF and others) go to Google Drive › Contabilidad - Exact Online",
-    "table_files": 11,
     "table_rows": 3604,
     "cost_eur": 19.8
    },
@@ -955,72 +973,76 @@
     "source": "Contratos - DocuSign",
     "path": "EMPRESAS/03 Tulpwerk Software - Paises Bajos/DATOS/Contratos - DocuSign",
     "system": "DocuSign",
+    "connector": "Upload",
     "files": 471,
+    "documents": 471,
     "pages": 1449,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "pdf": 471
     },
-    "connector_in_readme": "Upload",
-    "home": "Google Drive › Contratos - DocuSign",
-    "connector": "Google Drive",
-    "load": "rclone",
-    "no_connector": true,
     "cost_eur": 144.9
    },
    {
     "source": "Correo - Gmail",
     "path": "EMPRESAS/03 Tulpwerk Software - Paises Bajos/DATOS/Correo - Gmail",
     "system": "Google Workspace",
+    "connector": "Gmail",
     "files": 540,
+    "documents": 457,
     "pages": 672,
+    "messages": 457,
+    "converted": {},
+    "skipped": {
+     "same message already sent": 615
+    },
     "types": {
      "mbox": 4,
      "eml": 536
     },
-    "connector_in_readme": "Gmail",
-    "home": "Gmail mailbox",
-    "connector": "Gmail",
-    "load": "mail_import.py",
     "mailboxes": [
      "eva.meijer@tulpwerk.nl",
      "finance@tulpwerk.nl",
      "lotte.mulder@tulpwerk.nl",
      "milan.vandijk@tulpwerk.nl"
     ],
-    "messages": 536,
     "cost_eur": 67.2
    },
    {
     "source": "Llamadas de venta - Zoom",
     "path": "EMPRESAS/03 Tulpwerk Software - Paises Bajos/DATOS/Llamadas de venta - Zoom",
     "system": "Zoom cloud recordings",
+    "connector": "Upload",
     "files": 34,
+    "documents": 34,
     "pages": 192,
+    "messages": 0,
+    "converted": {
+     "as-text": 17
+    },
+    "skipped": {},
     "types": {
      "vtt": 17,
      "docx": 17
     },
-    "connector_in_readme": "Upload",
-    "home": "Google Drive › Llamadas de venta - Zoom",
-    "connector": "Google Drive",
-    "load": "rclone",
-    "no_connector": true,
     "cost_eur": 19.2
    },
    {
     "source": "Mensajería - Slack",
     "path": "EMPRESAS/03 Tulpwerk Software - Paises Bajos/DATOS/Mensajería - Slack",
     "system": "Slack (Business+)",
+    "connector": "Slack",
     "files": 1203,
+    "documents": 1203,
     "pages": 6842,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "json": 1203
     },
-    "connector_in_readme": "Slack",
-    "home": "Slack workspace",
-    "connector": "Slack",
-    "load": "slack_export.py",
-    "note": "The folder is a Slack export: zip it and import it into a new free workspace (Import data).",
     "cost_eur": 684.2
    }
   ],
@@ -1029,6 +1051,11 @@
    "eur": 1007.4,
    "eur_batch": 503.7
   },
+  "first_cases": [
+   "Q01",
+   "Q02",
+   "Q03"
+  ],
   "cases": [
    {
     "id": "Q01",
@@ -1295,6 +1322,11 @@
     "pages": 1235,
     "cost_eur": 123.5
    }
+  ],
+  "cheapest_cases": [
+   "Q10",
+   "Q14",
+   "Q05"
   ]
  },
  {
@@ -1348,35 +1380,34 @@
     "source": "Archivos - SharePoint",
     "path": "EMPRESAS/04 Delorme Vasseur Conseil - Francia/DATOS/Archivos - SharePoint",
     "system": "SharePoint",
+    "connector": "SharePoint",
     "files": 144,
+    "documents": 144,
     "pages": 819,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "docx": 26,
      "pdf": 118
     },
-    "connector_in_readme": "SharePoint",
-    "home": "SharePoint",
-    "connector": "SharePoint",
-    "load": "rclone",
     "cost_eur": 81.9
    },
    {
     "source": "Contabilidad - Pennylane",
     "path": "EMPRESAS/04 Delorme Vasseur Conseil - Francia/DATOS/Contabilidad - Pennylane",
     "system": "Pennylane",
+    "connector": "Upload",
     "files": 5,
+    "documents": 5,
     "pages": 111,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "txt": 1,
      "xlsx": 4
     },
-    "connector_in_readme": "Upload",
-    "home": "SQL database",
-    "connector": "SQL database",
-    "load": "sql_load.py",
-    "database": "c04_contabilidad_pennylane",
-    "note": "its 1 files that are not tables (PDF and others) go to SharePoint › Contabilidad - Pennylane",
-    "table_files": 4,
     "table_rows": 1307,
     "cost_eur": 11.1
    },
@@ -1384,15 +1415,18 @@
     "source": "Correo - Outlook",
     "path": "EMPRESAS/04 Delorme Vasseur Conseil - Francia/DATOS/Correo - Outlook",
     "system": "Microsoft 365 / Outlook",
+    "connector": "Outlook",
     "files": 342,
+    "documents": 261,
     "pages": 591,
+    "messages": 261,
+    "converted": {},
+    "skipped": {
+     "same message already sent": 81
+    },
     "types": {
      "eml": 342
     },
-    "connector_in_readme": "Outlook",
-    "home": "Outlook mailbox (Microsoft 365)",
-    "connector": "Outlook",
-    "load": "mail_import.py",
     "mailboxes": [
      "antoine.roux@delorme-vasseur-conseil.fr",
      "comptabilite@delorme-vasseur-conseil.fr",
@@ -1401,41 +1435,40 @@
      "marc.vasseur@delorme-vasseur-conseil.fr",
      "sophie.fournier@delorme-vasseur-conseil.fr"
     ],
-    "messages": 342,
     "cost_eur": 59.1
    },
    {
     "source": "Facturacion",
     "path": "EMPRESAS/04 Delorme Vasseur Conseil - Francia/DATOS/Facturacion",
     "system": "Pennylane invoicing / Email / Pennylane e-invoicing / Chorus Pro (public e-invoicing portal)",
+    "connector": "Upload",
     "files": 152,
+    "documents": 152,
     "pages": 197,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "pdf": 150,
      "csv": 2
     },
-    "connector_in_readme": "Upload",
-    "home": "SharePoint › Facturacion",
-    "connector": "SharePoint",
-    "load": "rclone",
-    "no_connector": true,
+    "table_rows": 72,
     "cost_eur": 19.7
    },
    {
     "source": "Horas - Harvest",
     "path": "EMPRESAS/04 Delorme Vasseur Conseil - Francia/DATOS/Horas - Harvest",
     "system": "Harvest",
+    "connector": "Upload",
     "files": 11,
+    "documents": 11,
     "pages": 683,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "csv": 11
     },
-    "connector_in_readme": "Upload",
-    "home": "SQL database",
-    "connector": "SQL database",
-    "load": "sql_load.py",
-    "database": "c04_horas_harvest",
-    "table_files": 11,
     "table_rows": 11485,
     "cost_eur": 68.3
    },
@@ -1443,19 +1476,17 @@
     "source": "RRHH - PayFit",
     "path": "EMPRESAS/04 Delorme Vasseur Conseil - Francia/DATOS/RRHH - PayFit",
     "system": "PayFit",
+    "connector": "Upload",
     "files": 365,
+    "documents": 365,
     "pages": 379,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "pdf": 358,
      "xlsx": 7
     },
-    "connector_in_readme": "Upload",
-    "home": "SQL database",
-    "connector": "SQL database",
-    "load": "sql_load.py",
-    "database": "c04_rrhh_payfit",
-    "note": "its 358 files that are not tables (PDF and others) go to SharePoint › RRHH - PayFit",
-    "table_files": 7,
     "table_rows": 432,
     "cost_eur": 37.9
    },
@@ -1463,17 +1494,19 @@
     "source": "Reuniones - Teams",
     "path": "EMPRESAS/04 Delorme Vasseur Conseil - Francia/DATOS/Reuniones - Teams",
     "system": "Microsoft Teams",
+    "connector": "Microsoft Teams",
     "files": 44,
+    "documents": 44,
     "pages": 265,
+    "messages": 0,
+    "converted": {
+     "as-text": 22
+    },
+    "skipped": {},
     "types": {
      "docx": 22,
      "vtt": 22
     },
-    "connector_in_readme": "Microsoft Teams",
-    "home": "OneDrive › Recordings",
-    "connector": "OneDrive",
-    "load": "rclone",
-    "note": "Teams keeps transcripts with real meetings, which cannot be imported. Teams saves recordings and transcripts in the organiser's OneDrive › Recordings, so they go there.",
     "cost_eur": 26.5
    }
   ],
@@ -1482,6 +1515,11 @@
    "eur": 304.5,
    "eur_batch": 152.25
   },
+  "first_cases": [
+   "Q01",
+   "Q02",
+   "Q03"
+  ],
   "cases": [
    {
     "id": "Q01",
@@ -1710,6 +1748,11 @@
     "pages": 591,
     "cost_eur": 59.1
    }
+  ],
+  "cheapest_cases": [
+   "Q04",
+   "Q15",
+   "Q22"
   ]
  },
  {
@@ -1763,35 +1806,35 @@
     "source": "Archivos - Serwer plików",
     "path": "EMPRESAS/05 Wislotrans Logistyka - Polonia/DATOS/Archivos - Serwer plików",
     "system": "Windows file server",
+    "connector": "Upload",
     "files": 134,
+    "documents": 134,
     "pages": 205,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "xlsx": 25,
      "docx": 24,
      "pdf": 85
     },
-    "connector_in_readme": "Upload",
-    "home": "SharePoint › Archivos - Serwer plików",
-    "connector": "SharePoint",
-    "load": "rclone",
-    "no_connector": true,
+    "table_rows": 629,
     "cost_eur": 20.5
    },
    {
     "source": "Combustible y peajes",
     "path": "EMPRESAS/05 Wislotrans Logistyka - Polonia/DATOS/Combustible y peajes",
     "system": "PaliwoNet fuel cards, EuroMyto / e-TOLL",
+    "connector": "Upload",
     "files": 12,
+    "documents": 12,
     "pages": 252,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "csv": 12
     },
-    "connector_in_readme": "Upload",
-    "home": "SQL database",
-    "connector": "SQL database",
-    "load": "sql_load.py",
-    "database": "c05_combustible_y_peajes",
-    "table_files": 12,
     "table_rows": 11457,
     "cost_eur": 25.2
    },
@@ -1799,38 +1842,39 @@
     "source": "Correo - Outlook",
     "path": "EMPRESAS/05 Wislotrans Logistyka - Polonia/DATOS/Correo - Outlook",
     "system": "Microsoft 365",
+    "connector": "Outlook",
     "files": 716,
+    "documents": 714,
     "pages": 1341,
+    "messages": 714,
+    "converted": {},
+    "skipped": {
+     "same message already sent": 2
+    },
     "types": {
      "eml": 716
     },
-    "connector_in_readme": "Outlook",
-    "home": "Outlook mailbox (Microsoft 365)",
-    "connector": "Outlook",
-    "load": "mail_import.py",
     "mailboxes": [
      "k.nowak@wislotrans-poznan.pl",
      "rozliczenia@wislotrans-poznan.pl",
      "spedycja@wislotrans-poznan.pl"
     ],
-    "messages": 716,
     "cost_eur": 134.1
    },
    {
     "source": "ERP - Comarch Optima",
     "path": "EMPRESAS/05 Wislotrans Logistyka - Polonia/DATOS/ERP - Comarch Optima",
     "system": "Comarch ERP Optima",
+    "connector": "Upload",
     "files": 20,
+    "documents": 20,
     "pages": 180,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "xlsx": 20
     },
-    "connector_in_readme": "Upload",
-    "home": "SQL database",
-    "connector": "SQL database",
-    "load": "sql_load.py",
-    "database": "c05_erp_comarch_optima",
-    "table_files": 20,
     "table_rows": 4316,
     "cost_eur": 18.0
    },
@@ -1838,51 +1882,50 @@
     "source": "Escaneos - CMR POD",
     "path": "EMPRESAS/05 Wislotrans Logistyka - Polonia/DATOS/Escaneos - CMR POD",
     "system": "Office scanner and drivers' phones",
+    "connector": "Upload",
     "files": 614,
+    "documents": 614,
     "pages": 3287,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "pdf": 521,
      "jpg": 42,
      "jpeg": 51
     },
-    "connector_in_readme": "Upload",
-    "home": "SharePoint › Escaneos - CMR POD",
-    "connector": "SharePoint",
-    "load": "rclone",
-    "no_connector": true,
     "cost_eur": 328.7
    },
    {
     "source": "Facturacion - KSeF",
     "path": "EMPRESAS/05 Wislotrans Logistyka - Polonia/DATOS/Facturacion - KSeF",
     "system": "KSeF (national e-invoicing)",
+    "connector": "Upload",
     "files": 793,
+    "documents": 793,
     "pages": 2056,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "xml": 793
     },
-    "connector_in_readme": "Upload",
-    "home": "SharePoint › Facturacion - KSeF",
-    "connector": "SharePoint",
-    "load": "rclone",
-    "no_connector": true,
     "cost_eur": 205.6
    },
    {
     "source": "GPS - Lokator",
     "path": "EMPRESAS/05 Wislotrans Logistyka - Polonia/DATOS/GPS - Lokator",
     "system": "Lokator GPS telematics",
+    "connector": "Upload",
     "files": 12,
+    "documents": 12,
     "pages": 912,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "csv": 12
     },
-    "connector_in_readme": "Upload",
-    "home": "SQL database",
-    "connector": "SQL database",
-    "load": "sql_load.py",
-    "database": "c05_gps_lokator",
-    "table_files": 12,
     "table_rows": 25121,
     "cost_eur": 91.2
    },
@@ -1890,17 +1933,16 @@
     "source": "TMS - KursPlan",
     "path": "EMPRESAS/05 Wislotrans Logistyka - Polonia/DATOS/TMS - KursPlan",
     "system": "KursPlan TMS (SaaS)",
+    "connector": "Upload",
     "files": 7,
+    "documents": 7,
     "pages": 1071,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "csv": 7
     },
-    "connector_in_readme": "Upload",
-    "home": "SQL database",
-    "connector": "SQL database",
-    "load": "sql_load.py",
-    "database": "c05_tms_kursplan",
-    "table_files": 7,
     "table_rows": 12267,
     "big_tables": [
      {
@@ -1922,6 +1964,12 @@
    "eur": 930.4,
    "eur_batch": 465.2
   },
+  "first_cases": [
+   "Q01",
+   "Q02",
+   "Q03",
+   "Q04"
+  ],
   "cases": [
    {
     "id": "Q01",
@@ -2154,6 +2202,11 @@
     "pages": 4358,
     "cost_eur": 435.8
    }
+  ],
+  "cheapest_cases": [
+   "Q06",
+   "Q15",
+   "Q16"
   ]
  },
  {
@@ -2207,74 +2260,81 @@
     "source": "Archivos - Google Drive",
     "path": "EMPRESAS/06 Construtora Serra do Ipe - Brasil/DATOS/Archivos - Google Drive",
     "system": "Google Drive",
+    "connector": "Google Drive",
     "files": 277,
+    "documents": 277,
     "pages": 386,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "pdf": 135,
      "docx": 1,
      "xlsx": 51,
      "jpg": 90
     },
-    "connector_in_readme": "Google Drive",
-    "home": "Google Drive",
-    "connector": "Google Drive",
-    "load": "rclone",
+    "table_rows": 2446,
     "cost_eur": 38.6
    },
    {
     "source": "Banco - Extratos",
     "path": "EMPRESAS/06 Construtora Serra do Ipe - Brasil/DATOS/Banco - Extratos",
     "system": "Banco Inconfidência (fictional)",
+    "connector": "Upload",
     "files": 12,
+    "documents": 12,
     "pages": 38,
+    "messages": 0,
+    "converted": {
+     "as-text": 6
+    },
+    "skipped": {},
     "types": {
      "pdf": 6,
      "ofx": 6
     },
-    "connector_in_readme": "Upload",
-    "home": "Google Drive › Banco - Extratos",
-    "connector": "Google Drive",
-    "load": "rclone",
-    "no_connector": true,
     "cost_eur": 3.8
    },
    {
     "source": "Correo - Gmail",
     "path": "EMPRESAS/06 Construtora Serra do Ipe - Brasil/DATOS/Correo - Gmail",
     "system": "Google Workspace mail",
+    "connector": "Gmail",
     "files": 4,
+    "documents": 677,
     "pages": 1692,
+    "messages": 677,
+    "converted": {
+     "from-mbox": 677
+    },
+    "skipped": {
+     "same message already sent": 7
+    },
     "types": {
      "mbox": 4
     },
-    "connector_in_readme": "Gmail",
-    "home": "Gmail mailbox",
-    "connector": "Gmail",
-    "load": "mail_import.py",
     "mailboxes": [
      "compras@construtoraserradoipe.com.br",
      "fernanda.costa@construtoraserradoipe.com.br",
      "financeiro@construtoraserradoipe.com.br",
      "medicoes@construtoraserradoipe.com.br"
     ],
-    "messages": 684,
     "cost_eur": 169.2
    },
    {
     "source": "ERP - Sienge",
     "path": "EMPRESAS/06 Construtora Serra do Ipe - Brasil/DATOS/ERP - Sienge",
     "system": "Sienge (construction ERP)",
+    "connector": "Upload",
     "files": 6,
+    "documents": 6,
     "pages": 89,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "xlsx": 6
     },
-    "connector_in_readme": "Upload",
-    "home": "SQL database",
-    "connector": "SQL database",
-    "load": "sql_load.py",
-    "database": "c06_erp_sienge",
-    "table_files": 6,
     "table_rows": 1164,
     "cost_eur": 8.9
    },
@@ -2282,52 +2342,54 @@
     "source": "Escaneos - Diário de obra",
     "path": "EMPRESAS/06 Construtora Serra do Ipe - Brasil/DATOS/Escaneos - Diário de obra",
     "system": "Paper site diary (RDO)",
+    "connector": "Upload",
     "files": 189,
+    "documents": 189,
     "pages": 441,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "pdf": 63,
      "jpeg": 126
     },
-    "connector_in_readme": "Upload",
-    "home": "Google Drive › Escaneos - Diário de obra",
-    "connector": "Google Drive",
-    "load": "rclone",
-    "no_connector": true,
     "cost_eur": 44.1
    },
    {
     "source": "Facturacion - NF-e NFS-e",
     "path": "EMPRESAS/06 Construtora Serra do Ipe - Brasil/DATOS/Facturacion - NF-e NFS-e",
     "system": "NFS-e (national standard, Belo Horizonte) / NF-e (SEFAZ-MG) and NFS-e from suppliers",
+    "connector": "Upload",
     "files": 469,
+    "documents": 469,
     "pages": 820,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "xml": 249,
      "pdf": 220
     },
-    "connector_in_readme": "Upload",
-    "home": "Google Drive › Facturacion - NF-e NFS-e",
-    "connector": "Google Drive",
-    "load": "rclone",
-    "no_connector": true,
     "cost_eur": 82.0
    },
    {
     "source": "Mensajería - WhatsApp",
     "path": "EMPRESAS/06 Construtora Serra do Ipe - Brasil/DATOS/Mensajería - WhatsApp",
     "system": "WhatsApp groups",
+    "connector": "Upload",
     "files": 734,
+    "documents": 424,
     "pages": 671,
+    "messages": 0,
+    "converted": {},
+    "skipped": {
+     "audio": 310
+    },
     "types": {
      "txt": 7,
      "jpg": 417,
      "opus": 310
     },
-    "connector_in_readme": "Upload",
-    "home": "Google Drive › Mensajería - WhatsApp",
-    "connector": "Google Drive",
-    "load": "rclone",
-    "no_connector": true,
     "cost_eur": 67.1
    }
   ],
@@ -2336,6 +2398,12 @@
    "eur": 413.7,
    "eur_batch": 206.85
   },
+  "first_cases": [
+   "Q01",
+   "Q02",
+   "Q03",
+   "Q22"
+  ],
   "cases": [
    {
     "id": "Q01",
@@ -2561,6 +2629,11 @@
     "pages": 1692,
     "cost_eur": 169.2
    }
+  ],
+  "cheapest_cases": [
+   "Q18",
+   "Q20",
+   "Q05"
   ]
  },
  {
@@ -2614,74 +2687,78 @@
     "source": "Archivos - Server",
     "path": "EMPRESAS/07 Medivalle Forniture Medicali - Italia/DATOS/Archivos - Server",
     "system": "Company file server (Windows share)",
+    "connector": "Upload",
     "files": 465,
+    "documents": 465,
     "pages": 851,
+    "messages": 0,
+    "converted": {
+     "unsigned": 11
+    },
+    "skipped": {},
     "types": {
      "pdf": 437,
      "xlsx": 13,
      "p7m": 11,
      "docx": 4
     },
-    "connector_in_readme": "Upload",
-    "home": "SharePoint › Archivos - Server",
-    "connector": "SharePoint",
-    "load": "rclone",
-    "no_connector": true,
+    "table_rows": 363,
     "cost_eur": 85.1
    },
    {
     "source": "Correo - Outlook",
     "path": "EMPRESAS/07 Medivalle Forniture Medicali - Italia/DATOS/Correo - Outlook",
     "system": "Microsoft Outlook (Exchange)",
+    "connector": "Outlook",
     "files": 334,
+    "documents": 330,
     "pages": 486,
+    "messages": 330,
+    "converted": {},
+    "skipped": {
+     "same message already sent": 4
+    },
     "types": {
      "eml": 334
     },
-    "connector_in_readme": "Outlook",
-    "home": "Outlook mailbox (Microsoft 365)",
-    "connector": "Outlook",
-    "load": "mail_import.py",
     "mailboxes": [
      "amministrazione@medivalle-forniture.it",
      "commerciale@medivalle-forniture.it",
      "gare@medivalle-forniture.it",
      "qualita@medivalle-forniture.it"
     ],
-    "messages": 334,
     "cost_eur": 48.6
    },
    {
     "source": "Correo - PEC",
     "path": "EMPRESAS/07 Medivalle Forniture Medicali - Italia/DATOS/Correo - PEC",
     "system": "Certified email (PEC)",
+    "connector": "Upload",
     "files": 79,
+    "documents": 79,
     "pages": 292,
+    "messages": 79,
+    "converted": {},
+    "skipped": {},
     "types": {
      "eml": 79
     },
-    "connector_in_readme": "Upload",
-    "home": "SharePoint › Correo - PEC",
-    "connector": "SharePoint",
-    "load": "rclone",
-    "no_connector": true,
     "cost_eur": 29.2
    },
    {
     "source": "ERP - TeamSystem",
     "path": "EMPRESAS/07 Medivalle Forniture Medicali - Italia/DATOS/ERP - TeamSystem",
     "system": "TeamSystem (ERP, warehouse, invoicing)",
+    "connector": "Upload",
     "files": 7,
+    "documents": 7,
     "pages": 365,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "xlsx": 7
     },
-    "connector_in_readme": "Upload",
-    "home": "SQL database",
-    "connector": "SQL database",
-    "load": "sql_load.py",
-    "database": "c07_erp_teamsystem",
-    "table_files": 7,
     "table_rows": 5177,
     "cost_eur": 36.5
    },
@@ -2689,26 +2766,33 @@
     "source": "Facturacion - FatturaPA SdI",
     "path": "EMPRESAS/07 Medivalle Forniture Medicali - Italia/DATOS/Facturacion - FatturaPA SdI",
     "system": "SdI through the TeamSystem e-invoicing hub",
+    "connector": "Upload",
     "files": 954,
-    "pages": 2644,
+    "documents": 954,
+    "pages": 2620,
+    "messages": 0,
+    "converted": {
+     "unsigned": 34
+    },
+    "skipped": {},
     "types": {
      "xml": 863,
      "pdf": 57,
      "p7m": 34
     },
-    "connector_in_readme": "Upload",
-    "home": "SharePoint › Facturacion - FatturaPA SdI",
-    "connector": "SharePoint",
-    "load": "rclone",
-    "no_connector": true,
-    "cost_eur": 264.4
+    "cost_eur": 262.0
    }
   ],
   "full_ingest": {
-   "pages": 4638,
-   "eur": 463.8,
-   "eur_batch": 231.9
+   "pages": 4614,
+   "eur": 461.4,
+   "eur_batch": 230.7
   },
+  "first_cases": [
+   "Q01",
+   "Q02",
+   "Q03"
+  ],
   "cases": [
    {
     "id": "Q01",
@@ -2717,8 +2801,8 @@
      "Archivos - Server",
      "Facturacion - FatturaPA SdI"
     ],
-    "pages": 3495,
-    "cost_eur": 349.5
+    "pages": 3471,
+    "cost_eur": 347.1
    },
    {
     "id": "Q02",
@@ -2756,8 +2840,8 @@
     "sources": [
      "Facturacion - FatturaPA SdI"
     ],
-    "pages": 2644,
-    "cost_eur": 264.4
+    "pages": 2620,
+    "cost_eur": 262.0
    },
    {
     "id": "Q06",
@@ -2775,8 +2859,8 @@
     "sources": [
      "Facturacion - FatturaPA SdI"
     ],
-    "pages": 2644,
-    "cost_eur": 264.4
+    "pages": 2620,
+    "cost_eur": 262.0
    },
    {
     "id": "Q08",
@@ -2886,8 +2970,8 @@
     "sources": [
      "Facturacion - FatturaPA SdI"
     ],
-    "pages": 2644,
-    "cost_eur": 264.4
+    "pages": 2620,
+    "cost_eur": 262.0
    },
    {
     "id": "Q21",
@@ -2916,6 +3000,11 @@
     "pages": 851,
     "cost_eur": 85.1
    }
+  ],
+  "cheapest_cases": [
+   "Q08",
+   "Q19",
+   "Q21"
   ]
  },
  {
@@ -2969,50 +3058,51 @@
     "source": "Archivos - OneDrive",
     "path": "EMPRESAS/08 Calderbrook Lettings and Estates - Reino Unido/DATOS/Archivos - OneDrive",
     "system": "OneDrive (company library)",
+    "connector": "OneDrive",
     "files": 829,
+    "documents": 829,
     "pages": 3435,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "pdf": 829
     },
-    "connector_in_readme": "OneDrive",
-    "home": "OneDrive",
-    "connector": "OneDrive",
-    "load": "rclone",
     "cost_eur": 343.5
    },
    {
     "source": "Banco - Aire Valley y Pennine Mutual",
     "path": "EMPRESAS/08 Calderbrook Lettings and Estates - Reino Unido/DATOS/Banco - Aire Valley y Pennine Mutual",
     "system": "Two fictional banks",
+    "connector": "Upload",
     "files": 12,
+    "documents": 12,
     "pages": 86,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "pdf": 6,
      "csv": 6
     },
-    "connector_in_readme": "Upload",
-    "home": "SharePoint › Banco - Aire Valley y Pennine Mutual",
-    "connector": "SharePoint",
-    "load": "rclone",
-    "no_connector": true,
+    "table_rows": 144,
     "cost_eur": 8.6
    },
    {
     "source": "Contabilidad - Xero",
     "path": "EMPRESAS/08 Calderbrook Lettings and Estates - Reino Unido/DATOS/Contabilidad - Xero",
     "system": "Xero",
+    "connector": "Upload",
     "files": 9,
+    "documents": 9,
     "pages": 930,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "xlsx": 7,
      "csv": 2
     },
-    "connector_in_readme": "Upload",
-    "home": "SQL database",
-    "connector": "SQL database",
-    "load": "sql_load.py",
-    "database": "c08_contabilidad_xero",
-    "table_files": 9,
     "table_rows": 14827,
     "big_tables": [
      {
@@ -3027,39 +3117,38 @@
     "source": "Correo - Outlook",
     "path": "EMPRESAS/08 Calderbrook Lettings and Estates - Reino Unido/DATOS/Correo - Outlook",
     "system": "Microsoft 365 shared mailboxes",
+    "connector": "Outlook",
     "files": 672,
+    "documents": 672,
     "pages": 1869,
+    "messages": 672,
+    "converted": {},
+    "skipped": {},
     "types": {
      "eml": 672
     },
-    "connector_in_readme": "Outlook",
-    "home": "Outlook mailbox (Microsoft 365)",
-    "connector": "Outlook",
-    "load": "mail_import.py",
     "mailboxes": [
      "accounts@calderbrook-estates.co.uk",
      "lettings@calderbrook-estates.co.uk",
      "propertymanagement@calderbrook-estates.co.uk",
      "sales@calderbrook-estates.co.uk"
     ],
-    "messages": 672,
     "cost_eur": 186.9
    },
    {
     "source": "Gestion - Arthur Online",
     "path": "EMPRESAS/08 Calderbrook Lettings and Estates - Reino Unido/DATOS/Gestion - Arthur Online",
     "system": "Arthur Online",
+    "connector": "Upload",
     "files": 6,
+    "documents": 6,
     "pages": 568,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "csv": 6
     },
-    "connector_in_readme": "Upload",
-    "home": "SQL database",
-    "connector": "SQL database",
-    "load": "sql_load.py",
-    "database": "c08_gestion_arthur_online",
-    "table_files": 6,
     "table_rows": 10578,
     "big_tables": [
      {
@@ -3074,19 +3163,17 @@
     "source": "Mantenimiento - Fixflo",
     "path": "EMPRESAS/08 Calderbrook Lettings and Estates - Reino Unido/DATOS/Mantenimiento - Fixflo",
     "system": "Fixflo",
+    "connector": "Upload",
     "files": 37,
+    "documents": 37,
     "pages": 158,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "pdf": 35,
      "csv": 2
     },
-    "connector_in_readme": "Upload",
-    "home": "SQL database",
-    "connector": "SQL database",
-    "load": "sql_load.py",
-    "database": "c08_mantenimiento_fixflo",
-    "note": "its 35 files that are not tables (PDF and others) go to SharePoint › Mantenimiento - Fixflo",
-    "table_files": 2,
     "table_rows": 1771,
     "cost_eur": 15.8
    }
@@ -3096,6 +3183,11 @@
    "eur": 704.6,
    "eur_batch": 352.3
   },
+  "first_cases": [
+   "Q01",
+   "Q09",
+   "Q13"
+  ],
   "cases": [
    {
     "id": "Q01",
@@ -3326,6 +3418,11 @@
     "pages": 3521,
     "cost_eur": 352.1
    }
+  ],
+  "cheapest_cases": [
+   "Q13",
+   "Q14",
+   "Q03"
   ]
  },
  {
@@ -3379,39 +3476,37 @@
     "source": "DE / Correo - Outlook",
     "path": "EMPRESAS/09 Lindqvist Nordic Group - Suecia/DATOS/DE - Lindqvist Deutschland GmbH/Correo - Outlook",
     "system": "Microsoft 365",
+    "connector": "Outlook",
     "files": 268,
+    "documents": 268,
     "pages": 545,
+    "messages": 268,
+    "converted": {},
+    "skipped": {},
     "types": {
      "eml": 268
     },
-    "connector_in_readme": "Outlook",
-    "home": "Outlook mailbox (Microsoft 365)",
-    "connector": "Outlook",
-    "load": "mail_import.py",
     "mailboxes": [
      "Claudia Richter",
      "buchhaltung (Gruppenpostfach)"
     ],
-    "messages": 268,
     "cost_eur": 54.5
    },
    {
     "source": "DE / ERP - SAP",
     "path": "EMPRESAS/09 Lindqvist Nordic Group - Suecia/DATOS/DE - Lindqvist Deutschland GmbH/ERP - SAP",
     "system": "SAP S/4HANA, company code LQDE",
+    "connector": "Upload",
     "files": 19,
+    "documents": 19,
     "pages": 508,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "xlsx": 11,
      "pdf": 8
     },
-    "connector_in_readme": "Upload",
-    "home": "SQL database",
-    "connector": "SQL database",
-    "load": "sql_load.py",
-    "database": "c09_de_erp_sap",
-    "note": "its 8 files that are not tables (PDF and others) go to SharePoint › DE - ERP - SAP",
-    "table_files": 11,
     "table_rows": 8559,
     "big_tables": [
      {
@@ -3426,92 +3521,97 @@
     "source": "ES / Documentación enviada (PDF)",
     "path": "EMPRESAS/09 Lindqvist Nordic Group - Suecia/DATOS/ES - Lindqvist Ibérica S.L./Documentación enviada (PDF)",
     "system": "None: what Carmen Ruiz sends by email or drops in the shared folder",
+    "connector": "Upload",
     "files": 77,
+    "documents": 77,
     "pages": 95,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "pdf": 77
     },
-    "connector_in_readme": "Upload",
-    "home": "SharePoint › ES - Documentación enviada (PDF)",
-    "connector": "SharePoint",
-    "load": "rclone",
-    "no_connector": true,
     "cost_eur": 9.5
    },
    {
     "source": "Intercompany",
     "path": "EMPRESAS/09 Lindqvist Nordic Group - Suecia/DATOS/Intercompany",
     "system": "Shared folder of group finance",
+    "connector": "Upload",
     "files": 134,
+    "documents": 134,
     "pages": 166,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "pdf": 126,
      "xlsx": 8
     },
-    "connector_in_readme": "Upload",
-    "home": "SharePoint › Intercompany",
-    "connector": "SharePoint",
-    "load": "rclone",
-    "no_connector": true,
+    "table_rows": 355,
     "cost_eur": 16.6
    },
    {
     "source": "SE / Archivos - SharePoint",
     "path": "EMPRESAS/09 Lindqvist Nordic Group - Suecia/DATOS/SE - Lindqvist Nordic Group AB och Lindqvist Sverige AB/Archivos - SharePoint",
     "system": "SharePoint (*Ekonomi*)",
+    "connector": "SharePoint",
     "files": 19,
+    "documents": 19,
     "pages": 114,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "pdf": 17,
      "xlsx": 2
     },
-    "connector_in_readme": "SharePoint",
-    "home": "SharePoint",
-    "connector": "SharePoint",
-    "load": "rclone",
+    "table_rows": 156,
     "cost_eur": 11.4
    },
    {
     "source": "SE / Correo - Outlook",
     "path": "EMPRESAS/09 Lindqvist Nordic Group - Suecia/DATOS/SE - Lindqvist Nordic Group AB och Lindqvist Sverige AB/Correo - Outlook",
     "system": "Microsoft 365",
+    "connector": "Outlook",
     "files": 562,
+    "documents": 520,
     "pages": 778,
+    "messages": 520,
+    "converted": {},
+    "skipped": {
+     "same message already sent": 42
+    },
     "types": {
      "eml": 562
     },
-    "connector_in_readme": "Outlook",
-    "home": "Outlook mailbox (Microsoft 365)",
-    "connector": "Outlook",
-    "load": "mail_import.py",
     "mailboxes": [
      "Erik Johansson",
      "Karin Andersson",
      "Maria Nilsson",
      "ekonomi (delad brevlåda)"
     ],
-    "messages": 562,
     "cost_eur": 77.8
    },
    {
     "source": "SE / ERP - Fortnox",
     "path": "EMPRESAS/09 Lindqvist Nordic Group - Suecia/DATOS/SE - Lindqvist Nordic Group AB och Lindqvist Sverige AB/ERP - Fortnox",
     "system": "Fortnox, one company each for NG and SE",
+    "connector": "Upload",
     "files": 400,
+    "documents": 400,
     "pages": 716,
+    "messages": 0,
+    "converted": {
+     "as-text": 2
+    },
+    "skipped": {},
     "types": {
      "csv": 4,
      "xlsx": 8,
      "se": 2,
      "pdf": 386
     },
-    "connector_in_readme": "Upload",
-    "home": "SQL database",
-    "connector": "SQL database",
-    "load": "sql_load.py",
-    "database": "c09_se_erp_fortnox",
-    "note": "its 388 files that are not tables (PDF and others) go to SharePoint › SE - ERP - Fortnox",
-    "table_files": 12,
     "table_rows": 2365,
     "cost_eur": 71.6
    },
@@ -3519,48 +3619,51 @@
     "source": "SE / Konsolidering - Excel",
     "path": "EMPRESAS/09 Lindqvist Nordic Group - Suecia/DATOS/SE - Lindqvist Nordic Group AB och Lindqvist Sverige AB/Konsolidering - Excel",
     "system": "Excel on SharePoint",
+    "connector": "SharePoint",
     "files": 8,
+    "documents": 8,
     "pages": 42,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "xlsx": 8
     },
-    "connector_in_readme": "SharePoint",
-    "home": "SharePoint › SE - Konsolidering - Excel",
-    "connector": "SharePoint",
-    "load": "rclone",
+    "table_rows": 1990,
     "cost_eur": 4.2
    },
    {
     "source": "UK / Archivos - OneDrive",
     "path": "EMPRESAS/09 Lindqvist Nordic Group - Suecia/DATOS/UK - Lindqvist UK Ltd/Archivos - OneDrive",
     "system": "OneDrive (Amy Collins)",
+    "connector": "OneDrive",
     "files": 13,
+    "documents": 13,
     "pages": 13,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "pdf": 7,
      "xlsx": 6
     },
-    "connector_in_readme": "OneDrive",
-    "home": "OneDrive",
-    "connector": "OneDrive",
-    "load": "rclone",
+    "table_rows": 175,
     "cost_eur": 1.3
    },
    {
     "source": "UK / Contabilidad - Sage",
     "path": "EMPRESAS/09 Lindqvist Nordic Group - Suecia/DATOS/UK - Lindqvist UK Ltd/Contabilidad - Sage",
     "system": "Sage 50 Accounts",
+    "connector": "Upload",
     "files": 24,
+    "documents": 24,
     "pages": 106,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "csv": 24
     },
-    "connector_in_readme": "Upload",
-    "home": "SQL database",
-    "connector": "SQL database",
-    "load": "sql_load.py",
-    "database": "c09_uk_contabilidad_sage",
-    "table_files": 24,
     "table_rows": 2458,
     "cost_eur": 10.6
    }
@@ -3570,6 +3673,12 @@
    "eur": 308.3,
    "eur_batch": 154.15
   },
+  "first_cases": [
+   "Q01",
+   "Q02",
+   "Q03",
+   "Q04"
+  ],
   "cases": [
    {
     "id": "Q01",
@@ -3818,6 +3927,11 @@
     "pages": 114,
     "cost_eur": 11.4
    }
+  ],
+  "cheapest_cases": [
+   "Q12",
+   "Q11",
+   "Q20"
   ]
  },
  {
@@ -3871,37 +3985,38 @@
     "source": "Banco y TPV",
     "path": "EMPRESAS/10 Almacenes Garbi Distribucion - Espana/DATOS/Banco y TPV",
     "system": "Banc Mediterrani d'Empreses (fictional)",
+    "connector": "Upload",
     "files": 19,
+    "documents": 19,
     "pages": 89,
+    "messages": 0,
+    "converted": {
+     "as-text": 6
+    },
+    "skipped": {},
     "types": {
      "n43": 6,
      "pdf": 7,
      "csv": 6
     },
-    "connector_in_readme": "Upload",
-    "home": "Google Drive › Banco y TPV",
-    "connector": "Google Drive",
-    "load": "rclone",
-    "no_connector": true,
+    "table_rows": 388,
     "cost_eur": 8.9
    },
    {
     "source": "Contabilidad - Holded",
     "path": "EMPRESAS/10 Almacenes Garbi Distribucion - Espana/DATOS/Contabilidad - Holded",
     "system": "Holded",
+    "connector": "Upload",
     "files": 8,
+    "documents": 8,
     "pages": 1059,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "xlsx": 6,
      "pdf": 2
     },
-    "connector_in_readme": "Upload",
-    "home": "SQL database",
-    "connector": "SQL database",
-    "load": "sql_load.py",
-    "database": "c10_contabilidad_holded",
-    "note": "its 2 files that are not tables (PDF and others) go to Google Drive › Contabilidad - Holded",
-    "table_files": 6,
     "table_rows": 29625,
     "big_tables": [
      {
@@ -3921,40 +4036,45 @@
     "source": "Correo - Gmail",
     "path": "EMPRESAS/10 Almacenes Garbi Distribucion - Espana/DATOS/Correo - Gmail",
     "system": "Google Workspace",
+    "connector": "Gmail",
     "files": 4,
+    "documents": 2749,
     "pages": 4548,
+    "messages": 2749,
+    "converted": {
+     "from-mbox": 2749
+    },
+    "skipped": {
+     "same message already sent": 86
+    },
     "types": {
      "mbox": 4
     },
-    "connector_in_readme": "Gmail",
-    "home": "Gmail mailbox",
-    "connector": "Gmail",
-    "load": "mail_import.py",
     "mailboxes": [
      "administracion@almacenesgarbi.com",
      "atencioncliente@almacenesgarbi.com",
      "compras@almacenesgarbi.com",
      "pedidos@almacenesgarbi.com"
     ],
-    "messages": 2835,
     "cost_eur": 454.8
    },
    {
     "source": "Facturacion - Verifactu",
     "path": "EMPRESAS/10 Almacenes Garbi Distribucion - Espana/DATOS/Facturacion - Verifactu",
     "system": "Holded (Verifactu-compliant invoicing system)",
+    "connector": "Upload",
     "files": 1225,
+    "documents": 1225,
     "pages": 6667,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "pdf": 1218,
      "xlsx": 1,
      "xml": 6
     },
-    "connector_in_readme": "Upload",
-    "home": "Google Drive › Facturacion - Verifactu",
-    "connector": "Google Drive",
-    "load": "rclone",
-    "no_connector": true,
+    "table_rows": 6438,
     "big_tables": [
      {
       "file": "Registro de facturacion/Libro registro facturas expedidas 2026 (junio-noviembre).xlsx",
@@ -3968,37 +4088,36 @@
     "source": "Marketplace - Amazon",
     "path": "EMPRESAS/10 Almacenes Garbi Distribucion - Espana/DATOS/Marketplace - Amazon",
     "system": "Amazon Seller Central",
+    "connector": "Upload",
     "files": 95,
+    "documents": 95,
     "pages": 1707,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "csv": 6,
      "pdf": 70,
      "txt": 19
     },
-    "connector_in_readme": "Upload",
-    "home": "Google Drive › Marketplace - Amazon",
-    "connector": "Google Drive",
-    "load": "rclone",
-    "no_connector": true,
+    "table_rows": 153,
     "cost_eur": 170.7
    },
    {
     "source": "Tienda - PrestaShop",
     "path": "EMPRESAS/10 Almacenes Garbi Distribucion - Espana/DATOS/Tienda - PrestaShop",
     "system": "PrestaShop 8 (B2B shop)",
+    "connector": "Upload",
     "files": 903,
+    "documents": 903,
     "pages": 3137,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "pdf": 896,
      "csv": 7
     },
-    "connector_in_readme": "Upload",
-    "home": "SQL database",
-    "connector": "SQL database",
-    "load": "sql_load.py",
-    "database": "c10_tienda_prestashop",
-    "note": "its 896 files that are not tables (PDF and others) go to Google Drive › Tienda - PrestaShop",
-    "table_files": 7,
     "table_rows": 25532,
     "big_tables": [
      {
@@ -4013,18 +4132,19 @@
     "source": "Transportistas",
     "path": "EMPRESAS/10 Almacenes Garbi Distribucion - Espana/DATOS/Transportistas",
     "system": "Each carrier's customer portal",
+    "connector": "Upload",
     "files": 650,
+    "documents": 650,
     "pages": 6876,
+    "messages": 0,
+    "converted": {},
+    "skipped": {},
     "types": {
      "pdf": 635,
      "csv": 9,
      "xlsx": 6
     },
-    "connector_in_readme": "Upload",
-    "home": "Google Drive › Transportistas",
-    "connector": "Google Drive",
-    "load": "rclone",
-    "no_connector": true,
+    "table_rows": 6257,
     "cost_eur": 687.6
    }
   ],
@@ -4033,6 +4153,11 @@
    "eur": 2408.3,
    "eur_batch": 1204.15
   },
+  "first_cases": [
+   "Q01",
+   "Q03",
+   "Q04"
+  ],
   "cases": [
    {
     "id": "Q01",
@@ -4249,6 +4374,11 @@
     "pages": 0,
     "cost_eur": 0.0
    }
+  ],
+  "cheapest_cases": [
+   "Q18",
+   "Q09",
+   "Q14"
   ]
  }
 ]

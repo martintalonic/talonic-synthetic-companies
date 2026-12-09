@@ -11,9 +11,9 @@
 | Employees · currency | 90 · EUR |
 | Documents written in | Italian |
 | Data period · "today" | Jun – Nov 2026 · 2026-12-07 |
-| Office tools | Microsoft 365 |
+| Office tools (fictional) | Microsoft 365 |
 
-Sign up as one of these people (their org chart: [`organigrama_y_personas.md`](../EMPRESAS/07%20Medivalle%20Forniture%20Medicali%20-%20Italia/_CONTROL/organigrama_y_personas.md)):
+Create a new Talonic workspace with the company name, signed up as one of these people. They are fictional, so use an email you control, such as a `+` alias of your own (`you+medivalle@yourcompany.com`). Their org chart: [`organigrama_y_personas.md`](../EMPRESAS/07%20Medivalle%20Forniture%20Medicali%20-%20Italia/_CONTROL/organigrama_y_personas.md).
 
 | | Person | Access | Connects first | First question (the wow moment) | Must not see |
 |---|---|---|---|---|---|
@@ -23,35 +23,50 @@ Sign up as one of these people (their org chart: [`organigrama_y_personas.md`](.
 
 ## 2. Connect the sources
 
-Each folder of the export needs a real home before Talonic can connect it. Section 3 of the [onboarding guide](README.md) explains the accounts and the scripts.
+Nothing real stands behind these systems, so [`connect.py`](scripts/connect.py) stands in for the connectors: each folder of the export becomes a Talonic source with the same name, and its files are uploaded into it. The *real customer* column says which connector the company would use if it existed.
 
-| Source in the export | Lives in | Talonic connector | Load with | Files | Pages ≈ | Full ingest ≈ |
-|---|---|---|---|---:|---:|---:|
-| [Archivos - Server](../EMPRESAS/07%20Medivalle%20Forniture%20Medicali%20-%20Italia/DATOS/Archivos%20-%20Server) | SharePoint › Archivos - Server | SharePoint | `upload_files.py` (rclone) | 465 | 851 | €85 |
-| [Correo - Outlook](../EMPRESAS/07%20Medivalle%20Forniture%20Medicali%20-%20Italia/DATOS/Correo%20-%20Outlook) | Outlook mailbox (Microsoft 365) | Outlook | `mail_import.py` | 334 | 486 | €49 |
-| [Correo - PEC](../EMPRESAS/07%20Medivalle%20Forniture%20Medicali%20-%20Italia/DATOS/Correo%20-%20PEC) | SharePoint › Correo - PEC | SharePoint | `upload_files.py` (rclone) | 79 | 292 | €29 |
-| [ERP - TeamSystem](../EMPRESAS/07%20Medivalle%20Forniture%20Medicali%20-%20Italia/DATOS/ERP%20-%20TeamSystem) | SQL database `c07_erp_teamsystem` | SQL database | `sql_load.py` | 7 | 365 | €36 |
-| [Facturacion - FatturaPA SdI](../EMPRESAS/07%20Medivalle%20Forniture%20Medicali%20-%20Italia/DATOS/Facturacion%20-%20FatturaPA%20SdI) | SharePoint › Facturacion - FatturaPA SdI | SharePoint | `upload_files.py` (rclone) | 954 | 2,644 | €264 |
-| **All** | | | | | **4,638** | **€464** |
+| Source (folder of the export) | System | Real customer | Documents | Pages ≈ | Full ingest ≈ |
+|---|---|---|---:|---:|---:|
+| [Archivos - Server](../EMPRESAS/07%20Medivalle%20Forniture%20Medicali%20-%20Italia/DATOS/Archivos%20-%20Server) | Company file server (Windows share) | Upload | 465 | 851 | €85 |
+| [Correo - Outlook](../EMPRESAS/07%20Medivalle%20Forniture%20Medicali%20-%20Italia/DATOS/Correo%20-%20Outlook) | Microsoft Outlook (Exchange) | Outlook | 330 | 486 | €49 |
+| [Correo - PEC](../EMPRESAS/07%20Medivalle%20Forniture%20Medicali%20-%20Italia/DATOS/Correo%20-%20PEC) | Certified email (PEC) | Upload | 79 | 292 | €29 |
+| [ERP - TeamSystem](../EMPRESAS/07%20Medivalle%20Forniture%20Medicali%20-%20Italia/DATOS/ERP%20-%20TeamSystem) | TeamSystem (ERP, warehouse, invoicing) | Upload | 7 | 365 | €36 |
+| [Facturacion - FatturaPA SdI](../EMPRESAS/07%20Medivalle%20Forniture%20Medicali%20-%20Italia/DATOS/Facturacion%20-%20FatturaPA%20SdI) | SdI through the TeamSystem e-invoicing hub | Upload | 954 | 2,620 | €262 |
+| **All** | | | **1,835** | **4,614** | **€461** |
 
 Notes:
 
-- **No Talonic connector** for Archivos - Server, Correo - PEC, Facturacion - FatturaPA SdI: their files go to folders of the company SharePoint, the way small companies keep exports, and come in through the SharePoint connector.
-- **Correo - Outlook**: 334 messages from 4 mailboxes (amministrazione@medivalle-forniture.it, commerciale@medivalle-forniture.it, gare@medivalle-forniture.it, qualita@medivalle-forniture.it); each becomes a folder of the test mailbox.
+- **Archivos - Server**: 11 signed .p7m files go in as their signed content (XML, PDF).
+- **Correo - Outlook**: 330 messages from 4 mailboxes (amministrazione@medivalle-forniture.it, commerciale@medivalle-forniture.it, gare@medivalle-forniture.it, qualita@medivalle-forniture.it); 4 copies of a message already sent are left out.
+- **Facturacion - FatturaPA SdI**: 34 signed .p7m files go in as their signed content (XML, PDF).
 
-SQL login for this company: user `c07_reader` (read-only, sees only these databases: `c07_erp_teamsystem`). Password: from whoever ran `sql_load.py`.
+From the repository root, with the workspace's API key in `TALONIC_API_KEY` (see the [guide](README.md)):
+
+```bash
+python3 onboarding/scripts/connect.py --company 07 --list
+python3 onboarding/scripts/connect.py --company 07 --cheapest --dry-run
+python3 onboarding/scripts/connect.py --company 07 --cheapest
+```
 
 ## 3. Start small
 
-Ingesting everything costs about **€464** at real-time rates (€232 in batch), by the estimate in the guide. Connect only what the first questions need:
+Ingesting everything costs about **€461** at real-time rates (€231 in batch), by the estimate in the guide. Start with the cheapest questions (`--cheapest`):
 
 | Question | Needs | Pages ≈ | Cost ≈ |
 |---|---|---:|---:|
-| [Q01](#q01) · Sample question | Archivos - Server, Facturacion - FatturaPA SdI | 3,495 | €350 |
+| [Q08](#q08) · Sample question | Correo - PEC | 292 | €29 |
+| [Q19](#q19) · Sample question | Correo - PEC | 292 | €29 |
+| [Q21](#q21) · Sample question | Correo - PEC | 292 | €29 |
+
+Then the questions each persona asks first, their wow moment (`--first`):
+
+| Question | Needs | Pages ≈ | Cost ≈ |
+|---|---|---:|---:|
+| [Q01](#q01) · Sample question | Archivos - Server, Facturacion - FatturaPA SdI | 3,471 | €347 |
 | [Q02](#q02) · Persona B — Chiara Greco | Archivos - Server, Correo - PEC | 1,143 | €114 |
 | [Q03](#q03) · Persona C — Francesca Colombo | Archivos - Server, ERP - TeamSystem | 1,216 | €122 |
 
-Cheaper still: load mail from one month only (`mail_import.py --since`), copy only the sources a question needs (`upload_files.py --only`), and leave big tables out of the first ingest.
+Cheaper still: `--batch` halves the price (results within 48 hours), `--since 2026-11-01` sends mail from that day on only, and `--question Q07` connects just what one question needs.
 
 ## 4. Ask the agent
 
@@ -70,7 +85,7 @@ Not included: Arnoldi (certificate extended to 31/12/2028), Nordhavn (CRT-10 sti
 
 **Where it is.** `_CONTROL/verdad/lotti_certificato_critico.csv`; Archivos - Server: Qualità e Regolatorio/Certificazioni CE-MDR/ (certificates); Archivos - Server: Logistica/DDT emessi (DDT); Facturacion - FatturaPA SdI: Fatture attive (XML invoices)
 
-**Sources to connect.** Archivos - Server, Facturacion - FatturaPA SdI (≈ 3,495 pages, €350)
+**Sources to connect.** Archivos - Server, Facturacion - FatturaPA SdI (≈ 3,471 pages, €347)
 
 ### Q02
 
@@ -118,7 +133,7 @@ Not included: Arnoldi (certificate extended to 31/12/2028), Nordhavn (CRT-10 sti
 
 **Where it is.** `_CONTROL/verdad/fatture_attive.csv`; Facturacion - FatturaPA SdI: Fatture attive (XML)
 
-**Sources to connect.** Facturacion - FatturaPA SdI (≈ 2,644 pages, €264)
+**Sources to connect.** Facturacion - FatturaPA SdI (≈ 2,620 pages, €262)
 
 ### Q06
 
@@ -142,7 +157,7 @@ Not included: Arnoldi (certificate extended to 31/12/2028), Nordhavn (CRT-10 sti
 
 **Where it is.** `_CONTROL/verdad/sdi_notifiche.csv`; Facturacion - FatturaPA SdI: Fatture attive/2026-07
 
-**Sources to connect.** Facturacion - FatturaPA SdI (≈ 2,644 pages, €264)
+**Sources to connect.** Facturacion - FatturaPA SdI (≈ 2,620 pages, €262)
 
 ### Q08
 
@@ -288,7 +303,7 @@ Not included: Arnoldi (certificate extended to 31/12/2028), Nordhavn (CRT-10 sti
 
 **Where it is.** Facturacion - FatturaPA SdI: Fatture passive/Fornitori UE (PDF via e-mail)/Haverford; Facturacion - FatturaPA SdI: Autofatture TD18
 
-**Sources to connect.** Facturacion - FatturaPA SdI (≈ 2,644 pages, €264)
+**Sources to connect.** Facturacion - FatturaPA SdI (≈ 2,620 pages, €262)
 
 ### Q21
 

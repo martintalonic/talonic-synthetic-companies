@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
-"""Measure every source of the ten companies: files, size, pages and table rows.
+"""Measure every source of the ten companies: files, documents, pages and table rows.
 
 Talonic charges ingestion per page (talonic_get_pricing: EUR 0.10 per page in real
-time, half in batch). This script counts what a full ingest of each source would
-be, so a tester can pick a small, cheap slice first.
+time, half in batch). This script counts what connecting each source with connect.py
+would send, so a tester can pick a small, cheap slice first.
 
 How pages are counted (an estimate, not Talonic's own rule):
   PDF                    its real page count
-  EML / MBOX message     1 page for the mail + the pages of each attachment (a message
+  Email                  1 page for the mail + the pages of each attachment (a message
                          exported twice, as .eml and in a Takeout .mbox, counts once)
   JPG / JPEG             1 page
   CSV, XLSX, XML, JSON,  extracted text / 3,000 characters (a dense printed page),
   DOCX, VTT, TXT, OFX…   at least 1 per file
-  OPUS (voice notes)     not counted as pages: listed as audio files
+  Signed .p7m            the pages of the signed content (XML or PDF)
+  OPUS (voice notes)     not sent, so not counted
 
 Usage:  python3 onboarding/scripts/inventory.py   (from the repository root)
 Writes: onboarding/inventory.json
@@ -21,7 +22,6 @@ import csv
 import email
 import io
 import json
-import mailbox
 import math
 import re
 import sys
@@ -117,34 +117,29 @@ def file_stats(name, data):
 SEEN_IDS = set()  # a mailbox exported twice (.eml and Takeout .mbox) is counted once
 
 
-def msg_stats(msg):
-    mid = (msg.get("Message-ID") or "").strip()
-    if mid and mid in SEEN_IDS:
-        return {"pages": 0, "messages": 0, "attachments": 0}
-    SEEN_IDS.add(mid)
+def msg_pages(msg):
+    """Pages of one email: 1 for the mail, plus the pages of each attachment."""
     pages, attach = 1, 0
     for part in msg.walk():
         fn = part.get_filename()
         if not fn or part.is_multipart():
             continue
         payload = part.get_payload(decode=True) or b""
-        st = file_stats(fn, payload)
-        pages += st.get("pages", 0)
+        pages += file_stats(fn, payload).get("pages", 0)
         attach += 1
-    return {"pages": pages, "messages": 1, "attachments": attach}
+    return {"pages": pages, "attachments": attach}
+
+
+def msg_stats(msg):
+    mid = (msg.get("Message-ID") or "").strip()
+    if mid and mid in SEEN_IDS:
+        return {"pages": 0, "messages": 0, "attachments": 0}
+    SEEN_IDS.add(mid)
+    return dict(msg_pages(msg), messages=1)
 
 
 def eml_stats(data):
     return msg_stats(email.message_from_bytes(data, policy=policy.default))
-
-
-def mbox_stats(path):
-    tot = {"pages": 0, "messages": 0, "attachments": 0}
-    for m in mailbox.mbox(str(path)):
-        st = msg_stats(email.message_from_bytes(m.as_bytes(), policy=policy.default))
-        for k in tot:
-            tot[k] += st[k]
-    return tot
 
 
 def sources(company_dir):
@@ -158,34 +153,36 @@ def sources(company_dir):
 
 
 def main():
+    import connect  # what each source sends to Talonic (connect.py), counted here
     result = []
     for cdir in sorted(p for p in EMP.iterdir() if re.match(r"^\d\d ", p.name)):
         comp = {"id": cdir.name[:2], "folder": cdir.name, "sources": []}
         for label, rel, system, connector in sources(cdir):
-            SEEN_IDS.clear()
             folder = cdir / rel
             src = {"source": label, "path": f"EMPRESAS/{cdir.name}/{rel}", "system": system,
-                   "connector": connector, "files": 0, "bytes": 0, "pages": 0, "messages": 0,
-                   "attachments": 0, "audio_files": 0, "table_rows": 0, "big_tables": [], "types": {}}
+                   "connector": connector, "files": 0, "bytes": 0, "documents": 0, "pages": 0, "messages": 0,
+                   "converted": {}, "skipped": {}, "table_rows": 0, "big_tables": [], "types": {}}
             for f in sorted(folder.rglob("*")):
-                if not f.is_file() or f.name.startswith("."):
+                if f.is_file() and not f.name.startswith("."):
+                    src["files"] += 1
+                    src["bytes"] += f.stat().st_size
+                    ext = f.suffix.lower().lstrip(".")
+                    src["types"][ext] = src["types"].get(ext, 0) + 1
+            for x in connect.items(folder):
+                if "skip" in x:
+                    src["skipped"][x["skip"]] = src["skipped"].get(x["skip"], 0) + 1
                     continue
-                src["files"] += 1
-                src["bytes"] += f.stat().st_size
-                ext = f.suffix.lower().lstrip(".")
-                src["types"][ext] = src["types"].get(ext, 0) + 1
-                st = mbox_stats(f) if ext == "mbox" else file_stats(f.name, f.read_bytes())
-                src["pages"] += st.get("pages", 0)
-                src["messages"] += st.get("messages", 0)
-                src["attachments"] += st.get("attachments", 0)
-                src["audio_files"] += st.get("audio", 0)
-                if "rows" in st:
-                    src["table_rows"] += st["rows"]
-                    if st["rows"] >= BIG_TABLE_ROWS:
-                        src["big_tables"].append({"file": str(f.relative_to(folder)), "rows": st["rows"],
-                                                  "pages": st["pages"]})
+                src["documents"] += 1
+                src["pages"] += x["pages"]
+                src["messages"] += x["name"].lower().endswith(".eml")
+                if x["how"] != "as-is":
+                    src["converted"][x["how"]] = src["converted"].get(x["how"], 0) + 1
+                if x.get("rows") is not None:
+                    src["table_rows"] += x["rows"]
+                    if x["rows"] >= BIG_TABLE_ROWS:
+                        src["big_tables"].append({"file": x["rel"], "rows": x["rows"], "pages": x["pages"]})
             comp["sources"].append(src)
-            print(f"{cdir.name[:2]} {label:45s} {src['files']:5d} files {src['pages']:6d} pages", flush=True)
+            print(f"{cdir.name[:2]} {label:45s} {src['documents']:5d} docs {src['pages']:6d} pages", flush=True)
         result.append(comp)
     out = ROOT / "onboarding" / "inventory.json"
     out.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n")

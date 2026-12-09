@@ -11,9 +11,9 @@
 | Employees · currency | 60 · EUR |
 | Documents written in | French |
 | Data period · "today" | Jun – Nov 2026 · 2026-11-30 |
-| Office tools | Microsoft 365 |
+| Office tools (fictional) | Microsoft 365 |
 
-Sign up as one of these people (their org chart: [`organigrama_y_personas.md`](../EMPRESAS/04%20Delorme%20Vasseur%20Conseil%20-%20Francia/_CONTROL/organigrama_y_personas.md)):
+Create a new Talonic workspace with the company name, signed up as one of these people. They are fictional, so use an email you control, such as a `+` alias of your own (`you+delorme@yourcompany.com`). Their org chart: [`organigrama_y_personas.md`](../EMPRESAS/04%20Delorme%20Vasseur%20Conseil%20-%20Francia/_CONTROL/organigrama_y_personas.md).
 
 | | Person | Access | Connects first | First question (the wow moment) | Must not see |
 |---|---|---|---|---|---|
@@ -23,32 +23,43 @@ Sign up as one of these people (their org chart: [`organigrama_y_personas.md`](.
 
 ## 2. Connect the sources
 
-Each folder of the export needs a real home before Talonic can connect it. Section 3 of the [onboarding guide](README.md) explains the accounts and the scripts.
+Nothing real stands behind these systems, so [`connect.py`](scripts/connect.py) stands in for the connectors: each folder of the export becomes a Talonic source with the same name, and its files are uploaded into it. The *real customer* column says which connector the company would use if it existed.
 
-| Source in the export | Lives in | Talonic connector | Load with | Files | Pages ≈ | Full ingest ≈ |
-|---|---|---|---|---:|---:|---:|
-| [Archivos - SharePoint](../EMPRESAS/04%20Delorme%20Vasseur%20Conseil%20-%20Francia/DATOS/Archivos%20-%20SharePoint) | SharePoint | SharePoint | `upload_files.py` (rclone) | 144 | 819 | €82 |
-| [Contabilidad - Pennylane](../EMPRESAS/04%20Delorme%20Vasseur%20Conseil%20-%20Francia/DATOS/Contabilidad%20-%20Pennylane) | SQL database `c04_contabilidad_pennylane` | SQL database | `sql_load.py` | 5 | 111 | €11 |
-| [Correo - Outlook](../EMPRESAS/04%20Delorme%20Vasseur%20Conseil%20-%20Francia/DATOS/Correo%20-%20Outlook) | Outlook mailbox (Microsoft 365) | Outlook | `mail_import.py` | 342 | 591 | €59 |
-| [Facturacion](../EMPRESAS/04%20Delorme%20Vasseur%20Conseil%20-%20Francia/DATOS/Facturacion) | SharePoint › Facturacion | SharePoint | `upload_files.py` (rclone) | 152 | 197 | €20 |
-| [Horas - Harvest](../EMPRESAS/04%20Delorme%20Vasseur%20Conseil%20-%20Francia/DATOS/Horas%20-%20Harvest) | SQL database `c04_horas_harvest` | SQL database | `sql_load.py` | 11 | 683 | €68 |
-| [RRHH - PayFit](../EMPRESAS/04%20Delorme%20Vasseur%20Conseil%20-%20Francia/DATOS/RRHH%20-%20PayFit) | SQL database `c04_rrhh_payfit` | SQL database | `sql_load.py` | 365 | 379 | €38 |
-| [Reuniones - Teams](../EMPRESAS/04%20Delorme%20Vasseur%20Conseil%20-%20Francia/DATOS/Reuniones%20-%20Teams) | OneDrive › Recordings | OneDrive | `upload_files.py` (rclone) | 44 | 265 | €26 |
-| **All** | | | | | **3,045** | **€304** |
+| Source (folder of the export) | System | Real customer | Documents | Pages ≈ | Full ingest ≈ |
+|---|---|---|---:|---:|---:|
+| [Archivos - SharePoint](../EMPRESAS/04%20Delorme%20Vasseur%20Conseil%20-%20Francia/DATOS/Archivos%20-%20SharePoint) | SharePoint | SharePoint | 144 | 819 | €82 |
+| [Contabilidad - Pennylane](../EMPRESAS/04%20Delorme%20Vasseur%20Conseil%20-%20Francia/DATOS/Contabilidad%20-%20Pennylane) | Pennylane | Upload | 5 | 111 | €11 |
+| [Correo - Outlook](../EMPRESAS/04%20Delorme%20Vasseur%20Conseil%20-%20Francia/DATOS/Correo%20-%20Outlook) | Microsoft 365 / Outlook | Outlook | 261 | 591 | €59 |
+| [Facturacion](../EMPRESAS/04%20Delorme%20Vasseur%20Conseil%20-%20Francia/DATOS/Facturacion) | Pennylane invoicing / Email / Pennylane e-invoicing / Chorus Pro (public e-invoicing portal) | Upload | 152 | 197 | €20 |
+| [Horas - Harvest](../EMPRESAS/04%20Delorme%20Vasseur%20Conseil%20-%20Francia/DATOS/Horas%20-%20Harvest) | Harvest | Upload | 11 | 683 | €68 |
+| [RRHH - PayFit](../EMPRESAS/04%20Delorme%20Vasseur%20Conseil%20-%20Francia/DATOS/RRHH%20-%20PayFit) | PayFit | Upload | 365 | 379 | €38 |
+| [Reuniones - Teams](../EMPRESAS/04%20Delorme%20Vasseur%20Conseil%20-%20Francia/DATOS/Reuniones%20-%20Teams) | Microsoft Teams | Microsoft Teams | 44 | 265 | €26 |
+| **All** | | | **982** | **3,045** | **€304** |
 
 Notes:
 
-- **No Talonic connector** for Facturacion: their files go to folders of the company SharePoint, the way small companies keep exports, and come in through the SharePoint connector.
-- **Contabilidad - Pennylane**: its 1 files that are not tables (PDF and others) go to SharePoint › Contabilidad - Pennylane.
-- **Correo - Outlook**: 342 messages from 6 mailboxes (antoine.roux@delorme-vasseur-conseil.fr, comptabilite@delorme-vasseur-conseil.fr, helene.delorme@delorme-vasseur-conseil.fr, julien.moreau@delorme-vasseur-conseil.fr, marc.vasseur@delorme-vasseur-conseil.fr, sophie.fournier@delorme-vasseur-conseil.fr); each becomes a folder of the test mailbox.
-- **RRHH - PayFit**: its 358 files that are not tables (PDF and others) go to SharePoint › RRHH - PayFit.
-- **Reuniones - Teams**: Teams keeps transcripts with real meetings, which cannot be imported. Teams saves recordings and transcripts in the organiser's OneDrive › Recordings, so they go there.
+- **Correo - Outlook**: 261 messages from 6 mailboxes (antoine.roux@delorme-vasseur-conseil.fr, comptabilite@delorme-vasseur-conseil.fr, helene.delorme@delorme-vasseur-conseil.fr, julien.moreau@delorme-vasseur-conseil.fr, marc.vasseur@delorme-vasseur-conseil.fr, sophie.fournier@delorme-vasseur-conseil.fr); 81 copies of a message already sent are left out.
+- **Reuniones - Teams**: 22 files (.vtt, .ofx, .n43, .se) go in as text.
 
-SQL login for this company: user `c04_reader` (read-only, sees only these databases: `c04_contabilidad_pennylane`, `c04_horas_harvest`, `c04_rrhh_payfit`). Password: from whoever ran `sql_load.py`.
+From the repository root, with the workspace's API key in `TALONIC_API_KEY` (see the [guide](README.md)):
+
+```bash
+python3 onboarding/scripts/connect.py --company 04 --list
+python3 onboarding/scripts/connect.py --company 04 --cheapest --dry-run
+python3 onboarding/scripts/connect.py --company 04 --cheapest
+```
 
 ## 3. Start small
 
-Ingesting everything costs about **€304** at real-time rates (€152 in batch), by the estimate in the guide. Connect only what the first questions need:
+Ingesting everything costs about **€304** at real-time rates (€152 in batch), by the estimate in the guide. Start with the cheapest questions (`--cheapest`):
+
+| Question | Needs | Pages ≈ | Cost ≈ |
+|---|---|---:|---:|
+| [Q04](#q04) · Sample question | Contabilidad - Pennylane | 111 | €11 |
+| [Q15](#q15) · Sample question | Contabilidad - Pennylane | 111 | €11 |
+| [Q22](#q22) · Sample question | Contabilidad - Pennylane | 111 | €11 |
+
+Then the questions each persona asks first, their wow moment (`--first`):
 
 | Question | Needs | Pages ≈ | Cost ≈ |
 |---|---|---:|---:|
@@ -56,7 +67,7 @@ Ingesting everything costs about **€304** at real-time rates (€152 in batch)
 | [Q02](#q02) · Persona B — Julien Moreau | Archivos - SharePoint, Horas - Harvest | 1,502 | €150 |
 | [Q03](#q03) · Persona C — Sophie Fournier | Facturacion | 197 | €20 |
 
-Cheaper still: load mail from one month only (`mail_import.py --since`), copy only the sources a question needs (`upload_files.py --only`), and leave big tables out of the first ingest.
+Cheaper still: `--batch` halves the price (results within 48 hours), `--since 2026-11-01` sends mail from that day on only, and `--question Q07` connects just what one question needs.
 
 ## 4. Ask the agent
 

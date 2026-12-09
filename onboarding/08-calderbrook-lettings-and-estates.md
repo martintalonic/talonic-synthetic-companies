@@ -11,9 +11,9 @@
 | Employees · currency | 40 · GBP |
 | Documents written in | English |
 | Data period · "today" | Jun – Nov 2026 · 2026-12-07 |
-| Office tools | Microsoft 365 |
+| Office tools (fictional) | Microsoft 365 |
 
-Sign up as one of these people (their org chart: [`organigrama_y_personas.md`](../EMPRESAS/08%20Calderbrook%20Lettings%20and%20Estates%20-%20Reino%20Unido/_CONTROL/organigrama_y_personas.md)):
+Create a new Talonic workspace with the company name, signed up as one of these people. They are fictional, so use an email you control, such as a `+` alias of your own (`you+calderbrook@yourcompany.com`). Their org chart: [`organigrama_y_personas.md`](../EMPRESAS/08%20Calderbrook%20Lettings%20and%20Estates%20-%20Reino%20Unido/_CONTROL/organigrama_y_personas.md).
 
 | | Person | Access | Connects first | First question (the wow moment) | Must not see |
 |---|---|---|---|---|---|
@@ -23,31 +23,43 @@ Sign up as one of these people (their org chart: [`organigrama_y_personas.md`](.
 
 ## 2. Connect the sources
 
-Each folder of the export needs a real home before Talonic can connect it. Section 3 of the [onboarding guide](README.md) explains the accounts and the scripts.
+Nothing real stands behind these systems, so [`connect.py`](scripts/connect.py) stands in for the connectors: each folder of the export becomes a Talonic source with the same name, and its files are uploaded into it. The *real customer* column says which connector the company would use if it existed.
 
-| Source in the export | Lives in | Talonic connector | Load with | Files | Pages ≈ | Full ingest ≈ |
-|---|---|---|---|---:|---:|---:|
-| [Archivos - OneDrive](../EMPRESAS/08%20Calderbrook%20Lettings%20and%20Estates%20-%20Reino%20Unido/DATOS/Archivos%20-%20OneDrive) | OneDrive | OneDrive | `upload_files.py` (rclone) | 829 | 3,435 | €344 |
-| [Banco - Aire Valley y Pennine Mutual](../EMPRESAS/08%20Calderbrook%20Lettings%20and%20Estates%20-%20Reino%20Unido/DATOS/Banco%20-%20Aire%20Valley%20y%20Pennine%20Mutual) | SharePoint › Banco - Aire Valley y Pennine Mutual | SharePoint | `upload_files.py` (rclone) | 12 | 86 | €8.60 |
-| [Contabilidad - Xero](../EMPRESAS/08%20Calderbrook%20Lettings%20and%20Estates%20-%20Reino%20Unido/DATOS/Contabilidad%20-%20Xero) | SQL database `c08_contabilidad_xero` | SQL database | `sql_load.py` | 9 | 930 | €93 |
-| [Correo - Outlook](../EMPRESAS/08%20Calderbrook%20Lettings%20and%20Estates%20-%20Reino%20Unido/DATOS/Correo%20-%20Outlook) | Outlook mailbox (Microsoft 365) | Outlook | `mail_import.py` | 672 | 1,869 | €187 |
-| [Gestion - Arthur Online](../EMPRESAS/08%20Calderbrook%20Lettings%20and%20Estates%20-%20Reino%20Unido/DATOS/Gestion%20-%20Arthur%20Online) | SQL database `c08_gestion_arthur_online` | SQL database | `sql_load.py` | 6 | 568 | €57 |
-| [Mantenimiento - Fixflo](../EMPRESAS/08%20Calderbrook%20Lettings%20and%20Estates%20-%20Reino%20Unido/DATOS/Mantenimiento%20-%20Fixflo) | SQL database `c08_mantenimiento_fixflo` | SQL database | `sql_load.py` | 37 | 158 | €16 |
-| **All** | | | | | **7,046** | **€705** |
+| Source (folder of the export) | System | Real customer | Documents | Pages ≈ | Full ingest ≈ |
+|---|---|---|---:|---:|---:|
+| [Archivos - OneDrive](../EMPRESAS/08%20Calderbrook%20Lettings%20and%20Estates%20-%20Reino%20Unido/DATOS/Archivos%20-%20OneDrive) | OneDrive (company library) | OneDrive | 829 | 3,435 | €344 |
+| [Banco - Aire Valley y Pennine Mutual](../EMPRESAS/08%20Calderbrook%20Lettings%20and%20Estates%20-%20Reino%20Unido/DATOS/Banco%20-%20Aire%20Valley%20y%20Pennine%20Mutual) | Two fictional banks | Upload | 12 | 86 | €8.60 |
+| [Contabilidad - Xero](../EMPRESAS/08%20Calderbrook%20Lettings%20and%20Estates%20-%20Reino%20Unido/DATOS/Contabilidad%20-%20Xero) | Xero | Upload | 9 | 930 | €93 |
+| [Correo - Outlook](../EMPRESAS/08%20Calderbrook%20Lettings%20and%20Estates%20-%20Reino%20Unido/DATOS/Correo%20-%20Outlook) | Microsoft 365 shared mailboxes | Outlook | 672 | 1,869 | €187 |
+| [Gestion - Arthur Online](../EMPRESAS/08%20Calderbrook%20Lettings%20and%20Estates%20-%20Reino%20Unido/DATOS/Gestion%20-%20Arthur%20Online) | Arthur Online | Upload | 6 | 568 | €57 |
+| [Mantenimiento - Fixflo](../EMPRESAS/08%20Calderbrook%20Lettings%20and%20Estates%20-%20Reino%20Unido/DATOS/Mantenimiento%20-%20Fixflo) | Fixflo | Upload | 37 | 158 | €16 |
+| **All** | | | **1,565** | **7,046** | **€705** |
 
 Notes:
 
-- **No Talonic connector** for Banco - Aire Valley y Pennine Mutual: their files go to folders of the company SharePoint, the way small companies keep exports, and come in through the SharePoint connector.
-- **Big table**: `General Ledger Detail Jun-Nov 2026.xlsx` in Contabilidad - Xero has 11,426 rows (≈ 450 pages, €45, if read as a document).
-- **Correo - Outlook**: 672 messages from 4 mailboxes (accounts@calderbrook-estates.co.uk, lettings@calderbrook-estates.co.uk, propertymanagement@calderbrook-estates.co.uk, sales@calderbrook-estates.co.uk); each becomes a folder of the test mailbox.
-- **Big table**: `rent_transactions.csv` in Gestion - Arthur Online has 7,405 rows (≈ 380 pages, €38, if read as a document).
-- **Mantenimiento - Fixflo**: its 35 files that are not tables (PDF and others) go to SharePoint › Mantenimiento - Fixflo.
+- **Big table**: `General Ledger Detail Jun-Nov 2026.xlsx` in Contabilidad - Xero has 11,426 rows (≈ 450 pages, €45).
+- **Correo - Outlook**: 672 messages from 4 mailboxes (accounts@calderbrook-estates.co.uk, lettings@calderbrook-estates.co.uk, propertymanagement@calderbrook-estates.co.uk, sales@calderbrook-estates.co.uk).
+- **Big table**: `rent_transactions.csv` in Gestion - Arthur Online has 7,405 rows (≈ 380 pages, €38).
 
-SQL login for this company: user `c08_reader` (read-only, sees only these databases: `c08_contabilidad_xero`, `c08_gestion_arthur_online`, `c08_mantenimiento_fixflo`). Password: from whoever ran `sql_load.py`.
+From the repository root, with the workspace's API key in `TALONIC_API_KEY` (see the [guide](README.md)):
+
+```bash
+python3 onboarding/scripts/connect.py --company 08 --list
+python3 onboarding/scripts/connect.py --company 08 --cheapest --dry-run
+python3 onboarding/scripts/connect.py --company 08 --cheapest
+```
 
 ## 3. Start small
 
-Ingesting everything costs about **€705** at real-time rates (€352 in batch), by the estimate in the guide. Connect only what the first questions need:
+Ingesting everything costs about **€705** at real-time rates (€352 in batch), by the estimate in the guide. Start with the cheapest questions (`--cheapest`):
+
+| Question | Needs | Pages ≈ | Cost ≈ |
+|---|---|---:|---:|
+| [Q13](#q13) · Persona C — Daniel Hughes | Mantenimiento - Fixflo | 158 | €16 |
+| [Q14](#q14) · Sample question | Mantenimiento - Fixflo | 158 | €16 |
+| [Q03](#q03) · Sample question | Gestion - Arthur Online | 568 | €57 |
+
+Then the questions each persona asks first, their wow moment (`--first`):
 
 | Question | Needs | Pages ≈ | Cost ≈ |
 |---|---|---:|---:|
@@ -55,7 +67,7 @@ Ingesting everything costs about **€705** at real-time rates (€352 in batch)
 | [Q09](#q09) · Persona B — Gareth Lloyd | Banco - Aire Valley y Pennine Mutual, Gestion - Arthur Online | 654 | €65 |
 | [Q13](#q13) · Persona C — Daniel Hughes | Mantenimiento - Fixflo | 158 | €16 |
 
-Cheaper still: load mail from one month only (`mail_import.py --since`), copy only the sources a question needs (`upload_files.py --only`), and leave big tables out of the first ingest.
+Cheaper still: `--batch` halves the price (results within 48 hours), `--since 2026-11-01` sends mail from that day on only, and `--question Q07` connects just what one question needs.
 
 ## 4. Ask the agent
 

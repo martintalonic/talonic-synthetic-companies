@@ -11,9 +11,9 @@
 | Employees · currency | 50 · EUR |
 | Documents written in | Spanish, Catalan |
 | Data period · "today" | Jun – Nov 2026 · 2026-12-07 |
-| Office tools | Google Workspace |
+| Office tools (fictional) | Google Workspace |
 
-Sign up as one of these people (their org chart: [`organigrama_y_personas.md`](../EMPRESAS/10%20Almacenes%20Garbi%20Distribucion%20-%20Espana/_CONTROL/organigrama_y_personas.md)):
+Create a new Talonic workspace with the company name, signed up as one of these people. They are fictional, so use an email you control, such as a `+` alias of your own (`you+almacenes@yourcompany.com`). Their org chart: [`organigrama_y_personas.md`](../EMPRESAS/10%20Almacenes%20Garbi%20Distribucion%20-%20Espana/_CONTROL/organigrama_y_personas.md).
 
 | | Person | Access | Connects first | First question (the wow moment) | Must not see |
 |---|---|---|---|---|---|
@@ -23,35 +23,47 @@ Sign up as one of these people (their org chart: [`organigrama_y_personas.md`](.
 
 ## 2. Connect the sources
 
-Each folder of the export needs a real home before Talonic can connect it. Section 3 of the [onboarding guide](README.md) explains the accounts and the scripts.
+Nothing real stands behind these systems, so [`connect.py`](scripts/connect.py) stands in for the connectors: each folder of the export becomes a Talonic source with the same name, and its files are uploaded into it. The *real customer* column says which connector the company would use if it existed.
 
-| Source in the export | Lives in | Talonic connector | Load with | Files | Pages ≈ | Full ingest ≈ |
-|---|---|---|---|---:|---:|---:|
-| [Banco y TPV](../EMPRESAS/10%20Almacenes%20Garbi%20Distribucion%20-%20Espana/DATOS/Banco%20y%20TPV) | Google Drive › Banco y TPV | Google Drive | `upload_files.py` (rclone) | 19 | 89 | €8.90 |
-| [Contabilidad - Holded](../EMPRESAS/10%20Almacenes%20Garbi%20Distribucion%20-%20Espana/DATOS/Contabilidad%20-%20Holded) | SQL database `c10_contabilidad_holded` | SQL database | `sql_load.py` | 8 | 1,059 | €106 |
-| [Correo - Gmail](../EMPRESAS/10%20Almacenes%20Garbi%20Distribucion%20-%20Espana/DATOS/Correo%20-%20Gmail) | Gmail mailbox | Gmail | `mail_import.py` | 4 | 4,548 | €455 |
-| [Facturacion - Verifactu](../EMPRESAS/10%20Almacenes%20Garbi%20Distribucion%20-%20Espana/DATOS/Facturacion%20-%20Verifactu) | Google Drive › Facturacion - Verifactu | Google Drive | `upload_files.py` (rclone) | 1,225 | 6,667 | €667 |
-| [Marketplace - Amazon](../EMPRESAS/10%20Almacenes%20Garbi%20Distribucion%20-%20Espana/DATOS/Marketplace%20-%20Amazon) | Google Drive › Marketplace - Amazon | Google Drive | `upload_files.py` (rclone) | 95 | 1,707 | €171 |
-| [Tienda - PrestaShop](../EMPRESAS/10%20Almacenes%20Garbi%20Distribucion%20-%20Espana/DATOS/Tienda%20-%20PrestaShop) | SQL database `c10_tienda_prestashop` | SQL database | `sql_load.py` | 903 | 3,137 | €314 |
-| [Transportistas](../EMPRESAS/10%20Almacenes%20Garbi%20Distribucion%20-%20Espana/DATOS/Transportistas) | Google Drive › Transportistas | Google Drive | `upload_files.py` (rclone) | 650 | 6,876 | €688 |
-| **All** | | | | | **24,083** | **€2,408** |
+| Source (folder of the export) | System | Real customer | Documents | Pages ≈ | Full ingest ≈ |
+|---|---|---|---:|---:|---:|
+| [Banco y TPV](../EMPRESAS/10%20Almacenes%20Garbi%20Distribucion%20-%20Espana/DATOS/Banco%20y%20TPV) | Banc Mediterrani d'Empreses (fictional) | Upload | 19 | 89 | €8.90 |
+| [Contabilidad - Holded](../EMPRESAS/10%20Almacenes%20Garbi%20Distribucion%20-%20Espana/DATOS/Contabilidad%20-%20Holded) | Holded | Upload | 8 | 1,059 | €106 |
+| [Correo - Gmail](../EMPRESAS/10%20Almacenes%20Garbi%20Distribucion%20-%20Espana/DATOS/Correo%20-%20Gmail) | Google Workspace | Gmail | 2,749 | 4,548 | €455 |
+| [Facturacion - Verifactu](../EMPRESAS/10%20Almacenes%20Garbi%20Distribucion%20-%20Espana/DATOS/Facturacion%20-%20Verifactu) | Holded (Verifactu-compliant invoicing system) | Upload | 1,225 | 6,667 | €667 |
+| [Marketplace - Amazon](../EMPRESAS/10%20Almacenes%20Garbi%20Distribucion%20-%20Espana/DATOS/Marketplace%20-%20Amazon) | Amazon Seller Central | Upload | 95 | 1,707 | €171 |
+| [Tienda - PrestaShop](../EMPRESAS/10%20Almacenes%20Garbi%20Distribucion%20-%20Espana/DATOS/Tienda%20-%20PrestaShop) | PrestaShop 8 (B2B shop) | Upload | 903 | 3,137 | €314 |
+| [Transportistas](../EMPRESAS/10%20Almacenes%20Garbi%20Distribucion%20-%20Espana/DATOS/Transportistas) | Each carrier's customer portal | Upload | 650 | 6,876 | €688 |
+| **All** | | | **5,649** | **24,083** | **€2,408** |
 
 Notes:
 
-- **No Talonic connector** for Banco y TPV, Facturacion - Verifactu, Marketplace - Amazon, Transportistas: their files go to folders of the company Google Drive, the way small companies keep exports, and come in through the Google Drive connector.
-- **Contabilidad - Holded**: its 2 files that are not tables (PDF and others) go to Google Drive › Contabilidad - Holded.
-- **Big table**: `Facturas de venta 2026-06 a 2026-11.xlsx` in Contabilidad - Holded has 6,438 rows (≈ 302 pages, €30, if read as a document).
-- **Big table**: `Libro diario 2026-06 a 2026-11.xlsx` in Contabilidad - Holded has 22,202 rows (≈ 700 pages, €70, if read as a document).
-- **Correo - Gmail**: 2,835 messages from 4 mailboxes (administracion@almacenesgarbi.com, atencioncliente@almacenesgarbi.com, compras@almacenesgarbi.com, pedidos@almacenesgarbi.com); each becomes a folder of the test mailbox.
-- **Big table**: `Registro de facturacion/Libro registro facturas expedidas 2026 (junio-noviembre).xlsx` in Facturacion - Verifactu has 6,438 rows (≈ 388 pages, €39, if read as a document).
-- **Tienda - PrestaShop**: its 896 files that are not tables (PDF and others) go to Google Drive › Tienda - PrestaShop.
-- **Big table**: `Exportaciones/ps_order_detail_2026-12-07.csv` in Tienda - PrestaShop has 20,347 rows (≈ 1,866 pages, €187, if read as a document).
+- **Banco y TPV**: 6 files (.vtt, .ofx, .n43, .se) go in as text.
+- **Big table**: `Facturas de venta 2026-06 a 2026-11.xlsx` in Contabilidad - Holded has 6,438 rows (≈ 302 pages, €30).
+- **Big table**: `Libro diario 2026-06 a 2026-11.xlsx` in Contabilidad - Holded has 22,202 rows (≈ 700 pages, €70).
+- **Correo - Gmail**: 2,749 messages from 4 mailboxes (administracion@almacenesgarbi.com, atencioncliente@almacenesgarbi.com, compras@almacenesgarbi.com, pedidos@almacenesgarbi.com); 2,749 messages come out of Google Takeout .mbox files as .eml; 86 copies of a message already sent are left out.
+- **Big table**: `Registro de facturacion/Libro registro facturas expedidas 2026 (junio-noviembre).xlsx` in Facturacion - Verifactu has 6,438 rows (≈ 388 pages, €39).
+- **Big table**: `Exportaciones/ps_order_detail_2026-12-07.csv` in Tienda - PrestaShop has 20,347 rows (≈ 1,866 pages, €187).
 
-SQL login for this company: user `c10_reader` (read-only, sees only these databases: `c10_contabilidad_holded`, `c10_tienda_prestashop`). Password: from whoever ran `sql_load.py`.
+From the repository root, with the workspace's API key in `TALONIC_API_KEY` (see the [guide](README.md)):
+
+```bash
+python3 onboarding/scripts/connect.py --company 10 --list
+python3 onboarding/scripts/connect.py --company 10 --cheapest --dry-run
+python3 onboarding/scripts/connect.py --company 10 --cheapest
+```
 
 ## 3. Start small
 
-Ingesting everything costs about **€2,408** at real-time rates (€1,204 in batch), by the estimate in the guide. Connect only what the first questions need:
+Ingesting everything costs about **€2,408** at real-time rates (€1,204 in batch), by the estimate in the guide. Start with the cheapest questions (`--cheapest`):
+
+| Question | Needs | Pages ≈ | Cost ≈ |
+|---|---|---:|---:|
+| [Q18](#q18) · Sample question | Banco y TPV | 89 | €8.90 |
+| [Q09](#q09) · Sample question | Contabilidad - Holded | 1,059 | €106 |
+| [Q14](#q14) · Sample question | Contabilidad - Holded | 1,059 | €106 |
+
+Then the questions each persona asks first, their wow moment (`--first`):
 
 | Question | Needs | Pages ≈ | Cost ≈ |
 |---|---|---:|---:|
@@ -59,7 +71,7 @@ Ingesting everything costs about **€2,408** at real-time rates (€1,204 in ba
 | [Q03](#q03) · Persona B — Marc Roca | Marketplace - Amazon, Tienda - PrestaShop, Transportistas | 11,720 | €1,172 |
 | [Q04](#q04) · Persona C — Xavier Bosch | Contabilidad - Holded, Correo - Gmail, Facturacion - Verifactu | 12,274 | €1,227 |
 
-Cheaper still: load mail from one month only (`mail_import.py --since`), copy only the sources a question needs (`upload_files.py --only`), and leave big tables out of the first ingest.
+Cheaper still: `--batch` halves the price (results within 48 hours), `--since 2026-11-01` sends mail from that day on only, and `--question Q07` connects just what one question needs.
 
 ## 4. Ask the agent
 

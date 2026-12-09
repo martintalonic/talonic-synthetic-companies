@@ -11,9 +11,9 @@
 | Employees · currency | 300 · PLN |
 | Documents written in | Polish |
 | Data period · "today" | Jun – Nov 2026 · 2026-12-07 |
-| Office tools | Microsoft 365 |
+| Office tools (fictional) | Microsoft 365 |
 
-Sign up as one of these people (their org chart: [`organigrama_y_personas.md`](../EMPRESAS/05%20Wislotrans%20Logistyka%20-%20Polonia/_CONTROL/organigrama_y_personas.md)):
+Create a new Talonic workspace with the company name, signed up as one of these people. They are fictional, so use an email you control, such as a `+` alias of your own (`you+wislotrans@yourcompany.com`). Their org chart: [`organigrama_y_personas.md`](../EMPRESAS/05%20Wislotrans%20Logistyka%20-%20Polonia/_CONTROL/organigrama_y_personas.md).
 
 | | Person | Access | Connects first | First question (the wow moment) | Must not see |
 |---|---|---|---|---|---|
@@ -23,32 +23,45 @@ Sign up as one of these people (their org chart: [`organigrama_y_personas.md`](.
 
 ## 2. Connect the sources
 
-Each folder of the export needs a real home before Talonic can connect it. Section 3 of the [onboarding guide](README.md) explains the accounts and the scripts.
+Nothing real stands behind these systems, so [`connect.py`](scripts/connect.py) stands in for the connectors: each folder of the export becomes a Talonic source with the same name, and its files are uploaded into it. The *real customer* column says which connector the company would use if it existed.
 
-| Source in the export | Lives in | Talonic connector | Load with | Files | Pages ≈ | Full ingest ≈ |
-|---|---|---|---|---:|---:|---:|
-| [Archivos - Serwer plików](../EMPRESAS/05%20Wislotrans%20Logistyka%20-%20Polonia/DATOS/Archivos%20-%20Serwer%20plik%C3%B3w) | SharePoint › Archivos - Serwer plików | SharePoint | `upload_files.py` (rclone) | 134 | 205 | €20 |
-| [Combustible y peajes](../EMPRESAS/05%20Wislotrans%20Logistyka%20-%20Polonia/DATOS/Combustible%20y%20peajes) | SQL database `c05_combustible_y_peajes` | SQL database | `sql_load.py` | 12 | 252 | €25 |
-| [Correo - Outlook](../EMPRESAS/05%20Wislotrans%20Logistyka%20-%20Polonia/DATOS/Correo%20-%20Outlook) | Outlook mailbox (Microsoft 365) | Outlook | `mail_import.py` | 716 | 1,341 | €134 |
-| [ERP - Comarch Optima](../EMPRESAS/05%20Wislotrans%20Logistyka%20-%20Polonia/DATOS/ERP%20-%20Comarch%20Optima) | SQL database `c05_erp_comarch_optima` | SQL database | `sql_load.py` | 20 | 180 | €18 |
-| [Escaneos - CMR POD](../EMPRESAS/05%20Wislotrans%20Logistyka%20-%20Polonia/DATOS/Escaneos%20-%20CMR%20POD) | SharePoint › Escaneos - CMR POD | SharePoint | `upload_files.py` (rclone) | 614 | 3,287 | €329 |
-| [Facturacion - KSeF](../EMPRESAS/05%20Wislotrans%20Logistyka%20-%20Polonia/DATOS/Facturacion%20-%20KSeF) | SharePoint › Facturacion - KSeF | SharePoint | `upload_files.py` (rclone) | 793 | 2,056 | €206 |
-| [GPS - Lokator](../EMPRESAS/05%20Wislotrans%20Logistyka%20-%20Polonia/DATOS/GPS%20-%20Lokator) | SQL database `c05_gps_lokator` | SQL database | `sql_load.py` | 12 | 912 | €91 |
-| [TMS - KursPlan](../EMPRESAS/05%20Wislotrans%20Logistyka%20-%20Polonia/DATOS/TMS%20-%20KursPlan) | SQL database `c05_tms_kursplan` | SQL database | `sql_load.py` | 7 | 1,071 | €107 |
-| **All** | | | | | **9,304** | **€930** |
+| Source (folder of the export) | System | Real customer | Documents | Pages ≈ | Full ingest ≈ |
+|---|---|---|---:|---:|---:|
+| [Archivos - Serwer plików](../EMPRESAS/05%20Wislotrans%20Logistyka%20-%20Polonia/DATOS/Archivos%20-%20Serwer%20plik%C3%B3w) | Windows file server | Upload | 134 | 205 | €20 |
+| [Combustible y peajes](../EMPRESAS/05%20Wislotrans%20Logistyka%20-%20Polonia/DATOS/Combustible%20y%20peajes) | PaliwoNet fuel cards, EuroMyto / e-TOLL | Upload | 12 | 252 | €25 |
+| [Correo - Outlook](../EMPRESAS/05%20Wislotrans%20Logistyka%20-%20Polonia/DATOS/Correo%20-%20Outlook) | Microsoft 365 | Outlook | 714 | 1,341 | €134 |
+| [ERP - Comarch Optima](../EMPRESAS/05%20Wislotrans%20Logistyka%20-%20Polonia/DATOS/ERP%20-%20Comarch%20Optima) | Comarch ERP Optima | Upload | 20 | 180 | €18 |
+| [Escaneos - CMR POD](../EMPRESAS/05%20Wislotrans%20Logistyka%20-%20Polonia/DATOS/Escaneos%20-%20CMR%20POD) | Office scanner and drivers' phones | Upload | 614 | 3,287 | €329 |
+| [Facturacion - KSeF](../EMPRESAS/05%20Wislotrans%20Logistyka%20-%20Polonia/DATOS/Facturacion%20-%20KSeF) | KSeF (national e-invoicing) | Upload | 793 | 2,056 | €206 |
+| [GPS - Lokator](../EMPRESAS/05%20Wislotrans%20Logistyka%20-%20Polonia/DATOS/GPS%20-%20Lokator) | Lokator GPS telematics | Upload | 12 | 912 | €91 |
+| [TMS - KursPlan](../EMPRESAS/05%20Wislotrans%20Logistyka%20-%20Polonia/DATOS/TMS%20-%20KursPlan) | KursPlan TMS (SaaS) | Upload | 7 | 1,071 | €107 |
+| **All** | | | **2,306** | **9,304** | **€930** |
 
 Notes:
 
-- **No Talonic connector** for Archivos - Serwer plików, Escaneos - CMR POD, Facturacion - KSeF: their files go to folders of the company SharePoint, the way small companies keep exports, and come in through the SharePoint connector.
-- **Correo - Outlook**: 716 messages from 3 mailboxes (k.nowak@wislotrans-poznan.pl, rozliczenia@wislotrans-poznan.pl, spedycja@wislotrans-poznan.pl); each becomes a folder of the test mailbox.
-- **Big table**: `kursy_2026-06_2026-11.csv` in TMS - KursPlan has 5,185 rows (≈ 307 pages, €31, if read as a document).
-- **Big table**: `zlecenia_2026-06_2026-11.csv` in TMS - KursPlan has 5,416 rows (≈ 694 pages, €69, if read as a document).
+- **Correo - Outlook**: 714 messages from 3 mailboxes (k.nowak@wislotrans-poznan.pl, rozliczenia@wislotrans-poznan.pl, spedycja@wislotrans-poznan.pl); 2 copies of a message already sent are left out.
+- **Big table**: `kursy_2026-06_2026-11.csv` in TMS - KursPlan has 5,185 rows (≈ 307 pages, €31).
+- **Big table**: `zlecenia_2026-06_2026-11.csv` in TMS - KursPlan has 5,416 rows (≈ 694 pages, €69).
 
-SQL login for this company: user `c05_reader` (read-only, sees only these databases: `c05_combustible_y_peajes`, `c05_erp_comarch_optima`, `c05_gps_lokator`, `c05_tms_kursplan`). Password: from whoever ran `sql_load.py`.
+From the repository root, with the workspace's API key in `TALONIC_API_KEY` (see the [guide](README.md)):
+
+```bash
+python3 onboarding/scripts/connect.py --company 05 --list
+python3 onboarding/scripts/connect.py --company 05 --cheapest --dry-run
+python3 onboarding/scripts/connect.py --company 05 --cheapest
+```
 
 ## 3. Start small
 
-Ingesting everything costs about **€930** at real-time rates (€465 in batch), by the estimate in the guide. Connect only what the first questions need:
+Ingesting everything costs about **€930** at real-time rates (€465 in batch), by the estimate in the guide. Start with the cheapest questions (`--cheapest`):
+
+| Question | Needs | Pages ≈ | Cost ≈ |
+|---|---|---:|---:|
+| [Q06](#q06) · Sample question | ERP - Comarch Optima | 180 | €18 |
+| [Q15](#q15) · Sample question | TMS - KursPlan | 1,071 | €107 |
+| [Q16](#q16) · Persona A — Ewa Szymańska | TMS - KursPlan | 1,071 | €107 |
+
+Then the questions each persona asks first, their wow moment (`--first`):
 
 | Question | Needs | Pages ≈ | Cost ≈ |
 |---|---|---:|---:|
@@ -57,7 +70,7 @@ Ingesting everything costs about **€930** at real-time rates (€465 in batch)
 | [Q03](#q03) · Persona B — Tomasz Wójcik | GPS - Lokator, TMS - KursPlan | 1,983 | €198 |
 | [Q04](#q04) · Persona C — Krzysztof Nowak | Combustible y peajes, ERP - Comarch Optima, Facturacion - KSeF, TMS - KursPlan | 3,559 | €356 |
 
-Cheaper still: load mail from one month only (`mail_import.py --since`), copy only the sources a question needs (`upload_files.py --only`), and leave big tables out of the first ingest.
+Cheaper still: `--batch` halves the price (results within 48 hours), `--since 2026-11-01` sends mail from that day on only, and `--question Q07` connects just what one question needs.
 
 ## 4. Ask the agent
 

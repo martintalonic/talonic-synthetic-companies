@@ -11,9 +11,9 @@
 | Employees · currency | 250 · EUR |
 | Documents written in | German |
 | Data period · "today" | Jun – Nov 2026 · 2026-11-30 |
-| Office tools | Microsoft 365 |
+| Office tools (fictional) | Microsoft 365 |
 
-Sign up as one of these people (their org chart: [`organigrama_y_personas.md`](../EMPRESAS/02%20Kleinert%20Vogt%20Praezisionsteile%20-%20Alemania/_CONTROL/organigrama_y_personas.md)):
+Create a new Talonic workspace with the company name, signed up as one of these people. They are fictional, so use an email you control, such as a `+` alias of your own (`you+kleinert@yourcompany.com`). Their org chart: [`organigrama_y_personas.md`](../EMPRESAS/02%20Kleinert%20Vogt%20Praezisionsteile%20-%20Alemania/_CONTROL/organigrama_y_personas.md).
 
 | | Person | Access | Connects first | First question (the wow moment) | Must not see |
 |---|---|---|---|---|---|
@@ -23,35 +23,47 @@ Sign up as one of these people (their org chart: [`organigrama_y_personas.md`](.
 
 ## 2. Connect the sources
 
-Each folder of the export needs a real home before Talonic can connect it. Section 3 of the [onboarding guide](README.md) explains the accounts and the scripts.
+Nothing real stands behind these systems, so [`connect.py`](scripts/connect.py) stands in for the connectors: each folder of the export becomes a Talonic source with the same name, and its files are uploaded into it. The *real customer* column says which connector the company would use if it existed.
 
-| Source in the export | Lives in | Talonic connector | Load with | Files | Pages ≈ | Full ingest ≈ |
-|---|---|---|---|---:|---:|---:|
-| [Archivos - SharePoint](../EMPRESAS/02%20Kleinert%20Vogt%20Praezisionsteile%20-%20Alemania/DATOS/Archivos%20-%20SharePoint) | SharePoint | SharePoint | `upload_files.py` (rclone) | 430 | 769 | €77 |
-| [CRM - HubSpot](../EMPRESAS/02%20Kleinert%20Vogt%20Praezisionsteile%20-%20Alemania/DATOS/CRM%20-%20HubSpot) | SQL database `c02_crm_hubspot` | SQL database | `sql_load.py` | 4 | 209 | €21 |
-| [Contabilidad - DATEV](../EMPRESAS/02%20Kleinert%20Vogt%20Praezisionsteile%20-%20Alemania/DATOS/Contabilidad%20-%20DATEV) | SQL database `c02_contabilidad_datev` | SQL database | `sql_load.py` | 50 | 1,189 | €119 |
-| [Correo - Outlook](../EMPRESAS/02%20Kleinert%20Vogt%20Praezisionsteile%20-%20Alemania/DATOS/Correo%20-%20Outlook) | Outlook mailbox (Microsoft 365) | Outlook | `mail_import.py` | 1,156 | 2,372 | €237 |
-| [ERP - SAP Business One](../EMPRESAS/02%20Kleinert%20Vogt%20Praezisionsteile%20-%20Alemania/DATOS/ERP%20-%20SAP%20Business%20One) | SQL database `c02_erp_sap_business_one` | SQL database | `sql_load.py` | 22 | 1,854 | €185 |
-| [Facturacion - XRechnung ZUGFeRD](../EMPRESAS/02%20Kleinert%20Vogt%20Praezisionsteile%20-%20Alemania/DATOS/Facturacion%20-%20XRechnung%20ZUGFeRD) | SharePoint › Facturacion - XRechnung ZUGFeRD | SharePoint | `upload_files.py` (rclone) | 667 | 1,523 | €152 |
-| [RRHH - Personio](../EMPRESAS/02%20Kleinert%20Vogt%20Praezisionsteile%20-%20Alemania/DATOS/RRHH%20-%20Personio) | SQL database `c02_rrhh_personio` | SQL database | `sql_load.py` | 3 | 234 | €23 |
-| [Reuniones - Teams](../EMPRESAS/02%20Kleinert%20Vogt%20Praezisionsteile%20-%20Alemania/DATOS/Reuniones%20-%20Teams) | OneDrive › Recordings | OneDrive | `upload_files.py` (rclone) | 56 | 372 | €37 |
-| **All** | | | | | **8,522** | **€852** |
+| Source (folder of the export) | System | Real customer | Documents | Pages ≈ | Full ingest ≈ |
+|---|---|---|---:|---:|---:|
+| [Archivos - SharePoint](../EMPRESAS/02%20Kleinert%20Vogt%20Praezisionsteile%20-%20Alemania/DATOS/Archivos%20-%20SharePoint) | SharePoint | SharePoint | 430 | 769 | €77 |
+| [CRM - HubSpot](../EMPRESAS/02%20Kleinert%20Vogt%20Praezisionsteile%20-%20Alemania/DATOS/CRM%20-%20HubSpot) | HubSpot | HubSpot | 4 | 209 | €21 |
+| [Contabilidad - DATEV](../EMPRESAS/02%20Kleinert%20Vogt%20Praezisionsteile%20-%20Alemania/DATOS/Contabilidad%20-%20DATEV) | DATEV accounting (chart of accounts SKR04) | Upload | 50 | 1,189 | €119 |
+| [Correo - Outlook](../EMPRESAS/02%20Kleinert%20Vogt%20Praezisionsteile%20-%20Alemania/DATOS/Correo%20-%20Outlook) | Microsoft 365 | Outlook | 973 | 2,372 | €237 |
+| [ERP - SAP Business One](../EMPRESAS/02%20Kleinert%20Vogt%20Praezisionsteile%20-%20Alemania/DATOS/ERP%20-%20SAP%20Business%20One) | SAP Business One | Upload | 22 | 1,854 | €185 |
+| [Facturacion - XRechnung ZUGFeRD](../EMPRESAS/02%20Kleinert%20Vogt%20Praezisionsteile%20-%20Alemania/DATOS/Facturacion%20-%20XRechnung%20ZUGFeRD) | E-invoice archive | Upload | 667 | 1,523 | €152 |
+| [RRHH - Personio](../EMPRESAS/02%20Kleinert%20Vogt%20Praezisionsteile%20-%20Alemania/DATOS/RRHH%20-%20Personio) | Personio | Upload | 3 | 234 | €23 |
+| [Reuniones - Teams](../EMPRESAS/02%20Kleinert%20Vogt%20Praezisionsteile%20-%20Alemania/DATOS/Reuniones%20-%20Teams) | Microsoft Teams | Microsoft Teams | 56 | 372 | €37 |
+| **All** | | | **2,205** | **8,522** | **€852** |
 
 Notes:
 
-- **No Talonic connector** for Facturacion - XRechnung ZUGFeRD: their files go to folders of the company SharePoint, the way small companies keep exports, and come in through the SharePoint connector.
-- **CRM - HubSpot**: Best: a free HubSpot portal, importing these CSVs (Import › Companies / Contacts / Deals) and connecting HubSpot. Fallback: the same tables in this SQL database.
-- **Correo - Outlook**: 1,156 messages from 8 mailboxes (florian.neumann@kv-praezision.de, joerg.hofmann@kv-praezision.de, katrin.wagner@kv-praezision.de, melanie.schroeder@kv-praezision.de, petra.lange@kv-praezision.de, rechnungseingang@kv-praezision.de, sabine.vogt@kv-praezision.de, thomas.becker@kv-praezision.de); each becomes a folder of the test mailbox.
-- **Big table**: `DLN1.csv` in ERP - SAP Business One has 11,418 rows (≈ 345 pages, €34, if read as a document).
-- **Big table**: `INV1.csv` in ERP - SAP Business One has 12,063 rows (≈ 383 pages, €38, if read as a document).
-- **Big table**: `RDR1.csv` in ERP - SAP Business One has 10,182 rows (≈ 320 pages, €32, if read as a document).
-- **Reuniones - Teams**: Teams keeps transcripts with real meetings, which cannot be imported. Teams saves recordings and transcripts in the organiser's OneDrive › Recordings, so they go there.
+- **Correo - Outlook**: 973 messages from 8 mailboxes (florian.neumann@kv-praezision.de, joerg.hofmann@kv-praezision.de, katrin.wagner@kv-praezision.de, melanie.schroeder@kv-praezision.de, petra.lange@kv-praezision.de, rechnungseingang@kv-praezision.de, sabine.vogt@kv-praezision.de, thomas.becker@kv-praezision.de); 183 copies of a message already sent are left out.
+- **Big table**: `DLN1.csv` in ERP - SAP Business One has 11,418 rows (≈ 345 pages, €34).
+- **Big table**: `INV1.csv` in ERP - SAP Business One has 12,063 rows (≈ 383 pages, €38).
+- **Big table**: `RDR1.csv` in ERP - SAP Business One has 10,182 rows (≈ 320 pages, €32).
+- **Reuniones - Teams**: 28 files (.vtt, .ofx, .n43, .se) go in as text.
 
-SQL login for this company: user `c02_reader` (read-only, sees only these databases: `c02_crm_hubspot`, `c02_contabilidad_datev`, `c02_erp_sap_business_one`, `c02_rrhh_personio`). Password: from whoever ran `sql_load.py`.
+From the repository root, with the workspace's API key in `TALONIC_API_KEY` (see the [guide](README.md)):
+
+```bash
+python3 onboarding/scripts/connect.py --company 02 --list
+python3 onboarding/scripts/connect.py --company 02 --cheapest --dry-run
+python3 onboarding/scripts/connect.py --company 02 --cheapest
+```
 
 ## 3. Start small
 
-Ingesting everything costs about **€852** at real-time rates (€426 in batch), by the estimate in the guide. Connect only what the first questions need:
+Ingesting everything costs about **€852** at real-time rates (€426 in batch), by the estimate in the guide. Start with the cheapest questions (`--cheapest`):
+
+| Question | Needs | Pages ≈ | Cost ≈ |
+|---|---|---:|---:|
+| [Q14](#q14) · Sample question | RRHH - Personio | 234 | €23 |
+| [Q03](#q03) · Sample question | Archivos - SharePoint | 769 | €77 |
+| [Q07](#q07) · Persona B — Melanie Schröder | Contabilidad - DATEV | 1,189 | €119 |
+
+Then the questions each persona asks first, their wow moment (`--first`):
 
 | Question | Needs | Pages ≈ | Cost ≈ |
 |---|---|---:|---:|
@@ -59,7 +71,7 @@ Ingesting everything costs about **€852** at real-time rates (€426 in batch)
 | [Q06](#q06) · Persona B — Melanie Schröder | ERP - SAP Business One, Facturacion - XRechnung ZUGFeRD | 3,377 | €338 |
 | [Q13](#q13) · Persona C — Florian Neumann | Archivos - SharePoint, ERP - SAP Business One | 2,623 | €262 |
 
-Cheaper still: load mail from one month only (`mail_import.py --since`), copy only the sources a question needs (`upload_files.py --only`), and leave big tables out of the first ingest.
+Cheaper still: `--batch` halves the price (results within 48 hours), `--since 2026-11-01` sends mail from that day on only, and `--question Q07` connects just what one question needs.
 
 ## 4. Ask the agent
 

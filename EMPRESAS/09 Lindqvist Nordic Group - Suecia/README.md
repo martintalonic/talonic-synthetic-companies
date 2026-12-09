@@ -62,6 +62,6 @@ Each folder in [`DATOS/`](DATOS) is one system, holding what that system exports
 - [`_CONTROL/trampas_consolidacion.md`](_CONTROL/trampas_consolidacion.md), [`_CONTROL/trampas_intercompany.md`](_CONTROL/trampas_intercompany.md) — the traps hidden in the data (in Spanish).
 - [`_CONTROL/preguntas_y_respuestas.md`](_CONTROL/preguntas_y_respuestas.md) — test questions with their exact answers (in Spanish).
 - [`_CONTROL/organigrama_y_personas.md`](_CONTROL/organigrama_y_personas.md) — org chart and the people who work there.
-- [`onboarding/09-lindqvist-nordic-group.md`](../../onboarding/09-lindqvist-nordic-group.md) — onboarding card in English: who signs up, where each source lives and how to connect it, what ingesting it costs, and the test questions with their expected answers.
+- [`onboarding/09-lindqvist-nordic-group.md`](../../onboarding/09-lindqvist-nordic-group.md) — onboarding card in English: who signs up, how to connect the sources and what ingesting them costs, and the test questions with their expected answers.
 
 [Project dashboard](https://claude.ai/artifact/PpebvXWSJnwJcGGEsLqB5x) · [All ten companies](../../README.md)
