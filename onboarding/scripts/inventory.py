@@ -1,0 +1,196 @@
+#!/usr/bin/env python3
+"""Measure every source of the ten companies: files, size, pages and table rows.
+
+Talonic charges ingestion per page (talonic_get_pricing: EUR 0.10 per page in real
+time, half in batch). This script counts what a full ingest of each source would
+be, so a tester can pick a small, cheap slice first.
+
+How pages are counted (an estimate, not Talonic's own rule):
+  PDF                    its real page count
+  EML / MBOX message     1 page for the mail + the pages of each attachment (a message
+                         exported twice, as .eml and in a Takeout .mbox, counts once)
+  JPG / JPEG             1 page
+  CSV, XLSX, XML, JSON,  extracted text / 3,000 characters (a dense printed page),
+  DOCX, VTT, TXT, OFX…   at least 1 per file
+  OPUS (voice notes)     not counted as pages: listed as audio files
+
+Usage:  python3 onboarding/scripts/inventory.py   (from the repository root)
+Writes: onboarding/inventory.json
+"""
+import csv
+import email
+import io
+import json
+import mailbox
+import math
+import re
+import sys
+import urllib.parse
+import zipfile
+from email import policy
+from pathlib import Path
+
+import openpyxl
+from pypdf import PdfReader
+
+ROOT = Path(__file__).resolve().parents[2]
+EMP = ROOT / "EMPRESAS"
+CHARS_PER_PAGE = 3000
+BIG_TABLE_ROWS = 5000
+
+csv.field_size_limit(sys.maxsize)
+
+
+def text_pages(n_chars):
+    return max(1, math.ceil(n_chars / CHARS_PER_PAGE))
+
+
+def pdf_pages(data):
+    try:
+        return len(PdfReader(io.BytesIO(data)).pages)
+    except Exception:
+        return 1
+
+
+def xlsx_stats(data):
+    """(rows, chars) over every sheet."""
+    rows = chars = 0
+    try:
+        wb = openpyxl.load_workbook(io.BytesIO(data), read_only=True, data_only=True)
+    except Exception:
+        return 0, len(data) // 4
+    for ws in wb.worksheets:
+        for r in ws.iter_rows(values_only=True):
+            vals = [v for v in r if v is not None and v != ""]
+            if vals:
+                rows += 1
+                chars += sum(len(str(v)) + 1 for v in vals)
+    return rows, chars
+
+
+def csv_stats(data):
+    txt = data.decode("utf-8-sig", errors="replace")
+    lines = [l for l in txt.splitlines() if l.strip()]
+    return max(0, len(lines) - 1), len(txt)
+
+
+def docx_chars(data):
+    try:
+        with zipfile.ZipFile(io.BytesIO(data)) as z:
+            xml = z.read("word/document.xml").decode("utf-8", errors="replace")
+        return len(re.sub(r"<[^>]+>", "", xml))
+    except Exception:
+        return len(data) // 4
+
+
+def file_stats(name, data):
+    """-> dict(pages, rows, chars, audio)."""
+    ext = name.lower().rsplit(".", 1)[-1] if "." in name else ""
+    if name.lower().endswith(".xml.p7m"):
+        ext = "xml"
+    if ext == "pdf":
+        return {"pages": pdf_pages(data)}
+    if ext in ("jpg", "jpeg", "png", "tif", "tiff"):
+        return {"pages": 1}
+    if ext == "opus":
+        return {"pages": 0, "audio": 1}
+    if ext == "xlsx":
+        rows, chars = xlsx_stats(data)
+        return {"pages": text_pages(chars), "rows": rows, "chars": chars}
+    if ext in ("csv", "tsv"):
+        rows, chars = csv_stats(data)
+        return {"pages": text_pages(chars), "rows": rows, "chars": chars}
+    if ext == "docx":
+        return {"pages": text_pages(docx_chars(data))}
+    if ext == "eml":
+        return eml_stats(data)
+    if ext == "p7m":
+        # signed envelope: the readable content is about the size of the file
+        inner = name[:-4].lower()
+        if inner.endswith(".pdf"):
+            return {"pages": max(1, len(data) // 60000)}
+        return {"pages": text_pages(len(data))}
+    # xml, json, vtt, txt, ofx, n43, se, mbox handled elsewhere
+    return {"pages": text_pages(len(data.decode("utf-8", errors="replace")))}
+
+
+SEEN_IDS = set()  # a mailbox exported twice (.eml and Takeout .mbox) is counted once
+
+
+def msg_stats(msg):
+    mid = (msg.get("Message-ID") or "").strip()
+    if mid and mid in SEEN_IDS:
+        return {"pages": 0, "messages": 0, "attachments": 0}
+    SEEN_IDS.add(mid)
+    pages, attach = 1, 0
+    for part in msg.walk():
+        fn = part.get_filename()
+        if not fn or part.is_multipart():
+            continue
+        payload = part.get_payload(decode=True) or b""
+        st = file_stats(fn, payload)
+        pages += st.get("pages", 0)
+        attach += 1
+    return {"pages": pages, "messages": 1, "attachments": attach}
+
+
+def eml_stats(data):
+    return msg_stats(email.message_from_bytes(data, policy=policy.default))
+
+
+def mbox_stats(path):
+    tot = {"pages": 0, "messages": 0, "attachments": 0}
+    for m in mailbox.mbox(str(path)):
+        st = msg_stats(email.message_from_bytes(m.as_bytes(), policy=policy.default))
+        for k in tot:
+            tot[k] += st[k]
+    return tot
+
+
+def sources(company_dir):
+    """Rows of the README's Sources table: (label, folder, system, connector)."""
+    out = []
+    for line in (company_dir / "README.md").read_text().splitlines():
+        m = re.match(r"^\| \[([^\]]+)\]\((DATOS/[^)]+)\) \| (.+?) \| .+? \| (.+?) \|$", line)
+        if m:
+            out.append((m.group(1), urllib.parse.unquote(m.group(2)), m.group(3), m.group(4)))
+    return out
+
+
+def main():
+    result = []
+    for cdir in sorted(p for p in EMP.iterdir() if re.match(r"^\d\d ", p.name)):
+        comp = {"id": cdir.name[:2], "folder": cdir.name, "sources": []}
+        for label, rel, system, connector in sources(cdir):
+            SEEN_IDS.clear()
+            folder = cdir / rel
+            src = {"source": label, "path": f"EMPRESAS/{cdir.name}/{rel}", "system": system,
+                   "connector": connector, "files": 0, "bytes": 0, "pages": 0, "messages": 0,
+                   "attachments": 0, "audio_files": 0, "table_rows": 0, "big_tables": [], "types": {}}
+            for f in sorted(folder.rglob("*")):
+                if not f.is_file() or f.name.startswith("."):
+                    continue
+                src["files"] += 1
+                src["bytes"] += f.stat().st_size
+                ext = f.suffix.lower().lstrip(".")
+                src["types"][ext] = src["types"].get(ext, 0) + 1
+                st = mbox_stats(f) if ext == "mbox" else file_stats(f.name, f.read_bytes())
+                src["pages"] += st.get("pages", 0)
+                src["messages"] += st.get("messages", 0)
+                src["attachments"] += st.get("attachments", 0)
+                src["audio_files"] += st.get("audio", 0)
+                if "rows" in st:
+                    src["table_rows"] += st["rows"]
+                    if st["rows"] >= BIG_TABLE_ROWS:
+                        src["big_tables"].append({"file": str(f.relative_to(folder)), "rows": st["rows"],
+                                                  "pages": st["pages"]})
+            comp["sources"].append(src)
+            print(f"{cdir.name[:2]} {label:45s} {src['files']:5d} files {src['pages']:6d} pages", flush=True)
+        result.append(comp)
+    out = ROOT / "onboarding" / "inventory.json"
+    out.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n")
+    print("wrote", out)
+
+
+if __name__ == "__main__":
+    main()

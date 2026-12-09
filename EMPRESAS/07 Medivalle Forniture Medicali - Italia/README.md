@@ -27,8 +27,8 @@ Each folder in [`DATOS/`](DATOS) is one system, holding what that system exports
 | [Archivos - Server](DATOS/Archivos%20-%20Server) | Company file server (Windows share) | 465 (PDF, XLSX, P7M) | Upload |
 | [Correo - Outlook](DATOS/Correo%20-%20Outlook) | Microsoft Outlook (Exchange) | 334 (EML) | Outlook |
 | [Correo - PEC](DATOS/Correo%20-%20PEC) | Certified email (PEC) | 79 (EML) | Upload |
-| [ERP - TeamSystem](DATOS/ERP%20-%20TeamSystem) | TeamSystem (ERP, warehouse, invoicing) | 7 (XLSX) | Microsoft Teams |
-| [Facturacion - FatturaPA SdI](DATOS/Facturacion%20-%20FatturaPA%20SdI) | SdI through the TeamSystem e-invoicing hub | 954 (XML, PDF, XML.P7M) | Microsoft Teams |
+| [ERP - TeamSystem](DATOS/ERP%20-%20TeamSystem) | TeamSystem (ERP, warehouse, invoicing) | 7 (XLSX) | Upload |
+| [Facturacion - FatturaPA SdI](DATOS/Facturacion%20-%20FatturaPA%20SdI) | SdI through the TeamSystem e-invoicing hub | 954 (XML, PDF, XML.P7M) | Upload |
 
 ### What each source holds
 
@@ -52,5 +52,6 @@ Each folder in [`DATOS/`](DATOS) is one system, holding what that system exports
 - [`_CONTROL/trampas_correo_gare.md`](_CONTROL/trampas_correo_gare.md), [`_CONTROL/trampas_facturacion.md`](_CONTROL/trampas_facturacion.md), [`_CONTROL/trampas_regulatorio.md`](_CONTROL/trampas_regulatorio.md) — the traps hidden in the data (in Spanish).
 - [`_CONTROL/preguntas_y_respuestas.md`](_CONTROL/preguntas_y_respuestas.md) — test questions with their exact answers (in Spanish).
 - [`_CONTROL/organigrama_y_personas.md`](_CONTROL/organigrama_y_personas.md) — org chart and the people who work there.
+- [`onboarding/07-medivalle-forniture-medicali.md`](../../onboarding/07-medivalle-forniture-medicali.md) — onboarding card in English: who signs up, where each source lives and how to connect it, what ingesting it costs, and the test questions with their expected answers.
 
 [Project dashboard](https://claude.ai/artifact/PpebvXWSJnwJcGGEsLqB5x) · [All ten companies](../../README.md)

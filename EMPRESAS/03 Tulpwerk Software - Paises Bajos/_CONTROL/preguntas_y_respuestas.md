@@ -157,7 +157,7 @@ Compensación por la caída del 09/06/2026 (49 minutos durante la planificación
 
 El 31/12/2026 (36 meses desde el 01/01/2024); sin aviso se renueva el 01/01/2027 por 12 meses. El plazo de preaviso (2 meses) venció el 31/10/2026. HubSpot dice 31/03/2027 y el CSM se lo repitió al cliente el 24/11.
 
-**Evidencia:** DocuSign `OF-2024-…` de Wachtpost, HubSpot companies/deals, Gmail eva@
+**Evidencia:** DocuSign `Orderformulier OF-2023-012 Wachtpost Beveiliging.pdf` (sobre de 2023), HubSpot companies/deals, Gmail eva@
 
 ## 18. ¿Modehuis Verbeek sigue siendo cliente?
 
@@ -167,7 +167,7 @@ Sí, contractualmente. Avisó la baja el 20/08/2026, después del límite del 31
 
 ## 19. ¿A qué empresas corresponde el cliente de Stripe «Zorgadministratie Utrechtse Heuvelrug B.V.» y cuánto se les facturó en el período?
 
-A tres fundaciones que en HubSpot son empresas distintas: Zonnehof Leersum (C008) EUR 25.168,97. Total EUR 25.168,97 con BTW, en un solo `cus_` y un solo deudor de Exact.
+A tres fundaciones que en HubSpot son empresas distintas: De Bremhorst (C007), Zonnehof Leersum (C008), Thuiszorg Heuvelrug (C009), con una suscripción anual cada una, en un solo `cus_` y un solo deudor de Exact. En el período: Zonnehof Leersum EUR 25.168,97 (De Bremhorst y Thuiszorg Heuvelrug no tuvieron factura: su renovación anual cae fuera de junio–noviembre). Total EUR 25.168,97 con BTW.
 
 **Evidencia:** Stripe subscriptions (tres suscripciones), HubSpot companies, Exact debiteuren
 

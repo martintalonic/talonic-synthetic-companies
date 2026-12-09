@@ -1,0 +1,1420 @@
+[
+ {
+  "id": "01",
+  "folder": "01 Brote Sur Comunicacion - Argentina",
+  "sources": [
+   {
+    "source": "Archivos - Google Drive",
+    "path": "EMPRESAS/01 Brote Sur Comunicacion - Argentina/DATOS/Archivos - Google Drive",
+    "system": "Drive / Google Sheets",
+    "connector": "Google Drive",
+    "files": 1417,
+    "bytes": 51869262,
+    "pages": 4224,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 21863,
+    "big_tables": [
+     {
+      "file": "Planillas/Horas por cliente.xlsx",
+      "rows": 10402,
+      "pages": 166
+     }
+    ],
+    "types": {
+     "pdf": 980,
+     "jpg": 101,
+     "jpeg": 26,
+     "xlsx": 296,
+     "docx": 14
+    }
+   },
+   {
+    "source": "Contabilidad - Colppy",
+    "path": "EMPRESAS/01 Brote Sur Comunicacion - Argentina/DATOS/Contabilidad - Colppy",
+    "system": "Colppy",
+    "connector": "Upload",
+    "files": 9,
+    "bytes": 305076,
+    "pages": 220,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 5787,
+    "big_tables": [],
+    "types": {
+     "xlsx": 9
+    }
+   },
+   {
+    "source": "Correo - Gmail",
+    "path": "EMPRESAS/01 Brote Sur Comunicacion - Argentina/DATOS/Correo - Gmail",
+    "system": "Google Workspace mail",
+    "connector": "Gmail",
+    "files": 2140,
+    "bytes": 123980956,
+    "pages": 5541,
+    "messages": 1965,
+    "attachments": 1087,
+    "audio_files": 0,
+    "table_rows": 0,
+    "big_tables": [],
+    "types": {
+     "mbox": 3,
+     "eml": 2137
+    }
+   },
+   {
+    "source": "Facturacion - ARCA",
+    "path": "EMPRESAS/01 Brote Sur Comunicacion - Argentina/DATOS/Facturacion - ARCA",
+    "system": "ARCA, the tax agency's online invoicing service (*Comprobantes en línea*)",
+    "connector": "Upload",
+    "files": 515,
+    "bytes": 13008656,
+    "pages": 1196,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 627,
+    "big_tables": [],
+    "types": {
+     "pdf": 511,
+     "xlsx": 4
+    }
+   },
+   {
+    "source": "Pagos - Mercado Pago",
+    "path": "EMPRESAS/01 Brote Sur Comunicacion - Argentina/DATOS/Pagos - Mercado Pago",
+    "system": "Mercado Pago",
+    "connector": "Upload",
+    "files": 23,
+    "bytes": 126151,
+    "pages": 53,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 699,
+    "big_tables": [],
+    "types": {
+     "csv": 23
+    }
+   },
+   {
+    "source": "Reuniones - Google Meet",
+    "path": "EMPRESAS/01 Brote Sur Comunicacion - Argentina/DATOS/Reuniones - Google Meet",
+    "system": "Google Meet",
+    "connector": "Google Drive (Meet saves its transcripts there)",
+    "files": 90,
+    "bytes": 3548237,
+    "pages": 214,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 0,
+    "big_tables": [],
+    "types": {
+     "docx": 90
+    }
+   }
+  ]
+ },
+ {
+  "id": "02",
+  "folder": "02 Kleinert Vogt Praezisionsteile - Alemania",
+  "sources": [
+   {
+    "source": "Archivos - SharePoint",
+    "path": "EMPRESAS/02 Kleinert Vogt Praezisionsteile - Alemania/DATOS/Archivos - SharePoint",
+    "system": "SharePoint",
+    "connector": "SharePoint",
+    "files": 430,
+    "bytes": 16984560,
+    "pages": 769,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 3438,
+    "big_tables": [],
+    "types": {
+     "xlsx": 103,
+     "pdf": 317,
+     "docx": 10
+    }
+   },
+   {
+    "source": "CRM - HubSpot",
+    "path": "EMPRESAS/02 Kleinert Vogt Praezisionsteile - Alemania/DATOS/CRM - HubSpot",
+    "system": "HubSpot",
+    "connector": "HubSpot",
+    "files": 4,
+    "bytes": 630246,
+    "pages": 209,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 2871,
+    "big_tables": [],
+    "types": {
+     "csv": 4
+    }
+   },
+   {
+    "source": "Contabilidad - DATEV",
+    "path": "EMPRESAS/02 Kleinert Vogt Praezisionsteile - Alemania/DATOS/Contabilidad - DATEV",
+    "system": "DATEV accounting (chart of accounts SKR04)",
+    "connector": "Upload",
+    "files": 50,
+    "bytes": 3548775,
+    "pages": 1189,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 15540,
+    "big_tables": [],
+    "types": {
+     "csv": 25,
+     "xlsx": 25
+    }
+   },
+   {
+    "source": "Correo - Outlook",
+    "path": "EMPRESAS/02 Kleinert Vogt Praezisionsteile - Alemania/DATOS/Correo - Outlook",
+    "system": "Microsoft 365",
+    "connector": "Outlook",
+    "files": 1156,
+    "bytes": 11337007,
+    "pages": 2372,
+    "messages": 973,
+    "attachments": 642,
+    "audio_files": 0,
+    "table_rows": 0,
+    "big_tables": [],
+    "types": {
+     "eml": 1156
+    }
+   },
+   {
+    "source": "ERP - SAP Business One",
+    "path": "EMPRESAS/02 Kleinert Vogt Praezisionsteile - Alemania/DATOS/ERP - SAP Business One",
+    "system": "SAP Business One",
+    "connector": "Upload",
+    "files": 22,
+    "bytes": 5566893,
+    "pages": 1854,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 57824,
+    "big_tables": [
+     {
+      "file": "DLN1.csv",
+      "rows": 11418,
+      "pages": 345
+     },
+     {
+      "file": "INV1.csv",
+      "rows": 12063,
+      "pages": 383
+     },
+     {
+      "file": "RDR1.csv",
+      "rows": 10182,
+      "pages": 320
+     }
+    ],
+    "types": {
+     "csv": 22
+    }
+   },
+   {
+    "source": "Facturacion - XRechnung ZUGFeRD",
+    "path": "EMPRESAS/02 Kleinert Vogt Praezisionsteile - Alemania/DATOS/Facturacion - XRechnung ZUGFeRD",
+    "system": "E-invoice archive",
+    "connector": "Upload",
+    "files": 667,
+    "bytes": 9010956,
+    "pages": 1523,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 0,
+    "big_tables": [],
+    "types": {
+     "pdf": 315,
+     "xml": 352
+    }
+   },
+   {
+    "source": "RRHH - Personio",
+    "path": "EMPRESAS/02 Kleinert Vogt Praezisionsteile - Alemania/DATOS/RRHH - Personio",
+    "system": "Personio",
+    "connector": "Upload",
+    "files": 3,
+    "bytes": 626600,
+    "pages": 234,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 5954,
+    "big_tables": [],
+    "types": {
+     "csv": 1,
+     "xlsx": 2
+    }
+   },
+   {
+    "source": "Reuniones - Teams",
+    "path": "EMPRESAS/02 Kleinert Vogt Praezisionsteile - Alemania/DATOS/Reuniones - Teams",
+    "system": "Microsoft Teams",
+    "connector": "Microsoft Teams",
+    "files": 56,
+    "bytes": 2060270,
+    "pages": 372,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 0,
+    "big_tables": [],
+    "types": {
+     "vtt": 28,
+     "docx": 28
+    }
+   }
+  ]
+ },
+ {
+  "id": "03",
+  "folder": "03 Tulpwerk Software - Paises Bajos",
+  "sources": [
+   {
+    "source": "Archivos - Google Drive",
+    "path": "EMPRESAS/03 Tulpwerk Software - Paises Bajos/DATOS/Archivos - Google Drive",
+    "system": "Google Drive",
+    "connector": "Google Drive",
+    "files": 89,
+    "bytes": 1166822,
+    "pages": 221,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 348,
+    "big_tables": [],
+    "types": {
+     "xlsx": 7,
+     "docx": 22,
+     "pdf": 60
+    }
+   },
+   {
+    "source": "CRM - HubSpot",
+    "path": "EMPRESAS/03 Tulpwerk Software - Paises Bajos/DATOS/CRM - HubSpot",
+    "system": "HubSpot Sales and Service Hub",
+    "connector": "HubSpot",
+    "files": 6,
+    "bytes": 396083,
+    "pages": 135,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 2211,
+    "big_tables": [],
+    "types": {
+     "csv": 6
+    }
+   },
+   {
+    "source": "Cobros - Stripe",
+    "path": "EMPRESAS/03 Tulpwerk Software - Paises Bajos/DATOS/Cobros - Stripe",
+    "system": "Stripe Billing",
+    "connector": "Upload",
+    "files": 226,
+    "bytes": 1217270,
+    "pages": 365,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 1512,
+    "big_tables": [],
+    "types": {
+     "pdf": 217,
+     "csv": 9
+    }
+   },
+   {
+    "source": "Contabilidad - Exact Online",
+    "path": "EMPRESAS/03 Tulpwerk Software - Paises Bajos/DATOS/Contabilidad - Exact Online",
+    "system": "Exact Online",
+    "connector": "Upload",
+    "files": 15,
+    "bytes": 364362,
+    "pages": 198,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 3604,
+    "big_tables": [],
+    "types": {
+     "pdf": 4,
+     "xlsx": 11
+    }
+   },
+   {
+    "source": "Contratos - DocuSign",
+    "path": "EMPRESAS/03 Tulpwerk Software - Paises Bajos/DATOS/Contratos - DocuSign",
+    "system": "DocuSign",
+    "connector": "Upload",
+    "files": 471,
+    "bytes": 4845815,
+    "pages": 1449,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 0,
+    "big_tables": [],
+    "types": {
+     "pdf": 471
+    }
+   },
+   {
+    "source": "Correo - Gmail",
+    "path": "EMPRESAS/03 Tulpwerk Software - Paises Bajos/DATOS/Correo - Gmail",
+    "system": "Google Workspace",
+    "connector": "Gmail",
+    "files": 540,
+    "bytes": 2256345,
+    "pages": 672,
+    "messages": 457,
+    "attachments": 103,
+    "audio_files": 0,
+    "table_rows": 0,
+    "big_tables": [],
+    "types": {
+     "mbox": 4,
+     "eml": 536
+    }
+   },
+   {
+    "source": "Llamadas de venta - Zoom",
+    "path": "EMPRESAS/03 Tulpwerk Software - Paises Bajos/DATOS/Llamadas de venta - Zoom",
+    "system": "Zoom cloud recordings",
+    "connector": "Upload",
+    "files": 34,
+    "bytes": 1130506,
+    "pages": 192,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 0,
+    "big_tables": [],
+    "types": {
+     "vtt": 17,
+     "docx": 17
+    }
+   },
+   {
+    "source": "Mensajería - Slack",
+    "path": "EMPRESAS/03 Tulpwerk Software - Paises Bajos/DATOS/Mensajería - Slack",
+    "system": "Slack (Business+)",
+    "connector": "Slack",
+    "files": 1203,
+    "bytes": 18639945,
+    "pages": 6842,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 0,
+    "big_tables": [],
+    "types": {
+     "json": 1203
+    }
+   }
+  ]
+ },
+ {
+  "id": "04",
+  "folder": "04 Delorme Vasseur Conseil - Francia",
+  "sources": [
+   {
+    "source": "Archivos - SharePoint",
+    "path": "EMPRESAS/04 Delorme Vasseur Conseil - Francia/DATOS/Archivos - SharePoint",
+    "system": "SharePoint",
+    "connector": "SharePoint",
+    "files": 144,
+    "bytes": 8402050,
+    "pages": 819,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 0,
+    "big_tables": [],
+    "types": {
+     "docx": 26,
+     "pdf": 118
+    }
+   },
+   {
+    "source": "Contabilidad - Pennylane",
+    "path": "EMPRESAS/04 Delorme Vasseur Conseil - Francia/DATOS/Contabilidad - Pennylane",
+    "system": "Pennylane",
+    "connector": "Upload",
+    "files": 5,
+    "bytes": 280936,
+    "pages": 111,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 1307,
+    "big_tables": [],
+    "types": {
+     "txt": 1,
+     "xlsx": 4
+    }
+   },
+   {
+    "source": "Correo - Outlook",
+    "path": "EMPRESAS/04 Delorme Vasseur Conseil - Francia/DATOS/Correo - Outlook",
+    "system": "Microsoft 365 / Outlook",
+    "connector": "Outlook",
+    "files": 342,
+    "bytes": 2847600,
+    "pages": 591,
+    "messages": 261,
+    "attachments": 121,
+    "audio_files": 0,
+    "table_rows": 0,
+    "big_tables": [],
+    "types": {
+     "eml": 342
+    }
+   },
+   {
+    "source": "Facturacion",
+    "path": "EMPRESAS/04 Delorme Vasseur Conseil - Francia/DATOS/Facturacion",
+    "system": "Pennylane invoicing / Email / Pennylane e-invoicing / Chorus Pro (public e-invoicing portal)",
+    "connector": "Upload",
+    "files": 152,
+    "bytes": 1323279,
+    "pages": 197,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 72,
+    "big_tables": [],
+    "types": {
+     "pdf": 150,
+     "csv": 2
+    }
+   },
+   {
+    "source": "Horas - Harvest",
+    "path": "EMPRESAS/04 Delorme Vasseur Conseil - Francia/DATOS/Horas - Harvest",
+    "system": "Harvest",
+    "connector": "Upload",
+    "files": 11,
+    "bytes": 2048206,
+    "pages": 683,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 11485,
+    "big_tables": [],
+    "types": {
+     "csv": 11
+    }
+   },
+   {
+    "source": "RRHH - PayFit",
+    "path": "EMPRESAS/04 Delorme Vasseur Conseil - Francia/DATOS/RRHH - PayFit",
+    "system": "PayFit",
+    "connector": "Upload",
+    "files": 365,
+    "bytes": 2328588,
+    "pages": 379,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 432,
+    "big_tables": [],
+    "types": {
+     "pdf": 358,
+     "xlsx": 7
+    }
+   },
+   {
+    "source": "Reuniones - Teams",
+    "path": "EMPRESAS/04 Delorme Vasseur Conseil - Francia/DATOS/Reuniones - Teams",
+    "system": "Microsoft Teams",
+    "connector": "Microsoft Teams",
+    "files": 44,
+    "bytes": 1541196,
+    "pages": 265,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 0,
+    "big_tables": [],
+    "types": {
+     "docx": 22,
+     "vtt": 22
+    }
+   }
+  ]
+ },
+ {
+  "id": "05",
+  "folder": "05 Wislotrans Logistyka - Polonia",
+  "sources": [
+   {
+    "source": "Archivos - Serwer plików",
+    "path": "EMPRESAS/05 Wislotrans Logistyka - Polonia/DATOS/Archivos - Serwer plików",
+    "system": "Windows file server",
+    "connector": "Upload",
+    "files": 134,
+    "bytes": 8406827,
+    "pages": 205,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 629,
+    "big_tables": [],
+    "types": {
+     "xlsx": 25,
+     "docx": 24,
+     "pdf": 85
+    }
+   },
+   {
+    "source": "Combustible y peajes",
+    "path": "EMPRESAS/05 Wislotrans Logistyka - Polonia/DATOS/Combustible y peajes",
+    "system": "PaliwoNet fuel cards, EuroMyto / e-TOLL",
+    "connector": "Upload",
+    "files": 12,
+    "bytes": 743290,
+    "pages": 252,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 11457,
+    "big_tables": [],
+    "types": {
+     "csv": 12
+    }
+   },
+   {
+    "source": "Correo - Outlook",
+    "path": "EMPRESAS/05 Wislotrans Logistyka - Polonia/DATOS/Correo - Outlook",
+    "system": "Microsoft 365",
+    "connector": "Outlook",
+    "files": 716,
+    "bytes": 64877693,
+    "pages": 1341,
+    "messages": 714,
+    "attachments": 605,
+    "audio_files": 0,
+    "table_rows": 0,
+    "big_tables": [],
+    "types": {
+     "eml": 716
+    }
+   },
+   {
+    "source": "ERP - Comarch Optima",
+    "path": "EMPRESAS/05 Wislotrans Logistyka - Polonia/DATOS/ERP - Comarch Optima",
+    "system": "Comarch ERP Optima",
+    "connector": "Upload",
+    "files": 20,
+    "bytes": 377371,
+    "pages": 180,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 4316,
+    "big_tables": [],
+    "types": {
+     "xlsx": 20
+    }
+   },
+   {
+    "source": "Escaneos - CMR POD",
+    "path": "EMPRESAS/05 Wislotrans Logistyka - Polonia/DATOS/Escaneos - CMR POD",
+    "system": "Office scanner and drivers' phones",
+    "connector": "Upload",
+    "files": 614,
+    "bytes": 221666845,
+    "pages": 3287,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 0,
+    "big_tables": [],
+    "types": {
+     "pdf": 521,
+     "jpg": 42,
+     "jpeg": 51
+    }
+   },
+   {
+    "source": "Facturacion - KSeF",
+    "path": "EMPRESAS/05 Wislotrans Logistyka - Polonia/DATOS/Facturacion - KSeF",
+    "system": "KSeF (national e-invoicing)",
+    "connector": "Upload",
+    "files": 793,
+    "bytes": 4874053,
+    "pages": 2056,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 0,
+    "big_tables": [],
+    "types": {
+     "xml": 793
+    }
+   },
+   {
+    "source": "GPS - Lokator",
+    "path": "EMPRESAS/05 Wislotrans Logistyka - Polonia/DATOS/GPS - Lokator",
+    "system": "Lokator GPS telematics",
+    "connector": "Upload",
+    "files": 12,
+    "bytes": 2716031,
+    "pages": 912,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 25121,
+    "big_tables": [],
+    "types": {
+     "csv": 12
+    }
+   },
+   {
+    "source": "TMS - KursPlan",
+    "path": "EMPRESAS/05 Wislotrans Logistyka - Polonia/DATOS/TMS - KursPlan",
+    "system": "KursPlan TMS (SaaS)",
+    "connector": "Upload",
+    "files": 7,
+    "bytes": 3287086,
+    "pages": 1071,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 12267,
+    "big_tables": [
+     {
+      "file": "kursy_2026-06_2026-11.csv",
+      "rows": 5185,
+      "pages": 307
+     },
+     {
+      "file": "zlecenia_2026-06_2026-11.csv",
+      "rows": 5416,
+      "pages": 694
+     }
+    ],
+    "types": {
+     "csv": 7
+    }
+   }
+  ]
+ },
+ {
+  "id": "06",
+  "folder": "06 Construtora Serra do Ipe - Brasil",
+  "sources": [
+   {
+    "source": "Archivos - Google Drive",
+    "path": "EMPRESAS/06 Construtora Serra do Ipe - Brasil/DATOS/Archivos - Google Drive",
+    "system": "Google Drive",
+    "connector": "Google Drive",
+    "files": 277,
+    "bytes": 22846033,
+    "pages": 386,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 2446,
+    "big_tables": [],
+    "types": {
+     "pdf": 135,
+     "docx": 1,
+     "xlsx": 51,
+     "jpg": 90
+    }
+   },
+   {
+    "source": "Banco - Extratos",
+    "path": "EMPRESAS/06 Construtora Serra do Ipe - Brasil/DATOS/Banco - Extratos",
+    "system": "Banco Inconfidência (fictional)",
+    "connector": "Upload",
+    "files": 12,
+    "bytes": 119823,
+    "pages": 38,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 0,
+    "big_tables": [],
+    "types": {
+     "pdf": 6,
+     "ofx": 6
+    }
+   },
+   {
+    "source": "Correo - Gmail",
+    "path": "EMPRESAS/06 Construtora Serra do Ipe - Brasil/DATOS/Correo - Gmail",
+    "system": "Google Workspace mail",
+    "connector": "Gmail",
+    "files": 4,
+    "bytes": 6392101,
+    "pages": 1692,
+    "messages": 677,
+    "attachments": 618,
+    "audio_files": 0,
+    "table_rows": 0,
+    "big_tables": [],
+    "types": {
+     "mbox": 4
+    }
+   },
+   {
+    "source": "ERP - Sienge",
+    "path": "EMPRESAS/06 Construtora Serra do Ipe - Brasil/DATOS/ERP - Sienge",
+    "system": "Sienge (construction ERP)",
+    "connector": "Upload",
+    "files": 6,
+    "bytes": 150884,
+    "pages": 89,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 1164,
+    "big_tables": [],
+    "types": {
+     "xlsx": 6
+    }
+   },
+   {
+    "source": "Escaneos - Diário de obra",
+    "path": "EMPRESAS/06 Construtora Serra do Ipe - Brasil/DATOS/Escaneos - Diário de obra",
+    "system": "Paper site diary (RDO)",
+    "connector": "Upload",
+    "files": 189,
+    "bytes": 21599061,
+    "pages": 441,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 0,
+    "big_tables": [],
+    "types": {
+     "pdf": 63,
+     "jpeg": 126
+    }
+   },
+   {
+    "source": "Facturacion - NF-e NFS-e",
+    "path": "EMPRESAS/06 Construtora Serra do Ipe - Brasil/DATOS/Facturacion - NF-e NFS-e",
+    "system": "NFS-e (national standard, Belo Horizonte) / NF-e (SEFAZ-MG) and NFS-e from suppliers",
+    "connector": "Upload",
+    "files": 469,
+    "bytes": 5318840,
+    "pages": 820,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 0,
+    "big_tables": [],
+    "types": {
+     "xml": 249,
+     "pdf": 220
+    }
+   },
+   {
+    "source": "Mensajería - WhatsApp",
+    "path": "EMPRESAS/06 Construtora Serra do Ipe - Brasil/DATOS/Mensajería - WhatsApp",
+    "system": "WhatsApp groups",
+    "connector": "Upload",
+    "files": 734,
+    "bytes": 43673745,
+    "pages": 671,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 310,
+    "table_rows": 0,
+    "big_tables": [],
+    "types": {
+     "txt": 7,
+     "jpg": 417,
+     "opus": 310
+    }
+   }
+  ]
+ },
+ {
+  "id": "07",
+  "folder": "07 Medivalle Forniture Medicali - Italia",
+  "sources": [
+   {
+    "source": "Archivos - Server",
+    "path": "EMPRESAS/07 Medivalle Forniture Medicali - Italia/DATOS/Archivos - Server",
+    "system": "Company file server (Windows share)",
+    "connector": "Upload",
+    "files": 465,
+    "bytes": 11525120,
+    "pages": 851,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 363,
+    "big_tables": [],
+    "types": {
+     "pdf": 437,
+     "xlsx": 13,
+     "p7m": 11,
+     "docx": 4
+    }
+   },
+   {
+    "source": "Correo - Outlook",
+    "path": "EMPRESAS/07 Medivalle Forniture Medicali - Italia/DATOS/Correo - Outlook",
+    "system": "Microsoft Outlook (Exchange)",
+    "connector": "Outlook",
+    "files": 334,
+    "bytes": 1516628,
+    "pages": 486,
+    "messages": 330,
+    "attachments": 143,
+    "audio_files": 0,
+    "table_rows": 0,
+    "big_tables": [],
+    "types": {
+     "eml": 334
+    }
+   },
+   {
+    "source": "Correo - PEC",
+    "path": "EMPRESAS/07 Medivalle Forniture Medicali - Italia/DATOS/Correo - PEC",
+    "system": "Certified email (PEC)",
+    "connector": "Upload",
+    "files": 79,
+    "bytes": 975901,
+    "pages": 292,
+    "messages": 79,
+    "attachments": 191,
+    "audio_files": 0,
+    "table_rows": 0,
+    "big_tables": [],
+    "types": {
+     "eml": 79
+    }
+   },
+   {
+    "source": "ERP - TeamSystem",
+    "path": "EMPRESAS/07 Medivalle Forniture Medicali - Italia/DATOS/ERP - TeamSystem",
+    "system": "TeamSystem (ERP, warehouse, invoicing)",
+    "connector": "Upload",
+    "files": 7,
+    "bytes": 458715,
+    "pages": 365,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 5177,
+    "big_tables": [],
+    "types": {
+     "xlsx": 7
+    }
+   },
+   {
+    "source": "Facturacion - FatturaPA SdI",
+    "path": "EMPRESAS/07 Medivalle Forniture Medicali - Italia/DATOS/Facturacion - FatturaPA SdI",
+    "system": "SdI through the TeamSystem e-invoicing hub",
+    "connector": "Upload",
+    "files": 954,
+    "bytes": 5836557,
+    "pages": 2644,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 0,
+    "big_tables": [],
+    "types": {
+     "xml": 863,
+     "pdf": 57,
+     "p7m": 34
+    }
+   }
+  ]
+ },
+ {
+  "id": "08",
+  "folder": "08 Calderbrook Lettings and Estates - Reino Unido",
+  "sources": [
+   {
+    "source": "Archivos - OneDrive",
+    "path": "EMPRESAS/08 Calderbrook Lettings and Estates - Reino Unido/DATOS/Archivos - OneDrive",
+    "system": "OneDrive (company library)",
+    "connector": "OneDrive",
+    "files": 829,
+    "bytes": 16093291,
+    "pages": 3435,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 0,
+    "big_tables": [],
+    "types": {
+     "pdf": 829
+    }
+   },
+   {
+    "source": "Banco - Aire Valley y Pennine Mutual",
+    "path": "EMPRESAS/08 Calderbrook Lettings and Estates - Reino Unido/DATOS/Banco - Aire Valley y Pennine Mutual",
+    "system": "Two fictional banks",
+    "connector": "Upload",
+    "files": 12,
+    "bytes": 451698,
+    "pages": 86,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 144,
+    "big_tables": [],
+    "types": {
+     "pdf": 6,
+     "csv": 6
+    }
+   },
+   {
+    "source": "Contabilidad - Xero",
+    "path": "EMPRESAS/08 Calderbrook Lettings and Estates - Reino Unido/DATOS/Contabilidad - Xero",
+    "system": "Xero",
+    "connector": "Upload",
+    "files": 9,
+    "bytes": 2040940,
+    "pages": 930,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 14827,
+    "big_tables": [
+     {
+      "file": "General Ledger Detail Jun-Nov 2026.xlsx",
+      "rows": 11426,
+      "pages": 450
+     }
+    ],
+    "types": {
+     "xlsx": 7,
+     "csv": 2
+    }
+   },
+   {
+    "source": "Correo - Outlook",
+    "path": "EMPRESAS/08 Calderbrook Lettings and Estates - Reino Unido/DATOS/Correo - Outlook",
+    "system": "Microsoft 365 shared mailboxes",
+    "connector": "Outlook",
+    "files": 672,
+    "bytes": 10658222,
+    "pages": 1869,
+    "messages": 672,
+    "attachments": 616,
+    "audio_files": 0,
+    "table_rows": 0,
+    "big_tables": [],
+    "types": {
+     "eml": 672
+    }
+   },
+   {
+    "source": "Gestion - Arthur Online",
+    "path": "EMPRESAS/08 Calderbrook Lettings and Estates - Reino Unido/DATOS/Gestion - Arthur Online",
+    "system": "Arthur Online",
+    "connector": "Upload",
+    "files": 6,
+    "bytes": 1697421,
+    "pages": 568,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 10578,
+    "big_tables": [
+     {
+      "file": "rent_transactions.csv",
+      "rows": 7405,
+      "pages": 380
+     }
+    ],
+    "types": {
+     "csv": 6
+    }
+   },
+   {
+    "source": "Mantenimiento - Fixflo",
+    "path": "EMPRESAS/08 Calderbrook Lettings and Estates - Reino Unido/DATOS/Mantenimiento - Fixflo",
+    "system": "Fixflo",
+    "connector": "Upload",
+    "files": 37,
+    "bytes": 521764,
+    "pages": 158,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 1771,
+    "big_tables": [],
+    "types": {
+     "pdf": 35,
+     "csv": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "09",
+  "folder": "09 Lindqvist Nordic Group - Suecia",
+  "sources": [
+   {
+    "source": "DE / Correo - Outlook",
+    "path": "EMPRESAS/09 Lindqvist Nordic Group - Suecia/DATOS/DE - Lindqvist Deutschland GmbH/Correo - Outlook",
+    "system": "Microsoft 365",
+    "connector": "Outlook",
+    "files": 268,
+    "bytes": 1455321,
+    "pages": 545,
+    "messages": 268,
+    "attachments": 244,
+    "audio_files": 0,
+    "table_rows": 0,
+    "big_tables": [],
+    "types": {
+     "eml": 268
+    }
+   },
+   {
+    "source": "DE / ERP - SAP",
+    "path": "EMPRESAS/09 Lindqvist Nordic Group - Suecia/DATOS/DE - Lindqvist Deutschland GmbH/ERP - SAP",
+    "system": "SAP S/4HANA, company code LQDE",
+    "connector": "Upload",
+    "files": 19,
+    "bytes": 811776,
+    "pages": 508,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 8559,
+    "big_tables": [
+     {
+      "file": "Hauptbuch Einzelposten FAGLL03 LQDE GJ2026 Periode 01-06.xlsx",
+      "rows": 5886,
+      "pages": 322
+     }
+    ],
+    "types": {
+     "xlsx": 11,
+     "pdf": 8
+    }
+   },
+   {
+    "source": "ES / Documentación enviada (PDF)",
+    "path": "EMPRESAS/09 Lindqvist Nordic Group - Suecia/DATOS/ES - Lindqvist Ibérica S.L./Documentación enviada (PDF)",
+    "system": "None: what Carmen Ruiz sends by email or drops in the shared folder",
+    "connector": "Upload",
+    "files": 77,
+    "bytes": 2896995,
+    "pages": 95,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 0,
+    "big_tables": [],
+    "types": {
+     "pdf": 77
+    }
+   },
+   {
+    "source": "Intercompany",
+    "path": "EMPRESAS/09 Lindqvist Nordic Group - Suecia/DATOS/Intercompany",
+    "system": "Shared folder of group finance",
+    "connector": "Upload",
+    "files": 134,
+    "bytes": 2705922,
+    "pages": 166,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 355,
+    "big_tables": [],
+    "types": {
+     "pdf": 126,
+     "xlsx": 8
+    }
+   },
+   {
+    "source": "SE / Archivos - SharePoint",
+    "path": "EMPRESAS/09 Lindqvist Nordic Group - Suecia/DATOS/SE - Lindqvist Nordic Group AB och Lindqvist Sverige AB/Archivos - SharePoint",
+    "system": "SharePoint (*Ekonomi*)",
+    "connector": "SharePoint",
+    "files": 19,
+    "bytes": 2908505,
+    "pages": 114,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 156,
+    "big_tables": [],
+    "types": {
+     "pdf": 17,
+     "xlsx": 2
+    }
+   },
+   {
+    "source": "SE / Correo - Outlook",
+    "path": "EMPRESAS/09 Lindqvist Nordic Group - Suecia/DATOS/SE - Lindqvist Nordic Group AB och Lindqvist Sverige AB/Correo - Outlook",
+    "system": "Microsoft 365",
+    "connector": "Outlook",
+    "files": 562,
+    "bytes": 3126414,
+    "pages": 778,
+    "messages": 520,
+    "attachments": 182,
+    "audio_files": 0,
+    "table_rows": 0,
+    "big_tables": [],
+    "types": {
+     "eml": 562
+    }
+   },
+   {
+    "source": "SE / ERP - Fortnox",
+    "path": "EMPRESAS/09 Lindqvist Nordic Group - Suecia/DATOS/SE - Lindqvist Nordic Group AB och Lindqvist Sverige AB/ERP - Fortnox",
+    "system": "Fortnox, one company each for NG and SE",
+    "connector": "Upload",
+    "files": 400,
+    "bytes": 1984288,
+    "pages": 716,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 2365,
+    "big_tables": [],
+    "types": {
+     "csv": 4,
+     "xlsx": 8,
+     "se": 2,
+     "pdf": 386
+    }
+   },
+   {
+    "source": "SE / Konsolidering - Excel",
+    "path": "EMPRESAS/09 Lindqvist Nordic Group - Suecia/DATOS/SE - Lindqvist Nordic Group AB och Lindqvist Sverige AB/Konsolidering - Excel",
+    "system": "Excel on SharePoint",
+    "connector": "SharePoint",
+    "files": 8,
+    "bytes": 178950,
+    "pages": 42,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 1990,
+    "big_tables": [],
+    "types": {
+     "xlsx": 8
+    }
+   },
+   {
+    "source": "UK / Archivos - OneDrive",
+    "path": "EMPRESAS/09 Lindqvist Nordic Group - Suecia/DATOS/UK - Lindqvist UK Ltd/Archivos - OneDrive",
+    "system": "OneDrive (Amy Collins)",
+    "connector": "OneDrive",
+    "files": 13,
+    "bytes": 128398,
+    "pages": 13,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 175,
+    "big_tables": [],
+    "types": {
+     "pdf": 7,
+     "xlsx": 6
+    }
+   },
+   {
+    "source": "UK / Contabilidad - Sage",
+    "path": "EMPRESAS/09 Lindqvist Nordic Group - Suecia/DATOS/UK - Lindqvist UK Ltd/Contabilidad - Sage",
+    "system": "Sage 50 Accounts",
+    "connector": "Upload",
+    "files": 24,
+    "bytes": 284021,
+    "pages": 106,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 2458,
+    "big_tables": [],
+    "types": {
+     "csv": 24
+    }
+   }
+  ]
+ },
+ {
+  "id": "10",
+  "folder": "10 Almacenes Garbi Distribucion - Espana",
+  "sources": [
+   {
+    "source": "Banco y TPV",
+    "path": "EMPRESAS/10 Almacenes Garbi Distribucion - Espana/DATOS/Banco y TPV",
+    "system": "Banc Mediterrani d'Empreses (fictional)",
+    "connector": "Upload",
+    "files": 19,
+    "bytes": 852634,
+    "pages": 89,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 388,
+    "big_tables": [],
+    "types": {
+     "n43": 6,
+     "pdf": 7,
+     "csv": 6
+    }
+   },
+   {
+    "source": "Contabilidad - Holded",
+    "path": "EMPRESAS/10 Almacenes Garbi Distribucion - Espana/DATOS/Contabilidad - Holded",
+    "system": "Holded",
+    "connector": "Upload",
+    "files": 8,
+    "bytes": 1446868,
+    "pages": 1059,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 29625,
+    "big_tables": [
+     {
+      "file": "Facturas de venta 2026-06 a 2026-11.xlsx",
+      "rows": 6438,
+      "pages": 302
+     },
+     {
+      "file": "Libro diario 2026-06 a 2026-11.xlsx",
+      "rows": 22202,
+      "pages": 700
+     }
+    ],
+    "types": {
+     "xlsx": 6,
+     "pdf": 2
+    }
+   },
+   {
+    "source": "Correo - Gmail",
+    "path": "EMPRESAS/10 Almacenes Garbi Distribucion - Espana/DATOS/Correo - Gmail",
+    "system": "Google Workspace",
+    "connector": "Gmail",
+    "files": 4,
+    "bytes": 28377343,
+    "pages": 4548,
+    "messages": 2749,
+    "attachments": 1282,
+    "audio_files": 0,
+    "table_rows": 0,
+    "big_tables": [],
+    "types": {
+     "mbox": 4
+    }
+   },
+   {
+    "source": "Facturacion - Verifactu",
+    "path": "EMPRESAS/10 Almacenes Garbi Distribucion - Espana/DATOS/Facturacion - Verifactu",
+    "system": "Holded (Verifactu-compliant invoicing system)",
+    "connector": "Upload",
+    "files": 1225,
+    "bytes": 27575246,
+    "pages": 6667,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 6438,
+    "big_tables": [
+     {
+      "file": "Registro de facturacion/Libro registro facturas expedidas 2026 (junio-noviembre).xlsx",
+      "rows": 6438,
+      "pages": 388
+     }
+    ],
+    "types": {
+     "pdf": 1218,
+     "xlsx": 1,
+     "xml": 6
+    }
+   },
+   {
+    "source": "Marketplace - Amazon",
+    "path": "EMPRESAS/10 Almacenes Garbi Distribucion - Espana/DATOS/Marketplace - Amazon",
+    "system": "Amazon Seller Central",
+    "connector": "Upload",
+    "files": 95,
+    "bytes": 5443735,
+    "pages": 1707,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 153,
+    "big_tables": [],
+    "types": {
+     "csv": 6,
+     "pdf": 70,
+     "txt": 19
+    }
+   },
+   {
+    "source": "Tienda - PrestaShop",
+    "path": "EMPRESAS/10 Almacenes Garbi Distribucion - Espana/DATOS/Tienda - PrestaShop",
+    "system": "PrestaShop 8 (B2B shop)",
+    "connector": "Upload",
+    "files": 903,
+    "bytes": 10800025,
+    "pages": 3137,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 25532,
+    "big_tables": [
+     {
+      "file": "Exportaciones/ps_order_detail_2026-12-07.csv",
+      "rows": 20347,
+      "pages": 1866
+     }
+    ],
+    "types": {
+     "pdf": 896,
+     "csv": 7
+    }
+   },
+   {
+    "source": "Transportistas",
+    "path": "EMPRESAS/10 Almacenes Garbi Distribucion - Espana/DATOS/Transportistas",
+    "system": "Each carrier's customer portal",
+    "connector": "Upload",
+    "files": 650,
+    "bytes": 17772879,
+    "pages": 6876,
+    "messages": 0,
+    "attachments": 0,
+    "audio_files": 0,
+    "table_rows": 6257,
+    "big_tables": [],
+    "types": {
+     "pdf": 635,
+     "csv": 9,
+     "xlsx": 6
+    }
+   }
+  ]
+ }
+]

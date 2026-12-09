@@ -223,7 +223,8 @@ def questions(T):
     Q.append(("¿Cuándo termina el contrato de Wachtpost Beveiliging?",
               "El 31/12/2026 (36 meses desde el 01/01/2024); sin aviso se renueva el 01/01/2027 por 12 meses. El plazo de "
               "preaviso (2 meses) venció el 31/10/2026. HubSpot dice 31/03/2027 y el CSM se lo repitió al cliente el 24/11.",
-              "DocuSign `OF-2024-…` de Wachtpost, HubSpot companies/deals, Gmail eva@", "contratos, cambios en el tiempo"))
+              "DocuSign `Orderformulier OF-2023-012 Wachtpost Beveiliging.pdf` (sobre de 2023), HubSpot companies/deals, Gmail eva@",
+              "contratos, cambios en el tiempo"))
     # 18. Verbeek
     t16 = next(x for x in T["hechos"] if x["id"] == "T16")
     Q.append(("¿Modehuis Verbeek sigue siendo cliente?",
@@ -236,10 +237,15 @@ def questions(T):
     per = defaultdict(lambda: Z)
     for i in hv:
         per[i["customer"]] += Decimal(i["total"])
+    none = [c for c in ("C007", "C008", "C009") if c not in per]
     Q.append(("¿A qué empresas corresponde el cliente de Stripe «Zorgadministratie Utrechtse Heuvelrug B.V.» y cuánto se les facturó en el período?",
               "A tres fundaciones que en HubSpot son empresas distintas: " + ", ".join(
-                  f"{C[c]['hubspot_name']} ({c}) {e(v)}" for c, v in sorted(per.items())) +
-              f". Total {e(sum(per.values()))} con BTW, en un solo `cus_` y un solo deudor de Exact.",
+                  f"{C[c]['hubspot_name']} ({c})" for c in ("C007", "C008", "C009")) +
+              ", con una suscripción anual cada una, en un solo `cus_` y un solo deudor de Exact. En el período: " + ", ".join(
+                  f"{C[c]['hubspot_name']} {e(v)}" for c, v in sorted(per.items())) +
+              (" (" + " y ".join(C[c]["hubspot_name"] for c in none) + " no tuvieron factura: su renovación anual cae fuera "
+               "de junio–noviembre)" if none else "") +
+              f". Total {e(sum(per.values()))} con BTW.",
               "Stripe subscriptions (tres suscripciones), HubSpot companies, Exact debiteuren", "IDs"))
     # 20. new and lost
     new = R["customers_new_in_period"]

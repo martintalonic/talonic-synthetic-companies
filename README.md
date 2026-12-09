@@ -24,9 +24,15 @@ Each company folder has a README with a short description and its **sources**: o
 
 ## Testing Talonic with a company
 
-1. Pick a company and open its README.
-2. Create a workspace and add the sources listed in its *Sources* table: each folder in `DATOS` stands in for the connector shown (Gmail, Outlook, Google Drive, SharePoint, HubSpot…); **Upload** means there is no connector for that system and its files are uploaded.
-3. Act as one of the people in `_CONTROL/organigrama_y_personas.md` and check the answers against `_CONTROL/preguntas_y_respuestas.md`, the traps in `_CONTROL/trampas_*.md` and the ground truth in `_CONTROL/verdad/`.
+The **[onboarding kit](onboarding/README.md)** turns each company into a test customer: sign up as one of its people, connect "your" mailbox, drive and ERP, and ask the agent questions whose exact answers are known.
+
+- **One card per company** (`onboarding/NN-<name>.md`): who signs up, where each source lives and which Talonic connector reads it, what ingesting it costs, and the test questions with their expected answers, in English (232 in all).
+- **Scripts** that put the data into real accounts:
+  - the tables of the ERP, TMS and accounting systems into PostgreSQL, for the SQL connector;
+  - the mail into a Gmail or Microsoft 365 mailbox;
+  - the folders into Google Drive, SharePoint or OneDrive.
+- **Cost before connecting:** ingesting everything would be about 85,000 pages (≈ €8,500), so each card says what the first questions need.
+- **[`CLAUDE.md`](CLAUDE.md)** lets Claude Code do the setup and run the questions through Talonic's MCP.
 
 The repository is public, so tools and agents can read it directly (for example through GitHub's MCP server).
 
@@ -46,6 +52,7 @@ The repository is public, so tools and agents can read it directly (for example 
 ## Structure
 
 ```
+onboarding/                  onboarding kit: one card per company, test cases (JSON), manifest, loading scripts
 EMPRESAS/
   NN Name - Country/         README.md, DATOS (documents) and _CONTROL (truth, traps and answers)
   _COMUN/generadores/        verdad_NN_*.py, datos_NN_*.py, dNN/ packages, comun.py, docs.py

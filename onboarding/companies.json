@@ -1,0 +1,4254 @@
+[
+ {
+  "id": "01",
+  "name": "Brote Sur Comunicación S.R.L.",
+  "folder": "EMPRESAS/01 Brote Sur Comunicacion - Argentina",
+  "stack": "google",
+  "industry": "Communications agency",
+  "location": "Buenos Aires, Argentina",
+  "employees": "15",
+  "currency": "ARS",
+  "document_languages": "Spanish",
+  "period": "Jan 2025 – Nov 2026",
+  "personas": [
+   {
+    "persona": "A",
+    "name": "Valeria Ponce",
+    "role": "Founding partner & managing director",
+    "goal": "See which clients are profitable and who owes the agency money, without asking for a spreadsheet.",
+    "first_question": "Which clients owe us money for more than 60 days, and how much in total?",
+    "connects_first": "Gmail, Google Drive, ARCA",
+    "must_not_see": "Nothing restricted (owner).",
+    "access_level": "Full access",
+    "tech_comfort": "Medium"
+   },
+   {
+    "persona": "B",
+    "name": "Carolina Méndez",
+    "role": "Head of admin & finance",
+    "goal": "Stop matching ARCA invoices against Mercado Pago payments by hand every month.",
+    "first_question": "Which invoices issued this month have no matching payment in Mercado Pago?",
+    "connects_first": "ARCA, Colppy, Mercado Pago, Google Drive",
+    "must_not_see": "Partners' private email and client creative work.",
+    "access_level": "Finance",
+    "tech_comfort": "Medium"
+   },
+   {
+    "persona": "C",
+    "name": "Julieta Sosa",
+    "role": "Account director",
+    "goal": "Walk into every client meeting knowing what was promised, quoted and delivered.",
+    "first_question": "Summarise everything we agreed with this client in the last three months: emails, Meet calls and proposals.",
+    "connects_first": "Gmail, Google Drive, Google Meet",
+    "must_not_see": "Salaries, partner margins and other teams' email.",
+    "access_level": "Sales & CRM",
+    "tech_comfort": "High"
+   }
+  ],
+  "sources": [
+   {
+    "source": "Archivos - Google Drive",
+    "path": "EMPRESAS/01 Brote Sur Comunicacion - Argentina/DATOS/Archivos - Google Drive",
+    "system": "Drive / Google Sheets",
+    "files": 1417,
+    "pages": 4224,
+    "types": {
+     "pdf": 980,
+     "jpg": 101,
+     "jpeg": 26,
+     "xlsx": 296,
+     "docx": 14
+    },
+    "connector_in_readme": "Google Drive",
+    "home": "Google Drive",
+    "connector": "Google Drive",
+    "load": "rclone",
+    "big_tables": [
+     {
+      "file": "Planillas/Horas por cliente.xlsx",
+      "rows": 10402,
+      "pages": 166
+     }
+    ],
+    "cost_eur": 422.4
+   },
+   {
+    "source": "Contabilidad - Colppy",
+    "path": "EMPRESAS/01 Brote Sur Comunicacion - Argentina/DATOS/Contabilidad - Colppy",
+    "system": "Colppy",
+    "files": 9,
+    "pages": 220,
+    "types": {
+     "xlsx": 9
+    },
+    "connector_in_readme": "Upload",
+    "home": "SQL database",
+    "connector": "SQL database",
+    "load": "sql_load.py",
+    "database": "c01_contabilidad_colppy",
+    "table_files": 9,
+    "table_rows": 5787,
+    "cost_eur": 22.0
+   },
+   {
+    "source": "Correo - Gmail",
+    "path": "EMPRESAS/01 Brote Sur Comunicacion - Argentina/DATOS/Correo - Gmail",
+    "system": "Google Workspace mail",
+    "files": 2140,
+    "pages": 5541,
+    "types": {
+     "mbox": 3,
+     "eml": 2137
+    },
+    "connector_in_readme": "Gmail",
+    "home": "Gmail mailbox",
+    "connector": "Gmail",
+    "load": "mail_import.py",
+    "mailboxes": [
+     "administracion@brotesur.com.ar",
+     "julieta@brotesur.com.ar",
+     "valeria@brotesur.com.ar"
+    ],
+    "messages": 2137,
+    "cost_eur": 554.1
+   },
+   {
+    "source": "Facturacion - ARCA",
+    "path": "EMPRESAS/01 Brote Sur Comunicacion - Argentina/DATOS/Facturacion - ARCA",
+    "system": "ARCA, the tax agency's online invoicing service (*Comprobantes en línea*)",
+    "files": 515,
+    "pages": 1196,
+    "types": {
+     "pdf": 511,
+     "xlsx": 4
+    },
+    "connector_in_readme": "Upload",
+    "home": "Google Drive › Facturacion - ARCA",
+    "connector": "Google Drive",
+    "load": "rclone",
+    "no_connector": true,
+    "cost_eur": 119.6
+   },
+   {
+    "source": "Pagos - Mercado Pago",
+    "path": "EMPRESAS/01 Brote Sur Comunicacion - Argentina/DATOS/Pagos - Mercado Pago",
+    "system": "Mercado Pago",
+    "files": 23,
+    "pages": 53,
+    "types": {
+     "csv": 23
+    },
+    "connector_in_readme": "Upload",
+    "home": "SQL database",
+    "connector": "SQL database",
+    "load": "sql_load.py",
+    "database": "c01_pagos_mercado_pago",
+    "table_files": 23,
+    "table_rows": 699,
+    "cost_eur": 5.3
+   },
+   {
+    "source": "Reuniones - Google Meet",
+    "path": "EMPRESAS/01 Brote Sur Comunicacion - Argentina/DATOS/Reuniones - Google Meet",
+    "system": "Google Meet",
+    "files": 90,
+    "pages": 214,
+    "types": {
+     "docx": 90
+    },
+    "connector_in_readme": "Google Drive (Meet saves its transcripts there)",
+    "home": "Google Drive › Meet Recordings",
+    "connector": "Google Drive",
+    "load": "rclone",
+    "note": "Meet saves transcripts as Google Docs in the organiser's Drive; upload with conversion to Docs",
+    "cost_eur": 21.4
+   }
+  ],
+  "full_ingest": {
+   "pages": 11448,
+   "eur": 1144.8,
+   "eur_batch": 572.4
+  },
+  "cases": [
+   {
+    "id": "Q01",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Google Drive",
+     "Facturacion - ARCA",
+     "Pagos - Mercado Pago"
+    ],
+    "pages": 5473,
+    "cost_eur": 547.3
+   },
+   {
+    "id": "Q02",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Google Drive",
+     "Contabilidad - Colppy",
+     "Correo - Gmail"
+    ],
+    "pages": 9985,
+    "cost_eur": 998.5
+   },
+   {
+    "id": "Q03",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Google Drive",
+     "Facturacion - ARCA"
+    ],
+    "pages": 5420,
+    "cost_eur": 542.0
+   },
+   {
+    "id": "Q04",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Google Drive",
+     "Contabilidad - Colppy",
+     "Facturacion - ARCA"
+    ],
+    "pages": 5640,
+    "cost_eur": 564.0
+   },
+   {
+    "id": "Q05",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Google Drive",
+     "Contabilidad - Colppy"
+    ],
+    "pages": 4444,
+    "cost_eur": 444.4
+   },
+   {
+    "id": "Q06",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Google Drive",
+     "Contabilidad - Colppy",
+     "Facturacion - ARCA"
+    ],
+    "pages": 5640,
+    "cost_eur": 564.0
+   },
+   {
+    "id": "Q07",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Google Drive",
+     "Facturacion - ARCA"
+    ],
+    "pages": 5420,
+    "cost_eur": 542.0
+   },
+   {
+    "id": "Q08",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Google Drive",
+     "Correo - Gmail",
+     "Reuniones - Google Meet"
+    ],
+    "pages": 9979,
+    "cost_eur": 997.9
+   },
+   {
+    "id": "Q09",
+    "asked_by": "An account executive (ejecutiva de cuentas) — not one of the three personas",
+    "sources": [
+     "Archivos - Google Drive",
+     "Reuniones - Google Meet"
+    ],
+    "pages": 4438,
+    "cost_eur": 443.8
+   },
+   {
+    "id": "Q10",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Google Drive"
+    ],
+    "pages": 4224,
+    "cost_eur": 422.4
+   },
+   {
+    "id": "Q11",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Google Drive",
+     "Contabilidad - Colppy",
+     "Correo - Gmail"
+    ],
+    "pages": 9985,
+    "cost_eur": 998.5
+   },
+   {
+    "id": "Q12",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Google Drive",
+     "Contabilidad - Colppy",
+     "Facturacion - ARCA"
+    ],
+    "pages": 5640,
+    "cost_eur": 564.0
+   },
+   {
+    "id": "Q13",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Google Drive",
+     "Contabilidad - Colppy"
+    ],
+    "pages": 4444,
+    "cost_eur": 444.4
+   },
+   {
+    "id": "Q14",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Google Drive"
+    ],
+    "pages": 4224,
+    "cost_eur": 422.4
+   },
+   {
+    "id": "Q15",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Google Drive",
+     "Facturacion - ARCA"
+    ],
+    "pages": 5420,
+    "cost_eur": 542.0
+   },
+   {
+    "id": "Q16",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Google Drive"
+    ],
+    "pages": 4224,
+    "cost_eur": 422.4
+   },
+   {
+    "id": "Q17",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Google Drive"
+    ],
+    "pages": 4224,
+    "cost_eur": 422.4
+   },
+   {
+    "id": "Q18",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Google Drive",
+     "Contabilidad - Colppy"
+    ],
+    "pages": 4444,
+    "cost_eur": 444.4
+   },
+   {
+    "id": "Q19",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Google Drive"
+    ],
+    "pages": 4224,
+    "cost_eur": 422.4
+   },
+   {
+    "id": "Q20",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Google Drive"
+    ],
+    "pages": 4224,
+    "cost_eur": 422.4
+   },
+   {
+    "id": "Q21",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Google Drive",
+     "Contabilidad - Colppy"
+    ],
+    "pages": 4444,
+    "cost_eur": 444.4
+   },
+   {
+    "id": "Q22",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Google Drive",
+     "Facturacion - ARCA"
+    ],
+    "pages": 5420,
+    "cost_eur": 542.0
+   }
+  ]
+ },
+ {
+  "id": "02",
+  "name": "Kleinert & Vogt Präzisionsteile GmbH",
+  "folder": "EMPRESAS/02 Kleinert Vogt Praezisionsteile - Alemania",
+  "stack": "microsoft",
+  "industry": "Precision parts manufacturer",
+  "location": "Reutlingen, Germany",
+  "employees": "250",
+  "currency": "EUR",
+  "document_languages": "German",
+  "period": "Jun – Nov 2026",
+  "personas": [
+   {
+    "persona": "A",
+    "name": "Sabine Vogt",
+    "role": "Managing director, finance & admin (CFO)",
+    "goal": "Find where the company leaks margin: prices invoiced that differ from what contracts say.",
+    "first_question": "Which 2025 invoices don't match the price in the customer's framework contract?",
+    "connects_first": "SAP Business One, DATEV, SharePoint",
+    "must_not_see": "Nothing restricted (managing director).",
+    "access_level": "Full access",
+    "tech_comfort": "Medium"
+   },
+   {
+    "persona": "B",
+    "name": "Melanie Schröder",
+    "role": "Accounts payable accountant",
+    "goal": "Match every incoming e-invoice to its purchase order and goods receipt before paying.",
+    "first_question": "Which supplier invoices this month don't match their purchase order or goods receipt?",
+    "connects_first": "XRechnung / ZUGFeRD, SAP Business One, Outlook",
+    "must_not_see": "Personio (salaries) and the sales pipeline in HubSpot.",
+    "access_level": "Finance",
+    "tech_comfort": "Low"
+   },
+   {
+    "persona": "C",
+    "name": "Florian Neumann",
+    "role": "Key account manager, automotive",
+    "goal": "Prepare customer calls in minutes: orders, complaints and price agreements in one place.",
+    "first_question": "What's open with this customer right now: orders, quality complaints and price agreements?",
+    "connects_first": "HubSpot, Outlook, SAP Business One",
+    "must_not_see": "Salaries, cost prices and margins, other key accounts.",
+    "access_level": "Sales & CRM",
+    "tech_comfort": "High"
+   }
+  ],
+  "sources": [
+   {
+    "source": "Archivos - SharePoint",
+    "path": "EMPRESAS/02 Kleinert Vogt Praezisionsteile - Alemania/DATOS/Archivos - SharePoint",
+    "system": "SharePoint",
+    "files": 430,
+    "pages": 769,
+    "types": {
+     "xlsx": 103,
+     "pdf": 317,
+     "docx": 10
+    },
+    "connector_in_readme": "SharePoint",
+    "home": "SharePoint",
+    "connector": "SharePoint",
+    "load": "rclone",
+    "cost_eur": 76.9
+   },
+   {
+    "source": "CRM - HubSpot",
+    "path": "EMPRESAS/02 Kleinert Vogt Praezisionsteile - Alemania/DATOS/CRM - HubSpot",
+    "system": "HubSpot",
+    "files": 4,
+    "pages": 209,
+    "types": {
+     "csv": 4
+    },
+    "connector_in_readme": "HubSpot",
+    "home": "SQL database",
+    "connector": "SQL database",
+    "load": "sql_load.py",
+    "database": "c02_crm_hubspot",
+    "note": "Best: a free HubSpot portal, importing these CSVs (Import › Companies / Contacts / Deals) and connecting HubSpot. Fallback: the same tables in this SQL database.",
+    "table_files": 4,
+    "table_rows": 2871,
+    "cost_eur": 20.9
+   },
+   {
+    "source": "Contabilidad - DATEV",
+    "path": "EMPRESAS/02 Kleinert Vogt Praezisionsteile - Alemania/DATOS/Contabilidad - DATEV",
+    "system": "DATEV accounting (chart of accounts SKR04)",
+    "files": 50,
+    "pages": 1189,
+    "types": {
+     "csv": 25,
+     "xlsx": 25
+    },
+    "connector_in_readme": "Upload",
+    "home": "SQL database",
+    "connector": "SQL database",
+    "load": "sql_load.py",
+    "database": "c02_contabilidad_datev",
+    "table_files": 50,
+    "table_rows": 15540,
+    "cost_eur": 118.9
+   },
+   {
+    "source": "Correo - Outlook",
+    "path": "EMPRESAS/02 Kleinert Vogt Praezisionsteile - Alemania/DATOS/Correo - Outlook",
+    "system": "Microsoft 365",
+    "files": 1156,
+    "pages": 2372,
+    "types": {
+     "eml": 1156
+    },
+    "connector_in_readme": "Outlook",
+    "home": "Outlook mailbox (Microsoft 365)",
+    "connector": "Outlook",
+    "load": "mail_import.py",
+    "mailboxes": [
+     "florian.neumann@kv-praezision.de",
+     "joerg.hofmann@kv-praezision.de",
+     "katrin.wagner@kv-praezision.de",
+     "melanie.schroeder@kv-praezision.de",
+     "petra.lange@kv-praezision.de",
+     "rechnungseingang@kv-praezision.de",
+     "sabine.vogt@kv-praezision.de",
+     "thomas.becker@kv-praezision.de"
+    ],
+    "messages": 1156,
+    "cost_eur": 237.2
+   },
+   {
+    "source": "ERP - SAP Business One",
+    "path": "EMPRESAS/02 Kleinert Vogt Praezisionsteile - Alemania/DATOS/ERP - SAP Business One",
+    "system": "SAP Business One",
+    "files": 22,
+    "pages": 1854,
+    "types": {
+     "csv": 22
+    },
+    "connector_in_readme": "Upload",
+    "home": "SQL database",
+    "connector": "SQL database",
+    "load": "sql_load.py",
+    "database": "c02_erp_sap_business_one",
+    "table_files": 22,
+    "table_rows": 57824,
+    "big_tables": [
+     {
+      "file": "DLN1.csv",
+      "rows": 11418,
+      "pages": 345
+     },
+     {
+      "file": "INV1.csv",
+      "rows": 12063,
+      "pages": 383
+     },
+     {
+      "file": "RDR1.csv",
+      "rows": 10182,
+      "pages": 320
+     }
+    ],
+    "cost_eur": 185.4
+   },
+   {
+    "source": "Facturacion - XRechnung ZUGFeRD",
+    "path": "EMPRESAS/02 Kleinert Vogt Praezisionsteile - Alemania/DATOS/Facturacion - XRechnung ZUGFeRD",
+    "system": "E-invoice archive",
+    "files": 667,
+    "pages": 1523,
+    "types": {
+     "pdf": 315,
+     "xml": 352
+    },
+    "connector_in_readme": "Upload",
+    "home": "SharePoint › Facturacion - XRechnung ZUGFeRD",
+    "connector": "SharePoint",
+    "load": "rclone",
+    "no_connector": true,
+    "cost_eur": 152.3
+   },
+   {
+    "source": "RRHH - Personio",
+    "path": "EMPRESAS/02 Kleinert Vogt Praezisionsteile - Alemania/DATOS/RRHH - Personio",
+    "system": "Personio",
+    "files": 3,
+    "pages": 234,
+    "types": {
+     "csv": 1,
+     "xlsx": 2
+    },
+    "connector_in_readme": "Upload",
+    "home": "SQL database",
+    "connector": "SQL database",
+    "load": "sql_load.py",
+    "database": "c02_rrhh_personio",
+    "table_files": 3,
+    "table_rows": 5954,
+    "cost_eur": 23.4
+   },
+   {
+    "source": "Reuniones - Teams",
+    "path": "EMPRESAS/02 Kleinert Vogt Praezisionsteile - Alemania/DATOS/Reuniones - Teams",
+    "system": "Microsoft Teams",
+    "files": 56,
+    "pages": 372,
+    "types": {
+     "vtt": 28,
+     "docx": 28
+    },
+    "connector_in_readme": "Microsoft Teams",
+    "home": "OneDrive › Recordings",
+    "connector": "OneDrive",
+    "load": "rclone",
+    "note": "Teams keeps transcripts with real meetings, which cannot be imported. Teams saves recordings and transcripts in the organiser's OneDrive › Recordings, so they go there.",
+    "cost_eur": 37.2
+   }
+  ],
+  "full_ingest": {
+   "pages": 8522,
+   "eur": 852.2,
+   "eur_batch": 426.1
+  },
+  "cases": [
+   {
+    "id": "Q01",
+    "asked_by": "Persona A — Sabine Vogt, Managing director, finance & admin (CFO)",
+    "sources": [
+     "Archivos - SharePoint",
+     "ERP - SAP Business One"
+    ],
+    "pages": 2623,
+    "cost_eur": 262.3
+   },
+   {
+    "id": "Q02",
+    "asked_by": null,
+    "sources": [],
+    "pages": 0,
+    "cost_eur": 0.0
+   },
+   {
+    "id": "Q03",
+    "asked_by": null,
+    "sources": [
+     "Archivos - SharePoint"
+    ],
+    "pages": 769,
+    "cost_eur": 76.9
+   },
+   {
+    "id": "Q04",
+    "asked_by": "Persona A — Sabine Vogt, Managing director, finance & admin (CFO)",
+    "sources": [
+     "Contabilidad - DATEV",
+     "ERP - SAP Business One"
+    ],
+    "pages": 3043,
+    "cost_eur": 304.3
+   },
+   {
+    "id": "Q05",
+    "asked_by": null,
+    "sources": [
+     "Contabilidad - DATEV",
+     "ERP - SAP Business One"
+    ],
+    "pages": 3043,
+    "cost_eur": 304.3
+   },
+   {
+    "id": "Q06",
+    "asked_by": "Persona B — Melanie Schröder, Accounts payable accountant",
+    "sources": [
+     "ERP - SAP Business One",
+     "Facturacion - XRechnung ZUGFeRD"
+    ],
+    "pages": 3377,
+    "cost_eur": 337.7
+   },
+   {
+    "id": "Q07",
+    "asked_by": "Persona B — Melanie Schröder, Accounts payable accountant",
+    "sources": [
+     "Contabilidad - DATEV"
+    ],
+    "pages": 1189,
+    "cost_eur": 118.9
+   },
+   {
+    "id": "Q08",
+    "asked_by": null,
+    "sources": [
+     "Contabilidad - DATEV"
+    ],
+    "pages": 1189,
+    "cost_eur": 118.9
+   },
+   {
+    "id": "Q09",
+    "asked_by": null,
+    "sources": [
+     "Contabilidad - DATEV"
+    ],
+    "pages": 1189,
+    "cost_eur": 118.9
+   },
+   {
+    "id": "Q10",
+    "asked_by": null,
+    "sources": [
+     "CRM - HubSpot",
+     "Contabilidad - DATEV"
+    ],
+    "pages": 1398,
+    "cost_eur": 139.8
+   },
+   {
+    "id": "Q11",
+    "asked_by": null,
+    "sources": [],
+    "pages": 0,
+    "cost_eur": 0.0
+   },
+   {
+    "id": "Q12",
+    "asked_by": null,
+    "sources": [
+     "Contabilidad - DATEV"
+    ],
+    "pages": 1189,
+    "cost_eur": 118.9
+   },
+   {
+    "id": "Q13",
+    "asked_by": "Persona C — Florian Neumann, Key account manager, automotive",
+    "sources": [
+     "Archivos - SharePoint",
+     "ERP - SAP Business One"
+    ],
+    "pages": 2623,
+    "cost_eur": 262.3
+   },
+   {
+    "id": "Q14",
+    "asked_by": null,
+    "sources": [
+     "RRHH - Personio"
+    ],
+    "pages": 234,
+    "cost_eur": 23.4
+   },
+   {
+    "id": "Q15",
+    "asked_by": null,
+    "sources": [
+     "Correo - Outlook",
+     "RRHH - Personio"
+    ],
+    "pages": 2606,
+    "cost_eur": 260.6
+   },
+   {
+    "id": "Q16",
+    "asked_by": null,
+    "sources": [
+     "Correo - Outlook",
+     "Facturacion - XRechnung ZUGFeRD"
+    ],
+    "pages": 3895,
+    "cost_eur": 389.5
+   },
+   {
+    "id": "Q17",
+    "asked_by": null,
+    "sources": [],
+    "pages": 0,
+    "cost_eur": 0.0
+   },
+   {
+    "id": "Q18",
+    "asked_by": null,
+    "sources": [],
+    "pages": 0,
+    "cost_eur": 0.0
+   },
+   {
+    "id": "Q19",
+    "asked_by": null,
+    "sources": [],
+    "pages": 0,
+    "cost_eur": 0.0
+   },
+   {
+    "id": "Q20",
+    "asked_by": null,
+    "sources": [
+     "ERP - SAP Business One",
+     "Facturacion - XRechnung ZUGFeRD"
+    ],
+    "pages": 3377,
+    "cost_eur": 337.7
+   },
+   {
+    "id": "Q21",
+    "asked_by": null,
+    "sources": [],
+    "pages": 0,
+    "cost_eur": 0.0
+   },
+   {
+    "id": "Q22",
+    "asked_by": null,
+    "sources": [],
+    "pages": 0,
+    "cost_eur": 0.0
+   },
+   {
+    "id": "Q23",
+    "asked_by": null,
+    "sources": [
+     "Contabilidad - DATEV",
+     "ERP - SAP Business One"
+    ],
+    "pages": 3043,
+    "cost_eur": 304.3
+   },
+   {
+    "id": "Q24",
+    "asked_by": null,
+    "sources": [],
+    "pages": 0,
+    "cost_eur": 0.0
+   }
+  ]
+ },
+ {
+  "id": "03",
+  "name": "Tulpwerk Software B.V.",
+  "folder": "EMPRESAS/03 Tulpwerk Software - Paises Bajos",
+  "stack": "google",
+  "industry": "B2B planning SaaS",
+  "location": "Utrecht, Netherlands",
+  "employees": "120",
+  "currency": "EUR",
+  "document_languages": "Dutch, English",
+  "period": "Jun – Nov 2026",
+  "personas": [
+   {
+    "persona": "A",
+    "name": "Femke Visser",
+    "role": "CFO",
+    "goal": "Make sure every renewal and upsell signed in the CRM is actually billed and collected.",
+    "first_question": "Which customers renewed in HubSpot but have no matching charge in Stripe?",
+    "connects_first": "HubSpot, Stripe, Exact Online",
+    "must_not_see": "Slack DMs and HR files.",
+    "access_level": "Finance",
+    "tech_comfort": "High"
+   },
+   {
+    "persona": "B",
+    "name": "Eva Meijer",
+    "role": "Head of customer success",
+    "goal": "Spot churn risk before the renewal call, not after.",
+    "first_question": "Which accounts renewing in the next 90 days have open escalations or unpaid invoices?",
+    "connects_first": "HubSpot, Slack, Gmail",
+    "must_not_see": "Salaries, board documents and the cap table.",
+    "access_level": "Sales & CRM",
+    "tech_comfort": "High"
+   },
+   {
+    "persona": "C",
+    "name": "Milan van Dijk",
+    "role": "Legal & contracts manager",
+    "goal": "Know which contract terms are actually applied in billing.",
+    "first_question": "Which signed contracts include a yearly price indexation we haven't applied?",
+    "connects_first": "DocuSign, Google Drive, Stripe",
+    "must_not_see": "Slack and HR files.",
+    "access_level": "Finance",
+    "tech_comfort": "Medium"
+   }
+  ],
+  "sources": [
+   {
+    "source": "Archivos - Google Drive",
+    "path": "EMPRESAS/03 Tulpwerk Software - Paises Bajos/DATOS/Archivos - Google Drive",
+    "system": "Google Drive",
+    "files": 89,
+    "pages": 221,
+    "types": {
+     "xlsx": 7,
+     "docx": 22,
+     "pdf": 60
+    },
+    "connector_in_readme": "Google Drive",
+    "home": "Google Drive",
+    "connector": "Google Drive",
+    "load": "rclone",
+    "cost_eur": 22.1
+   },
+   {
+    "source": "CRM - HubSpot",
+    "path": "EMPRESAS/03 Tulpwerk Software - Paises Bajos/DATOS/CRM - HubSpot",
+    "system": "HubSpot Sales and Service Hub",
+    "files": 6,
+    "pages": 135,
+    "types": {
+     "csv": 6
+    },
+    "connector_in_readme": "HubSpot",
+    "home": "SQL database",
+    "connector": "SQL database",
+    "load": "sql_load.py",
+    "database": "c03_crm_hubspot",
+    "note": "Best: a free HubSpot portal, importing these CSVs (Import › Companies / Contacts / Deals) and connecting HubSpot. Fallback: the same tables in this SQL database.",
+    "table_files": 6,
+    "table_rows": 2211,
+    "cost_eur": 13.5
+   },
+   {
+    "source": "Cobros - Stripe",
+    "path": "EMPRESAS/03 Tulpwerk Software - Paises Bajos/DATOS/Cobros - Stripe",
+    "system": "Stripe Billing",
+    "files": 226,
+    "pages": 365,
+    "types": {
+     "pdf": 217,
+     "csv": 9
+    },
+    "connector_in_readme": "Upload",
+    "home": "SQL database",
+    "connector": "SQL database",
+    "load": "sql_load.py",
+    "database": "c03_cobros_stripe",
+    "note": "its 217 files that are not tables (PDF and others) go to Google Drive › Cobros - Stripe",
+    "table_files": 9,
+    "table_rows": 1512,
+    "cost_eur": 36.5
+   },
+   {
+    "source": "Contabilidad - Exact Online",
+    "path": "EMPRESAS/03 Tulpwerk Software - Paises Bajos/DATOS/Contabilidad - Exact Online",
+    "system": "Exact Online",
+    "files": 15,
+    "pages": 198,
+    "types": {
+     "pdf": 4,
+     "xlsx": 11
+    },
+    "connector_in_readme": "Upload",
+    "home": "SQL database",
+    "connector": "SQL database",
+    "load": "sql_load.py",
+    "database": "c03_contabilidad_exact_online",
+    "note": "its 4 files that are not tables (PDF and others) go to Google Drive › Contabilidad - Exact Online",
+    "table_files": 11,
+    "table_rows": 3604,
+    "cost_eur": 19.8
+   },
+   {
+    "source": "Contratos - DocuSign",
+    "path": "EMPRESAS/03 Tulpwerk Software - Paises Bajos/DATOS/Contratos - DocuSign",
+    "system": "DocuSign",
+    "files": 471,
+    "pages": 1449,
+    "types": {
+     "pdf": 471
+    },
+    "connector_in_readme": "Upload",
+    "home": "Google Drive › Contratos - DocuSign",
+    "connector": "Google Drive",
+    "load": "rclone",
+    "no_connector": true,
+    "cost_eur": 144.9
+   },
+   {
+    "source": "Correo - Gmail",
+    "path": "EMPRESAS/03 Tulpwerk Software - Paises Bajos/DATOS/Correo - Gmail",
+    "system": "Google Workspace",
+    "files": 540,
+    "pages": 672,
+    "types": {
+     "mbox": 4,
+     "eml": 536
+    },
+    "connector_in_readme": "Gmail",
+    "home": "Gmail mailbox",
+    "connector": "Gmail",
+    "load": "mail_import.py",
+    "mailboxes": [
+     "eva.meijer@tulpwerk.nl",
+     "finance@tulpwerk.nl",
+     "lotte.mulder@tulpwerk.nl",
+     "milan.vandijk@tulpwerk.nl"
+    ],
+    "messages": 536,
+    "cost_eur": 67.2
+   },
+   {
+    "source": "Llamadas de venta - Zoom",
+    "path": "EMPRESAS/03 Tulpwerk Software - Paises Bajos/DATOS/Llamadas de venta - Zoom",
+    "system": "Zoom cloud recordings",
+    "files": 34,
+    "pages": 192,
+    "types": {
+     "vtt": 17,
+     "docx": 17
+    },
+    "connector_in_readme": "Upload",
+    "home": "Google Drive › Llamadas de venta - Zoom",
+    "connector": "Google Drive",
+    "load": "rclone",
+    "no_connector": true,
+    "cost_eur": 19.2
+   },
+   {
+    "source": "Mensajería - Slack",
+    "path": "EMPRESAS/03 Tulpwerk Software - Paises Bajos/DATOS/Mensajería - Slack",
+    "system": "Slack (Business+)",
+    "files": 1203,
+    "pages": 6842,
+    "types": {
+     "json": 1203
+    },
+    "connector_in_readme": "Slack",
+    "home": "Slack workspace",
+    "connector": "Slack",
+    "load": "slack_export.py",
+    "note": "The folder is a Slack export: zip it and import it into a new free workspace (Import data).",
+    "cost_eur": 684.2
+   }
+  ],
+  "full_ingest": {
+   "pages": 10074,
+   "eur": 1007.4,
+   "eur_batch": 503.7
+  },
+  "cases": [
+   {
+    "id": "Q01",
+    "asked_by": null,
+    "sources": [
+     "CRM - HubSpot",
+     "Cobros - Stripe",
+     "Contabilidad - Exact Online"
+    ],
+    "pages": 698,
+    "cost_eur": 69.8
+   },
+   {
+    "id": "Q02",
+    "asked_by": "Persona C — Milan van Dijk, Legal & contracts manager",
+    "sources": [
+     "Archivos - Google Drive",
+     "Cobros - Stripe",
+     "Contratos - DocuSign"
+    ],
+    "pages": 2035,
+    "cost_eur": 203.5
+   },
+   {
+    "id": "Q03",
+    "asked_by": "Persona B — Eva Meijer, Head of customer success",
+    "sources": [
+     "CRM - HubSpot",
+     "Cobros - Stripe",
+     "Contratos - DocuSign"
+    ],
+    "pages": 1949,
+    "cost_eur": 194.9
+   },
+   {
+    "id": "Q04",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Google Drive",
+     "Cobros - Stripe"
+    ],
+    "pages": 586,
+    "cost_eur": 58.6
+   },
+   {
+    "id": "Q05",
+    "asked_by": null,
+    "sources": [
+     "Cobros - Stripe"
+    ],
+    "pages": 365,
+    "cost_eur": 36.5
+   },
+   {
+    "id": "Q06",
+    "asked_by": null,
+    "sources": [
+     "Cobros - Stripe",
+     "Correo - Gmail"
+    ],
+    "pages": 1037,
+    "cost_eur": 103.7
+   },
+   {
+    "id": "Q07",
+    "asked_by": null,
+    "sources": [
+     "CRM - HubSpot",
+     "Cobros - Stripe",
+     "Contratos - DocuSign"
+    ],
+    "pages": 1949,
+    "cost_eur": 194.9
+   },
+   {
+    "id": "Q08",
+    "asked_by": null,
+    "sources": [
+     "Cobros - Stripe",
+     "Contabilidad - Exact Online",
+     "Correo - Gmail"
+    ],
+    "pages": 1235,
+    "cost_eur": 123.5
+   },
+   {
+    "id": "Q09",
+    "asked_by": null,
+    "sources": [
+     "Cobros - Stripe",
+     "Contabilidad - Exact Online"
+    ],
+    "pages": 563,
+    "cost_eur": 56.3
+   },
+   {
+    "id": "Q10",
+    "asked_by": null,
+    "sources": [
+     "Contabilidad - Exact Online"
+    ],
+    "pages": 198,
+    "cost_eur": 19.8
+   },
+   {
+    "id": "Q11",
+    "asked_by": null,
+    "sources": [
+     "Cobros - Stripe",
+     "Contratos - DocuSign"
+    ],
+    "pages": 1814,
+    "cost_eur": 181.4
+   },
+   {
+    "id": "Q12",
+    "asked_by": null,
+    "sources": [
+     "Cobros - Stripe",
+     "Contabilidad - Exact Online",
+     "Correo - Gmail",
+     "Mensajería - Slack"
+    ],
+    "pages": 8077,
+    "cost_eur": 807.7
+   },
+   {
+    "id": "Q13",
+    "asked_by": null,
+    "sources": [
+     "Contratos - DocuSign",
+     "Correo - Gmail",
+     "Llamadas de venta - Zoom"
+    ],
+    "pages": 2313,
+    "cost_eur": 231.3
+   },
+   {
+    "id": "Q14",
+    "asked_by": null,
+    "sources": [
+     "Contabilidad - Exact Online"
+    ],
+    "pages": 198,
+    "cost_eur": 19.8
+   },
+   {
+    "id": "Q15",
+    "asked_by": null,
+    "sources": [
+     "Cobros - Stripe",
+     "Contratos - DocuSign",
+     "Correo - Gmail"
+    ],
+    "pages": 2486,
+    "cost_eur": 248.6
+   },
+   {
+    "id": "Q16",
+    "asked_by": null,
+    "sources": [
+     "Cobros - Stripe",
+     "Correo - Gmail",
+     "Llamadas de venta - Zoom",
+     "Mensajería - Slack"
+    ],
+    "pages": 8071,
+    "cost_eur": 807.1
+   },
+   {
+    "id": "Q17",
+    "asked_by": null,
+    "sources": [
+     "CRM - HubSpot",
+     "Contratos - DocuSign",
+     "Correo - Gmail"
+    ],
+    "pages": 2256,
+    "cost_eur": 225.6
+   },
+   {
+    "id": "Q18",
+    "asked_by": null,
+    "sources": [
+     "CRM - HubSpot",
+     "Cobros - Stripe",
+     "Contratos - DocuSign",
+     "Correo - Gmail"
+    ],
+    "pages": 2621,
+    "cost_eur": 262.1
+   },
+   {
+    "id": "Q19",
+    "asked_by": null,
+    "sources": [
+     "CRM - HubSpot",
+     "Cobros - Stripe",
+     "Contabilidad - Exact Online"
+    ],
+    "pages": 698,
+    "cost_eur": 69.8
+   },
+   {
+    "id": "Q20",
+    "asked_by": null,
+    "sources": [
+     "CRM - HubSpot",
+     "Cobros - Stripe"
+    ],
+    "pages": 500,
+    "cost_eur": 50.0
+   },
+   {
+    "id": "Q21",
+    "asked_by": null,
+    "sources": [
+     "Cobros - Stripe",
+     "Correo - Gmail"
+    ],
+    "pages": 1037,
+    "cost_eur": 103.7
+   },
+   {
+    "id": "Q22",
+    "asked_by": null,
+    "sources": [
+     "CRM - HubSpot",
+     "Cobros - Stripe",
+     "Contratos - DocuSign",
+     "Mensajería - Slack"
+    ],
+    "pages": 8791,
+    "cost_eur": 879.1
+   },
+   {
+    "id": "Q23",
+    "asked_by": "Persona B — Eva Meijer, Head of customer success",
+    "sources": [
+     "Archivos - Google Drive",
+     "Mensajería - Slack"
+    ],
+    "pages": 7063,
+    "cost_eur": 706.3
+   },
+   {
+    "id": "Q24",
+    "asked_by": null,
+    "sources": [
+     "Cobros - Stripe",
+     "Contabilidad - Exact Online"
+    ],
+    "pages": 563,
+    "cost_eur": 56.3
+   },
+   {
+    "id": "Q25",
+    "asked_by": null,
+    "sources": [
+     "Cobros - Stripe",
+     "Contabilidad - Exact Online",
+     "Correo - Gmail"
+    ],
+    "pages": 1235,
+    "cost_eur": 123.5
+   }
+  ]
+ },
+ {
+  "id": "04",
+  "name": "Delorme & Vasseur Conseil",
+  "folder": "EMPRESAS/04 Delorme Vasseur Conseil - Francia",
+  "stack": "microsoft",
+  "industry": "Management consultancy",
+  "location": "Lyon, France",
+  "employees": "60",
+  "currency": "EUR",
+  "document_languages": "French",
+  "period": "Jun – Nov 2026",
+  "personas": [
+   {
+    "persona": "A",
+    "name": "Marc Vasseur",
+    "role": "Founding partner & managing director",
+    "goal": "Know how much work is done but not billed, per client and per partner.",
+    "first_question": "Which hours logged in Harvest haven't been invoiced yet, by client?",
+    "connects_first": "Harvest, Pennylane, SharePoint",
+    "must_not_see": "Nothing restricted (managing partner).",
+    "access_level": "Full access",
+    "tech_comfort": "Medium"
+   },
+   {
+    "persona": "B",
+    "name": "Julien Moreau",
+    "role": "Engagement manager",
+    "goal": "Keep each engagement inside the days agreed in its lettre de mission.",
+    "first_question": "How many days are left on my engagements compared with what each lettre de mission allows?",
+    "connects_first": "Harvest, SharePoint, Outlook",
+    "must_not_see": "Other partners' clients, salaries (PayFit) and the firm's P&L.",
+    "access_level": "Own work only",
+    "tech_comfort": "High"
+   },
+   {
+    "persona": "C",
+    "name": "Sophie Fournier",
+    "role": "CFO",
+    "goal": "Get public-sector invoices through Chorus Pro and paid on time.",
+    "first_question": "Which Chorus Pro invoices were rejected or are still unpaid after 30 days?",
+    "connects_first": "Pennylane, Chorus Pro, Outlook",
+    "must_not_see": "Client deliverables and engagement files.",
+    "access_level": "Finance",
+    "tech_comfort": "Medium"
+   }
+  ],
+  "sources": [
+   {
+    "source": "Archivos - SharePoint",
+    "path": "EMPRESAS/04 Delorme Vasseur Conseil - Francia/DATOS/Archivos - SharePoint",
+    "system": "SharePoint",
+    "files": 144,
+    "pages": 819,
+    "types": {
+     "docx": 26,
+     "pdf": 118
+    },
+    "connector_in_readme": "SharePoint",
+    "home": "SharePoint",
+    "connector": "SharePoint",
+    "load": "rclone",
+    "cost_eur": 81.9
+   },
+   {
+    "source": "Contabilidad - Pennylane",
+    "path": "EMPRESAS/04 Delorme Vasseur Conseil - Francia/DATOS/Contabilidad - Pennylane",
+    "system": "Pennylane",
+    "files": 5,
+    "pages": 111,
+    "types": {
+     "txt": 1,
+     "xlsx": 4
+    },
+    "connector_in_readme": "Upload",
+    "home": "SQL database",
+    "connector": "SQL database",
+    "load": "sql_load.py",
+    "database": "c04_contabilidad_pennylane",
+    "note": "its 1 files that are not tables (PDF and others) go to SharePoint › Contabilidad - Pennylane",
+    "table_files": 4,
+    "table_rows": 1307,
+    "cost_eur": 11.1
+   },
+   {
+    "source": "Correo - Outlook",
+    "path": "EMPRESAS/04 Delorme Vasseur Conseil - Francia/DATOS/Correo - Outlook",
+    "system": "Microsoft 365 / Outlook",
+    "files": 342,
+    "pages": 591,
+    "types": {
+     "eml": 342
+    },
+    "connector_in_readme": "Outlook",
+    "home": "Outlook mailbox (Microsoft 365)",
+    "connector": "Outlook",
+    "load": "mail_import.py",
+    "mailboxes": [
+     "antoine.roux@delorme-vasseur-conseil.fr",
+     "comptabilite@delorme-vasseur-conseil.fr",
+     "helene.delorme@delorme-vasseur-conseil.fr",
+     "julien.moreau@delorme-vasseur-conseil.fr",
+     "marc.vasseur@delorme-vasseur-conseil.fr",
+     "sophie.fournier@delorme-vasseur-conseil.fr"
+    ],
+    "messages": 342,
+    "cost_eur": 59.1
+   },
+   {
+    "source": "Facturacion",
+    "path": "EMPRESAS/04 Delorme Vasseur Conseil - Francia/DATOS/Facturacion",
+    "system": "Pennylane invoicing / Email / Pennylane e-invoicing / Chorus Pro (public e-invoicing portal)",
+    "files": 152,
+    "pages": 197,
+    "types": {
+     "pdf": 150,
+     "csv": 2
+    },
+    "connector_in_readme": "Upload",
+    "home": "SharePoint › Facturacion",
+    "connector": "SharePoint",
+    "load": "rclone",
+    "no_connector": true,
+    "cost_eur": 19.7
+   },
+   {
+    "source": "Horas - Harvest",
+    "path": "EMPRESAS/04 Delorme Vasseur Conseil - Francia/DATOS/Horas - Harvest",
+    "system": "Harvest",
+    "files": 11,
+    "pages": 683,
+    "types": {
+     "csv": 11
+    },
+    "connector_in_readme": "Upload",
+    "home": "SQL database",
+    "connector": "SQL database",
+    "load": "sql_load.py",
+    "database": "c04_horas_harvest",
+    "table_files": 11,
+    "table_rows": 11485,
+    "cost_eur": 68.3
+   },
+   {
+    "source": "RRHH - PayFit",
+    "path": "EMPRESAS/04 Delorme Vasseur Conseil - Francia/DATOS/RRHH - PayFit",
+    "system": "PayFit",
+    "files": 365,
+    "pages": 379,
+    "types": {
+     "pdf": 358,
+     "xlsx": 7
+    },
+    "connector_in_readme": "Upload",
+    "home": "SQL database",
+    "connector": "SQL database",
+    "load": "sql_load.py",
+    "database": "c04_rrhh_payfit",
+    "note": "its 358 files that are not tables (PDF and others) go to SharePoint › RRHH - PayFit",
+    "table_files": 7,
+    "table_rows": 432,
+    "cost_eur": 37.9
+   },
+   {
+    "source": "Reuniones - Teams",
+    "path": "EMPRESAS/04 Delorme Vasseur Conseil - Francia/DATOS/Reuniones - Teams",
+    "system": "Microsoft Teams",
+    "files": 44,
+    "pages": 265,
+    "types": {
+     "docx": 22,
+     "vtt": 22
+    },
+    "connector_in_readme": "Microsoft Teams",
+    "home": "OneDrive › Recordings",
+    "connector": "OneDrive",
+    "load": "rclone",
+    "note": "Teams keeps transcripts with real meetings, which cannot be imported. Teams saves recordings and transcripts in the organiser's OneDrive › Recordings, so they go there.",
+    "cost_eur": 26.5
+   }
+  ],
+  "full_ingest": {
+   "pages": 3045,
+   "eur": 304.5,
+   "eur_batch": 152.25
+  },
+  "cases": [
+   {
+    "id": "Q01",
+    "asked_by": null,
+    "sources": [
+     "Horas - Harvest"
+    ],
+    "pages": 683,
+    "cost_eur": 68.3
+   },
+   {
+    "id": "Q02",
+    "asked_by": "Persona B — Julien Moreau, Engagement manager",
+    "sources": [
+     "Archivos - SharePoint",
+     "Horas - Harvest"
+    ],
+    "pages": 1502,
+    "cost_eur": 150.2
+   },
+   {
+    "id": "Q03",
+    "asked_by": "Persona C — Sophie Fournier, CFO",
+    "sources": [
+     "Facturacion"
+    ],
+    "pages": 197,
+    "cost_eur": 19.7
+   },
+   {
+    "id": "Q04",
+    "asked_by": null,
+    "sources": [
+     "Contabilidad - Pennylane"
+    ],
+    "pages": 111,
+    "cost_eur": 11.1
+   },
+   {
+    "id": "Q05",
+    "asked_by": null,
+    "sources": [
+     "Archivos - SharePoint",
+     "Facturacion"
+    ],
+    "pages": 1016,
+    "cost_eur": 101.6
+   },
+   {
+    "id": "Q06",
+    "asked_by": null,
+    "sources": [
+     "Archivos - SharePoint",
+     "Horas - Harvest"
+    ],
+    "pages": 1502,
+    "cost_eur": 150.2
+   },
+   {
+    "id": "Q07",
+    "asked_by": null,
+    "sources": [
+     "Correo - Outlook",
+     "Facturacion"
+    ],
+    "pages": 788,
+    "cost_eur": 78.8
+   },
+   {
+    "id": "Q08",
+    "asked_by": null,
+    "sources": [
+     "Facturacion"
+    ],
+    "pages": 197,
+    "cost_eur": 19.7
+   },
+   {
+    "id": "Q09",
+    "asked_by": null,
+    "sources": [
+     "Facturacion",
+     "Horas - Harvest"
+    ],
+    "pages": 880,
+    "cost_eur": 88.0
+   },
+   {
+    "id": "Q10",
+    "asked_by": null,
+    "sources": [
+     "Horas - Harvest"
+    ],
+    "pages": 683,
+    "cost_eur": 68.3
+   },
+   {
+    "id": "Q11",
+    "asked_by": null,
+    "sources": [
+     "Correo - Outlook",
+     "Horas - Harvest"
+    ],
+    "pages": 1274,
+    "cost_eur": 127.4
+   },
+   {
+    "id": "Q12",
+    "asked_by": null,
+    "sources": [
+     "Facturacion"
+    ],
+    "pages": 197,
+    "cost_eur": 19.7
+   },
+   {
+    "id": "Q13",
+    "asked_by": null,
+    "sources": [
+     "Correo - Outlook"
+    ],
+    "pages": 591,
+    "cost_eur": 59.1
+   },
+   {
+    "id": "Q14",
+    "asked_by": null,
+    "sources": [
+     "Correo - Outlook",
+     "Facturacion"
+    ],
+    "pages": 788,
+    "cost_eur": 78.8
+   },
+   {
+    "id": "Q15",
+    "asked_by": null,
+    "sources": [
+     "Contabilidad - Pennylane"
+    ],
+    "pages": 111,
+    "cost_eur": 11.1
+   },
+   {
+    "id": "Q16",
+    "asked_by": null,
+    "sources": [
+     "Horas - Harvest",
+     "RRHH - PayFit"
+    ],
+    "pages": 1062,
+    "cost_eur": 106.2
+   },
+   {
+    "id": "Q17",
+    "asked_by": null,
+    "sources": [
+     "Contabilidad - Pennylane",
+     "Facturacion"
+    ],
+    "pages": 308,
+    "cost_eur": 30.8
+   },
+   {
+    "id": "Q18",
+    "asked_by": null,
+    "sources": [
+     "Facturacion"
+    ],
+    "pages": 197,
+    "cost_eur": 19.7
+   },
+   {
+    "id": "Q19",
+    "asked_by": null,
+    "sources": [
+     "Archivos - SharePoint",
+     "Horas - Harvest"
+    ],
+    "pages": 1502,
+    "cost_eur": 150.2
+   },
+   {
+    "id": "Q20",
+    "asked_by": null,
+    "sources": [
+     "Archivos - SharePoint",
+     "Horas - Harvest"
+    ],
+    "pages": 1502,
+    "cost_eur": 150.2
+   },
+   {
+    "id": "Q21",
+    "asked_by": null,
+    "sources": [
+     "Archivos - SharePoint"
+    ],
+    "pages": 819,
+    "cost_eur": 81.9
+   },
+   {
+    "id": "Q22",
+    "asked_by": null,
+    "sources": [
+     "Contabilidad - Pennylane"
+    ],
+    "pages": 111,
+    "cost_eur": 11.1
+   },
+   {
+    "id": "Q23",
+    "asked_by": null,
+    "sources": [
+     "RRHH - PayFit"
+    ],
+    "pages": 379,
+    "cost_eur": 37.9
+   },
+   {
+    "id": "Q24",
+    "asked_by": "Persona B — Julien Moreau, Engagement manager",
+    "sources": [
+     "Correo - Outlook"
+    ],
+    "pages": 591,
+    "cost_eur": 59.1
+   }
+  ]
+ },
+ {
+  "id": "05",
+  "name": "Wisłotrans Logistyka Sp. z o.o.",
+  "folder": "EMPRESAS/05 Wislotrans Logistyka - Polonia",
+  "stack": "microsoft",
+  "industry": "Road freight & logistics",
+  "location": "Poznań, Poland",
+  "employees": "300",
+  "currency": "PLN",
+  "document_languages": "Polish",
+  "period": "Jun – Nov 2026",
+  "personas": [
+   {
+    "persona": "A",
+    "name": "Ewa Szymańska",
+    "role": "Billing manager",
+    "goal": "Invoice every completed trip, with proof of delivery attached.",
+    "first_question": "Which trips completed last month have no signed CMR or no invoice in KSeF?",
+    "connects_first": "TMS, KSeF, CMR / POD",
+    "must_not_see": "Payroll and drivers' personal data.",
+    "access_level": "Finance",
+    "tech_comfort": "Medium"
+   },
+   {
+    "persona": "B",
+    "name": "Tomasz Wójcik",
+    "role": "Head of dispatch",
+    "goal": "Charge customers for the waiting time and extra stops drivers report.",
+    "first_question": "Which trips had more than two hours of waiting time that we didn't charge for?",
+    "connects_first": "TMS, GPS & fuel, Outlook",
+    "must_not_see": "Bank, accounting and payroll.",
+    "access_level": "Operations",
+    "tech_comfort": "Medium"
+   },
+   {
+    "persona": "C",
+    "name": "Krzysztof Nowak",
+    "role": "CEO",
+    "goal": "One number per customer: are we making money after fuel and tolls?",
+    "first_question": "What was our margin per customer last quarter after fuel and tolls?",
+    "connects_first": "TMS, Comarch Optima, GPS & fuel",
+    "must_not_see": "Nothing restricted (CEO).",
+    "access_level": "Full access",
+    "tech_comfort": "Low"
+   }
+  ],
+  "sources": [
+   {
+    "source": "Archivos - Serwer plików",
+    "path": "EMPRESAS/05 Wislotrans Logistyka - Polonia/DATOS/Archivos - Serwer plików",
+    "system": "Windows file server",
+    "files": 134,
+    "pages": 205,
+    "types": {
+     "xlsx": 25,
+     "docx": 24,
+     "pdf": 85
+    },
+    "connector_in_readme": "Upload",
+    "home": "SharePoint › Archivos - Serwer plików",
+    "connector": "SharePoint",
+    "load": "rclone",
+    "no_connector": true,
+    "cost_eur": 20.5
+   },
+   {
+    "source": "Combustible y peajes",
+    "path": "EMPRESAS/05 Wislotrans Logistyka - Polonia/DATOS/Combustible y peajes",
+    "system": "PaliwoNet fuel cards, EuroMyto / e-TOLL",
+    "files": 12,
+    "pages": 252,
+    "types": {
+     "csv": 12
+    },
+    "connector_in_readme": "Upload",
+    "home": "SQL database",
+    "connector": "SQL database",
+    "load": "sql_load.py",
+    "database": "c05_combustible_y_peajes",
+    "table_files": 12,
+    "table_rows": 11457,
+    "cost_eur": 25.2
+   },
+   {
+    "source": "Correo - Outlook",
+    "path": "EMPRESAS/05 Wislotrans Logistyka - Polonia/DATOS/Correo - Outlook",
+    "system": "Microsoft 365",
+    "files": 716,
+    "pages": 1341,
+    "types": {
+     "eml": 716
+    },
+    "connector_in_readme": "Outlook",
+    "home": "Outlook mailbox (Microsoft 365)",
+    "connector": "Outlook",
+    "load": "mail_import.py",
+    "mailboxes": [
+     "k.nowak@wislotrans-poznan.pl",
+     "rozliczenia@wislotrans-poznan.pl",
+     "spedycja@wislotrans-poznan.pl"
+    ],
+    "messages": 716,
+    "cost_eur": 134.1
+   },
+   {
+    "source": "ERP - Comarch Optima",
+    "path": "EMPRESAS/05 Wislotrans Logistyka - Polonia/DATOS/ERP - Comarch Optima",
+    "system": "Comarch ERP Optima",
+    "files": 20,
+    "pages": 180,
+    "types": {
+     "xlsx": 20
+    },
+    "connector_in_readme": "Upload",
+    "home": "SQL database",
+    "connector": "SQL database",
+    "load": "sql_load.py",
+    "database": "c05_erp_comarch_optima",
+    "table_files": 20,
+    "table_rows": 4316,
+    "cost_eur": 18.0
+   },
+   {
+    "source": "Escaneos - CMR POD",
+    "path": "EMPRESAS/05 Wislotrans Logistyka - Polonia/DATOS/Escaneos - CMR POD",
+    "system": "Office scanner and drivers' phones",
+    "files": 614,
+    "pages": 3287,
+    "types": {
+     "pdf": 521,
+     "jpg": 42,
+     "jpeg": 51
+    },
+    "connector_in_readme": "Upload",
+    "home": "SharePoint › Escaneos - CMR POD",
+    "connector": "SharePoint",
+    "load": "rclone",
+    "no_connector": true,
+    "cost_eur": 328.7
+   },
+   {
+    "source": "Facturacion - KSeF",
+    "path": "EMPRESAS/05 Wislotrans Logistyka - Polonia/DATOS/Facturacion - KSeF",
+    "system": "KSeF (national e-invoicing)",
+    "files": 793,
+    "pages": 2056,
+    "types": {
+     "xml": 793
+    },
+    "connector_in_readme": "Upload",
+    "home": "SharePoint › Facturacion - KSeF",
+    "connector": "SharePoint",
+    "load": "rclone",
+    "no_connector": true,
+    "cost_eur": 205.6
+   },
+   {
+    "source": "GPS - Lokator",
+    "path": "EMPRESAS/05 Wislotrans Logistyka - Polonia/DATOS/GPS - Lokator",
+    "system": "Lokator GPS telematics",
+    "files": 12,
+    "pages": 912,
+    "types": {
+     "csv": 12
+    },
+    "connector_in_readme": "Upload",
+    "home": "SQL database",
+    "connector": "SQL database",
+    "load": "sql_load.py",
+    "database": "c05_gps_lokator",
+    "table_files": 12,
+    "table_rows": 25121,
+    "cost_eur": 91.2
+   },
+   {
+    "source": "TMS - KursPlan",
+    "path": "EMPRESAS/05 Wislotrans Logistyka - Polonia/DATOS/TMS - KursPlan",
+    "system": "KursPlan TMS (SaaS)",
+    "files": 7,
+    "pages": 1071,
+    "types": {
+     "csv": 7
+    },
+    "connector_in_readme": "Upload",
+    "home": "SQL database",
+    "connector": "SQL database",
+    "load": "sql_load.py",
+    "database": "c05_tms_kursplan",
+    "table_files": 7,
+    "table_rows": 12267,
+    "big_tables": [
+     {
+      "file": "kursy_2026-06_2026-11.csv",
+      "rows": 5185,
+      "pages": 307
+     },
+     {
+      "file": "zlecenia_2026-06_2026-11.csv",
+      "rows": 5416,
+      "pages": 694
+     }
+    ],
+    "cost_eur": 107.1
+   }
+  ],
+  "full_ingest": {
+   "pages": 9304,
+   "eur": 930.4,
+   "eur_batch": 465.2
+  },
+  "cases": [
+   {
+    "id": "Q01",
+    "asked_by": null,
+    "sources": [
+     "Escaneos - CMR POD",
+     "Facturacion - KSeF",
+     "TMS - KursPlan"
+    ],
+    "pages": 6414,
+    "cost_eur": 641.4
+   },
+   {
+    "id": "Q02",
+    "asked_by": "Persona A — Ewa Szymańska, Billing manager",
+    "sources": [
+     "Escaneos - CMR POD",
+     "Facturacion - KSeF",
+     "TMS - KursPlan"
+    ],
+    "pages": 6414,
+    "cost_eur": 641.4
+   },
+   {
+    "id": "Q03",
+    "asked_by": "Persona B — Tomasz Wójcik, Head of dispatch",
+    "sources": [
+     "GPS - Lokator",
+     "TMS - KursPlan"
+    ],
+    "pages": 1983,
+    "cost_eur": 198.3
+   },
+   {
+    "id": "Q04",
+    "asked_by": "Persona C — Krzysztof Nowak, CEO",
+    "sources": [
+     "Combustible y peajes",
+     "ERP - Comarch Optima",
+     "Facturacion - KSeF",
+     "TMS - KursPlan"
+    ],
+    "pages": 3559,
+    "cost_eur": 355.9
+   },
+   {
+    "id": "Q05",
+    "asked_by": null,
+    "sources": [
+     "ERP - Comarch Optima",
+     "Facturacion - KSeF"
+    ],
+    "pages": 2236,
+    "cost_eur": 223.6
+   },
+   {
+    "id": "Q06",
+    "asked_by": null,
+    "sources": [
+     "ERP - Comarch Optima"
+    ],
+    "pages": 180,
+    "cost_eur": 18.0
+   },
+   {
+    "id": "Q07",
+    "asked_by": null,
+    "sources": [
+     "Correo - Outlook",
+     "Facturacion - KSeF"
+    ],
+    "pages": 3397,
+    "cost_eur": 339.7
+   },
+   {
+    "id": "Q08",
+    "asked_by": null,
+    "sources": [
+     "ERP - Comarch Optima",
+     "Facturacion - KSeF"
+    ],
+    "pages": 2236,
+    "cost_eur": 223.6
+   },
+   {
+    "id": "Q09",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Serwer plików",
+     "Facturacion - KSeF"
+    ],
+    "pages": 2261,
+    "cost_eur": 226.1
+   },
+   {
+    "id": "Q10",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Serwer plików",
+     "Correo - Outlook",
+     "Facturacion - KSeF"
+    ],
+    "pages": 3602,
+    "cost_eur": 360.2
+   },
+   {
+    "id": "Q11",
+    "asked_by": null,
+    "sources": [
+     "Correo - Outlook"
+    ],
+    "pages": 1341,
+    "cost_eur": 134.1
+   },
+   {
+    "id": "Q12",
+    "asked_by": null,
+    "sources": [
+     "Facturacion - KSeF"
+    ],
+    "pages": 2056,
+    "cost_eur": 205.6
+   },
+   {
+    "id": "Q13",
+    "asked_by": null,
+    "sources": [
+     "Facturacion - KSeF",
+     "GPS - Lokator",
+     "TMS - KursPlan"
+    ],
+    "pages": 4039,
+    "cost_eur": 403.9
+   },
+   {
+    "id": "Q14",
+    "asked_by": null,
+    "sources": [
+     "Combustible y peajes",
+     "GPS - Lokator"
+    ],
+    "pages": 1164,
+    "cost_eur": 116.4
+   },
+   {
+    "id": "Q15",
+    "asked_by": null,
+    "sources": [
+     "TMS - KursPlan"
+    ],
+    "pages": 1071,
+    "cost_eur": 107.1
+   },
+   {
+    "id": "Q16",
+    "asked_by": "Persona A — Ewa Szymańska, Billing manager",
+    "sources": [
+     "TMS - KursPlan"
+    ],
+    "pages": 1071,
+    "cost_eur": 107.1
+   },
+   {
+    "id": "Q17",
+    "asked_by": null,
+    "sources": [
+     "Escaneos - CMR POD",
+     "GPS - Lokator",
+     "TMS - KursPlan"
+    ],
+    "pages": 5270,
+    "cost_eur": 527.0
+   },
+   {
+    "id": "Q18",
+    "asked_by": null,
+    "sources": [
+     "Facturacion - KSeF",
+     "TMS - KursPlan"
+    ],
+    "pages": 3127,
+    "cost_eur": 312.7
+   },
+   {
+    "id": "Q19",
+    "asked_by": null,
+    "sources": [
+     "Correo - Outlook"
+    ],
+    "pages": 1341,
+    "cost_eur": 134.1
+   },
+   {
+    "id": "Q20",
+    "asked_by": null,
+    "sources": [
+     "Facturacion - KSeF",
+     "TMS - KursPlan"
+    ],
+    "pages": 3127,
+    "cost_eur": 312.7
+   },
+   {
+    "id": "Q21",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Serwer plików",
+     "Escaneos - CMR POD",
+     "Facturacion - KSeF"
+    ],
+    "pages": 5548,
+    "cost_eur": 554.8
+   },
+   {
+    "id": "Q22",
+    "asked_by": null,
+    "sources": [
+     "TMS - KursPlan"
+    ],
+    "pages": 1071,
+    "cost_eur": 107.1
+   },
+   {
+    "id": "Q23",
+    "asked_by": null,
+    "sources": [
+     "Escaneos - CMR POD",
+     "TMS - KursPlan"
+    ],
+    "pages": 4358,
+    "cost_eur": 435.8
+   }
+  ]
+ },
+ {
+  "id": "06",
+  "name": "Construtora Serra do Ipê Ltda.",
+  "folder": "EMPRESAS/06 Construtora Serra do Ipe - Brasil",
+  "stack": "google",
+  "industry": "Construction & installations",
+  "location": "Belo Horizonte, Brazil",
+  "employees": "150",
+  "currency": "BRL",
+  "document_languages": "Portuguese",
+  "period": "Jun – Nov 2026",
+  "personas": [
+   {
+    "persona": "A",
+    "name": "Carlos Pereira",
+    "role": "Site engineer, Pampulha residential site",
+    "goal": "Make sure every change agreed on site ends up measured and billed.",
+    "first_question": "Which changes agreed in the site WhatsApp group are missing from the medições?",
+    "connects_first": "WhatsApp, Google Drive, Site diary",
+    "must_not_see": "Other sites' costs and payroll.",
+    "access_level": "Operations",
+    "tech_comfort": "Low"
+   },
+   {
+    "persona": "B",
+    "name": "Fernanda Costa",
+    "role": "CFO",
+    "goal": "Know what has been built but not yet invoiced or paid.",
+    "first_question": "Which measured stages haven't been invoiced with an NFS-e or paid yet?",
+    "connects_first": "Sienge, NF-e / NFS-e, Bank statements",
+    "must_not_see": "HR files.",
+    "access_level": "Finance",
+    "tech_comfort": "Medium"
+   },
+   {
+    "persona": "C",
+    "name": "Patrícia Lima",
+    "role": "Procurement coordinator",
+    "goal": "Pay suppliers only for what was ordered and delivered to the right site.",
+    "first_question": "Which supplier NF-e don't match the purchase order or were delivered to the wrong site?",
+    "connects_first": "Sienge, NF-e / NFS-e, Gmail",
+    "must_not_see": "Payroll and client contracts.",
+    "access_level": "Operations",
+    "tech_comfort": "Medium"
+   }
+  ],
+  "sources": [
+   {
+    "source": "Archivos - Google Drive",
+    "path": "EMPRESAS/06 Construtora Serra do Ipe - Brasil/DATOS/Archivos - Google Drive",
+    "system": "Google Drive",
+    "files": 277,
+    "pages": 386,
+    "types": {
+     "pdf": 135,
+     "docx": 1,
+     "xlsx": 51,
+     "jpg": 90
+    },
+    "connector_in_readme": "Google Drive",
+    "home": "Google Drive",
+    "connector": "Google Drive",
+    "load": "rclone",
+    "cost_eur": 38.6
+   },
+   {
+    "source": "Banco - Extratos",
+    "path": "EMPRESAS/06 Construtora Serra do Ipe - Brasil/DATOS/Banco - Extratos",
+    "system": "Banco Inconfidência (fictional)",
+    "files": 12,
+    "pages": 38,
+    "types": {
+     "pdf": 6,
+     "ofx": 6
+    },
+    "connector_in_readme": "Upload",
+    "home": "Google Drive › Banco - Extratos",
+    "connector": "Google Drive",
+    "load": "rclone",
+    "no_connector": true,
+    "cost_eur": 3.8
+   },
+   {
+    "source": "Correo - Gmail",
+    "path": "EMPRESAS/06 Construtora Serra do Ipe - Brasil/DATOS/Correo - Gmail",
+    "system": "Google Workspace mail",
+    "files": 4,
+    "pages": 1692,
+    "types": {
+     "mbox": 4
+    },
+    "connector_in_readme": "Gmail",
+    "home": "Gmail mailbox",
+    "connector": "Gmail",
+    "load": "mail_import.py",
+    "mailboxes": [
+     "compras@construtoraserradoipe.com.br",
+     "fernanda.costa@construtoraserradoipe.com.br",
+     "financeiro@construtoraserradoipe.com.br",
+     "medicoes@construtoraserradoipe.com.br"
+    ],
+    "messages": 684,
+    "cost_eur": 169.2
+   },
+   {
+    "source": "ERP - Sienge",
+    "path": "EMPRESAS/06 Construtora Serra do Ipe - Brasil/DATOS/ERP - Sienge",
+    "system": "Sienge (construction ERP)",
+    "files": 6,
+    "pages": 89,
+    "types": {
+     "xlsx": 6
+    },
+    "connector_in_readme": "Upload",
+    "home": "SQL database",
+    "connector": "SQL database",
+    "load": "sql_load.py",
+    "database": "c06_erp_sienge",
+    "table_files": 6,
+    "table_rows": 1164,
+    "cost_eur": 8.9
+   },
+   {
+    "source": "Escaneos - Diário de obra",
+    "path": "EMPRESAS/06 Construtora Serra do Ipe - Brasil/DATOS/Escaneos - Diário de obra",
+    "system": "Paper site diary (RDO)",
+    "files": 189,
+    "pages": 441,
+    "types": {
+     "pdf": 63,
+     "jpeg": 126
+    },
+    "connector_in_readme": "Upload",
+    "home": "Google Drive › Escaneos - Diário de obra",
+    "connector": "Google Drive",
+    "load": "rclone",
+    "no_connector": true,
+    "cost_eur": 44.1
+   },
+   {
+    "source": "Facturacion - NF-e NFS-e",
+    "path": "EMPRESAS/06 Construtora Serra do Ipe - Brasil/DATOS/Facturacion - NF-e NFS-e",
+    "system": "NFS-e (national standard, Belo Horizonte) / NF-e (SEFAZ-MG) and NFS-e from suppliers",
+    "files": 469,
+    "pages": 820,
+    "types": {
+     "xml": 249,
+     "pdf": 220
+    },
+    "connector_in_readme": "Upload",
+    "home": "Google Drive › Facturacion - NF-e NFS-e",
+    "connector": "Google Drive",
+    "load": "rclone",
+    "no_connector": true,
+    "cost_eur": 82.0
+   },
+   {
+    "source": "Mensajería - WhatsApp",
+    "path": "EMPRESAS/06 Construtora Serra do Ipe - Brasil/DATOS/Mensajería - WhatsApp",
+    "system": "WhatsApp groups",
+    "files": 734,
+    "pages": 671,
+    "types": {
+     "txt": 7,
+     "jpg": 417,
+     "opus": 310
+    },
+    "connector_in_readme": "Upload",
+    "home": "Google Drive › Mensajería - WhatsApp",
+    "connector": "Google Drive",
+    "load": "rclone",
+    "no_connector": true,
+    "cost_eur": 67.1
+   }
+  ],
+  "full_ingest": {
+   "pages": 4137,
+   "eur": 413.7,
+   "eur_batch": 206.85
+  },
+  "cases": [
+   {
+    "id": "Q01",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Google Drive",
+     "Escaneos - Diário de obra",
+     "Facturacion - NF-e NFS-e",
+     "Mensajería - WhatsApp"
+    ],
+    "pages": 2318,
+    "cost_eur": 231.8
+   },
+   {
+    "id": "Q02",
+    "asked_by": "Persona B — Fernanda Costa, CFO",
+    "sources": [
+     "Archivos - Google Drive",
+     "Banco - Extratos",
+     "Correo - Gmail",
+     "ERP - Sienge",
+     "Facturacion - NF-e NFS-e"
+    ],
+    "pages": 3025,
+    "cost_eur": 302.5
+   },
+   {
+    "id": "Q03",
+    "asked_by": "Persona C — Patrícia Lima, Procurement coordinator",
+    "sources": [
+     "Correo - Gmail",
+     "ERP - Sienge",
+     "Facturacion - NF-e NFS-e"
+    ],
+    "pages": 2601,
+    "cost_eur": 260.1
+   },
+   {
+    "id": "Q04",
+    "asked_by": null,
+    "sources": [
+     "ERP - Sienge",
+     "Facturacion - NF-e NFS-e"
+    ],
+    "pages": 909,
+    "cost_eur": 90.9
+   },
+   {
+    "id": "Q05",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Google Drive"
+    ],
+    "pages": 386,
+    "cost_eur": 38.6
+   },
+   {
+    "id": "Q06",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Google Drive",
+     "Facturacion - NF-e NFS-e"
+    ],
+    "pages": 1206,
+    "cost_eur": 120.6
+   },
+   {
+    "id": "Q07",
+    "asked_by": null,
+    "sources": [
+     "Escaneos - Diário de obra",
+     "Facturacion - NF-e NFS-e",
+     "Mensajería - WhatsApp"
+    ],
+    "pages": 1932,
+    "cost_eur": 193.2
+   },
+   {
+    "id": "Q08",
+    "asked_by": null,
+    "sources": [
+     "Escaneos - Diário de obra",
+     "Mensajería - WhatsApp"
+    ],
+    "pages": 1112,
+    "cost_eur": 111.2
+   },
+   {
+    "id": "Q09",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Google Drive",
+     "Banco - Extratos",
+     "Correo - Gmail"
+    ],
+    "pages": 2116,
+    "cost_eur": 211.6
+   },
+   {
+    "id": "Q10",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Google Drive",
+     "ERP - Sienge"
+    ],
+    "pages": 475,
+    "cost_eur": 47.5
+   },
+   {
+    "id": "Q11",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Google Drive"
+    ],
+    "pages": 386,
+    "cost_eur": 38.6
+   },
+   {
+    "id": "Q12",
+    "asked_by": null,
+    "sources": [
+     "Banco - Extratos",
+     "ERP - Sienge",
+     "Facturacion - NF-e NFS-e"
+    ],
+    "pages": 947,
+    "cost_eur": 94.7
+   },
+   {
+    "id": "Q13",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Google Drive",
+     "Facturacion - NF-e NFS-e"
+    ],
+    "pages": 1206,
+    "cost_eur": 120.6
+   },
+   {
+    "id": "Q14",
+    "asked_by": null,
+    "sources": [
+     "Banco - Extratos",
+     "Facturacion - NF-e NFS-e"
+    ],
+    "pages": 858,
+    "cost_eur": 85.8
+   },
+   {
+    "id": "Q15",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Google Drive",
+     "Mensajería - WhatsApp"
+    ],
+    "pages": 1057,
+    "cost_eur": 105.7
+   },
+   {
+    "id": "Q16",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Google Drive",
+     "Correo - Gmail"
+    ],
+    "pages": 2078,
+    "cost_eur": 207.8
+   },
+   {
+    "id": "Q17",
+    "asked_by": null,
+    "sources": [
+     "Banco - Extratos",
+     "ERP - Sienge",
+     "Facturacion - NF-e NFS-e"
+    ],
+    "pages": 947,
+    "cost_eur": 94.7
+   },
+   {
+    "id": "Q18",
+    "asked_by": null,
+    "sources": [
+     "Banco - Extratos"
+    ],
+    "pages": 38,
+    "cost_eur": 3.8
+   },
+   {
+    "id": "Q19",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Google Drive"
+    ],
+    "pages": 386,
+    "cost_eur": 38.6
+   },
+   {
+    "id": "Q20",
+    "asked_by": null,
+    "sources": [
+     "Banco - Extratos"
+    ],
+    "pages": 38,
+    "cost_eur": 3.8
+   },
+   {
+    "id": "Q21",
+    "asked_by": null,
+    "sources": [
+     "Correo - Gmail",
+     "ERP - Sienge"
+    ],
+    "pages": 1781,
+    "cost_eur": 178.1
+   },
+   {
+    "id": "Q22",
+    "asked_by": "Persona A — Carlos Pereira, Site engineer, Pampulha residential site",
+    "sources": [
+     "Correo - Gmail"
+    ],
+    "pages": 1692,
+    "cost_eur": 169.2
+   }
+  ]
+ },
+ {
+  "id": "07",
+  "name": "Medivalle Forniture Medicali S.r.l.",
+  "folder": "EMPRESAS/07 Medivalle Forniture Medicali - Italia",
+  "stack": "microsoft",
+  "industry": "Medical device distributor",
+  "location": "Bologna, Italy",
+  "employees": "90",
+  "currency": "EUR",
+  "document_languages": "Italian",
+  "period": "Jun – Nov 2026",
+  "personas": [
+   {
+    "persona": "A",
+    "name": "Elena Marino",
+    "role": "Quality & regulatory lead (PRRC)",
+    "goal": "Never ship a batch whose CE/MDR certificate has expired.",
+    "first_question": "Which batches sold to hospitals have a CE/MDR certificate that is expired or expires within 90 days?",
+    "connects_first": "File server, TeamSystem",
+    "must_not_see": "Tender pricing and payroll.",
+    "access_level": "Operations",
+    "tech_comfort": "Medium"
+   },
+   {
+    "persona": "B",
+    "name": "Chiara Greco",
+    "role": "Tenders office lead",
+    "goal": "Submit every public tender complete and on time.",
+    "first_question": "Which open tenders are missing a required document, and when are they due?",
+    "connects_first": "PEC, File server, Outlook",
+    "must_not_see": "Costs, margins and payroll.",
+    "access_level": "Sales & CRM",
+    "tech_comfort": "Medium"
+   },
+   {
+    "persona": "C",
+    "name": "Francesca Colombo",
+    "role": "Accounts payable clerk",
+    "goal": "Check SdI invoices against delivery notes without opening every file.",
+    "first_question": "Which supplier invoices received through SdI don't match their delivery note (DDT)?",
+    "connects_first": "FatturaPA / SdI, TeamSystem, PEC",
+    "must_not_see": "HR files and tender documents.",
+    "access_level": "Finance",
+    "tech_comfort": "Low"
+   }
+  ],
+  "sources": [
+   {
+    "source": "Archivos - Server",
+    "path": "EMPRESAS/07 Medivalle Forniture Medicali - Italia/DATOS/Archivos - Server",
+    "system": "Company file server (Windows share)",
+    "files": 465,
+    "pages": 851,
+    "types": {
+     "pdf": 437,
+     "xlsx": 13,
+     "p7m": 11,
+     "docx": 4
+    },
+    "connector_in_readme": "Upload",
+    "home": "SharePoint › Archivos - Server",
+    "connector": "SharePoint",
+    "load": "rclone",
+    "no_connector": true,
+    "cost_eur": 85.1
+   },
+   {
+    "source": "Correo - Outlook",
+    "path": "EMPRESAS/07 Medivalle Forniture Medicali - Italia/DATOS/Correo - Outlook",
+    "system": "Microsoft Outlook (Exchange)",
+    "files": 334,
+    "pages": 486,
+    "types": {
+     "eml": 334
+    },
+    "connector_in_readme": "Outlook",
+    "home": "Outlook mailbox (Microsoft 365)",
+    "connector": "Outlook",
+    "load": "mail_import.py",
+    "mailboxes": [
+     "amministrazione@medivalle-forniture.it",
+     "commerciale@medivalle-forniture.it",
+     "gare@medivalle-forniture.it",
+     "qualita@medivalle-forniture.it"
+    ],
+    "messages": 334,
+    "cost_eur": 48.6
+   },
+   {
+    "source": "Correo - PEC",
+    "path": "EMPRESAS/07 Medivalle Forniture Medicali - Italia/DATOS/Correo - PEC",
+    "system": "Certified email (PEC)",
+    "files": 79,
+    "pages": 292,
+    "types": {
+     "eml": 79
+    },
+    "connector_in_readme": "Upload",
+    "home": "SharePoint › Correo - PEC",
+    "connector": "SharePoint",
+    "load": "rclone",
+    "no_connector": true,
+    "cost_eur": 29.2
+   },
+   {
+    "source": "ERP - TeamSystem",
+    "path": "EMPRESAS/07 Medivalle Forniture Medicali - Italia/DATOS/ERP - TeamSystem",
+    "system": "TeamSystem (ERP, warehouse, invoicing)",
+    "files": 7,
+    "pages": 365,
+    "types": {
+     "xlsx": 7
+    },
+    "connector_in_readme": "Upload",
+    "home": "SQL database",
+    "connector": "SQL database",
+    "load": "sql_load.py",
+    "database": "c07_erp_teamsystem",
+    "table_files": 7,
+    "table_rows": 5177,
+    "cost_eur": 36.5
+   },
+   {
+    "source": "Facturacion - FatturaPA SdI",
+    "path": "EMPRESAS/07 Medivalle Forniture Medicali - Italia/DATOS/Facturacion - FatturaPA SdI",
+    "system": "SdI through the TeamSystem e-invoicing hub",
+    "files": 954,
+    "pages": 2644,
+    "types": {
+     "xml": 863,
+     "pdf": 57,
+     "p7m": 34
+    },
+    "connector_in_readme": "Upload",
+    "home": "SharePoint › Facturacion - FatturaPA SdI",
+    "connector": "SharePoint",
+    "load": "rclone",
+    "no_connector": true,
+    "cost_eur": 264.4
+   }
+  ],
+  "full_ingest": {
+   "pages": 4638,
+   "eur": 463.8,
+   "eur_batch": 231.9
+  },
+  "cases": [
+   {
+    "id": "Q01",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Server",
+     "Facturacion - FatturaPA SdI"
+    ],
+    "pages": 3495,
+    "cost_eur": 349.5
+   },
+   {
+    "id": "Q02",
+    "asked_by": "Persona B — Chiara Greco, Tenders office lead",
+    "sources": [
+     "Archivos - Server",
+     "Correo - PEC"
+    ],
+    "pages": 1143,
+    "cost_eur": 114.3
+   },
+   {
+    "id": "Q03",
+    "asked_by": "Persona C — Francesca Colombo, Accounts payable clerk",
+    "sources": [
+     "Archivos - Server",
+     "ERP - TeamSystem"
+    ],
+    "pages": 1216,
+    "cost_eur": 121.6
+   },
+   {
+    "id": "Q04",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Server",
+     "Correo - PEC"
+    ],
+    "pages": 1143,
+    "cost_eur": 114.3
+   },
+   {
+    "id": "Q05",
+    "asked_by": null,
+    "sources": [
+     "Facturacion - FatturaPA SdI"
+    ],
+    "pages": 2644,
+    "cost_eur": 264.4
+   },
+   {
+    "id": "Q06",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Server",
+     "Correo - PEC"
+    ],
+    "pages": 1143,
+    "cost_eur": 114.3
+   },
+   {
+    "id": "Q07",
+    "asked_by": null,
+    "sources": [
+     "Facturacion - FatturaPA SdI"
+    ],
+    "pages": 2644,
+    "cost_eur": 264.4
+   },
+   {
+    "id": "Q08",
+    "asked_by": null,
+    "sources": [
+     "Correo - PEC"
+    ],
+    "pages": 292,
+    "cost_eur": 29.2
+   },
+   {
+    "id": "Q09",
+    "asked_by": null,
+    "sources": [
+     "Correo - Outlook",
+     "Correo - PEC"
+    ],
+    "pages": 778,
+    "cost_eur": 77.8
+   },
+   {
+    "id": "Q10",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Server"
+    ],
+    "pages": 851,
+    "cost_eur": 85.1
+   },
+   {
+    "id": "Q11",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Server",
+     "Correo - Outlook"
+    ],
+    "pages": 1337,
+    "cost_eur": 133.7
+   },
+   {
+    "id": "Q12",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Server"
+    ],
+    "pages": 851,
+    "cost_eur": 85.1
+   },
+   {
+    "id": "Q13",
+    "asked_by": null,
+    "sources": [],
+    "pages": 0,
+    "cost_eur": 0.0
+   },
+   {
+    "id": "Q14",
+    "asked_by": null,
+    "sources": [],
+    "pages": 0,
+    "cost_eur": 0.0
+   },
+   {
+    "id": "Q15",
+    "asked_by": null,
+    "sources": [],
+    "pages": 0,
+    "cost_eur": 0.0
+   },
+   {
+    "id": "Q16",
+    "asked_by": null,
+    "sources": [
+     "Correo - Outlook",
+     "Correo - PEC",
+     "ERP - TeamSystem"
+    ],
+    "pages": 1143,
+    "cost_eur": 114.3
+   },
+   {
+    "id": "Q17",
+    "asked_by": null,
+    "sources": [],
+    "pages": 0,
+    "cost_eur": 0.0
+   },
+   {
+    "id": "Q18",
+    "asked_by": null,
+    "sources": [],
+    "pages": 0,
+    "cost_eur": 0.0
+   },
+   {
+    "id": "Q19",
+    "asked_by": null,
+    "sources": [
+     "Correo - PEC"
+    ],
+    "pages": 292,
+    "cost_eur": 29.2
+   },
+   {
+    "id": "Q20",
+    "asked_by": null,
+    "sources": [
+     "Facturacion - FatturaPA SdI"
+    ],
+    "pages": 2644,
+    "cost_eur": 264.4
+   },
+   {
+    "id": "Q21",
+    "asked_by": null,
+    "sources": [
+     "Correo - PEC"
+    ],
+    "pages": 292,
+    "cost_eur": 29.2
+   },
+   {
+    "id": "Q22",
+    "asked_by": null,
+    "sources": [
+     "Correo - Outlook"
+    ],
+    "pages": 486,
+    "cost_eur": 48.6
+   },
+   {
+    "id": "Q23",
+    "asked_by": null,
+    "sources": [
+     "Archivos - Server"
+    ],
+    "pages": 851,
+    "cost_eur": 85.1
+   }
+  ]
+ },
+ {
+  "id": "08",
+  "name": "Calderbrook Lettings & Estates Ltd",
+  "folder": "EMPRESAS/08 Calderbrook Lettings and Estates - Reino Unido",
+  "stack": "microsoft",
+  "industry": "Lettings & property management",
+  "location": "Leeds, United Kingdom",
+  "employees": "40",
+  "currency": "GBP",
+  "document_languages": "English",
+  "period": "Jun – Nov 2026",
+  "personas": [
+   {
+    "persona": "A",
+    "name": "Rachel Moore",
+    "role": "Compliance officer",
+    "goal": "No tenant lives in a property with an expired safety certificate.",
+    "first_question": "Which properties have an expired or soon-to-expire gas safety certificate, and which tenants are affected?",
+    "connects_first": "OneDrive, Arthur Online",
+    "must_not_see": "Client money and bank accounts.",
+    "access_level": "Operations",
+    "tech_comfort": "Medium"
+   },
+   {
+    "persona": "B",
+    "name": "Gareth Lloyd",
+    "role": "Finance manager",
+    "goal": "Reconcile client money every month without a spreadsheet marathon.",
+    "first_question": "Which rents received in the client account aren't matched to a landlord statement?",
+    "connects_first": "Xero, Bank statements, Arthur Online",
+    "must_not_see": "Tenants' ID documents.",
+    "access_level": "Finance",
+    "tech_comfort": "High"
+   },
+   {
+    "persona": "C",
+    "name": "Daniel Hughes",
+    "role": "Property manager, North Leeds portfolio",
+    "goal": "Keep repairs in his portfolio on time and on budget.",
+    "first_question": "Which repair jobs in my portfolio are over budget or still open after 14 days?",
+    "connects_first": "Fixflo, Arthur Online, Outlook",
+    "must_not_see": "Other portfolios' landlords and company finances.",
+    "access_level": "Own work only",
+    "tech_comfort": "Medium"
+   }
+  ],
+  "sources": [
+   {
+    "source": "Archivos - OneDrive",
+    "path": "EMPRESAS/08 Calderbrook Lettings and Estates - Reino Unido/DATOS/Archivos - OneDrive",
+    "system": "OneDrive (company library)",
+    "files": 829,
+    "pages": 3435,
+    "types": {
+     "pdf": 829
+    },
+    "connector_in_readme": "OneDrive",
+    "home": "OneDrive",
+    "connector": "OneDrive",
+    "load": "rclone",
+    "cost_eur": 343.5
+   },
+   {
+    "source": "Banco - Aire Valley y Pennine Mutual",
+    "path": "EMPRESAS/08 Calderbrook Lettings and Estates - Reino Unido/DATOS/Banco - Aire Valley y Pennine Mutual",
+    "system": "Two fictional banks",
+    "files": 12,
+    "pages": 86,
+    "types": {
+     "pdf": 6,
+     "csv": 6
+    },
+    "connector_in_readme": "Upload",
+    "home": "SharePoint › Banco - Aire Valley y Pennine Mutual",
+    "connector": "SharePoint",
+    "load": "rclone",
+    "no_connector": true,
+    "cost_eur": 8.6
+   },
+   {
+    "source": "Contabilidad - Xero",
+    "path": "EMPRESAS/08 Calderbrook Lettings and Estates - Reino Unido/DATOS/Contabilidad - Xero",
+    "system": "Xero",
+    "files": 9,
+    "pages": 930,
+    "types": {
+     "xlsx": 7,
+     "csv": 2
+    },
+    "connector_in_readme": "Upload",
+    "home": "SQL database",
+    "connector": "SQL database",
+    "load": "sql_load.py",
+    "database": "c08_contabilidad_xero",
+    "table_files": 9,
+    "table_rows": 14827,
+    "big_tables": [
+     {
+      "file": "General Ledger Detail Jun-Nov 2026.xlsx",
+      "rows": 11426,
+      "pages": 450
+     }
+    ],
+    "cost_eur": 93.0
+   },
+   {
+    "source": "Correo - Outlook",
+    "path": "EMPRESAS/08 Calderbrook Lettings and Estates - Reino Unido/DATOS/Correo - Outlook",
+    "system": "Microsoft 365 shared mailboxes",
+    "files": 672,
+    "pages": 1869,
+    "types": {
+     "eml": 672
+    },
+    "connector_in_readme": "Outlook",
+    "home": "Outlook mailbox (Microsoft 365)",
+    "connector": "Outlook",
+    "load": "mail_import.py",
+    "mailboxes": [
+     "accounts@calderbrook-estates.co.uk",
+     "lettings@calderbrook-estates.co.uk",
+     "propertymanagement@calderbrook-estates.co.uk",
+     "sales@calderbrook-estates.co.uk"
+    ],
+    "messages": 672,
+    "cost_eur": 186.9
+   },
+   {
+    "source": "Gestion - Arthur Online",
+    "path": "EMPRESAS/08 Calderbrook Lettings and Estates - Reino Unido/DATOS/Gestion - Arthur Online",
+    "system": "Arthur Online",
+    "files": 6,
+    "pages": 568,
+    "types": {
+     "csv": 6
+    },
+    "connector_in_readme": "Upload",
+    "home": "SQL database",
+    "connector": "SQL database",
+    "load": "sql_load.py",
+    "database": "c08_gestion_arthur_online",
+    "table_files": 6,
+    "table_rows": 10578,
+    "big_tables": [
+     {
+      "file": "rent_transactions.csv",
+      "rows": 7405,
+      "pages": 380
+     }
+    ],
+    "cost_eur": 56.8
+   },
+   {
+    "source": "Mantenimiento - Fixflo",
+    "path": "EMPRESAS/08 Calderbrook Lettings and Estates - Reino Unido/DATOS/Mantenimiento - Fixflo",
+    "system": "Fixflo",
+    "files": 37,
+    "pages": 158,
+    "types": {
+     "pdf": 35,
+     "csv": 2
+    },
+    "connector_in_readme": "Upload",
+    "home": "SQL database",
+    "connector": "SQL database",
+    "load": "sql_load.py",
+    "database": "c08_mantenimiento_fixflo",
+    "note": "its 35 files that are not tables (PDF and others) go to SharePoint › Mantenimiento - Fixflo",
+    "table_files": 2,
+    "table_rows": 1771,
+    "cost_eur": 15.8
+   }
+  ],
+  "full_ingest": {
+   "pages": 7046,
+   "eur": 704.6,
+   "eur_batch": 352.3
+  },
+  "cases": [
+   {
+    "id": "Q01",
+    "asked_by": null,
+    "sources": [
+     "Archivos - OneDrive",
+     "Gestion - Arthur Online"
+    ],
+    "pages": 4003,
+    "cost_eur": 400.3
+   },
+   {
+    "id": "Q02",
+    "asked_by": null,
+    "sources": [
+     "Archivos - OneDrive",
+     "Gestion - Arthur Online"
+    ],
+    "pages": 4003,
+    "cost_eur": 400.3
+   },
+   {
+    "id": "Q03",
+    "asked_by": null,
+    "sources": [
+     "Gestion - Arthur Online"
+    ],
+    "pages": 568,
+    "cost_eur": 56.8
+   },
+   {
+    "id": "Q04",
+    "asked_by": null,
+    "sources": [
+     "Archivos - OneDrive",
+     "Gestion - Arthur Online"
+    ],
+    "pages": 4003,
+    "cost_eur": 400.3
+   },
+   {
+    "id": "Q05",
+    "asked_by": null,
+    "sources": [
+     "Archivos - OneDrive",
+     "Gestion - Arthur Online"
+    ],
+    "pages": 4003,
+    "cost_eur": 400.3
+   },
+   {
+    "id": "Q06",
+    "asked_by": null,
+    "sources": [
+     "Correo - Outlook"
+    ],
+    "pages": 1869,
+    "cost_eur": 186.9
+   },
+   {
+    "id": "Q07",
+    "asked_by": null,
+    "sources": [
+     "Archivos - OneDrive",
+     "Banco - Aire Valley y Pennine Mutual",
+     "Gestion - Arthur Online"
+    ],
+    "pages": 4089,
+    "cost_eur": 408.9
+   },
+   {
+    "id": "Q08",
+    "asked_by": null,
+    "sources": [
+     "Archivos - OneDrive",
+     "Correo - Outlook"
+    ],
+    "pages": 5304,
+    "cost_eur": 530.4
+   },
+   {
+    "id": "Q09",
+    "asked_by": "Persona B — Gareth Lloyd, Finance manager",
+    "sources": [
+     "Banco - Aire Valley y Pennine Mutual",
+     "Gestion - Arthur Online"
+    ],
+    "pages": 654,
+    "cost_eur": 65.4
+   },
+   {
+    "id": "Q10",
+    "asked_by": null,
+    "sources": [
+     "Archivos - OneDrive",
+     "Correo - Outlook"
+    ],
+    "pages": 5304,
+    "cost_eur": 530.4
+   },
+   {
+    "id": "Q11",
+    "asked_by": null,
+    "sources": [
+     "Archivos - OneDrive",
+     "Banco - Aire Valley y Pennine Mutual"
+    ],
+    "pages": 3521,
+    "cost_eur": 352.1
+   },
+   {
+    "id": "Q12",
+    "asked_by": null,
+    "sources": [
+     "Archivos - OneDrive",
+     "Banco - Aire Valley y Pennine Mutual",
+     "Correo - Outlook",
+     "Gestion - Arthur Online"
+    ],
+    "pages": 5958,
+    "cost_eur": 595.8
+   },
+   {
+    "id": "Q13",
+    "asked_by": "Persona C — Daniel Hughes, Property manager, North Leeds portfolio",
+    "sources": [
+     "Mantenimiento - Fixflo"
+    ],
+    "pages": 158,
+    "cost_eur": 15.8
+   },
+   {
+    "id": "Q14",
+    "asked_by": null,
+    "sources": [
+     "Mantenimiento - Fixflo"
+    ],
+    "pages": 158,
+    "cost_eur": 15.8
+   },
+   {
+    "id": "Q15",
+    "asked_by": null,
+    "sources": [
+     "Banco - Aire Valley y Pennine Mutual",
+     "Contabilidad - Xero"
+    ],
+    "pages": 1016,
+    "cost_eur": 101.6
+   },
+   {
+    "id": "Q16",
+    "asked_by": null,
+    "sources": [
+     "Gestion - Arthur Online"
+    ],
+    "pages": 568,
+    "cost_eur": 56.8
+   },
+   {
+    "id": "Q17",
+    "asked_by": null,
+    "sources": [
+     "Contabilidad - Xero"
+    ],
+    "pages": 930,
+    "cost_eur": 93.0
+   },
+   {
+    "id": "Q18",
+    "asked_by": null,
+    "sources": [
+     "Archivos - OneDrive",
+     "Contabilidad - Xero",
+     "Correo - Outlook"
+    ],
+    "pages": 6234,
+    "cost_eur": 623.4
+   },
+   {
+    "id": "Q19",
+    "asked_by": null,
+    "sources": [
+     "Archivos - OneDrive",
+     "Gestion - Arthur Online"
+    ],
+    "pages": 4003,
+    "cost_eur": 400.3
+   },
+   {
+    "id": "Q20",
+    "asked_by": null,
+    "sources": [
+     "Archivos - OneDrive",
+     "Gestion - Arthur Online",
+     "Mantenimiento - Fixflo"
+    ],
+    "pages": 4161,
+    "cost_eur": 416.1
+   },
+   {
+    "id": "Q21",
+    "asked_by": null,
+    "sources": [
+     "Banco - Aire Valley y Pennine Mutual",
+     "Contabilidad - Xero",
+     "Gestion - Arthur Online"
+    ],
+    "pages": 1584,
+    "cost_eur": 158.4
+   },
+   {
+    "id": "Q22",
+    "asked_by": null,
+    "sources": [
+     "Correo - Outlook"
+    ],
+    "pages": 1869,
+    "cost_eur": 186.9
+   },
+   {
+    "id": "Q23",
+    "asked_by": null,
+    "sources": [
+     "Archivos - OneDrive",
+     "Banco - Aire Valley y Pennine Mutual"
+    ],
+    "pages": 3521,
+    "cost_eur": 352.1
+   }
+  ]
+ },
+ {
+  "id": "09",
+  "name": "Lindqvist Nordic Group AB",
+  "folder": "EMPRESAS/09 Lindqvist Nordic Group - Suecia",
+  "stack": "microsoft",
+  "industry": "Industrial distribution group, 3 subsidiaries",
+  "location": "Gothenburg, Sweden; subsidiaries in Hamburg, Valencia and Manchester",
+  "employees": "600",
+  "currency": "SEK · EUR · GBP",
+  "document_languages": "Swedish, English, German, Spanish",
+  "period": "Jun – Nov 2026",
+  "personas": [
+   {
+    "persona": "A",
+    "name": "Erik Johansson",
+    "role": "Group consolidation lead",
+    "goal": "Close the group month-end without chasing four countries by email.",
+    "first_question": "Do intercompany balances between Sweden, Germany, Spain and the UK match this month, and where is the gap?",
+    "connects_first": "Fortnox, Consolidation Excel, SAP, Sage",
+    "must_not_see": "Subsidiary HR files.",
+    "access_level": "Finance",
+    "tech_comfort": "High"
+   },
+   {
+    "persona": "B",
+    "name": "Carmen Ruiz",
+    "role": "Admin & accounts, Spain",
+    "goal": "Send the group what it needs without extra work, even though Spain only has PDFs.",
+    "first_question": "What is still missing from Spain for this month's close?",
+    "connects_first": "PDFs only",
+    "must_not_see": "Other subsidiaries' data and group board minutes.",
+    "access_level": "Finance",
+    "tech_comfort": "Low"
+   },
+   {
+    "persona": "C",
+    "name": "Johan Lindqvist",
+    "role": "Group CEO",
+    "goal": "One view across four countries without waiting for the monthly pack.",
+    "first_question": "Which subsidiary's margin dropped most this quarter, and why?",
+    "connects_first": "Consolidation Excel, SharePoint",
+    "must_not_see": "Nothing restricted (group CEO).",
+    "access_level": "Full access",
+    "tech_comfort": "Low"
+   }
+  ],
+  "sources": [
+   {
+    "source": "DE / Correo - Outlook",
+    "path": "EMPRESAS/09 Lindqvist Nordic Group - Suecia/DATOS/DE - Lindqvist Deutschland GmbH/Correo - Outlook",
+    "system": "Microsoft 365",
+    "files": 268,
+    "pages": 545,
+    "types": {
+     "eml": 268
+    },
+    "connector_in_readme": "Outlook",
+    "home": "Outlook mailbox (Microsoft 365)",
+    "connector": "Outlook",
+    "load": "mail_import.py",
+    "mailboxes": [
+     "Claudia Richter",
+     "buchhaltung (Gruppenpostfach)"
+    ],
+    "messages": 268,
+    "cost_eur": 54.5
+   },
+   {
+    "source": "DE / ERP - SAP",
+    "path": "EMPRESAS/09 Lindqvist Nordic Group - Suecia/DATOS/DE - Lindqvist Deutschland GmbH/ERP - SAP",
+    "system": "SAP S/4HANA, company code LQDE",
+    "files": 19,
+    "pages": 508,
+    "types": {
+     "xlsx": 11,
+     "pdf": 8
+    },
+    "connector_in_readme": "Upload",
+    "home": "SQL database",
+    "connector": "SQL database",
+    "load": "sql_load.py",
+    "database": "c09_de_erp_sap",
+    "note": "its 8 files that are not tables (PDF and others) go to SharePoint › DE - ERP - SAP",
+    "table_files": 11,
+    "table_rows": 8559,
+    "big_tables": [
+     {
+      "file": "Hauptbuch Einzelposten FAGLL03 LQDE GJ2026 Periode 01-06.xlsx",
+      "rows": 5886,
+      "pages": 322
+     }
+    ],
+    "cost_eur": 50.8
+   },
+   {
+    "source": "ES / Documentación enviada (PDF)",
+    "path": "EMPRESAS/09 Lindqvist Nordic Group - Suecia/DATOS/ES - Lindqvist Ibérica S.L./Documentación enviada (PDF)",
+    "system": "None: what Carmen Ruiz sends by email or drops in the shared folder",
+    "files": 77,
+    "pages": 95,
+    "types": {
+     "pdf": 77
+    },
+    "connector_in_readme": "Upload",
+    "home": "SharePoint › ES - Documentación enviada (PDF)",
+    "connector": "SharePoint",
+    "load": "rclone",
+    "no_connector": true,
+    "cost_eur": 9.5
+   },
+   {
+    "source": "Intercompany",
+    "path": "EMPRESAS/09 Lindqvist Nordic Group - Suecia/DATOS/Intercompany",
+    "system": "Shared folder of group finance",
+    "files": 134,
+    "pages": 166,
+    "types": {
+     "pdf": 126,
+     "xlsx": 8
+    },
+    "connector_in_readme": "Upload",
+    "home": "SharePoint › Intercompany",
+    "connector": "SharePoint",
+    "load": "rclone",
+    "no_connector": true,
+    "cost_eur": 16.6
+   },
+   {
+    "source": "SE / Archivos - SharePoint",
+    "path": "EMPRESAS/09 Lindqvist Nordic Group - Suecia/DATOS/SE - Lindqvist Nordic Group AB och Lindqvist Sverige AB/Archivos - SharePoint",
+    "system": "SharePoint (*Ekonomi*)",
+    "files": 19,
+    "pages": 114,
+    "types": {
+     "pdf": 17,
+     "xlsx": 2
+    },
+    "connector_in_readme": "SharePoint",
+    "home": "SharePoint",
+    "connector": "SharePoint",
+    "load": "rclone",
+    "cost_eur": 11.4
+   },
+   {
+    "source": "SE / Correo - Outlook",
+    "path": "EMPRESAS/09 Lindqvist Nordic Group - Suecia/DATOS/SE - Lindqvist Nordic Group AB och Lindqvist Sverige AB/Correo - Outlook",
+    "system": "Microsoft 365",
+    "files": 562,
+    "pages": 778,
+    "types": {
+     "eml": 562
+    },
+    "connector_in_readme": "Outlook",
+    "home": "Outlook mailbox (Microsoft 365)",
+    "connector": "Outlook",
+    "load": "mail_import.py",
+    "mailboxes": [
+     "Erik Johansson",
+     "Karin Andersson",
+     "Maria Nilsson",
+     "ekonomi (delad brevlåda)"
+    ],
+    "messages": 562,
+    "cost_eur": 77.8
+   },
+   {
+    "source": "SE / ERP - Fortnox",
+    "path": "EMPRESAS/09 Lindqvist Nordic Group - Suecia/DATOS/SE - Lindqvist Nordic Group AB och Lindqvist Sverige AB/ERP - Fortnox",
+    "system": "Fortnox, one company each for NG and SE",
+    "files": 400,
+    "pages": 716,
+    "types": {
+     "csv": 4,
+     "xlsx": 8,
+     "se": 2,
+     "pdf": 386
+    },
+    "connector_in_readme": "Upload",
+    "home": "SQL database",
+    "connector": "SQL database",
+    "load": "sql_load.py",
+    "database": "c09_se_erp_fortnox",
+    "note": "its 388 files that are not tables (PDF and others) go to SharePoint › SE - ERP - Fortnox",
+    "table_files": 12,
+    "table_rows": 2365,
+    "cost_eur": 71.6
+   },
+   {
+    "source": "SE / Konsolidering - Excel",
+    "path": "EMPRESAS/09 Lindqvist Nordic Group - Suecia/DATOS/SE - Lindqvist Nordic Group AB och Lindqvist Sverige AB/Konsolidering - Excel",
+    "system": "Excel on SharePoint",
+    "files": 8,
+    "pages": 42,
+    "types": {
+     "xlsx": 8
+    },
+    "connector_in_readme": "SharePoint",
+    "home": "SharePoint › SE - Konsolidering - Excel",
+    "connector": "SharePoint",
+    "load": "rclone",
+    "cost_eur": 4.2
+   },
+   {
+    "source": "UK / Archivos - OneDrive",
+    "path": "EMPRESAS/09 Lindqvist Nordic Group - Suecia/DATOS/UK - Lindqvist UK Ltd/Archivos - OneDrive",
+    "system": "OneDrive (Amy Collins)",
+    "files": 13,
+    "pages": 13,
+    "types": {
+     "pdf": 7,
+     "xlsx": 6
+    },
+    "connector_in_readme": "OneDrive",
+    "home": "OneDrive",
+    "connector": "OneDrive",
+    "load": "rclone",
+    "cost_eur": 1.3
+   },
+   {
+    "source": "UK / Contabilidad - Sage",
+    "path": "EMPRESAS/09 Lindqvist Nordic Group - Suecia/DATOS/UK - Lindqvist UK Ltd/Contabilidad - Sage",
+    "system": "Sage 50 Accounts",
+    "files": 24,
+    "pages": 106,
+    "types": {
+     "csv": 24
+    },
+    "connector_in_readme": "Upload",
+    "home": "SQL database",
+    "connector": "SQL database",
+    "load": "sql_load.py",
+    "database": "c09_uk_contabilidad_sage",
+    "table_files": 24,
+    "table_rows": 2458,
+    "cost_eur": 10.6
+   }
+  ],
+  "full_ingest": {
+   "pages": 3083,
+   "eur": 308.3,
+   "eur_batch": 154.15
+  },
+  "cases": [
+   {
+    "id": "Q01",
+    "asked_by": null,
+    "sources": [
+     "DE / ERP - SAP",
+     "ES / Documentación enviada (PDF)",
+     "Intercompany",
+     "SE / ERP - Fortnox",
+     "UK / Contabilidad - Sage"
+    ],
+    "pages": 1591,
+    "cost_eur": 159.1
+   },
+   {
+    "id": "Q02",
+    "asked_by": "Persona A — Erik Johansson, Group consolidation lead",
+    "sources": [
+     "Intercompany"
+    ],
+    "pages": 166,
+    "cost_eur": 16.6
+   },
+   {
+    "id": "Q03",
+    "asked_by": "Persona B — Carmen Ruiz, Admin & accounts, Spain",
+    "sources": [
+     "DE / Correo - Outlook",
+     "ES / Documentación enviada (PDF)",
+     "SE / Correo - Outlook"
+    ],
+    "pages": 1418,
+    "cost_eur": 141.8
+   },
+   {
+    "id": "Q04",
+    "asked_by": "Persona C — Johan Lindqvist, Group CEO",
+    "sources": [
+     "Intercompany",
+     "UK / Archivos - OneDrive"
+    ],
+    "pages": 179,
+    "cost_eur": 17.9
+   },
+   {
+    "id": "Q05",
+    "asked_by": null,
+    "sources": [
+     "Intercompany",
+     "SE / ERP - Fortnox"
+    ],
+    "pages": 882,
+    "cost_eur": 88.2
+   },
+   {
+    "id": "Q06",
+    "asked_by": null,
+    "sources": [
+     "SE / ERP - Fortnox",
+     "UK / Contabilidad - Sage"
+    ],
+    "pages": 822,
+    "cost_eur": 82.2
+   },
+   {
+    "id": "Q07",
+    "asked_by": null,
+    "sources": [
+     "Intercompany"
+    ],
+    "pages": 166,
+    "cost_eur": 16.6
+   },
+   {
+    "id": "Q08",
+    "asked_by": null,
+    "sources": [
+     "DE / Correo - Outlook",
+     "DE / ERP - SAP",
+     "SE / Correo - Outlook",
+     "SE / ERP - Fortnox"
+    ],
+    "pages": 2547,
+    "cost_eur": 254.7
+   },
+   {
+    "id": "Q09",
+    "asked_by": null,
+    "sources": [
+     "DE / Correo - Outlook",
+     "Intercompany",
+     "SE / Correo - Outlook",
+     "SE / ERP - Fortnox"
+    ],
+    "pages": 2205,
+    "cost_eur": 220.5
+   },
+   {
+    "id": "Q10",
+    "asked_by": null,
+    "sources": [
+     "DE / Correo - Outlook",
+     "Intercompany",
+     "SE / Correo - Outlook",
+     "SE / ERP - Fortnox"
+    ],
+    "pages": 2205,
+    "cost_eur": 220.5
+   },
+   {
+    "id": "Q11",
+    "asked_by": null,
+    "sources": [
+     "ES / Documentación enviada (PDF)"
+    ],
+    "pages": 95,
+    "cost_eur": 9.5
+   },
+   {
+    "id": "Q12",
+    "asked_by": null,
+    "sources": [
+     "SE / Konsolidering - Excel"
+    ],
+    "pages": 42,
+    "cost_eur": 4.2
+   },
+   {
+    "id": "Q13",
+    "asked_by": null,
+    "sources": [
+     "DE / ERP - SAP",
+     "SE / ERP - Fortnox",
+     "UK / Contabilidad - Sage"
+    ],
+    "pages": 1330,
+    "cost_eur": 133.0
+   },
+   {
+    "id": "Q14",
+    "asked_by": null,
+    "sources": [
+     "SE / Archivos - SharePoint",
+     "SE / Konsolidering - Excel"
+    ],
+    "pages": 156,
+    "cost_eur": 15.6
+   },
+   {
+    "id": "Q15",
+    "asked_by": null,
+    "sources": [
+     "DE / ERP - SAP",
+     "SE / Konsolidering - Excel"
+    ],
+    "pages": 550,
+    "cost_eur": 55.0
+   },
+   {
+    "id": "Q16",
+    "asked_by": null,
+    "sources": [
+     "DE / Correo - Outlook",
+     "Intercompany",
+     "SE / Correo - Outlook",
+     "UK / Contabilidad - Sage"
+    ],
+    "pages": 1595,
+    "cost_eur": 159.5
+   },
+   {
+    "id": "Q17",
+    "asked_by": null,
+    "sources": [
+     "DE / ERP - SAP"
+    ],
+    "pages": 508,
+    "cost_eur": 50.8
+   },
+   {
+    "id": "Q18",
+    "asked_by": null,
+    "sources": [
+     "DE / Correo - Outlook",
+     "SE / Correo - Outlook",
+     "SE / ERP - Fortnox"
+    ],
+    "pages": 2039,
+    "cost_eur": 203.9
+   },
+   {
+    "id": "Q19",
+    "asked_by": null,
+    "sources": [
+     "UK / Archivos - OneDrive",
+     "UK / Contabilidad - Sage"
+    ],
+    "pages": 119,
+    "cost_eur": 11.9
+   },
+   {
+    "id": "Q20",
+    "asked_by": null,
+    "sources": [
+     "ES / Documentación enviada (PDF)"
+    ],
+    "pages": 95,
+    "cost_eur": 9.5
+   },
+   {
+    "id": "Q21",
+    "asked_by": null,
+    "sources": [
+     "ES / Documentación enviada (PDF)"
+    ],
+    "pages": 95,
+    "cost_eur": 9.5
+   },
+   {
+    "id": "Q22",
+    "asked_by": null,
+    "sources": [
+     "DE / ERP - SAP",
+     "ES / Documentación enviada (PDF)",
+     "SE / ERP - Fortnox",
+     "UK / Contabilidad - Sage"
+    ],
+    "pages": 1425,
+    "cost_eur": 142.5
+   },
+   {
+    "id": "Q23",
+    "asked_by": null,
+    "sources": [
+     "Intercompany"
+    ],
+    "pages": 166,
+    "cost_eur": 16.6
+   },
+   {
+    "id": "Q24",
+    "asked_by": "Persona B — Carmen Ruiz, Admin & accounts, Spain",
+    "sources": [
+     "SE / Archivos - SharePoint"
+    ],
+    "pages": 114,
+    "cost_eur": 11.4
+   }
+  ]
+ },
+ {
+  "id": "10",
+  "name": "Almacenes Garbí Distribución S.L.",
+  "folder": "EMPRESAS/10 Almacenes Garbi Distribucion - Espana",
+  "stack": "google",
+  "industry": "Online homeware wholesaler",
+  "location": "Sabadell, Spain",
+  "employees": "50",
+  "currency": "EUR",
+  "document_languages": "Spanish, Catalan",
+  "period": "Jun – Nov 2026",
+  "personas": [
+   {
+    "persona": "A",
+    "name": "Núria Ferrer",
+    "role": "Accountant",
+    "goal": "Match every Amazon payout to its orders and invoices.",
+    "first_question": "Which Amazon orders shipped but were never paid, or were invoiced twice in Verifactu?",
+    "connects_first": "Amazon, Holded, Verifactu, Bank & card terminal",
+    "must_not_see": "HR files.",
+    "access_level": "Finance",
+    "tech_comfort": "Medium"
+   },
+   {
+    "persona": "B",
+    "name": "Marc Roca",
+    "role": "Warehouse & logistics lead",
+    "goal": "Pay carriers only for shipments that actually left the warehouse.",
+    "first_question": "Which carrier invoices charge for shipments we never sent, or charge twice?",
+    "connects_first": "Carriers, PrestaShop",
+    "must_not_see": "Finance, bank and HR.",
+    "access_level": "Operations",
+    "tech_comfort": "Low"
+   },
+   {
+    "persona": "C",
+    "name": "Xavier Bosch",
+    "role": "Purchasing",
+    "goal": "Catch supplier price increases, even when the invoice is in Catalan.",
+    "first_question": "Which suppliers raised prices this year compared with their last price list?",
+    "connects_first": "Gmail, Verifactu, Holded",
+    "must_not_see": "Customer data and HR.",
+    "access_level": "Operations",
+    "tech_comfort": "Medium"
+   }
+  ],
+  "sources": [
+   {
+    "source": "Banco y TPV",
+    "path": "EMPRESAS/10 Almacenes Garbi Distribucion - Espana/DATOS/Banco y TPV",
+    "system": "Banc Mediterrani d'Empreses (fictional)",
+    "files": 19,
+    "pages": 89,
+    "types": {
+     "n43": 6,
+     "pdf": 7,
+     "csv": 6
+    },
+    "connector_in_readme": "Upload",
+    "home": "Google Drive › Banco y TPV",
+    "connector": "Google Drive",
+    "load": "rclone",
+    "no_connector": true,
+    "cost_eur": 8.9
+   },
+   {
+    "source": "Contabilidad - Holded",
+    "path": "EMPRESAS/10 Almacenes Garbi Distribucion - Espana/DATOS/Contabilidad - Holded",
+    "system": "Holded",
+    "files": 8,
+    "pages": 1059,
+    "types": {
+     "xlsx": 6,
+     "pdf": 2
+    },
+    "connector_in_readme": "Upload",
+    "home": "SQL database",
+    "connector": "SQL database",
+    "load": "sql_load.py",
+    "database": "c10_contabilidad_holded",
+    "note": "its 2 files that are not tables (PDF and others) go to Google Drive › Contabilidad - Holded",
+    "table_files": 6,
+    "table_rows": 29625,
+    "big_tables": [
+     {
+      "file": "Facturas de venta 2026-06 a 2026-11.xlsx",
+      "rows": 6438,
+      "pages": 302
+     },
+     {
+      "file": "Libro diario 2026-06 a 2026-11.xlsx",
+      "rows": 22202,
+      "pages": 700
+     }
+    ],
+    "cost_eur": 105.9
+   },
+   {
+    "source": "Correo - Gmail",
+    "path": "EMPRESAS/10 Almacenes Garbi Distribucion - Espana/DATOS/Correo - Gmail",
+    "system": "Google Workspace",
+    "files": 4,
+    "pages": 4548,
+    "types": {
+     "mbox": 4
+    },
+    "connector_in_readme": "Gmail",
+    "home": "Gmail mailbox",
+    "connector": "Gmail",
+    "load": "mail_import.py",
+    "mailboxes": [
+     "administracion@almacenesgarbi.com",
+     "atencioncliente@almacenesgarbi.com",
+     "compras@almacenesgarbi.com",
+     "pedidos@almacenesgarbi.com"
+    ],
+    "messages": 2835,
+    "cost_eur": 454.8
+   },
+   {
+    "source": "Facturacion - Verifactu",
+    "path": "EMPRESAS/10 Almacenes Garbi Distribucion - Espana/DATOS/Facturacion - Verifactu",
+    "system": "Holded (Verifactu-compliant invoicing system)",
+    "files": 1225,
+    "pages": 6667,
+    "types": {
+     "pdf": 1218,
+     "xlsx": 1,
+     "xml": 6
+    },
+    "connector_in_readme": "Upload",
+    "home": "Google Drive › Facturacion - Verifactu",
+    "connector": "Google Drive",
+    "load": "rclone",
+    "no_connector": true,
+    "big_tables": [
+     {
+      "file": "Registro de facturacion/Libro registro facturas expedidas 2026 (junio-noviembre).xlsx",
+      "rows": 6438,
+      "pages": 388
+     }
+    ],
+    "cost_eur": 666.7
+   },
+   {
+    "source": "Marketplace - Amazon",
+    "path": "EMPRESAS/10 Almacenes Garbi Distribucion - Espana/DATOS/Marketplace - Amazon",
+    "system": "Amazon Seller Central",
+    "files": 95,
+    "pages": 1707,
+    "types": {
+     "csv": 6,
+     "pdf": 70,
+     "txt": 19
+    },
+    "connector_in_readme": "Upload",
+    "home": "Google Drive › Marketplace - Amazon",
+    "connector": "Google Drive",
+    "load": "rclone",
+    "no_connector": true,
+    "cost_eur": 170.7
+   },
+   {
+    "source": "Tienda - PrestaShop",
+    "path": "EMPRESAS/10 Almacenes Garbi Distribucion - Espana/DATOS/Tienda - PrestaShop",
+    "system": "PrestaShop 8 (B2B shop)",
+    "files": 903,
+    "pages": 3137,
+    "types": {
+     "pdf": 896,
+     "csv": 7
+    },
+    "connector_in_readme": "Upload",
+    "home": "SQL database",
+    "connector": "SQL database",
+    "load": "sql_load.py",
+    "database": "c10_tienda_prestashop",
+    "note": "its 896 files that are not tables (PDF and others) go to Google Drive › Tienda - PrestaShop",
+    "table_files": 7,
+    "table_rows": 25532,
+    "big_tables": [
+     {
+      "file": "Exportaciones/ps_order_detail_2026-12-07.csv",
+      "rows": 20347,
+      "pages": 1866
+     }
+    ],
+    "cost_eur": 313.7
+   },
+   {
+    "source": "Transportistas",
+    "path": "EMPRESAS/10 Almacenes Garbi Distribucion - Espana/DATOS/Transportistas",
+    "system": "Each carrier's customer portal",
+    "files": 650,
+    "pages": 6876,
+    "types": {
+     "pdf": 635,
+     "csv": 9,
+     "xlsx": 6
+    },
+    "connector_in_readme": "Upload",
+    "home": "Google Drive › Transportistas",
+    "connector": "Google Drive",
+    "load": "rclone",
+    "no_connector": true,
+    "cost_eur": 687.6
+   }
+  ],
+  "full_ingest": {
+   "pages": 24083,
+   "eur": 2408.3,
+   "eur_batch": 1204.15
+  },
+  "cases": [
+   {
+    "id": "Q01",
+    "asked_by": null,
+    "sources": [
+     "Facturacion - Verifactu",
+     "Marketplace - Amazon",
+     "Transportistas"
+    ],
+    "pages": 15250,
+    "cost_eur": 1525.0
+   },
+   {
+    "id": "Q02",
+    "asked_by": null,
+    "sources": [
+     "Facturacion - Verifactu",
+     "Marketplace - Amazon"
+    ],
+    "pages": 8374,
+    "cost_eur": 837.4
+   },
+   {
+    "id": "Q03",
+    "asked_by": "Persona B — Marc Roca, Warehouse & logistics lead",
+    "sources": [
+     "Marketplace - Amazon",
+     "Tienda - PrestaShop",
+     "Transportistas"
+    ],
+    "pages": 11720,
+    "cost_eur": 1172.0
+   },
+   {
+    "id": "Q04",
+    "asked_by": "Persona C — Xavier Bosch, Purchasing",
+    "sources": [
+     "Contabilidad - Holded",
+     "Correo - Gmail",
+     "Facturacion - Verifactu"
+    ],
+    "pages": 12274,
+    "cost_eur": 1227.4
+   },
+   {
+    "id": "Q05",
+    "asked_by": null,
+    "sources": [
+     "Contabilidad - Holded",
+     "Facturacion - Verifactu"
+    ],
+    "pages": 7726,
+    "cost_eur": 772.6
+   },
+   {
+    "id": "Q06",
+    "asked_by": null,
+    "sources": [
+     "Banco y TPV",
+     "Marketplace - Amazon"
+    ],
+    "pages": 1796,
+    "cost_eur": 179.6
+   },
+   {
+    "id": "Q07",
+    "asked_by": null,
+    "sources": [
+     "Banco y TPV",
+     "Correo - Gmail"
+    ],
+    "pages": 4637,
+    "cost_eur": 463.7
+   },
+   {
+    "id": "Q08",
+    "asked_by": null,
+    "sources": [
+     "Facturacion - Verifactu",
+     "Tienda - PrestaShop"
+    ],
+    "pages": 9804,
+    "cost_eur": 980.4
+   },
+   {
+    "id": "Q09",
+    "asked_by": null,
+    "sources": [
+     "Contabilidad - Holded"
+    ],
+    "pages": 1059,
+    "cost_eur": 105.9
+   },
+   {
+    "id": "Q10",
+    "asked_by": null,
+    "sources": [
+     "Correo - Gmail",
+     "Facturacion - Verifactu",
+     "Tienda - PrestaShop"
+    ],
+    "pages": 14352,
+    "cost_eur": 1435.2
+   },
+   {
+    "id": "Q11",
+    "asked_by": null,
+    "sources": [
+     "Contabilidad - Holded",
+     "Correo - Gmail",
+     "Facturacion - Verifactu"
+    ],
+    "pages": 12274,
+    "cost_eur": 1227.4
+   },
+   {
+    "id": "Q12",
+    "asked_by": null,
+    "sources": [
+     "Banco y TPV",
+     "Contabilidad - Holded"
+    ],
+    "pages": 1148,
+    "cost_eur": 114.8
+   },
+   {
+    "id": "Q13",
+    "asked_by": null,
+    "sources": [
+     "Banco y TPV",
+     "Contabilidad - Holded",
+     "Correo - Gmail"
+    ],
+    "pages": 5696,
+    "cost_eur": 569.6
+   },
+   {
+    "id": "Q14",
+    "asked_by": null,
+    "sources": [
+     "Contabilidad - Holded"
+    ],
+    "pages": 1059,
+    "cost_eur": 105.9
+   },
+   {
+    "id": "Q15",
+    "asked_by": null,
+    "sources": [
+     "Banco y TPV",
+     "Contabilidad - Holded",
+     "Correo - Gmail"
+    ],
+    "pages": 5696,
+    "cost_eur": 569.6
+   },
+   {
+    "id": "Q16",
+    "asked_by": null,
+    "sources": [
+     "Facturacion - Verifactu"
+    ],
+    "pages": 6667,
+    "cost_eur": 666.7
+   },
+   {
+    "id": "Q17",
+    "asked_by": null,
+    "sources": [
+     "Contabilidad - Holded",
+     "Facturacion - Verifactu"
+    ],
+    "pages": 7726,
+    "cost_eur": 772.6
+   },
+   {
+    "id": "Q18",
+    "asked_by": null,
+    "sources": [
+     "Banco y TPV"
+    ],
+    "pages": 89,
+    "cost_eur": 8.9
+   },
+   {
+    "id": "Q19",
+    "asked_by": null,
+    "sources": [
+     "Facturacion - Verifactu"
+    ],
+    "pages": 6667,
+    "cost_eur": 666.7
+   },
+   {
+    "id": "Q20",
+    "asked_by": null,
+    "sources": [
+     "Tienda - PrestaShop"
+    ],
+    "pages": 3137,
+    "cost_eur": 313.7
+   },
+   {
+    "id": "Q21",
+    "asked_by": "Persona B — Marc Roca, Warehouse & logistics lead",
+    "sources": [],
+    "pages": 0,
+    "cost_eur": 0.0
+   },
+   {
+    "id": "Q22",
+    "asked_by": "Anna Martí, Customer service & returns",
+    "sources": [],
+    "pages": 0,
+    "cost_eur": 0.0
+   }
+  ]
+ }
+]

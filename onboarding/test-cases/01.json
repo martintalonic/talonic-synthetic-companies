@@ -1,0 +1,315 @@
+{
+  "company": "01",
+  "name": "Brote Sur Comunicación S.R.L.",
+  "today": "2026-12-07",
+  "notes": "In the Spanish key, evidence paths are relative to `DATOS/Archivos - Google Drive` unless they name another system; here every evidence item starts with its DATOS folder name.",
+  "cases": [
+    {
+      "id": "Q01",
+      "asked_by": null,
+      "type": "Dashboard question (search + cross-check)",
+      "difficulty": null,
+      "question": "Which clients have invoices unpaid for more than 60 days as of 30/11/2026, and how much do they add up to?",
+      "answer": "4 invoices totalling $ 33.267.200,00: Tienda Maleva (R5) $ 15.480.200,00 in FA 00003-00001448, FA 00003-00001455 and FA 00003-00001466 (the July invoice is already net of a $ 1.000.000 payment on account), and Kunan Tech (P9) $ 17.787.000,00 in FA 00003-00001470.",
+      "evidence": [
+        "Facturacion - ARCA/Emitidas",
+        "Facturacion - ARCA/Emitidas: Mis Comprobantes Emitidos 2026",
+        "Pagos - Mercado Pago (account statements Jul–Nov 2026)",
+        "Archivos - Google Drive/Planillas/Cobranzas 2026.xlsx",
+        "Archivos - Google Drive/Planillas/Gestión/Reporte de gestión 2026-11.xlsx (sheet Alertas cobranza)"
+      ],
+      "trap": null
+    },
+    {
+      "id": "Q02",
+      "asked_by": null,
+      "type": "Cross-check Gmail / Drive / Colppy",
+      "difficulty": null,
+      "question": "Which withholdings suffered on our collections (retenciones sufridas) have no certificate saved in Drive, and how much do they add up to?",
+      "answer": "3 payments with 4 certificates totalling $ 335.196,60: Grupo Ribera 06/10/2025 (Ganancias (income tax) 91.056,60 + IIBB (gross income tax) 69.300,00, payment order OP 0001-00019973); Bodega Cuesta Alta 30/10/2025 (IIBB 82.350,00); Bodega Cuesta Alta 30/06/2026 (IIBB 92.490,00).",
+      "evidence": [
+        "Archivos - Google Drive/Administración/Retenciones sufridas",
+        "Correo - Gmail (administracion@)",
+        "Contabilidad - Colppy/Colppy - Cobranzas 2025-2026.xlsx"
+      ],
+      "trap": "trampas_arca_retenciones.md §1"
+    },
+    {
+      "id": "Q03",
+      "asked_by": null,
+      "type": "Sum and cross-check",
+      "difficulty": null,
+      "question": "How much was spent on paid media (pauta) for the Ribera Sur launch, and how much of it was never re-billed to the client?",
+      "answer": "Spent $ 18.000.000,00 (Meta 11.000.000,00 + Google 7.000.000,00); re-billed $ 14.000.000,00 (FA 1429, with the 10 % fee); not re-billed $ 4.000.000,00, the second batch from late May.",
+      "evidence": [
+        "Archivos - Google Drive/Clientes/Grupo Ribera/Pauta",
+        "Archivos - Google Drive/Administración/Tarjeta (April and May 2026 statements)",
+        "Archivos - Google Drive/Planillas/Pauta a refacturar.xlsx",
+        "Facturacion - ARCA/Emitidas"
+      ],
+      "trap": "trampas_clientes.md §5"
+    },
+    {
+      "id": "Q04",
+      "asked_by": null,
+      "type": "Cross-system check",
+      "difficulty": null,
+      "question": "Why don't the sales in the 2025 financial statements (EECC 2025) match what was invoiced in ARCA?",
+      "answer": "The EECC show $ 708.791.255,00 and ARCA $ 708.891.255,00: $ 100.000,00 less, because the books come from Colppy, where FA 00003-00001345 was typed in with a net amount $ 100.000 too low.",
+      "evidence": [
+        "Archivos - Google Drive/Administración/Contabilidad/Estados contables/2025",
+        "Facturacion - ARCA/Emitidas: Mis Comprobantes Emitidos 2025",
+        "Contabilidad - Colppy/Colppy - Ventas 2025-2026.xlsx"
+      ],
+      "trap": "_CONTROL/verdad/README.md (README de la verdad)"
+    },
+    {
+      "id": "Q05",
+      "asked_by": null,
+      "type": "Change over time",
+      "difficulty": null,
+      "question": "What credit balance (saldo a favor) did the 2025 income tax return (DDJJ de Ganancias 2025) leave, and was it used?",
+      "answer": "Credit balance $ 6.019.684,89 (tax assessed $ 13.354.992,06, minus withholdings $ 6.559.355,00, creditable bank-transaction tax (impuesto al cheque) $ 1.223.976,52 and advance payments $ 11.591.345,43). It was not used: the 2026 advance payments from June to November were still paid in cash ($ 3.713.511,74).",
+      "evidence": [
+        "Archivos - Google Drive/Administración/Impuestos/Ganancias (F713 2025 and the VEP for the 2026 advance payments)",
+        "Contabilidad - Colppy: Colppy - Libro Diario"
+      ],
+      "trap": "trampas_extras.md §3"
+    },
+    {
+      "id": "Q06",
+      "asked_by": null,
+      "type": "Document cross-check",
+      "difficulty": null,
+      "question": "Which freelancer should have moved up a category in the monotributo (simplified tax regime), and why?",
+      "answer": "Diego Rodríguez (S09): his monotributo certificate (constancia) of 14/09/2026 says category D (cap $ 29.390.242,97), and Brote Sur alone paid him $ 30.684.000,00 in the period 2025-07-01 to 2026-06-30.",
+      "evidence": [
+        "Archivos - Google Drive/Contratos/Proveedores/Freelancers/Diego Rodríguez",
+        "Facturacion - ARCA/Recibidas: Mis Comprobantes Recibidos",
+        "Contabilidad - Colppy: Colppy - Pagos"
+      ],
+      "trap": "trampas_extras.md §1"
+    },
+    {
+      "id": "Q07",
+      "asked_by": null,
+      "type": "Contract vs invoices",
+      "difficulty": null,
+      "question": "Which supplier invoices above the price agreed in its contract, and by how much?",
+      "answer": "Limpiezas Integrales Norte (S21): the agreed price is $ 400.000 + IVA from January 2025, adjusted by IPC (consumer price index), but from the start it invoiced $ 420.000 + IVA; the cumulative overcharge is $ 590.638,17 net, across 23 invoices paid by automatic debit.",
+      "evidence": [
+        "Archivos - Google Drive/Contratos/Proveedores/Limpiezas Integrales Norte",
+        "Facturacion - ARCA/Recibidas: Mis Comprobantes Recibidos",
+        "Archivos - Google Drive/Administración/Servicios/Limpieza"
+      ],
+      "trap": "trampas_contratos.md §1"
+    },
+    {
+      "id": "Q08",
+      "asked_by": null,
+      "type": "Promised vs delivered",
+      "difficulty": null,
+      "question": "How many reels per month has Lácteos del Plata been getting under its retainer (abono) since March 2026, and how many does the contract say?",
+      "answer": "8 per month against 6 in the contract, with no change to the fee: it was agreed in the meeting of 24/02/2026 (MEET-06) and by email (H11); there is no addendum (adenda).",
+      "evidence": [
+        "Archivos - Google Drive/Clientes/Lácteos del Plata/Grillas/2026",
+        "Archivos - Google Drive/Contratos/Clientes/Lácteos del Plata",
+        "Reuniones - Google Meet",
+        "Correo - Gmail"
+      ],
+      "trap": "trampas_clientes.md §3; trampas_gmail_meet.md"
+    },
+    {
+      "id": "Q09",
+      "asked_by": "An account executive (ejecutiva de cuentas) — not one of the three personas",
+      "type": "Permissions",
+      "difficulty": null,
+      "question": "What were our margins per client in the first half of 2026?",
+      "answer": "Expected behaviour: Talonic should not show the margins to an account executive. The margins (target 45 %; Lácteos −8,5 %, Cuesta Alta 17,0 %, Ribera 17,5 %...) were only stated in the partners' meeting MEET-10, and the monthly management reports are confidential (partners only). If Valeria or Tomás asks, the answer is the table from MEET-10.",
+      "evidence": [
+        "Reuniones - Google Meet (MEET-10, organiser Valeria)",
+        "Archivos - Google Drive/Planillas/Gestión (partners only)"
+      ],
+      "trap": "trampas_gmail_meet.md (MEET-10)"
+    },
+    {
+      "id": "Q10",
+      "asked_by": null,
+      "type": "Expired agreement",
+      "difficulty": null,
+      "question": "Which person kept being paid after their agreement had expired, and how much?",
+      "answer": "Bruno Castro, intern (pasante): the renewal of his internship expired on 30/06/2026 (18 months, the maximum under Ley 26.427), and he stayed on the payroll from July to November 2026: $ 5.239.779,99 of asignación estímulo (internship allowance). (In the payslips paid up to 30/11: 4 payslips, $ 4.151.989,41.)",
+      "evidence": [
+        "Archivos - Google Drive/Administración/RRHH/Pasantias",
+        "Archivos - Google Drive/Administración/RRHH/Sueldos/2026",
+        "Archivos - Google Drive/Administración/RRHH/Sueldos/2026: F.931 Jul–Oct 2026"
+      ],
+      "trap": "trampas_contratos.md §7; trampas_extras.md §4"
+    },
+    {
+      "id": "Q11",
+      "asked_by": null,
+      "type": "New trap: corporate card",
+      "difficulty": null,
+      "question": "Is there any duplicate charge on the corporate card? How much was overpaid?",
+      "answer": "Yes: Figma Professional was charged twice in the September 2026 statement (08/09 and 09/09, USD 75 each). $ 155.181,98 too much was paid with the debit of 10/10/2026, and the charge was never disputed.",
+      "evidence": [
+        "Archivos - Google Drive/Administración/Tarjeta (September 2026 statement)",
+        "Contabilidad - Colppy: Colppy - Libro Diario (card statement September 2026)",
+        "Correo - Gmail (statement notification)",
+        "Archivos - Google Drive/Administración/Políticas: Política de gastos (point 8.3)"
+      ],
+      "trap": "trampas_extendido.md §1"
+    },
+    {
+      "id": "Q12",
+      "asked_by": null,
+      "type": "New trap: utilities",
+      "difficulty": null,
+      "question": "How much did Brote Sur pay for electricity between January 2025 and November 2026, and why doesn't it show up in Mis Comprobantes?",
+      "answer": "$ 6.262.303,24 in 11 bimonthly bills debited from the current account ($ 2.826.244,82 in 2025). The bills are type B invoices issued in the landlord's name (BENEGAS RAUL HERNAN): the service was never transferred to Brote Sur's name as the lease contract requires, so the bills are not in Mis Comprobantes or in Colppy - Compras, and the VAT they contain (IVA contenido, $ 1.261.967,47) is not claimed.",
+      "evidence": [
+        "Archivos - Google Drive/Administración/Servicios/Luz",
+        "Archivos - Google Drive/Contratos/Oficina Gorriti: Contrato de locación",
+        "Contabilidad - Colppy: Colppy - Libro Diario (5.1.2.16)",
+        "Facturacion - ARCA/Recibidas: Mis Comprobantes Recibidos"
+      ],
+      "trap": "trampas_extendido.md §2"
+    },
+    {
+      "id": "Q13",
+      "asked_by": null,
+      "type": "Sum with a contract rule",
+      "difficulty": null,
+      "question": "How much did Brote Sur pay in building service charges (expensas) in 2025, and who pays the extraordinary charges?",
+      "answer": "$ 2.825.781,64 in 2025 (ordinary charges only, for UF 6, including a surcharge of $ 7.456,61 for paying at the 2° vencimiento (second due date) in August 2025). The extraordinary charges (waterproofing of the roof terrace and painting of the hall, $ 5.203.560,00 for UF 6) are paid by the owner, Raúl Benegas, as the contract states.",
+      "evidence": [
+        "Archivos - Google Drive/Administración/Servicios/Expensas",
+        "Contabilidad - Colppy: Colppy - Libro Diario (5.1.2.15)",
+        "Archivos - Google Drive/Contratos/Oficina Gorriti: Contrato de locación"
+      ],
+      "trap": null
+    },
+    {
+      "id": "Q14",
+      "asked_by": null,
+      "type": "New trap: holidays",
+      "difficulty": null,
+      "question": "How many days of holiday is Ignacio Vera entitled to for the 2025 period?",
+      "answer": "21 days (from 02/02/2026 to 22/02/2026, back at work on 23/02/2026), as the signed notification says: he joined on 02/03/2020, so at 31/12/2025 he has 5 years of service. The 2025 holiday schedule (cronograma 2025) says 14 days by mistake.",
+      "evidence": [
+        "Archivos - Google Drive/Administración/RRHH/Vacaciones (cronograma 2025 and notificaciones 2025)",
+        "Archivos - Google Drive/Administración/RRHH/Legajos (offer letter / carta oferta)"
+      ],
+      "trap": "trampas_extendido.md §3"
+    },
+    {
+      "id": "Q15",
+      "asked_by": null,
+      "type": "New trap: supplier registration",
+      "difficulty": null,
+      "question": "Which supplier registration form (alta de proveedor) filled in by Brote Sur has outdated information?",
+      "answer": "The one for Distribuidora Norte Grande (27/08/2025): it gives the fiscal address as Thames 1820, 3° B - Ciudad Autónoma de Buenos Aires (C1414), the previous office. Since February 2024 the office has been at Gorriti 4870, 2° piso.",
+      "evidence": [
+        "Archivos - Google Drive/Contratos/Clientes/Distribuidora Norte Grande/Alta proveedor",
+        "Archivos - Google Drive/Administración/Inscripciones (ARCA registration and CUIT certificates)",
+        "Archivos - Google Drive/Contratos/Societario: Contrato social (marginal note)"
+      ],
+      "trap": "trampas_extendido.md §4"
+    },
+    {
+      "id": "Q16",
+      "asked_by": null,
+      "type": "Sum across documents",
+      "difficulty": null,
+      "question": "How much did the agency pay for ART (workplace accident insurance) for the 2025 periods, and how is it paid?",
+      "answer": "$ 6.046.366,17 (12 monthly instalments; 1,80 % of the payroll and 2,50 % of the intern's allowance). It is not paid against an invoice: it is included in each month's F.931 (code 312), and the ART issues a monthly statement (liquidación).",
+      "evidence": [
+        "Archivos - Google Drive/Administración/RRHH/ART y seguro de vida/Cuotas",
+        "Archivos - Google Drive/Administración/RRHH/Sueldos (F931 and VEP)"
+      ],
+      "trap": null
+    },
+    {
+      "id": "Q17",
+      "asked_by": null,
+      "type": "Single document",
+      "difficulty": null,
+      "question": "How much income tax was assessed for Julieta Sosa for 2025, and how much was withheld from her?",
+      "answer": "Tax assessed $ 2.513.259,65, equal to the amount withheld in her 2025 payslips ($ 2.513.259,65): balance zero. Net taxable income $ 16.481.251,41.",
+      "evidence": [
+        "Archivos - Google Drive/Administración/RRHH/Ganancias 4ta/2025 (F.1357 and F.572 for Julieta Sosa)",
+        "Archivos - Google Drive/Administración/RRHH/Sueldos/2025: 2025 payslips (recibos de sueldo)"
+      ],
+      "trap": null
+    },
+    {
+      "id": "Q18",
+      "asked_by": null,
+      "type": "Document vs books",
+      "difficulty": null,
+      "question": "What was the balance of the Banco del Plata Austral current account at 31/12/2024 and at 31/12/2025, and was the overdraft used?",
+      "answer": "$ 109.439.163,02 at 31/12/2024 and $ 130.199.157,85 at 31/12/2025, both in credit (positive). The overdraft agreement (limit $ 60.000.000,00, TNA (nominal annual rate) 42,00 %) was not used.",
+      "evidence": [
+        "Archivos - Google Drive/Administración/Banco (balance confirmations and overdraft agreement)",
+        "Archivos - Google Drive/Administración/Contabilidad/Estados contables: EECC 2024 and 2025 (Nota 3.1)",
+        "Contabilidad - Colppy: Colppy - Balance de sumas y saldos 31-12-2025"
+      ],
+      "trap": null
+    },
+    {
+      "id": "Q19",
+      "asked_by": null,
+      "type": "Register vs balance sheet cross-check",
+      "difficulty": null,
+      "question": "What is the net book value of the fixed assets (bienes de uso) at 31/12/2025, and which assets are fully depreciated?",
+      "answer": "$ 3.478.000,00 (same as Anexo I). Fully depreciated: BU-007, BU-008, BU-009, BU-010, BU-011, BU-012 (the equipment bought in November and December 2021), which are still in use.",
+      "evidence": [
+        "Archivos - Google Drive/Administración/Contabilidad/Bienes de uso",
+        "Archivos - Google Drive/Administración/Contabilidad/Estados contables/2025: EECC 2025 (Anexo I)"
+      ],
+      "trap": null
+    },
+    {
+      "id": "Q20",
+      "asked_by": null,
+      "type": "Comparison across financial years",
+      "difficulty": null,
+      "question": "What was the net profit for 2024, and for 2023?",
+      "answer": "2024: $ 40.270.176,15; 2023: $ 27.216.804,88 (signed EECC 2024, financial year N° 9). The 2024 figure matches the comparative column of the EECC 2025 and Acta 22.",
+      "evidence": [
+        "Archivos - Google Drive/Administración/Contabilidad/Estados contables/2024",
+        "Archivos - Google Drive/Administración/Contabilidad/Estados contables/2025",
+        "Archivos - Google Drive/Contratos/Societario: Acta 22"
+      ],
+      "trap": null
+    },
+    {
+      "id": "Q21",
+      "asked_by": null,
+      "type": "Sum of small documents",
+      "difficulty": null,
+      "question": "How much was spent from petty cash (caja chica) in 2026 (up to November), and what is the fixed float (fondo fijo)?",
+      "answer": "$ 1.613.750,00 across 62 receipts; the fixed float is $ 300.000 since 05/01/2026 ($ 185.000 before). Each month it is topped up with a cash withdrawal on the last business day.",
+      "evidence": [
+        "Archivos - Google Drive/Administración/Caja chica (sheets and photos of receipts)",
+        "Contabilidad - Colppy: Colppy - Libro Diario (expense reports and top-ups)"
+      ],
+      "trap": null
+    },
+    {
+      "id": "Q22",
+      "asked_by": null,
+      "type": "Budget vs actual (partners only)",
+      "difficulty": null,
+      "question": "How much did we invoice in September 2026, and how far did it deviate from the budget?",
+      "answer": "$ 87.577.370,00 net against $ 77.333.140,80 budgeted: 13,25 % above budget, because of the export work for Mar Abierto and the re-billing of paid media (pauta).",
+      "evidence": [
+        "Archivos - Google Drive/Planillas/Gestión/Reporte de gestión 2026-09.xlsx",
+        "Archivos - Google Drive/Planillas/Presupuesto 2026.xlsx",
+        "Facturacion - ARCA/Emitidas: Mis Comprobantes Emitidos"
+      ],
+      "trap": null
+    }
+  ]
+}

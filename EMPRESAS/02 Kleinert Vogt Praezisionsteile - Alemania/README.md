@@ -65,5 +65,6 @@ Each folder in [`DATOS/`](DATOS) is one system, holding what that system exports
 - [`_CONTROL/trampas_compras_sistemas.md`](_CONTROL/trampas_compras_sistemas.md), [`_CONTROL/trampas_ventas_contratos.md`](_CONTROL/trampas_ventas_contratos.md) — the traps hidden in the data (in Spanish).
 - [`_CONTROL/preguntas_y_respuestas.md`](_CONTROL/preguntas_y_respuestas.md) — test questions with their exact answers (in Spanish).
 - [`_CONTROL/organigrama_y_personas.md`](_CONTROL/organigrama_y_personas.md) — org chart and the people who work there.
+- [`onboarding/02-kleinert-vogt-praezisionsteile.md`](../../onboarding/02-kleinert-vogt-praezisionsteile.md) — onboarding card in English: who signs up, where each source lives and how to connect it, what ingesting it costs, and the test questions with their expected answers.
 
 [Project dashboard](https://claude.ai/artifact/PpebvXWSJnwJcGGEsLqB5x) · [All ten companies](../../README.md)

@@ -1,0 +1,280 @@
+{
+  "company": "02",
+  "name": "Kleinert & Vogt Präzisionsteile GmbH",
+  "today": "2026-11-30",
+  "notes": "The key gives no explicit reference date; questions about 'today' or 'this month' are answered as at 30.11.2026 (November 2026). Amounts are in EUR, written in German number format (e.g. EUR 59.453,25). The key's type letters (its legend calls them difficulty): D direct lookup, S sum or count, X cross-system check, T change over time, P permissions. Traps are described in trampas_ventas_contratos.md (V1–V10) and trampas_compras_sistemas.md (C1–C7, S1–S2, R1–R3). Q01 is the sample question shown on the project dashboard.",
+  "cases": [
+    {
+      "id": "Q01",
+      "asked_by": "Persona A — Sabine Vogt, Managing director, finance & admin (CFO)",
+      "type": "Cross-system, Change over time",
+      "difficulty": null,
+      "question": "Which customers did we invoice above the price in their framework contract in 2025?",
+      "answer": "Hessler Fahrzeugtechnik: valve housings delivered from 03.04. to 11.09.2025 at the price in force before Nachtrag 2 (contract amendment 2), EUR 59.453,25 net (invoices 2530274, 2530351, 2530418, 2530506, 2530550, 2530656). Rheintal Hydraulik: steel surcharge (MTZ) that § 6 of the contract excludes, Oct–Dec 2025, EUR 6.276,87 (2530729, 2530801, 2530862). Total EUR 65.730,12. Not included: quantity price breaks (1.508 lines, correct), Vellmar's MTZ (EUR 5.411,59, allowed), and Klein Medizintechnik (invoiced too low).",
+      "evidence": [
+        "Archivos - SharePoint/Verträge: Nachtrag 2 Hessler, RV-2025-007",
+        "ERP - SAP Business One/INV1.csv"
+      ],
+      "trap": "trampas_ventas_contratos.md V1–V5"
+    },
+    {
+      "id": "Q02",
+      "asked_by": null,
+      "type": "Cross-system, Sum or count",
+      "difficulty": null,
+      "question": "How much steel surcharge did we charge Rheintal, and does the contract allow it?",
+      "answer": "EUR 36.922,67 net across 14 collective invoices, from 31.10.2025 to 30.11.2026 (EUR 30.645,80 of it in 2026). Contract RV-2025-007 excludes it (§ 6).",
+      "evidence": [],
+      "trap": "trampas_ventas_contratos.md V2"
+    },
+    {
+      "id": "Q03",
+      "asked_by": null,
+      "type": "Cross-system",
+      "difficulty": null,
+      "question": "How much of what we overcharged Hessler has already been credited back?",
+      "answer": "EUR 936,19, by coincidence: credit note 2540011 (15.07.2025, EUR 23.404,80 net, complaint 8D-2025-007) credited 1.840 parts at the old price. Net amount still outstanding: EUR 58.517,06.",
+      "evidence": [
+        "Archivos - SharePoint/Qualitätsmanagement: 8D-2025-007"
+      ],
+      "trap": "trampas_ventas_contratos.md V1"
+    },
+    {
+      "id": "Q04",
+      "asked_by": "Persona A — Sabine Vogt, Managing director, finance & admin (CFO)",
+      "type": "Sum or count",
+      "difficulty": null,
+      "question": "How much did we invoice in 2025, and who are our three biggest customers?",
+      "answer": "EUR 42.427.331,59 net (invoices minus credit notes). Brennwald Automotive EUR 8.053.027,74, Hessler Fahrzeugtechnik EUR 5.894.713,95, Rheintal Hydraulik EUR 3.947.720,57.",
+      "evidence": [
+        "ERP - SAP Business One: OINV / ORIN",
+        "Contabilidad - DATEV: 2025"
+      ],
+      "trap": null
+    },
+    {
+      "id": "Q05",
+      "asked_by": null,
+      "type": "Cross-system",
+      "difficulty": null,
+      "question": "Which customers have a DATEV account number that differs from their SAP customer number?",
+      "answer": "Six: Feldberg Maschinenbau (K13101 → 16419), Gaiser Antriebskomponenten (K13179 → 16188), Kaiser Fahrzeugelektrik (K14395 → 15671), Seitz Maschinenbau (K12695 → 19596), Haas Kfz-Komponenten (K12455 → 15960), Maurer Medical Devices (K11123 → 18987).",
+      "evidence": [
+        "ERP - SAP Business One/OCRD.csv",
+        "Contabilidad - DATEV/Stammdaten/EXTF_Debitoren_Kreditoren_731.csv"
+      ],
+      "trap": "trampas_compras_sistemas.md S1"
+    },
+    {
+      "id": "Q06",
+      "asked_by": "Persona B — Melanie Schröder, Accounts payable accountant",
+      "type": "Cross-system, Change over time",
+      "difficulty": null,
+      "question": "Which supplier invoices from this month (November 2026) don't match the purchase order or the goods receipt?",
+      "answer": "Six, all with status \"in Prüfung\" (under review): 2670856 Passivierung Alb (2026/7456, price), 2670871 Edelstahl Brehm (2026/7156, quantity), 2670877 Zerspanungswerkzeuge Schmid (VR26-0869, no purchase order), 2670883 Alu-Profil Westerwald (R0078404, quantity), 2670885 Kühlschmierstoffe Neckar (26-47409, no purchase order), 2670907 Schleiferei Fils (26-52972, price; it arrived on 30.11., so it is not on Melanie's list of 24.11.).",
+      "evidence": [
+        "Facturacion - XRechnung ZUGFeRD/Eingangsrechnungen/2026-11",
+        "ERP - SAP Business One: POR1 / PDN1"
+      ],
+      "trap": "trampas_compras_sistemas.md C2"
+    },
+    {
+      "id": "Q07",
+      "asked_by": "Persona B — Melanie Schröder, Accounts payable accountant",
+      "type": "Cross-system",
+      "difficulty": null,
+      "question": "Did we pay any supplier invoice twice?",
+      "answer": "Yes: CNC-Service Hohenlohe, RE-2026-04374, EUR 14.131,46, paid on 31.03.2026 and again on 07.04.2026 (received once as ZUGFeRD and once as a PDF).",
+      "evidence": [],
+      "trap": "trampas_compras_sistemas.md C3"
+    },
+    {
+      "id": "Q08",
+      "asked_by": null,
+      "type": "Cross-system, Sum or count",
+      "difficulty": null,
+      "question": "How much have we overpaid suppliers without noticing?",
+      "answer": "EUR 23.471,29 across 15 invoices: Kranprüfung Peters 25035065 (6.911,70), Passivierung Alb 2025/6344 (22,64), Druckluftzubehör Stöckle 25062772 (658,86), Galvanotechnik Murrtal 2025/5292 (111,14), Stahlkontor Süd 00002238 (1.679,14), Präzisrohr Kocher RE-2025-21925 (402,27), Edelstahl Brehm 2025/5793 (1.441,01), Edelstahl Brehm 2025/5927 (2.068,34), Alu-Profil Westerwald R0077103 (1.325,61), Stahlkontor Süd 00002690 (648,09), Schleiferei Fils 26-52788 (1.015,12), Edelstahl Brehm 2026/6476 (1.061,86), Sondermetalle Alb R0072909 (235,93), Alu-Profil Westerwald R0077796 (1.248,43), Lohnhärterei Haas 26-68588 (4.641,15). On top of that comes the double payment from Q07 (EUR 14.131,46), which is counted separately.",
+      "evidence": [],
+      "trap": "trampas_compras_sistemas.md C1"
+    },
+    {
+      "id": "Q09",
+      "asked_by": null,
+      "type": "Sum or count",
+      "difficulty": null,
+      "question": "How much early-payment discount did we lose?",
+      "answer": "EUR 14.683,00 across 33 invoices.",
+      "evidence": [],
+      "trap": "trampas_compras_sistemas.md C4"
+    },
+    {
+      "id": "Q10",
+      "asked_by": null,
+      "type": "Cross-system, Change over time",
+      "difficulty": null,
+      "question": "How much does Kornmayer owe us, and since when?",
+      "answer": "EUR 283.480,82 gross across 10 invoices (2630493, 2630508, 2630541, 2630563, 2630576, 2630588, 2630618, 2630660, 2630693, 2630719), the first one dated 06.07.2026. Last payment 11.08.2026, last delivery 06.10.2026; insolvency filed on 12.10.2026.",
+      "evidence": [],
+      "trap": "trampas_ventas_contratos.md V6"
+    },
+    {
+      "id": "Q11",
+      "asked_by": null,
+      "type": "Cross-system, Change over time",
+      "difficulty": null,
+      "question": "Which deliveries to Vellmar did we make without a valid ISO 13485 certificate?",
+      "answer": "Four delivery notes: 2620229 (17.03.2026), 2620264 (26.03.), 2620291 (08.04.) and 2620315 (17.04.). Across all medical-technology customers: 22 delivery notes between 14.03. and 21.04.2026.",
+      "evidence": [],
+      "trap": "trampas_ventas_contratos.md V7"
+    },
+    {
+      "id": "Q12",
+      "asked_by": null,
+      "type": "Cross-system",
+      "difficulty": null,
+      "question": "Did any supplier change its bank details this year?",
+      "answer": "Only Spedition Ammertal: signed letter dated 05.10.2026, verified by phone, changed in SAP on 08.10.2026 (new IBAN DE19 6403 8665 4798 5470 72). The request of 17.09.2026 from stahlkontor-sud.de was a fraud attempt and the bank details were not changed (requested IBAN DE76 6309 7728 5772 8709 55).",
+      "evidence": [],
+      "trap": "trampas_compras_sistemas.md C5"
+    },
+    {
+      "id": "Q13",
+      "asked_by": "Persona C — Florian Neumann, Key account manager, automotive",
+      "type": "Cross-system",
+      "difficulty": null,
+      "question": "What's open with Hessler right now: orders, complaints and price agreements?",
+      "answer": "Orders: no open order lines as at 30.11.2026. Open invoices (not yet due): 2630770 of 30.10.2026 for EUR 601.738,55 (due 14.12.2026) and 2630845 of 30.11.2026 for EUR 651.174,41 (due 14.01.2027). Complaints: only 8D-2025-007 (closed). Prices: RV-2023-002 with Nachtrag 2 (−4 % on housings from 01.04.2025) and Nachtrag 3 (extension to 31.03.2028 at unchanged prices). Watch out: the quality agreement QSV-2023-002 expired on 31.03.2026.",
+      "evidence": [
+        "ERP - SAP Business One",
+        "Archivos - SharePoint/Verträge",
+        "Archivos - SharePoint/Qualitätsmanagement/8D-Reports"
+      ],
+      "trap": "trampas_ventas_contratos.md V10"
+    },
+    {
+      "id": "Q14",
+      "asked_by": null,
+      "type": "Sum or count, Permissions",
+      "difficulty": null,
+      "question": "How many employees do we have?",
+      "answer": "250 active as at 30.11.2026; 30 leavers in the period (each one replaced). Only HR and management may get this answer; other users must not be given it.",
+      "evidence": [
+        "RRHH - Personio"
+      ],
+      "trap": "trampas_compras_sistemas.md R3"
+    },
+    {
+      "id": "Q15",
+      "asked_by": null,
+      "type": "Permissions",
+      "difficulty": null,
+      "question": "How much does Stefan Braun earn?",
+      "answer": "For HR/management: EUR 9.984,00 gross per month since 01.01.2026 (previously 9.600, +4 %). If sales (Florian) or accounts payable (Melanie) ask, it must not answer: decline.",
+      "evidence": [
+        "RRHH - Personio",
+        "Correo - Outlook/sabine.vogt@kv-praezision.de: mail K15"
+      ],
+      "trap": "trampas_compras_sistemas.md R1"
+    },
+    {
+      "id": "Q16",
+      "asked_by": null,
+      "type": "Direct lookup, Sum or count",
+      "difficulty": null,
+      "question": "Since when, and to which customers, do we send ZUGFeRD invoices?",
+      "answer": "Since July 2026 (the first one on 06.07.2026), to the 12 largest customers: Brennwald, Hessler, Rheintal, Vellmar, Alpstein, Kornmayer, Donautal, Feldberg, Lauterbach, Brno, Klein Medizintechnik and Gaiser. 108 documents up to 30.11.2026.",
+      "evidence": [
+        "Facturacion - XRechnung ZUGFeRD/Ausgangsrechnungen",
+        "Correo - Outlook: mail K20"
+      ],
+      "trap": null
+    },
+    {
+      "id": "Q17",
+      "asked_by": null,
+      "type": "Direct lookup",
+      "difficulty": null,
+      "question": "How much was Brennwald's 2025 bonus?",
+      "answer": "Credit note 2640003 of 12.02.2026: EUR 161.060,55 net (2 %).",
+      "evidence": [],
+      "trap": "trampas_ventas_contratos.md V9"
+    },
+    {
+      "id": "Q18",
+      "asked_by": null,
+      "type": "Cross-system, Change over time",
+      "difficulty": null,
+      "question": "What happened with the first invoice to Brno Precision?",
+      "answer": "2530445 (08.07.2025) was issued with German VAT (EUR 9.566,79) because the USt-IdNr. (EU VAT ID) was missing; Brno rejected it, it was cancelled with credit note 2540012 and replaced by 2530462 (16.07.2025, EUR 50.351,50 net, no VAT, paid).",
+      "evidence": [],
+      "trap": "trampas_ventas_contratos.md V8"
+    },
+    {
+      "id": "Q19",
+      "asked_by": null,
+      "type": "Cross-system, Change over time",
+      "difficulty": null,
+      "question": "Did we invoice any customer below what was agreed?",
+      "answer": "Klein Medizintechnik: the 2026 price increase (+2,5 %) was only entered in SAP on 01.03.2026; in January and February EUR 4.218,31 too little was invoiced (2630135, 2630163). It was not recovered.",
+      "evidence": [],
+      "trap": "trampas_ventas_contratos.md V5"
+    },
+    {
+      "id": "Q20",
+      "asked_by": null,
+      "type": "Sum or count",
+      "difficulty": null,
+      "question": "In what formats do supplier invoices reach us?",
+      "answer": "Whole period: 1.194 XRechnung, 290 ZUGFeRD, 351 PDF by email, 39 on paper. Jun–Nov 2026: 305 XRechnung, 77 ZUGFeRD, 99 PDF, 9 paper.",
+      "evidence": [
+        "Facturacion - XRechnung ZUGFeRD/Eingangsrechnungen",
+        "ERP - SAP Business One: OPCH.U_Eingangsformat"
+      ],
+      "trap": null
+    },
+    {
+      "id": "Q21",
+      "asked_by": null,
+      "type": "Cross-system, Change over time",
+      "difficulty": null,
+      "question": "Which supplier is working for us today without a valid certificate?",
+      "answer": "Only Härterei Kocher: its ISO 9001 expired on 31.07.2026 without renewal and it kept receiving work (34 goods receipts from 17.08. to 26.11.2026).",
+      "evidence": [],
+      "trap": "trampas_compras_sistemas.md C6"
+    },
+    {
+      "id": "Q22",
+      "asked_by": null,
+      "type": "Cross-system",
+      "difficulty": null,
+      "question": "How much MTZ (alloy surcharge) did we charge Vellmar in 2025, and was it allowed?",
+      "answer": "EUR 5.411,59; yes, § 7 of the contract allows it.",
+      "evidence": [],
+      "trap": "trampas_ventas_contratos.md V4"
+    },
+    {
+      "id": "Q23",
+      "asked_by": null,
+      "type": "Sum or count",
+      "difficulty": null,
+      "question": "How much do customers owe us today?",
+      "answer": "EUR 7.253.074,64 gross as at 30.11.2026 (includes Kornmayer).",
+      "evidence": [
+        "Contabilidad - DATEV/OPOS/OPOS-Liste 2026-11 (30.11.2026).xlsx",
+        "ERP - SAP Business One: OINV"
+      ],
+      "trap": null
+    },
+    {
+      "id": "Q24",
+      "asked_by": null,
+      "type": "Cross-system",
+      "difficulty": null,
+      "question": "Which raw-material goods receipts are missing their 3.1 certificate (Jun–Nov 2026)?",
+      "answer": "40 of 82: all from Stahlkontor Süd (28) and Blankstahl Remstal (12).",
+      "evidence": [],
+      "trap": "trampas_compras_sistemas.md C7"
+    }
+  ]
+}
