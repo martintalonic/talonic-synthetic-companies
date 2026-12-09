@@ -18,14 +18,27 @@ Leeds letting agent that lets and manages homes for private landlords, and also 
 | Period covered | Jun – Nov 2026 |
 | Documents in `DATOS` | 1,565 files |
 
-## Where the data comes from
+## Sources
 
-- **ERP / ops:** Arthur Online
-- **Other:** Fixflo
-- **Accounting:** Xero
-- **Bank / payments:** Bank statements
-- **Email:** Outlook
-- **Files:** OneDrive
+Each folder in [`DATOS/`](DATOS) is one system, holding what that system exports. To rebuild this company in a Talonic workspace, connect each folder as the connector in the last column; **Upload** means Talonic has no connector for that system, so its files are uploaded. Full details per source: [`_CONTROL/ficha.md`](_CONTROL/ficha.md).
+
+| Source | System | Files | Talonic connector |
+|---|---|---|---|
+| [Archivos - OneDrive](DATOS/Archivos%20-%20OneDrive) | OneDrive (company library) | 829 (PDF) | OneDrive |
+| [Banco - Aire Valley y Pennine Mutual](DATOS/Banco%20-%20Aire%20Valley%20y%20Pennine%20Mutual) | Two fictional banks | 12 (CSV, PDF) | Upload |
+| [Contabilidad - Xero](DATOS/Contabilidad%20-%20Xero) | Xero | 9 (XLSX, CSV) | Upload |
+| [Correo - Outlook](DATOS/Correo%20-%20Outlook) | Microsoft 365 shared mailboxes | 672 (EML) | Outlook |
+| [Gestion - Arthur Online](DATOS/Gestion%20-%20Arthur%20Online) | Arthur Online | 6 (CSV) | Upload |
+| [Mantenimiento - Fixflo](DATOS/Mantenimiento%20-%20Fixflo) | Fixflo | 37 (PDF, CSV) | Upload |
+
+### What each source holds
+
+- **Archivos - OneDrive** — *Document filing.* Tenancy Agreements, Rent Reviews (Section 13 notices), Compliance Certificates (CP12, EICR, EPC), Deposit Protection (certificate and prescribed information), Landlord Statements (monthly statement runs per portfolio), Contractor Invoices, Landlord Terms of Business, Sales (memoranda of sale)
+- **Banco - Aire Valley y Pennine Mutual** — *Client account and office account.* Client account: monthly statements in PDF. Office account: monthly CSV downloads
+- **Contabilidad - Xero** — *Office books: fee invoices, sales invoices, office bills, payroll and VAT; client money kept on separate accounts (client bank, client monies held, deposits pending protection).* General Ledger detail (xlsx), Aged Receivables at each month end (xlsx), Invoices and Bills (Xero CSV)
+- **Correo - Outlook** — *Everything with tenants, landlords, contractors and solicitors.* Four shared mailboxes as `.eml`: lettings@, propertymanagement@, accounts@, sales@
+- **Gestion - Arthur Online** — *Property management and client accounting: properties, units, tenancies, contacts, rent charges and receipts, landlord statements.* CSV exports at 07/12/2026: properties, units, tenancies, tenants, landlords, rent transactions (Jun–Nov 2026)
+- **Mantenimiento - Fixflo** — *Repairs: tenants report issues, Calderbrook raises works orders to contractors.* CSV exports: issues and works orders; contractors' quotes (PDF)
 
 ## Why it is in the test set
 

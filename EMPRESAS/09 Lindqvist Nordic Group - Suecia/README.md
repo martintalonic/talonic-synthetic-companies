@@ -18,13 +18,35 @@ Industrial distribution group headquartered in Gothenburg: the Swedish business 
 | Period covered | Jun – Nov 2026 |
 | Documents in `DATOS` | 1,524 files |
 
-## Where the data comes from
+## Sources
 
-- **ERP / ops:** Fortnox (SE), SAP (DE)
-- **Other:** Consolidation Excel (SE), Intercompany
-- **Email:** Outlook (SE), Outlook (DE)
-- **Files:** SharePoint (SE), PDFs only (ES), OneDrive (UK)
-- **Accounting:** Sage (UK)
+Each folder in [`DATOS/`](DATOS) is one system, holding what that system exports. To rebuild this company in a Talonic workspace, connect each folder as the connector in the last column; **Upload** means Talonic has no connector for that system, so its files are uploaded. Full details per source: [`_CONTROL/ficha.md`](_CONTROL/ficha.md).
+
+| Source | System | Files | Talonic connector |
+|---|---|---|---|
+| [DE / Correo - Outlook](DATOS/DE%20-%20Lindqvist%20Deutschland%20GmbH/Correo%20-%20Outlook) | Microsoft 365 | 268 (EML) | Outlook |
+| [DE / ERP - SAP](DATOS/DE%20-%20Lindqvist%20Deutschland%20GmbH/ERP%20-%20SAP) | SAP S/4HANA, company code LQDE | 19 (XLSX, PDF) | Upload |
+| [ES / Documentación enviada (PDF)](DATOS/ES%20-%20Lindqvist%20Ib%C3%A9rica%20S.L./Documentaci%C3%B3n%20enviada%20%28PDF%29) | None: what Carmen Ruiz sends by email or drops in the shared folder | 77 (PDF) | Upload |
+| [Intercompany](DATOS/Intercompany) | Shared folder of group finance | 134 (PDF, XLSX) | Upload |
+| [SE / Archivos - SharePoint](DATOS/SE%20-%20Lindqvist%20Nordic%20Group%20AB%20och%20Lindqvist%20Sverige%20AB/Archivos%20-%20SharePoint) | SharePoint (*Ekonomi*) | 19 (PDF, XLSX) | SharePoint |
+| [SE / Correo - Outlook](DATOS/SE%20-%20Lindqvist%20Nordic%20Group%20AB%20och%20Lindqvist%20Sverige%20AB/Correo%20-%20Outlook) | Microsoft 365 | 562 (EML) | Outlook |
+| [SE / ERP - Fortnox](DATOS/SE%20-%20Lindqvist%20Nordic%20Group%20AB%20och%20Lindqvist%20Sverige%20AB/ERP%20-%20Fortnox) | Fortnox, one company each for NG and SE | 400 (PDF, XLSX, CSV) | Upload |
+| [SE / Konsolidering - Excel](DATOS/SE%20-%20Lindqvist%20Nordic%20Group%20AB%20och%20Lindqvist%20Sverige%20AB/Konsolidering%20-%20Excel) | Excel on SharePoint | 8 (XLSX) | SharePoint |
+| [UK / Archivos - OneDrive](DATOS/UK%20-%20Lindqvist%20UK%20Ltd/Archivos%20-%20OneDrive) | OneDrive (Amy Collins) | 13 (PDF, XLSX) | OneDrive |
+| [UK / Contabilidad - Sage](DATOS/UK%20-%20Lindqvist%20UK%20Ltd/Contabilidad%20-%20Sage) | Sage 50 Accounts | 24 (CSV) | Upload |
+
+### What each source holds
+
+- **DE / Correo - Outlook** — Mailboxes of Claudia Richter and the shared `buchhaltung@` mailbox (German)
+- **DE / ERP - SAP** — Customer and vendor line items (*Debitorenposten*, *Kreditorenposten*), G/L journal (*Hauptbuch*), monthly G/L balances (*Sachkontensalden*), customer and vendor master data, VAT returns (*UStVA*) and EC sales lists (*ZM*)
+- **ES / Documentación enviada (PDF)** — Monthly close pack per month: trial balance (*sumas y saldos*), VAT books (*libro registro de facturas emitidas / recibidas*), bank statements from two banks, ledger of group accounts (*mayor de cuentas del grupo*), Modelo 303 and 349, scanned intercompany invoices with Spain's entry stamp, IC balance confirmation; annual accounts and minutes of the shareholders' meeting
+- **Intercompany** — Every intercompany invoice and credit note as PDF (goods, management fees, interest notes), the intra-group agreements (transfer pricing, management services with the allocation-key annex, three loan agreements), monthly IC reconciliation workbooks (*IC-avstämning*), signed balance confirmations at 30 Sep, interest calculations
+- **SE / Archivos - SharePoint** — *Avtal* (customer framework agreements, supplier agreements, lease, bank facility), *Styrelseprotokoll* (board minutes of NG and SE, annual general meeting), *Koncernredovisning* (annual report FY 2025/26, group year-end workbook, monthly board reports, FX rate table, transfer-pricing policy)
+- **SE / Correo - Outlook** — Mailboxes of Erik Johansson, Maria Nilsson, Karin Andersson and the shared `ekonomi@` mailbox, one `.eml` per message
+- **SE / ERP - Fortnox** — Excel lists of customer and supplier invoices (*Kundfakturor*, *Leverantörsfakturor*), customer and supplier registers (CSV), open items at 30 Nov (*Kundreskontra*, *Leverantörsreskontra*), the **SIE4 file** (all vouchers Jun–Nov with opening balances, PC8 encoding), monthly balance and income reports (PDF), VAT returns (*Momsdeklaration*) and EU sales lists (*Periodisk sammanställning*)
+- **SE / Konsolidering - Excel** — Monthly consolidation workbook *Koncernkonsolidering 2026-MM.xlsx* (rates, each company's trial balance mapped to the group chart, translation to SEK, IC matrix, eliminations, consolidated P&L and balance sheet), the group chart and mapping, an old version
+- **UK / Archivos - OneDrive** — Monthly management accounts (xlsx), customer framework agreements, warehouse lease, board minutes of Lindqvist UK Ltd, VAT submission receipts
+- **UK / Contabilidad - Sage** — CSV exports: audit trail, customer and supplier lists, monthly aged debtors and creditors, monthly trial balance, VAT returns (MTD)
 
 ## Why it is in the test set
 

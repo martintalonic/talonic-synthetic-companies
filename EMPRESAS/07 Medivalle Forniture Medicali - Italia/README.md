@@ -18,12 +18,25 @@ Bologna distributor of medical devices. It sells to public hospitals, which buy 
 | Period covered | Jun – Nov 2026 |
 | Documents in `DATOS` | 1,839 files |
 
-## Where the data comes from
+## Sources
 
-- **ERP / ops:** TeamSystem
-- **E-invoicing:** FatturaPA / SdI
-- **Email:** PEC, Outlook
-- **Files:** File server
+Each folder in [`DATOS/`](DATOS) is one system, holding what that system exports. To rebuild this company in a Talonic workspace, connect each folder as the connector in the last column; **Upload** means Talonic has no connector for that system, so its files are uploaded. Full details per source: [`_CONTROL/ficha.md`](_CONTROL/ficha.md).
+
+| Source | System | Files | Talonic connector |
+|---|---|---|---|
+| [Archivos - Server](DATOS/Archivos%20-%20Server) | Company file server (Windows share) | 465 (PDF, XLSX, P7M) | Upload |
+| [Correo - Outlook](DATOS/Correo%20-%20Outlook) | Microsoft Outlook (Exchange) | 334 (EML) | Outlook |
+| [Correo - PEC](DATOS/Correo%20-%20PEC) | Certified email (PEC) | 79 (EML) | Upload |
+| [ERP - TeamSystem](DATOS/ERP%20-%20TeamSystem) | TeamSystem (ERP, warehouse, invoicing) | 7 (XLSX) | Microsoft Teams |
+| [Facturacion - FatturaPA SdI](DATOS/Facturacion%20-%20FatturaPA%20SdI) | SdI through the TeamSystem e-invoicing hub | 954 (XML, PDF, XML.P7M) | Microsoft Teams |
+
+### What each source holds
+
+- **Archivos - Server** — *Quality and regulatory files, tenders, logistics, purchasing, product data, administration.* Certificates and declarations of conformity, FSCA files, one folder per tender, DDT, supplier delivery-note scans, distribution agreements, technical data sheets, price lists, payroll cost summaries
+- **Correo - Outlook** — *Day-to-day mail: private clinics' orders, quotes, manufacturers, complaints, internal.* Four shared mailboxes (`commerciale@`, `qualita@`, `amministrazione@`, `gare@`), one `.eml` per message in `Posta in arrivo` and `Posta inviata`
+- **Correo - PEC** — *Legal mail: tender communications, award notices, contracts, payment reminders, FSCA notices to hospitals.* One PEC mailbox, one `.eml` per message as the provider stores it: `POSTA CERTIFICATA:` envelopes with `daticert.xml`, `postacert.eml` and `smime.p7s`, plus acceptance and delivery receipts of what Medivalle sent
+- **ERP - TeamSystem** — *Master data, customer orders, DDT, stock with lots, open items.* Excel exports: customers, suppliers, items and lots, stock movements, customer orders, open items (*scadenzario*)
+- **Facturacion - FatturaPA SdI** — *Issued and received e-invoices.* Issued `IT04182730376_xxxxx.xml` (FPA12/FPR12) with every SdI receipt (RC, NS, MC, NE, DT); received `.xml.p7m` (signed) or `.xml`, with some courtesy PDFs
 
 ## Why it is in the test set
 

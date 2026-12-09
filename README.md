@@ -6,7 +6,7 @@ Ten fictional companies built to test [Talonic](https://talonic.com). Each one c
 
 ## The companies
 
-Each company folder has a README with a short description.
+Each company folder has a README with a short description and its **sources**: one folder per system, with a link, the number of files and the Talonic connector it stands in for.
 
 | | Company | Country | Business | Employees | Documents |
 |---|---|---|---|---:|---:|
@@ -21,6 +21,14 @@ Each company folder has a README with a short description.
 | 09 | [Lindqvist Nordic Group AB](EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia) | Sweden, with subsidiaries in Germany, Spain and the UK | Industrial distribution group, Gothenburg | 600 | 1,524 |
 | 10 | [Almacenes Garbí Distribución S.L.](EMPRESAS/10%20Almacenes%20Garbi%20Distribucion%20-%20Espana) | Spain | Online homeware wholesaler, Sabadell | 50 | 2,904 |
 | | **Total** | | | | **22,060** |
+
+## Testing Talonic with a company
+
+1. Pick a company and open its README.
+2. Create a workspace and add the sources listed in its *Sources* table: each folder in `DATOS` stands in for the connector shown (Gmail, Outlook, Google Drive, SharePoint, HubSpot…); **Upload** means there is no connector for that system and its files are uploaded.
+3. Act as one of the people in `_CONTROL/organigrama_y_personas.md` and check the answers against `_CONTROL/preguntas_y_respuestas.md`, the traps in `_CONTROL/trampas_*.md` and the ground truth in `_CONTROL/verdad/`.
+
+The repository is public, so tools and agents can read it directly (for example through GitHub's MCP server).
 
 ## How to navigate it
 

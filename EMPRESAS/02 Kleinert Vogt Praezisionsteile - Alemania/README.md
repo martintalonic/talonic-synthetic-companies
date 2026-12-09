@@ -18,16 +18,38 @@ Reutlingen manufacturer founded in 1979 by Helmut Kleinert and Rolf Vogt, now ru
 | Period covered | Jun – Nov 2026 |
 | Documents in `DATOS` | 2,388 files |
 
-## Where the data comes from
+## Sources
 
-- **ERP / ops:** SAP Business One
-- **Accounting:** DATEV
-- **CRM:** HubSpot
-- **Email:** Outlook
-- **Files:** SharePoint
-- **E-invoicing:** XRechnung / ZUGFeRD
-- **HR:** Personio
-- **Meetings:** Teams
+Each folder in [`DATOS/`](DATOS) is one system, holding what that system exports. To rebuild this company in a Talonic workspace, connect each folder as the connector in the last column; **Upload** means Talonic has no connector for that system, so its files are uploaded. Full details per source: [`_CONTROL/ficha.md`](_CONTROL/ficha.md).
+
+| Source | System | Files | Talonic connector |
+|---|---|---|---|
+| [Archivos - SharePoint](DATOS/Archivos%20-%20SharePoint) | SharePoint | 430 (PDF, XLSX, DOCX) | SharePoint |
+| [CRM - HubSpot](DATOS/CRM%20-%20HubSpot) | HubSpot | 4 (CSV) | HubSpot |
+| [Contabilidad - DATEV](DATOS/Contabilidad%20-%20DATEV) | DATEV accounting (chart of accounts SKR04) | 50 (XLSX, CSV) | Upload |
+| [Correo - Outlook](DATOS/Correo%20-%20Outlook) | Microsoft 365 | 1,156 (EML) | Outlook |
+| [ERP - SAP Business One](DATOS/ERP%20-%20SAP%20Business%20One) | SAP Business One | 22 (CSV) | Upload |
+| [Facturacion - XRechnung ZUGFeRD](DATOS/Facturacion%20-%20XRechnung%20ZUGFeRD) | E-invoice archive | 667 (XML, PDF) | Upload |
+| [RRHH - Personio](DATOS/RRHH%20-%20Personio) | Personio | 3 (XLSX, CSV) | Upload |
+| [Reuniones - Teams](DATOS/Reuniones%20-%20Teams) | Microsoft Teams | 56 (VTT, DOCX) | Microsoft Teams |
+
+### What each source holds
+
+- **Archivos - SharePoint**
+  - `Verträge` — *Framework contracts and amendments, quality agreements, yearly price sheets.* Signed PDFs
+  - `Zertifikate` — *Own certificates (IATF, ISO) and suppliers' material certificates (EN 10204 type 3.1).* PDFs, with expiry dates
+  - `Qualitätsmanagement` — *Complaint reports (8D), first-article inspection reports.* PDF and Word
+  - `Einkauf` — *Supplier price agreements, alloy-surcharge tables.* PDF and Excel
+  - `Vertrieb` — *Quotes, price calculations, call-off schedules.* PDF and Excel
+- **CRM - HubSpot** — *Quotes and enquiries pipeline, contacts, logged emails and calls.* CSV exports: companies, contacts, deals, activities
+- **Contabilidad - DATEV** — *Bookkeeping, tax, month-end.* Monthly journal batches in DATEV's own CSV format, master data for customer and supplier accounts, open-item lists at each month-end, trial balance
+- **Correo - Outlook** — *Customers, suppliers, call-off schedules, complaints, internal coordination.* One folder per mailbox with .eml files and attachments
+- **ERP - SAP Business One** — *Master data, sales, purchasing, production orders, invoicing.* Table exports as CSV, named after the SAP tables
+- **Facturacion - XRechnung ZUGFeRD**
+  - `Eingangsrechnungen` — *Supplier invoices.* XRechnung (XML), ZUGFeRD (PDF with XML embedded), plain PDFs and a few paper scans
+  - `Ausgangsrechnungen` — *Customer invoices sent as ZUGFeRD from July 2026 (earlier invoices exist only in SAP).* ZUGFeRD PDFs
+- **RRHH - Personio** — *Employees, absences, salaries.* CSV and Excel exports
+- **Reuniones - Teams** — *Weekly production meeting, monthly management meeting, customer reviews and price negotiations, the quality complaint meeting with Hessler.* Transcripts (.vtt) and meeting notes (.docx)
 
 ## Why it is in the test set
 

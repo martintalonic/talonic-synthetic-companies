@@ -18,15 +18,36 @@ Lyon management consultancy founded by Hélène Delorme and Marc Vasseur, with t
 | Period covered | Jun – Nov 2026 |
 | Documents in `DATOS` | 1,063 files |
 
-## Where the data comes from
+## Sources
 
-- **Email:** Outlook
-- **Files:** SharePoint
-- **Other:** Harvest (time)
-- **Accounting:** Pennylane
-- **E-invoicing:** Invoices + Chorus Pro
-- **HR:** PayFit
-- **Meetings:** Teams
+Each folder in [`DATOS/`](DATOS) is one system, holding what that system exports. To rebuild this company in a Talonic workspace, connect each folder as the connector in the last column; **Upload** means Talonic has no connector for that system, so its files are uploaded. Full details per source: [`_CONTROL/ficha.md`](_CONTROL/ficha.md).
+
+| Source | System | Files | Talonic connector |
+|---|---|---|---|
+| [Archivos - SharePoint](DATOS/Archivos%20-%20SharePoint) | SharePoint | 144 (PDF, DOCX) | SharePoint |
+| [Contabilidad - Pennylane](DATOS/Contabilidad%20-%20Pennylane) | Pennylane | 5 (XLSX, TXT) | Upload |
+| [Correo - Outlook](DATOS/Correo%20-%20Outlook) | Microsoft 365 / Outlook | 342 (EML) | Outlook |
+| [Facturacion](DATOS/Facturacion) | Pennylane invoicing / Email / Pennylane e-invoicing / Chorus Pro (public e-invoicing portal) | 152 (PDF, CSV) | Upload |
+| [Horas - Harvest](DATOS/Horas%20-%20Harvest) | Harvest | 11 (CSV) | Upload |
+| [RRHH - PayFit](DATOS/RRHH%20-%20PayFit) | PayFit | 365 (PDF, XLSX) | Upload |
+| [Reuniones - Teams](DATOS/Reuniones%20-%20Teams) | Microsoft Teams | 44 (DOCX, VTT) | Microsoft Teams |
+
+### What each source holds
+
+- **Archivos - SharePoint**
+  - `Clients` — *The only client register: one *fiche client* per client (Word).* 22 `.docx`
+  - `Propositions commerciales` — *Proposals, with versions; lost ones too.* PDF (and some Word drafts)
+  - `Lettres de mission` — *Signed LDMs, avenants, public purchase orders.* Signed scans, e-signed PDFs, unsigned drafts next to signed ones
+  - `Livrables` — *Reports and steering-committee decks (*comités de pilotage*).* PDF
+- **Contabilidad - Pennylane** — *Bookkeeping.* Grand livre and balance (Excel), customer and supplier invoice lists (Excel), **FEC** `509760559FEC20270531.txt` (18 columns, tab-separated, à-nouveaux on 1 Jun)
+- **Correo - Outlook** — *Everything with clients and inside the firm: proposals, LDMs, invoices to private clients, reminders, supplier invoices before September, staffing.* Six mailboxes exported as one `.eml` per message, in Outlook folders (`Boîte de réception`, `Éléments envoyés`, `Courrier indésirable`): Marc Vasseur, Hélène Delorme, Sophie Fournier, comptabilite@ (shared: Nathalie, Laetitia), Julien Moreau, Antoine Roux
+- **Facturacion**
+  - `Factures clients` — *Customer invoices and credit notes.* One Factur-X PDF per document (PDF/A-3 with the embedded CII XML `factur-x.xml`)
+  - `Factures fournisseurs` — *Supplier invoices.* Each supplier's own PDF; Factur-X from September for five suppliers
+  - `Chorus Pro` — *Invoices to public bodies.* Export of invoices issued with status history (déposée, mise à disposition, rejetée, mandatée, mise en paiement), engagement number and service code; the deposit receipt of each invoice
+- **Horas - Harvest** — *Time and expenses.* CSV exports with Harvest's real columns: detailed time report (one file per month), expenses, projects (with budget and invoiced amounts since the start of each project), clients, people (including contractors and archived users)
+- **RRHH - PayFit** — *Payroll.* Payslips (one PDF per employee per month, **sensitive**), monthly payroll journal (Excel), staff register (*registre unique du personnel*)
+- **Reuniones - Teams** — *Steering committees, staffing meetings, monthly billing review.* `.vtt` transcripts and Word minutes (*comptes rendus*)
 
 ## Why it is in the test set
 
