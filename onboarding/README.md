@@ -13,17 +13,17 @@ What is in this folder:
 <!-- companies:start -->
 | | Company | Sources | Documents | Pages ≈ | Full ingest ≈ | Cheapest 3 ≈ | First questions ≈ | Questions |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| 01 | [Brote Sur Comunicación S.R.L.](01-brote-sur-comunicacion.md) | 6 | 4,019 | 11,448 | €1,145 | €422 | €547 | 22 |
-| 02 | [Kleinert & Vogt Präzisionsteile GmbH](02-kleinert-vogt-praezisionsteile.md) | 8 | 2,205 | 8,522 | €852 | €196 | €415 | 24 |
-| 03 | [Tulpwerk Software B.V.](03-tulpwerk-software.md) | 8 | 2,501 | 10,074 | €1,007 | €56 | €237 | 25 |
-| 04 | [Delorme & Vasseur Conseil](04-delorme-vasseur-conseil.md) | 7 | 982 | 3,045 | €304 | €11 | €170 | 24 |
-| 05 | [Wisłotrans Logistyka Sp. z o.o.](05-wislotrans-logistyka.md) | 8 | 2,306 | 9,304 | €930 | €125 | €776 | 23 |
-| 06 | [Construtora Serra do Ipê Ltda.](06-construtora-serra-do-ipe.md) | 7 | 2,054 | 4,137 | €414 | €42 | €414 | 22 |
-| 07 | [Medivalle Forniture Medicali S.r.l.](07-medivalle-forniture-medicali.md) | 5 | 1,835 | 4,614 | €461 | €29 | €413 | 23 |
-| 08 | [Calderbrook Lettings & Estates Ltd](08-calderbrook-lettings-and-estates.md) | 6 | 1,565 | 7,046 | €705 | €73 | €409 | 23 |
-| 09 | [Lindqvist Nordic Group AB](09-lindqvist-nordic-group.md) | 10 | 1,482 | 3,083 | €308 | €14 | €293 | 24 |
-| 10 | [Almacenes Garbí Distribución S.L.](10-almacenes-garbi-distribucion.md) | 7 | 5,649 | 24,083 | €2,408 | €115 | €2,399 | 22 |
-| | **Total** | 72 | 24,598 | **85,356** | **€8,536** | | | 232 |
+| 01 | [Brote Sur Comunicación S.R.L.](01-brote-sur-comunicacion.md) | 6 | 4,019 | 10,521 | €1,052 | €362 | €482 | 22 |
+| 02 | [Kleinert & Vogt Präzisionsteile GmbH](02-kleinert-vogt-praezisionsteile.md) | 8 | 2,205 | 3,407 | €341 | €10 | €157 | 24 |
+| 03 | [Tulpwerk Software B.V.](03-tulpwerk-software.md) | 8 | 2,501 | 3,860 | €386 | €26 | €193 | 25 |
+| 04 | [Delorme & Vasseur Conseil](04-delorme-vasseur-conseil.md) | 7 | 982 | 2,072 | €207 | €1.00 | €106 | 24 |
+| 05 | [Wisłotrans Logistyka Sp. z o.o.](05-wislotrans-logistyka.md) | 8 | 2,306 | 5,795 | €580 | €9.30 | €425 | 23 |
+| 06 | [Construtora Serra do Ipê Ltda.](06-construtora-serra-do-ipe.md) | 7 | 2,054 | 3,046 | €305 | €37 | €305 | 22 |
+| 07 | [Medivalle Forniture Medicali S.r.l.](07-medivalle-forniture-medicali.md) | 5 | 1,835 | 2,631 | €263 | €32 | €215 | 23 |
+| 08 | [Calderbrook Lettings & Estates Ltd](08-calderbrook-lettings-and-estates.md) | 6 | 1,565 | 5,533 | €553 | €8.10 | €356 | 23 |
+| 09 | [Lindqvist Nordic Group AB](09-lindqvist-nordic-group.md) | 10 | 1,482 | 2,140 | €214 | €9.50 | €202 | 24 |
+| 10 | [Almacenes Garbí Distribución S.L.](10-almacenes-garbi-distribucion.md) | 7 | 5,649 | 14,395 | €1,440 | €11 | €1,436 | 22 |
+| | **Total** | 72 | 24,598 | **53,400** | **€5,340** | | | 232 |
 <!-- companies:end -->
 
 *Cheapest 3* is what the sources of the company's three cheapest questions cost, and *First questions* what the sources of each persona's first question cost (section 3 of each card), at real-time rates. Both leave out the permission questions, which only count when asked logged in as that person (see *Known gaps*).
@@ -77,7 +77,7 @@ After an upload, `--check` with the same choice shows what Talonic made of each 
 
 ### A sample of every kind of file
 
-Before connecting whole companies, `--sample` tries every kind of file at once: 25 files from the ten companies (`onboarding/sample.json`), with mail, e-invoices in XML, chats, meeting transcripts, bank files, scans and photos, tables and PDFs, in nine languages. They cost about €11 and go into one source, "Format sample".
+Before connecting whole companies, `--sample` tries every kind of file at once: 25 files from the ten companies (`onboarding/sample.json`), with mail, e-invoices in XML, chats, meeting transcripts, bank files, scans and photos, tables and PDFs, in nine languages. They count 43 pages, about €4, and go into one source, "Format sample".
 
 ```bash
 python3 onboarding/scripts/connect.py --sample
@@ -95,28 +95,29 @@ Ask the questions in section 4 of the card and compare with the expected answers
 
 ## Cost
 
-Talonic's price list (`talonic_get_pricing`, 9 Dec 2026): **€0.10 per page ingested** in real time, half in batch, and €0.10 per agent question. Ingesting all ten companies would be about **85,000 pages, ≈ €8,500** (€4,300 in batch), in about 24,600 documents. The table above gives it per company, and each card gives it per source and per question.
+Talonic's price list (`talonic_get_pricing`, 9 Dec 2026): **€0.10 per page ingested** in real time, half in batch, and €0.10 per agent question. Ingesting all ten companies would be about **53,400 pages, ≈ €5,340** (€2,670 in batch), in about 24,600 documents. The table above gives it per company, and each card gives it per source and per question.
 
-How pages are estimated by `scripts/inventory.py`; this is not Talonic's own rule:
+Pages are counted by `scripts/inventory.py` the way Talonic counted them for the [format sample](results/sample-2026-12-10.md) of 10 Dec 2026. Talonic does not publish the rule:
 
 - **PDF:** its real page count.
-- **Email:** 1 page, plus the pages of its attachments. A message exported twice counts once, and is sent once.
 - **Image:** 1 page.
-- **Tables and other text** (CSV, XLSX, XML, JSON…): one page per 3,000 characters.
+- **Word (DOCX):** one page per 3,000 characters, like a printed page.
+- **Tables and other text** (CSV, XLSX, XML, JSON, TXT…): one page per 50,000 characters, at least 1 per file. Talonic counted a file of 31,396 characters as 1 page and one of 77,473 as 2, so the real figure lies between 43,430 and 77,473.
+- **Email:** 1 page for the mail and for each message nested in it, plus its attachments, each by its own rule. Talonic files every attachment as a document of its own. A message exported twice counts once, and is sent once.
 
-**Check the CSV cost first.** Tables are where the estimate is least sure, and where it is biggest. The `ps_order_detail` CSV of PrestaShop (company 10) has 20,347 rows: about 1,866 pages, ≈ €187, as much as a whole mailbox. Before connecting big tables, measure what Talonic really charges for a small table source: Mercado Pago of company 01, 23 CSV files with 699 rows, estimated at 53 pages (≈ €5). Note the credit balance (`talonic_get_balance`), connect it, wait until it is processed, and compare what it cost with the estimate:
+Before 10 Dec the estimate counted tables and text as printed pages (one per 3,000 characters): 85,356 pages, ≈ €8,536. The biggest table, the `ps_order_detail` CSV of PrestaShop (company 10, 20,347 rows), went from 1,866 pages to 112.
+
+**Check what Talonic bills first.** That is how Talonic counted pages, not proof of what it charges: the test workspace is on the free tier and charged nothing. In a workspace that is billed, note the credit balance (`talonic_get_balance`), connect a small source, wait until it is processed and compare what it cost with the estimate. Mercado Pago of company 01 is a good one: 23 CSV files, 23 pages, ≈ €2.30.
 
 ```bash
 python3 onboarding/scripts/connect.py --company 01 --source "Pagos - Mercado Pago" --upload
 ```
 
-Like any upload, this waits until the team agrees to put data into Talonic.
-
-If Talonic charges per row or per cell rather than per page, the estimates in the cards are wrong for tables, and the cards should be rebuilt with the real rule (`inventory.py`, `CHARS_PER_PAGE`).
+Like any upload, this waits until the team agrees to put data into Talonic. If Talonic bills differently, change the rule in `inventory.py` (`CHARS_PER_PAGE`, `msg_pages`) and rebuild the cards (*Regenerate*, below).
 
 ## Known gaps
 
-- **Tested against Talonic twice, in a test workspace on the free tier, which charged nothing.** On 10 Dec 2026 `connect.py` uploaded the 13 files of 09's *UK / Archivos - OneDrive*, then the 25 files of the format sample; [the sample's results](results/sample-2026-12-10.md). Every kind of file went in and was recognised. Talonic counts a text, XML, CSV or XLSX file as about one page per 50,000 characters, far below the estimate of the cards, which counts printed pages; PDFs and scans match it. Still unknown: what Talonic bills, and how well it answers.
+- **Tested against Talonic twice, in a test workspace on the free tier, which charged nothing.** On 10 Dec 2026 `connect.py` uploaded the 13 files of 09's *UK / Archivos - OneDrive*, then the 25 files of the format sample; [the sample's results](results/sample-2026-12-10.md). Every kind of file went in and was recognised. Talonic counts a text, XML, CSV or XLSX file as about one page per 50,000 characters; the cards now count pages that way (see *Cost*). Still unknown: what Talonic bills, and how well it answers.
 - **Not real connectors.** The test covers what Talonic does with a company's documents: reading, linking, answering. It does not test the connectors themselves (sign-in, sync, folder picking).
 - **Permissions.** Uploaded documents are visible to the whole workspace, while a real mailbox is only visible to its owner. The permission questions (type `Permissions`) only make sense once you limit what a person sees, for example by assigning that person a collection; otherwise skip them.
 - **Answers that rely on ground truth only.** Some answers name the ground truth (`_CONTROL/verdad/…`) as evidence. Talonic never sees those tables: the answer has to be built from the documents.

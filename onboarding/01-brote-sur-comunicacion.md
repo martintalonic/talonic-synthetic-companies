@@ -27,17 +27,17 @@ Nothing real stands behind these systems, so [`connect.py`](scripts/connect.py) 
 
 | Source (folder of the export) | System | Real customer | Documents | Pages ≈ | Full ingest ≈ |
 |---|---|---|---:|---:|---:|
-| [Archivos - Google Drive](../EMPRESAS/01%20Brote%20Sur%20Comunicacion%20-%20Argentina/DATOS/Archivos%20-%20Google%20Drive) | Drive / Google Sheets | Google Drive | 1,417 | 4,224 | €422 |
-| [Contabilidad - Colppy](../EMPRESAS/01%20Brote%20Sur%20Comunicacion%20-%20Argentina/DATOS/Contabilidad%20-%20Colppy) | Colppy | Upload | 9 | 220 | €22 |
-| [Correo - Gmail](../EMPRESAS/01%20Brote%20Sur%20Comunicacion%20-%20Argentina/DATOS/Correo%20-%20Gmail) | Google Workspace mail | Gmail | 1,965 | 5,541 | €554 |
-| [Facturacion - ARCA](../EMPRESAS/01%20Brote%20Sur%20Comunicacion%20-%20Argentina/DATOS/Facturacion%20-%20ARCA) | ARCA, the tax agency's online invoicing service (*Comprobantes en línea*) | Upload | 515 | 1,196 | €120 |
-| [Pagos - Mercado Pago](../EMPRESAS/01%20Brote%20Sur%20Comunicacion%20-%20Argentina/DATOS/Pagos%20-%20Mercado%20Pago) | Mercado Pago | Upload | 23 | 53 | €5.30 |
+| [Archivos - Google Drive](../EMPRESAS/01%20Brote%20Sur%20Comunicacion%20-%20Argentina/DATOS/Archivos%20-%20Google%20Drive) | Drive / Google Sheets | Google Drive | 1,417 | 3,622 | €362 |
+| [Contabilidad - Colppy](../EMPRESAS/01%20Brote%20Sur%20Comunicacion%20-%20Argentina/DATOS/Contabilidad%20-%20Colppy) | Colppy | Upload | 9 | 19 | €1.90 |
+| [Correo - Gmail](../EMPRESAS/01%20Brote%20Sur%20Comunicacion%20-%20Argentina/DATOS/Correo%20-%20Gmail) | Google Workspace mail | Gmail | 1,965 | 5,472 | €547 |
+| [Facturacion - ARCA](../EMPRESAS/01%20Brote%20Sur%20Comunicacion%20-%20Argentina/DATOS/Facturacion%20-%20ARCA) | ARCA, the tax agency's online invoicing service (*Comprobantes en línea*) | Upload | 515 | 1,171 | €117 |
+| [Pagos - Mercado Pago](../EMPRESAS/01%20Brote%20Sur%20Comunicacion%20-%20Argentina/DATOS/Pagos%20-%20Mercado%20Pago) | Mercado Pago | Upload | 23 | 23 | €2.30 |
 | [Reuniones - Google Meet](../EMPRESAS/01%20Brote%20Sur%20Comunicacion%20-%20Argentina/DATOS/Reuniones%20-%20Google%20Meet) | Google Meet | Google Drive (Meet saves its transcripts there) | 90 | 214 | €21 |
-| **All** | | | **4,019** | **11,448** | **€1,145** |
+| **All** | | | **4,019** | **10,521** | **€1,052** |
 
 Notes:
 
-- **Big table**: `Planillas/Horas por cliente.xlsx` in Archivos - Google Drive has 10,402 rows (≈ 166 pages, €17).
+- **Big table**: `Planillas/Horas por cliente.xlsx` in Archivos - Google Drive has 10,402 rows (≈ 10 pages, €1.00).
 - **Correo - Gmail**: 1,965 messages from 3 mailboxes (administracion@brotesur.com.ar, julieta@brotesur.com.ar, valeria@brotesur.com.ar); 2,309 copies of a message already sent are left out.
 
 From the repository root. For now these only show the plan and the cost: nothing is uploaded until the team agrees, and then `--upload` sends it (see the [guide](README.md)).
@@ -49,19 +49,19 @@ python3 onboarding/scripts/connect.py --company 01 --cheapest
 
 ## 3. Start small
 
-Ingesting everything costs about **€1,145** at real-time rates (€572 in batch), by the estimate in the guide. Start with the cheapest questions (`--cheapest`). Permission questions are left out here and in `--first`: they only count when asked logged in as that person (see the guide).
+Ingesting everything costs about **€1,052** at real-time rates (€526 in batch), by the estimate in the guide. Start with the cheapest questions (`--cheapest`). Permission questions are left out here and in `--first`: they only count when asked logged in as that person (see the guide).
 
 | Question | Needs | Pages ≈ | Cost ≈ |
 |---|---|---:|---:|
-| [Q10](#q10) · Sample question | Archivos - Google Drive | 4,224 | €422 |
-| [Q14](#q14) · Sample question | Archivos - Google Drive | 4,224 | €422 |
-| [Q16](#q16) · Sample question | Archivos - Google Drive | 4,224 | €422 |
+| [Q10](#q10) · Sample question | Archivos - Google Drive | 3,622 | €362 |
+| [Q14](#q14) · Sample question | Archivos - Google Drive | 3,622 | €362 |
+| [Q16](#q16) · Sample question | Archivos - Google Drive | 3,622 | €362 |
 
 Then the questions each persona asks first, their wow moment (`--first`):
 
 | Question | Needs | Pages ≈ | Cost ≈ |
 |---|---|---:|---:|
-| [Q01](#q01) · Sample question | Archivos - Google Drive, Facturacion - ARCA, Pagos - Mercado Pago | 5,473 | €547 |
+| [Q01](#q01) · Sample question | Archivos - Google Drive, Facturacion - ARCA, Pagos - Mercado Pago | 4,816 | €482 |
 
 Cheaper still: `--batch` halves the price (results within 48 hours), `--since 2026-11-01` sends mail from that day on only, and `--question Q07` connects just what one question needs.
 
@@ -81,7 +81,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** `Facturacion - ARCA/Emitidas`; Facturacion - ARCA/Emitidas: Mis Comprobantes Emitidos 2026; Pagos - Mercado Pago (account statements Jul–Nov 2026); `Archivos - Google Drive/Planillas/Cobranzas 2026.xlsx`; `Archivos - Google Drive/Planillas/Gestión/Reporte de gestión 2026-11.xlsx (sheet Alertas cobranza)`
 
-**Sources to connect.** Archivos - Google Drive, Facturacion - ARCA, Pagos - Mercado Pago (≈ 5,473 pages, €547)
+**Sources to connect.** Archivos - Google Drive, Facturacion - ARCA, Pagos - Mercado Pago (≈ 4,816 pages, €482)
 
 ### Q02
 
@@ -93,7 +93,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** `Archivos - Google Drive/Administración/Retenciones sufridas`; Correo - Gmail (administracion@); `Contabilidad - Colppy/Colppy - Cobranzas 2025-2026.xlsx`
 
-**Sources to connect.** Archivos - Google Drive, Contabilidad - Colppy, Correo - Gmail (≈ 9,985 pages, €998)
+**Sources to connect.** Archivos - Google Drive, Contabilidad - Colppy, Correo - Gmail (≈ 9,113 pages, €911)
 
 **Trap.** `trampas_arca_retenciones.md §1`
 
@@ -107,7 +107,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** `Archivos - Google Drive/Clientes/Grupo Ribera/Pauta`; `Archivos - Google Drive/Administración/Tarjeta (April and May 2026 statements)`; `Archivos - Google Drive/Planillas/Pauta a refacturar.xlsx`; `Facturacion - ARCA/Emitidas`
 
-**Sources to connect.** Archivos - Google Drive, Facturacion - ARCA (≈ 5,420 pages, €542)
+**Sources to connect.** Archivos - Google Drive, Facturacion - ARCA (≈ 4,793 pages, €479)
 
 **Trap.** `trampas_clientes.md §5`
 
@@ -121,7 +121,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** `Archivos - Google Drive/Administración/Contabilidad/Estados contables/2025`; Facturacion - ARCA/Emitidas: Mis Comprobantes Emitidos 2025; `Contabilidad - Colppy/Colppy - Ventas 2025-2026.xlsx`
 
-**Sources to connect.** Archivos - Google Drive, Contabilidad - Colppy, Facturacion - ARCA (≈ 5,640 pages, €564)
+**Sources to connect.** Archivos - Google Drive, Contabilidad - Colppy, Facturacion - ARCA (≈ 4,812 pages, €481)
 
 **Trap.** `_CONTROL/verdad/README.md (README de la verdad)`
 
@@ -135,7 +135,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** `Archivos - Google Drive/Administración/Impuestos/Ganancias (F713 2025 and the VEP for the 2026 advance payments)`; Contabilidad - Colppy: Colppy - Libro Diario
 
-**Sources to connect.** Archivos - Google Drive, Contabilidad - Colppy (≈ 4,444 pages, €444)
+**Sources to connect.** Archivos - Google Drive, Contabilidad - Colppy (≈ 3,641 pages, €364)
 
 **Trap.** `trampas_extras.md §3`
 
@@ -149,7 +149,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** `Archivos - Google Drive/Contratos/Proveedores/Freelancers/Diego Rodríguez`; Facturacion - ARCA/Recibidas: Mis Comprobantes Recibidos; Contabilidad - Colppy: Colppy - Pagos
 
-**Sources to connect.** Archivos - Google Drive, Contabilidad - Colppy, Facturacion - ARCA (≈ 5,640 pages, €564)
+**Sources to connect.** Archivos - Google Drive, Contabilidad - Colppy, Facturacion - ARCA (≈ 4,812 pages, €481)
 
 **Trap.** `trampas_extras.md §1`
 
@@ -163,7 +163,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** `Archivos - Google Drive/Contratos/Proveedores/Limpiezas Integrales Norte`; Facturacion - ARCA/Recibidas: Mis Comprobantes Recibidos; `Archivos - Google Drive/Administración/Servicios/Limpieza`
 
-**Sources to connect.** Archivos - Google Drive, Facturacion - ARCA (≈ 5,420 pages, €542)
+**Sources to connect.** Archivos - Google Drive, Facturacion - ARCA (≈ 4,793 pages, €479)
 
 **Trap.** `trampas_contratos.md §1`
 
@@ -177,7 +177,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** `Archivos - Google Drive/Clientes/Lácteos del Plata/Grillas/2026`; `Archivos - Google Drive/Contratos/Clientes/Lácteos del Plata`; Reuniones - Google Meet; Correo - Gmail
 
-**Sources to connect.** Archivos - Google Drive, Correo - Gmail, Reuniones - Google Meet (≈ 9,979 pages, €998)
+**Sources to connect.** Archivos - Google Drive, Correo - Gmail, Reuniones - Google Meet (≈ 9,308 pages, €931)
 
 **Trap.** `trampas_clientes.md §3; trampas_gmail_meet.md`
 
@@ -191,7 +191,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** Reuniones - Google Meet (MEET-10, organiser Valeria); `Archivos - Google Drive/Planillas/Gestión (partners only)`
 
-**Sources to connect.** Archivos - Google Drive, Reuniones - Google Meet (≈ 4,438 pages, €444)
+**Sources to connect.** Archivos - Google Drive, Reuniones - Google Meet (≈ 3,836 pages, €384)
 
 **Trap.** `trampas_gmail_meet.md (MEET-10)`
 
@@ -205,7 +205,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** `Archivos - Google Drive/Administración/RRHH/Pasantias`; `Archivos - Google Drive/Administración/RRHH/Sueldos/2026`; Archivos - Google Drive/Administración/RRHH/Sueldos/2026: F.931 Jul–Oct 2026
 
-**Sources to connect.** Archivos - Google Drive (≈ 4,224 pages, €422)
+**Sources to connect.** Archivos - Google Drive (≈ 3,622 pages, €362)
 
 **Trap.** `trampas_contratos.md §7; trampas_extras.md §4`
 
@@ -219,7 +219,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** `Archivos - Google Drive/Administración/Tarjeta (September 2026 statement)`; Contabilidad - Colppy: Colppy - Libro Diario (card statement September 2026); Correo - Gmail (statement notification); Archivos - Google Drive/Administración/Políticas: Política de gastos (point 8.3)
 
-**Sources to connect.** Archivos - Google Drive, Contabilidad - Colppy, Correo - Gmail (≈ 9,985 pages, €998)
+**Sources to connect.** Archivos - Google Drive, Contabilidad - Colppy, Correo - Gmail (≈ 9,113 pages, €911)
 
 **Trap.** `trampas_extendido.md §1`
 
@@ -233,7 +233,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** `Archivos - Google Drive/Administración/Servicios/Luz`; Archivos - Google Drive/Contratos/Oficina Gorriti: Contrato de locación; Contabilidad - Colppy: Colppy - Libro Diario (5.1.2.16); Facturacion - ARCA/Recibidas: Mis Comprobantes Recibidos
 
-**Sources to connect.** Archivos - Google Drive, Contabilidad - Colppy, Facturacion - ARCA (≈ 5,640 pages, €564)
+**Sources to connect.** Archivos - Google Drive, Contabilidad - Colppy, Facturacion - ARCA (≈ 4,812 pages, €481)
 
 **Trap.** `trampas_extendido.md §2`
 
@@ -247,7 +247,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** `Archivos - Google Drive/Administración/Servicios/Expensas`; Contabilidad - Colppy: Colppy - Libro Diario (5.1.2.15); Archivos - Google Drive/Contratos/Oficina Gorriti: Contrato de locación
 
-**Sources to connect.** Archivos - Google Drive, Contabilidad - Colppy (≈ 4,444 pages, €444)
+**Sources to connect.** Archivos - Google Drive, Contabilidad - Colppy (≈ 3,641 pages, €364)
 
 ### Q14
 
@@ -259,7 +259,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** `Archivos - Google Drive/Administración/RRHH/Vacaciones (cronograma 2025 and notificaciones 2025)`; `Archivos - Google Drive/Administración/RRHH/Legajos (offer letter / carta oferta)`
 
-**Sources to connect.** Archivos - Google Drive (≈ 4,224 pages, €422)
+**Sources to connect.** Archivos - Google Drive (≈ 3,622 pages, €362)
 
 **Trap.** `trampas_extendido.md §3`
 
@@ -273,7 +273,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** `Archivos - Google Drive/Contratos/Clientes/Distribuidora Norte Grande/Alta proveedor`; `Archivos - Google Drive/Administración/Inscripciones (ARCA registration and CUIT certificates)`; Archivos - Google Drive/Contratos/Societario: Contrato social (marginal note)
 
-**Sources to connect.** Archivos - Google Drive, Facturacion - ARCA (≈ 5,420 pages, €542)
+**Sources to connect.** Archivos - Google Drive, Facturacion - ARCA (≈ 4,793 pages, €479)
 
 **Trap.** `trampas_extendido.md §4`
 
@@ -287,7 +287,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** `Archivos - Google Drive/Administración/RRHH/ART y seguro de vida/Cuotas`; `Archivos - Google Drive/Administración/RRHH/Sueldos (F931 and VEP)`
 
-**Sources to connect.** Archivos - Google Drive (≈ 4,224 pages, €422)
+**Sources to connect.** Archivos - Google Drive (≈ 3,622 pages, €362)
 
 ### Q17
 
@@ -299,7 +299,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** `Archivos - Google Drive/Administración/RRHH/Ganancias 4ta/2025 (F.1357 and F.572 for Julieta Sosa)`; Archivos - Google Drive/Administración/RRHH/Sueldos/2025: 2025 payslips (recibos de sueldo)
 
-**Sources to connect.** Archivos - Google Drive (≈ 4,224 pages, €422)
+**Sources to connect.** Archivos - Google Drive (≈ 3,622 pages, €362)
 
 ### Q18
 
@@ -311,7 +311,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** `Archivos - Google Drive/Administración/Banco (balance confirmations and overdraft agreement)`; Archivos - Google Drive/Administración/Contabilidad/Estados contables: EECC 2024 and 2025 (Nota 3.1); Contabilidad - Colppy: Colppy - Balance de sumas y saldos 31-12-2025
 
-**Sources to connect.** Archivos - Google Drive, Contabilidad - Colppy (≈ 4,444 pages, €444)
+**Sources to connect.** Archivos - Google Drive, Contabilidad - Colppy (≈ 3,641 pages, €364)
 
 ### Q19
 
@@ -323,7 +323,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** `Archivos - Google Drive/Administración/Contabilidad/Bienes de uso`; Archivos - Google Drive/Administración/Contabilidad/Estados contables/2025: EECC 2025 (Anexo I)
 
-**Sources to connect.** Archivos - Google Drive (≈ 4,224 pages, €422)
+**Sources to connect.** Archivos - Google Drive (≈ 3,622 pages, €362)
 
 ### Q20
 
@@ -335,7 +335,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** `Archivos - Google Drive/Administración/Contabilidad/Estados contables/2024`; `Archivos - Google Drive/Administración/Contabilidad/Estados contables/2025`; Archivos - Google Drive/Contratos/Societario: Acta 22
 
-**Sources to connect.** Archivos - Google Drive (≈ 4,224 pages, €422)
+**Sources to connect.** Archivos - Google Drive (≈ 3,622 pages, €362)
 
 ### Q21
 
@@ -347,7 +347,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** `Archivos - Google Drive/Administración/Caja chica (sheets and photos of receipts)`; Contabilidad - Colppy: Colppy - Libro Diario (expense reports and top-ups)
 
-**Sources to connect.** Archivos - Google Drive, Contabilidad - Colppy (≈ 4,444 pages, €444)
+**Sources to connect.** Archivos - Google Drive, Contabilidad - Colppy (≈ 3,641 pages, €364)
 
 ### Q22
 
@@ -359,4 +359,4 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** `Archivos - Google Drive/Planillas/Gestión/Reporte de gestión 2026-09.xlsx`; `Archivos - Google Drive/Planillas/Presupuesto 2026.xlsx`; Facturacion - ARCA/Emitidas: Mis Comprobantes Emitidos
 
-**Sources to connect.** Archivos - Google Drive, Facturacion - ARCA (≈ 5,420 pages, €542)
+**Sources to connect.** Archivos - Google Drive, Facturacion - ARCA (≈ 4,793 pages, €479)

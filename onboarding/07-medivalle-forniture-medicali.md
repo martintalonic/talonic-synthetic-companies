@@ -27,12 +27,12 @@ Nothing real stands behind these systems, so [`connect.py`](scripts/connect.py) 
 
 | Source (folder of the export) | System | Real customer | Documents | Pages ≈ | Full ingest ≈ |
 |---|---|---|---:|---:|---:|
-| [Archivos - Server](../EMPRESAS/07%20Medivalle%20Forniture%20Medicali%20-%20Italia/DATOS/Archivos%20-%20Server) | Company file server (Windows share) | Upload | 465 | 851 | €85 |
-| [Correo - Outlook](../EMPRESAS/07%20Medivalle%20Forniture%20Medicali%20-%20Italia/DATOS/Correo%20-%20Outlook) | Microsoft Outlook (Exchange) | Outlook | 330 | 486 | €49 |
-| [Correo - PEC](../EMPRESAS/07%20Medivalle%20Forniture%20Medicali%20-%20Italia/DATOS/Correo%20-%20PEC) | Certified email (PEC) | Upload | 79 | 292 | €29 |
-| [ERP - TeamSystem](../EMPRESAS/07%20Medivalle%20Forniture%20Medicali%20-%20Italia/DATOS/ERP%20-%20TeamSystem) | TeamSystem (ERP, warehouse, invoicing) | Upload | 7 | 365 | €36 |
-| [Facturacion - FatturaPA SdI](../EMPRESAS/07%20Medivalle%20Forniture%20Medicali%20-%20Italia/DATOS/Facturacion%20-%20FatturaPA%20SdI) | SdI through the TeamSystem e-invoicing hub | Upload | 954 | 2,620 | €262 |
-| **All** | | | **1,835** | **4,614** | **€461** |
+| [Archivos - Server](../EMPRESAS/07%20Medivalle%20Forniture%20Medicali%20-%20Italia/DATOS/Archivos%20-%20Server) | Company file server (Windows share) | Upload | 465 | 842 | €84 |
+| [Correo - Outlook](../EMPRESAS/07%20Medivalle%20Forniture%20Medicali%20-%20Italia/DATOS/Correo%20-%20Outlook) | Microsoft Outlook (Exchange) | Outlook | 330 | 484 | €48 |
+| [Correo - PEC](../EMPRESAS/07%20Medivalle%20Forniture%20Medicali%20-%20Italia/DATOS/Correo%20-%20PEC) | Certified email (PEC) | Upload | 79 | 325 | €32 |
+| [ERP - TeamSystem](../EMPRESAS/07%20Medivalle%20Forniture%20Medicali%20-%20Italia/DATOS/ERP%20-%20TeamSystem) | TeamSystem (ERP, warehouse, invoicing) | Upload | 7 | 26 | €2.60 |
+| [Facturacion - FatturaPA SdI](../EMPRESAS/07%20Medivalle%20Forniture%20Medicali%20-%20Italia/DATOS/Facturacion%20-%20FatturaPA%20SdI) | SdI through the TeamSystem e-invoicing hub | Upload | 954 | 954 | €95 |
+| **All** | | | **1,835** | **2,631** | **€263** |
 
 Notes:
 
@@ -49,21 +49,21 @@ python3 onboarding/scripts/connect.py --company 07 --cheapest
 
 ## 3. Start small
 
-Ingesting everything costs about **€461** at real-time rates (€231 in batch), by the estimate in the guide. Start with the cheapest questions (`--cheapest`). Permission questions are left out here and in `--first`: they only count when asked logged in as that person (see the guide).
+Ingesting everything costs about **€263** at real-time rates (€132 in batch), by the estimate in the guide. Start with the cheapest questions (`--cheapest`). Permission questions are left out here and in `--first`: they only count when asked logged in as that person (see the guide).
 
 | Question | Needs | Pages ≈ | Cost ≈ |
 |---|---|---:|---:|
-| [Q08](#q08) · Sample question | Correo - PEC | 292 | €29 |
-| [Q19](#q19) · Sample question | Correo - PEC | 292 | €29 |
-| [Q21](#q21) · Sample question | Correo - PEC | 292 | €29 |
+| [Q08](#q08) · Sample question | Correo - PEC | 325 | €32 |
+| [Q19](#q19) · Sample question | Correo - PEC | 325 | €32 |
+| [Q21](#q21) · Sample question | Correo - PEC | 325 | €32 |
 
 Then the questions each persona asks first, their wow moment (`--first`):
 
 | Question | Needs | Pages ≈ | Cost ≈ |
 |---|---|---:|---:|
-| [Q01](#q01) · Sample question | Archivos - Server, Facturacion - FatturaPA SdI | 3,471 | €347 |
-| [Q02](#q02) · Persona B — Chiara Greco | Archivos - Server, Correo - PEC | 1,143 | €114 |
-| [Q03](#q03) · Persona C — Francesca Colombo | Archivos - Server, ERP - TeamSystem | 1,216 | €122 |
+| [Q01](#q01) · Sample question | Archivos - Server, Facturacion - FatturaPA SdI | 1,796 | €180 |
+| [Q02](#q02) · Persona B — Chiara Greco | Archivos - Server, Correo - PEC | 1,167 | €117 |
+| [Q03](#q03) · Persona C — Francesca Colombo | Archivos - Server, ERP - TeamSystem | 868 | €87 |
 
 Cheaper still: `--batch` halves the price (results within 48 hours), `--since 2026-11-01` sends mail from that day on only, and `--question Q07` connects just what one question needs.
 
@@ -84,7 +84,7 @@ Not included: Arnoldi (certificate extended to 31/12/2028), Nordhavn (CRT-10 sti
 
 **Where it is.** `_CONTROL/verdad/lotti_certificato_critico.csv`; Archivos - Server: Qualità e Regolatorio/Certificazioni CE-MDR/ (certificates); Archivos - Server: Logistica/DDT emessi (DDT); Facturacion - FatturaPA SdI: Fatture attive (XML invoices)
 
-**Sources to connect.** Archivos - Server, Facturacion - FatturaPA SdI (≈ 3,471 pages, €347)
+**Sources to connect.** Archivos - Server, Facturacion - FatturaPA SdI (≈ 1,796 pages, €180)
 
 ### Q02
 
@@ -96,7 +96,7 @@ Not included: Arnoldi (certificate extended to 31/12/2028), Nordhavn (CRT-10 sti
 
 **Where it is.** `_CONTROL/verdad/gare_documenti_richiesti.csv`; Archivos - Server: Ufficio Gare/2026 - AUSL Romagna Costiera - teli e camici/Checklist documentazione ARC.xlsx; Archivos - Server: Ufficio Gare/2026 - AUSL Val d'Enza - cateteri periferici sicurezza/Checklist documentazione AUSL VdE.xlsx; Correo - PEC: PEC of 02/12/2026
 
-**Sources to connect.** Archivos - Server, Correo - PEC (≈ 1,143 pages, €114)
+**Sources to connect.** Archivos - Server, Correo - PEC (≈ 1,167 pages, €117)
 
 ### Q03
 
@@ -108,7 +108,7 @@ Not included: Arnoldi (certificate extended to 31/12/2028), Nordhavn (CRT-10 sti
 
 **Where it is.** `_CONTROL/verdad/differenze_fatture_passive.csv`; Archivos - Server: Logistica/DDT fornitori (scansioni); ERP - TeamSystem: Movimenti di magazzino 01-06-2026_30-11-2026.xlsx (CAR movements = CARICO DA FORNITORE, goods received)
 
-**Sources to connect.** Archivos - Server, ERP - TeamSystem (≈ 1,216 pages, €122)
+**Sources to connect.** Archivos - Server, ERP - TeamSystem (≈ 868 pages, €87)
 
 ### Q04
 
@@ -120,7 +120,7 @@ Not included: Arnoldi (certificate extended to 31/12/2028), Nordhavn (CRT-10 sti
 
 **Where it is.** `_CONTROL/verdad/fsca_clienti.csv`; Archivos - Server: Logistica/DDT emessi (DDT); Correo - PEC: PEC of 15/10/2026 (Avviso di sicurezza FSCA-VT-2026-07)
 
-**Sources to connect.** Archivos - Server, Correo - PEC (≈ 1,143 pages, €114)
+**Sources to connect.** Archivos - Server, Correo - PEC (≈ 1,167 pages, €117)
 
 ### Q05
 
@@ -132,7 +132,7 @@ Not included: Arnoldi (certificate extended to 31/12/2028), Nordhavn (CRT-10 sti
 
 **Where it is.** `_CONTROL/verdad/fatture_attive.csv`; Facturacion - FatturaPA SdI: Fatture attive (XML)
 
-**Sources to connect.** Facturacion - FatturaPA SdI (≈ 2,620 pages, €262)
+**Sources to connect.** Facturacion - FatturaPA SdI (≈ 954 pages, €95)
 
 ### Q06
 
@@ -144,7 +144,7 @@ Not included: Arnoldi (certificate extended to 31/12/2028), Nordhavn (CRT-10 sti
 
 **Where it is.** `_CONTROL/verdad/differenze_prezzo_gara.csv`; Archivos - Server: Ufficio Gare/2025 - AUSL Pianura Estense - suturatrici (G4 offer and award decision); Correo - PEC
 
-**Sources to connect.** Archivos - Server, Correo - PEC (≈ 1,143 pages, €114)
+**Sources to connect.** Archivos - Server, Correo - PEC (≈ 1,167 pages, €117)
 
 ### Q07
 
@@ -156,7 +156,7 @@ Not included: Arnoldi (certificate extended to 31/12/2028), Nordhavn (CRT-10 sti
 
 **Where it is.** `_CONTROL/verdad/sdi_notifiche.csv`; Facturacion - FatturaPA SdI: Fatture attive/2026-07
 
-**Sources to connect.** Facturacion - FatturaPA SdI (≈ 2,620 pages, €262)
+**Sources to connect.** Facturacion - FatturaPA SdI (≈ 954 pages, €95)
 
 ### Q08
 
@@ -168,7 +168,7 @@ Not included: Arnoldi (certificate extended to 31/12/2028), Nordhavn (CRT-10 sti
 
 **Where it is.** `_CONTROL/verdad/sdi_notifiche.csv`; Correo - PEC: PECs of 14/09 and 16/09/2026
 
-**Sources to connect.** Correo - PEC (≈ 292 pages, €29)
+**Sources to connect.** Correo - PEC (≈ 325 pages, €32)
 
 ### Q09
 
@@ -180,7 +180,7 @@ Not included: Arnoldi (certificate extended to 31/12/2028), Nordhavn (CRT-10 sti
 
 **Where it is.** Correo - PEC: PEC of 02/12/2026; Correo - Outlook: gare@medivalle-forniture.it, email of 02/12/2026 (compare with the PEC)
 
-**Sources to connect.** Correo - Outlook, Correo - PEC (≈ 778 pages, €78)
+**Sources to connect.** Correo - Outlook, Correo - PEC (≈ 809 pages, €81)
 
 ### Q10
 
@@ -192,7 +192,7 @@ Not included: Arnoldi (certificate extended to 31/12/2028), Nordhavn (CRT-10 sti
 
 **Where it is.** Archivos - Server: Qualità e Regolatorio/Certificazioni CE-MDR/Arnoldi
 
-**Sources to connect.** Archivos - Server (≈ 851 pages, €85)
+**Sources to connect.** Archivos - Server (≈ 842 pages, €84)
 
 ### Q11
 
@@ -204,7 +204,7 @@ Not included: Arnoldi (certificate extended to 31/12/2028), Nordhavn (CRT-10 sti
 
 **Where it is.** Archivos - Server: Qualità e Regolatorio/Certificazioni CE-MDR/Nordhavn; Correo - Outlook: qualita@medivalle-forniture.it, email of 03/08/2026
 
-**Sources to connect.** Archivos - Server, Correo - Outlook (≈ 1,337 pages, €134)
+**Sources to connect.** Archivos - Server, Correo - Outlook (≈ 1,326 pages, €133)
 
 ### Q12
 
@@ -216,7 +216,7 @@ Not included: Arnoldi (certificate extended to 31/12/2028), Nordhavn (CRT-10 sti
 
 **Where it is.** `_CONTROL/verdad/validita_residua_insufficiente.csv`; Archivos - Server: Ufficio Gare/2025 - AUSL Valle del Reno - medicazioni avanzate/01 Disciplinare AVR.pdf (G3 disciplinare); Archivos - Server: Logistica/DDT emessi (DDT)
 
-**Sources to connect.** Archivos - Server (≈ 851 pages, €85)
+**Sources to connect.** Archivos - Server (≈ 842 pages, €84)
 
 ### Q13
 
@@ -258,7 +258,7 @@ Not included: Arnoldi (certificate extended to 31/12/2028), Nordhavn (CRT-10 sti
 
 **Where it is.** ERP - TeamSystem: Scadenzario clienti al 30-11-2026.xlsx (due dates); Correo - Outlook: amministrazione@medivalle-forniture.it, email from the bank; Correo - PEC: PEC of 07/10
 
-**Sources to connect.** Correo - Outlook, Correo - PEC, ERP - TeamSystem (≈ 1,143 pages, €114)
+**Sources to connect.** Correo - Outlook, Correo - PEC, ERP - TeamSystem (≈ 835 pages, €84)
 
 ### Q17
 
@@ -290,7 +290,7 @@ Not included: Arnoldi (certificate extended to 31/12/2028), Nordhavn (CRT-10 sti
 
 **Where it is.** Correo - PEC: sent PEC (Posta inviata)
 
-**Sources to connect.** Correo - PEC (≈ 292 pages, €29)
+**Sources to connect.** Correo - PEC (≈ 325 pages, €32)
 
 ### Q20
 
@@ -302,7 +302,7 @@ Not included: Arnoldi (certificate extended to 31/12/2028), Nordhavn (CRT-10 sti
 
 **Where it is.** Facturacion - FatturaPA SdI: Fatture passive/Fornitori UE (PDF via e-mail)/Haverford; Facturacion - FatturaPA SdI: Autofatture TD18
 
-**Sources to connect.** Facturacion - FatturaPA SdI (≈ 2,620 pages, €262)
+**Sources to connect.** Facturacion - FatturaPA SdI (≈ 954 pages, €95)
 
 ### Q21
 
@@ -314,7 +314,7 @@ Not included: Arnoldi (certificate extended to 31/12/2028), Nordhavn (CRT-10 sti
 
 **Where it is.** `_CONTROL/verdad/sdi_notifiche.csv (MC receipts — mancata consegna, failed delivery)`
 
-**Sources to connect.** Correo - PEC (≈ 292 pages, €29)
+**Sources to connect.** Correo - PEC (≈ 325 pages, €32)
 
 ### Q22
 
@@ -326,7 +326,7 @@ Not included: Arnoldi (certificate extended to 31/12/2028), Nordhavn (CRT-10 sti
 
 **Where it is.** `_CONTROL/verdad/costo_personale.csv`; Correo - Outlook: amministrazione@medivalle-forniture.it (emails from the payroll firm)
 
-**Sources to connect.** Correo - Outlook (≈ 486 pages, €49)
+**Sources to connect.** Correo - Outlook (≈ 484 pages, €48)
 
 ### Q23
 
@@ -338,4 +338,4 @@ Not included: Arnoldi (certificate extended to 31/12/2028), Nordhavn (CRT-10 sti
 
 **Where it is.** Archivos - Server: Ufficio Gare/2025 - AUSL Pianura Estense - suturatrici/Offerta/Offerta economica Lotto 1
 
-**Sources to connect.** Archivos - Server (≈ 851 pages, €85)
+**Sources to connect.** Archivos - Server (≈ 842 pages, €84)

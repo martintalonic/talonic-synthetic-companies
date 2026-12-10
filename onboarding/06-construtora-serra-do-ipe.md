@@ -27,14 +27,14 @@ Nothing real stands behind these systems, so [`connect.py`](scripts/connect.py) 
 
 | Source (folder of the export) | System | Real customer | Documents | Pages ≈ | Full ingest ≈ |
 |---|---|---|---:|---:|---:|
-| [Archivos - Google Drive](../EMPRESAS/06%20Construtora%20Serra%20do%20Ipe%20-%20Brasil/DATOS/Archivos%20-%20Google%20Drive) | Google Drive | Google Drive | 277 | 386 | €39 |
-| [Banco - Extratos](../EMPRESAS/06%20Construtora%20Serra%20do%20Ipe%20-%20Brasil/DATOS/Banco%20-%20Extratos) | Banco Inconfidência (fictional) | Upload | 12 | 38 | €3.80 |
-| [Correo - Gmail](../EMPRESAS/06%20Construtora%20Serra%20do%20Ipe%20-%20Brasil/DATOS/Correo%20-%20Gmail) | Google Workspace mail | Gmail | 677 | 1,692 | €169 |
-| [ERP - Sienge](../EMPRESAS/06%20Construtora%20Serra%20do%20Ipe%20-%20Brasil/DATOS/ERP%20-%20Sienge) | Sienge (construction ERP) | Upload | 6 | 89 | €8.90 |
+| [Archivos - Google Drive](../EMPRESAS/06%20Construtora%20Serra%20do%20Ipe%20-%20Brasil/DATOS/Archivos%20-%20Google%20Drive) | Google Drive | Google Drive | 277 | 353 | €35 |
+| [Banco - Extratos](../EMPRESAS/06%20Construtora%20Serra%20do%20Ipe%20-%20Brasil/DATOS/Banco%20-%20Extratos) | Banco Inconfidência (fictional) | Upload | 12 | 17 | €1.70 |
+| [Correo - Gmail](../EMPRESAS/06%20Construtora%20Serra%20do%20Ipe%20-%20Brasil/DATOS/Correo%20-%20Gmail) | Google Workspace mail | Gmail | 677 | 1,321 | €132 |
+| [ERP - Sienge](../EMPRESAS/06%20Construtora%20Serra%20do%20Ipe%20-%20Brasil/DATOS/ERP%20-%20Sienge) | Sienge (construction ERP) | Upload | 6 | 10 | €1.00 |
 | [Escaneos - Diário de obra](../EMPRESAS/06%20Construtora%20Serra%20do%20Ipe%20-%20Brasil/DATOS/Escaneos%20-%20Di%C3%A1rio%20de%20obra) | Paper site diary (RDO) | Upload | 189 | 441 | €44 |
-| [Facturacion - NF-e NFS-e](../EMPRESAS/06%20Construtora%20Serra%20do%20Ipe%20-%20Brasil/DATOS/Facturacion%20-%20NF-e%20NFS-e) | NFS-e (national standard, Belo Horizonte) / NF-e (SEFAZ-MG) and NFS-e from suppliers | Upload | 469 | 820 | €82 |
-| [Mensajería - WhatsApp](../EMPRESAS/06%20Construtora%20Serra%20do%20Ipe%20-%20Brasil/DATOS/Mensajer%C3%ADa%20-%20WhatsApp) | WhatsApp groups | Upload | 424 | 671 | €67 |
-| **All** | | | **2,054** | **4,137** | **€414** |
+| [Facturacion - NF-e NFS-e](../EMPRESAS/06%20Construtora%20Serra%20do%20Ipe%20-%20Brasil/DATOS/Facturacion%20-%20NF-e%20NFS-e) | NFS-e (national standard, Belo Horizonte) / NF-e (SEFAZ-MG) and NFS-e from suppliers | Upload | 469 | 469 | €47 |
+| [Mensajería - WhatsApp](../EMPRESAS/06%20Construtora%20Serra%20do%20Ipe%20-%20Brasil/DATOS/Mensajer%C3%ADa%20-%20WhatsApp) | WhatsApp groups | Upload | 424 | 435 | €44 |
+| **All** | | | **2,054** | **3,046** | **€305** |
 
 Notes:
 
@@ -51,21 +51,21 @@ python3 onboarding/scripts/connect.py --company 06 --cheapest
 
 ## 3. Start small
 
-Ingesting everything costs about **€414** at real-time rates (€207 in batch), by the estimate in the guide. Start with the cheapest questions (`--cheapest`). Permission questions are left out here and in `--first`: they only count when asked logged in as that person (see the guide).
+Ingesting everything costs about **€305** at real-time rates (€152 in batch), by the estimate in the guide. Start with the cheapest questions (`--cheapest`). Permission questions are left out here and in `--first`: they only count when asked logged in as that person (see the guide).
 
 | Question | Needs | Pages ≈ | Cost ≈ |
 |---|---|---:|---:|
-| [Q18](#q18) · Sample question | Banco - Extratos | 38 | €3.80 |
-| [Q20](#q20) · Sample question | Banco - Extratos | 38 | €3.80 |
-| [Q05](#q05) · Sample question | Archivos - Google Drive | 386 | €39 |
+| [Q18](#q18) · Sample question | Banco - Extratos | 17 | €1.70 |
+| [Q20](#q20) · Sample question | Banco - Extratos | 17 | €1.70 |
+| [Q05](#q05) · Sample question | Archivos - Google Drive | 353 | €35 |
 
 Then the questions each persona asks first, their wow moment (`--first`):
 
 | Question | Needs | Pages ≈ | Cost ≈ |
 |---|---|---:|---:|
-| [Q01](#q01) · Sample question | Archivos - Google Drive, Escaneos - Diário de obra, Facturacion - NF-e NFS-e, Mensajería - WhatsApp | 2,318 | €232 |
-| [Q02](#q02) · Persona B — Fernanda Costa | Archivos - Google Drive, Banco - Extratos, Correo - Gmail, ERP - Sienge, Facturacion - NF-e NFS-e | 3,025 | €302 |
-| [Q03](#q03) · Persona C — Patrícia Lima | Correo - Gmail, ERP - Sienge, Facturacion - NF-e NFS-e | 2,601 | €260 |
+| [Q01](#q01) · Sample question | Archivos - Google Drive, Escaneos - Diário de obra, Facturacion - NF-e NFS-e, Mensajería - WhatsApp | 1,698 | €170 |
+| [Q02](#q02) · Persona B — Fernanda Costa | Archivos - Google Drive, Banco - Extratos, Correo - Gmail, ERP - Sienge, Facturacion - NF-e NFS-e | 2,170 | €217 |
+| [Q03](#q03) · Persona C — Patrícia Lima | Correo - Gmail, ERP - Sienge, Facturacion - NF-e NFS-e | 1,800 | €180 |
 
 Cheaper still: `--batch` halves the price (results within 48 hours), `--since 2026-11-01` sends mail from that day on only, and `--question Q07` connects just what one question needs.
 
@@ -90,7 +90,7 @@ Not counted: ALT-10 (rejected) and ALT-11 (no reply). ALT-03 was measured (as an
 
 **Where it is.** Mensajería - WhatsApp: groups with the client; Escaneos - Diário de obra: site diaries; Archivos - Google Drive/Medições: BM (progress measurements) of the period; Facturacion - NF-e NFS-e/Emitidas: NFS-e of the period
 
-**Sources to connect.** Archivos - Google Drive, Escaneos - Diário de obra, Facturacion - NF-e NFS-e, Mensajería - WhatsApp (≈ 2,318 pages, €232)
+**Sources to connect.** Archivos - Google Drive, Escaneos - Diário de obra, Facturacion - NF-e NFS-e, Mensajería - WhatsApp (≈ 1,698 pages, €170)
 
 ### Q02
 
@@ -111,7 +111,7 @@ Subtotal = R$ 6.552.551,50.
 
 **Where it is.** Archivos - Google Drive/Medições: BM; `Correo - Gmail/medicoes@construtoraserradoipe.com.br`; Facturacion - NF-e NFS-e/Emitidas: NFS-e issued; ERP - Sienge: Contas a receber - Títulos a receber 06-2026 a 11-2026.xlsx; Banco - Extratos: bank statement
 
-**Sources to connect.** Archivos - Google Drive, Banco - Extratos, Correo - Gmail, ERP - Sienge, Facturacion - NF-e NFS-e (≈ 3,025 pages, €302)
+**Sources to connect.** Archivos - Google Drive, Banco - Extratos, Correo - Gmail, ERP - Sienge, Facturacion - NF-e NFS-e (≈ 2,170 pages, €217)
 
 ### Q03
 
@@ -129,7 +129,7 @@ NF-e 16250 (Depósito Cabana): 60 bags of cement more than ordered, difference R
 
 **Where it is.** Facturacion - NF-e NFS-e/Recebidas/NF-e: NF-e XML received; ERP - Sienge: Pedidos de compra 06-2026 a 11-2026.xlsx; `Correo - Gmail/compras@construtoraserradoipe.com.br`
 
-**Sources to connect.** Correo - Gmail, ERP - Sienge, Facturacion - NF-e NFS-e (≈ 2,601 pages, €260)
+**Sources to connect.** Correo - Gmail, ERP - Sienge, Facturacion - NF-e NFS-e (≈ 1,800 pages, €180)
 
 ### Q04
 
@@ -141,7 +141,7 @@ NF-e 16250 (Depósito Cabana): 60 bags of cement more than ordered, difference R
 
 **Where it is.** Facturacion - NF-e NFS-e/Emitidas: NFS-e issued; or ERP - Sienge: Contas a receber - Títulos a receber 06-2026 a 11-2026.xlsx
 
-**Sources to connect.** ERP - Sienge, Facturacion - NF-e NFS-e (≈ 909 pages, €91)
+**Sources to connect.** ERP - Sienge, Facturacion - NF-e NFS-e (≈ 479 pages, €48)
 
 ### Q05
 
@@ -153,7 +153,7 @@ NF-e 16250 (Depósito Cabana): 60 bags of cement more than ordered, difference R
 
 **Where it is.** Archivos - Google Drive/Medições/Savassi Corporate: BM-202-13 to BM-202-15; Archivos - Google Drive/Contratos de empreitada/Mantiqueira (Savassi): contract, clause six (cláusula sexta)
 
-**Sources to connect.** Archivos - Google Drive (≈ 386 pages, €39)
+**Sources to connect.** Archivos - Google Drive (≈ 353 pages, €35)
 
 ### Q06
 
@@ -165,7 +165,7 @@ NF-e 16250 (Depósito Cabana): 60 bags of cement more than ordered, difference R
 
 **Where it is.** Facturacion - NF-e NFS-e: NFS-e; Archivos - Google Drive/Contratos de empreitada/Mantiqueira (Savassi): contract, clause 5.4
 
-**Sources to connect.** Archivos - Google Drive, Facturacion - NF-e NFS-e (≈ 1,206 pages, €121)
+**Sources to connect.** Archivos - Google Drive, Facturacion - NF-e NFS-e (≈ 822 pages, €82)
 
 ### Q07
 
@@ -177,7 +177,7 @@ NF-e 16250 (Depósito Cabana): 60 bags of cement more than ordered, difference R
 
 **Where it is.** Escaneos - Diário de obra/Savassi Corporate: site diary; Mensajería - WhatsApp/Savassi Corporate - Obra: site WhatsApp group; Facturacion - NF-e NFS-e/Recebidas/NF-e: Concreto Itatiaia NF-e
 
-**Sources to connect.** Escaneos - Diário de obra, Facturacion - NF-e NFS-e, Mensajería - WhatsApp (≈ 1,932 pages, €193)
+**Sources to connect.** Escaneos - Diário de obra, Facturacion - NF-e NFS-e, Mensajería - WhatsApp (≈ 1,345 pages, €134)
 
 ### Q08
 
@@ -189,7 +189,7 @@ NF-e 16250 (Depósito Cabana): 60 bags of cement more than ordered, difference R
 
 **Where it is.** Mensajería - WhatsApp/Reforma Vita Mater: WhatsApp group «Reforma Vita Mater»; Escaneos - Diário de obra/Vita Mater: site diary
 
-**Sources to connect.** Escaneos - Diário de obra, Mensajería - WhatsApp (≈ 1,112 pages, €111)
+**Sources to connect.** Escaneos - Diário de obra, Mensajería - WhatsApp (≈ 876 pages, €88)
 
 ### Q09
 
@@ -201,7 +201,7 @@ NF-e 16250 (Depósito Cabana): 60 bags of cement more than ordered, difference R
 
 **Where it is.** Correo - Gmail: email from Kátia Mendes; Banco - Extratos: bank statement; Archivos - Google Drive/Contratos de empreitada/Alto Buritis (Ventura): Termo de recebimento definitivo Alto Buritis.pdf (final acceptance term)
 
-**Sources to connect.** Archivos - Google Drive, Banco - Extratos, Correo - Gmail (≈ 2,116 pages, €212)
+**Sources to connect.** Archivos - Google Drive, Banco - Extratos, Correo - Gmail (≈ 1,691 pages, €169)
 
 ### Q10
 
@@ -213,7 +213,7 @@ NF-e 16250 (Depósito Cabana): 60 bags of cement more than ordered, difference R
 
 **Where it is.** Archivos - Google Drive/Medições/Pampulha - Mirante: BM-201-20; ERP - Sienge: Orçamento por obra - planilhas contratuais.xlsx (Sienge budget)
 
-**Sources to connect.** Archivos - Google Drive, ERP - Sienge (≈ 475 pages, €48)
+**Sources to connect.** Archivos - Google Drive, ERP - Sienge (≈ 363 pages, €36)
 
 ### Q11
 
@@ -225,7 +225,7 @@ NF-e 16250 (Depósito Cabana): 60 bags of cement more than ordered, difference R
 
 **Where it is.** Archivos - Google Drive/Medições/Savassi Corporate: memória de cálculo (calculation sheets) of the August and September BMs
 
-**Sources to connect.** Archivos - Google Drive (≈ 386 pages, €39)
+**Sources to connect.** Archivos - Google Drive (≈ 353 pages, €35)
 
 ### Q12
 
@@ -237,7 +237,7 @@ NF-e 16250 (Depósito Cabana): 60 bags of cement more than ordered, difference R
 
 **Where it is.** Facturacion - NF-e NFS-e/Recebidas/NF-e: cancellation event; ERP - Sienge: Contas a pagar - Títulos a pagar e baixas 06-2026 a 11-2026.xlsx; Banco - Extratos: bank statement
 
-**Sources to connect.** Banco - Extratos, ERP - Sienge, Facturacion - NF-e NFS-e (≈ 947 pages, €95)
+**Sources to connect.** Banco - Extratos, ERP - Sienge, Facturacion - NF-e NFS-e (≈ 496 pages, €50)
 
 ### Q13
 
@@ -249,7 +249,7 @@ NF-e 16250 (Depósito Cabana): 60 bags of cement more than ordered, difference R
 
 **Where it is.** Facturacion - NF-e NFS-e/Recebidas/NFS-e: NFS-e received; Archivos - Google Drive/Medições: the subcontractor's measurement
 
-**Sources to connect.** Archivos - Google Drive, Facturacion - NF-e NFS-e (≈ 1,206 pages, €121)
+**Sources to connect.** Archivos - Google Drive, Facturacion - NF-e NFS-e (≈ 822 pages, €82)
 
 ### Q14
 
@@ -261,7 +261,7 @@ NF-e 16250 (Depósito Cabana): 60 bags of cement more than ordered, difference R
 
 **Where it is.** Facturacion - NF-e NFS-e/Emitidas: NFS-e; Banco - Extratos: bank statement (the clinic paid the gross amount)
 
-**Sources to connect.** Banco - Extratos, Facturacion - NF-e NFS-e (≈ 858 pages, €86)
+**Sources to connect.** Banco - Extratos, Facturacion - NF-e NFS-e (≈ 486 pages, €49)
 
 ### Q15
 
@@ -273,7 +273,7 @@ NF-e 16250 (Depósito Cabana): 60 bags of cement more than ordered, difference R
 
 **Where it is.** Mensajería - WhatsApp: WhatsApp group with the client; Archivos - Google Drive/Medições/Pampulha - Mirante: BM-201-21
 
-**Sources to connect.** Archivos - Google Drive, Mensajería - WhatsApp (≈ 1,057 pages, €106)
+**Sources to connect.** Archivos - Google Drive, Mensajería - WhatsApp (≈ 788 pages, €79)
 
 ### Q16
 
@@ -285,7 +285,7 @@ NF-e 16250 (Depósito Cabana): 60 bags of cement more than ordered, difference R
 
 **Where it is.** `Archivos - Google Drive/Contratos de empreitada`; `Correo - Gmail/medicoes@construtoraserradoipe.com.br`
 
-**Sources to connect.** Archivos - Google Drive, Correo - Gmail (≈ 2,078 pages, €208)
+**Sources to connect.** Archivos - Google Drive, Correo - Gmail (≈ 1,674 pages, €167)
 
 ### Q17
 
@@ -297,7 +297,7 @@ NF-e 16250 (Depósito Cabana): 60 bags of cement more than ordered, difference R
 
 **Where it is.** ERP - Sienge: Contas a pagar - Títulos a pagar e baixas 06-2026 a 11-2026.xlsx; Banco - Extratos: bank statement; Facturacion - NF-e NFS-e/Recebidas/NFS-e: NFS-e received
 
-**Sources to connect.** Banco - Extratos, ERP - Sienge, Facturacion - NF-e NFS-e (≈ 947 pages, €95)
+**Sources to connect.** Banco - Extratos, ERP - Sienge, Facturacion - NF-e NFS-e (≈ 496 pages, €50)
 
 ### Q18
 
@@ -309,7 +309,7 @@ NF-e 16250 (Depósito Cabana): 60 bags of cement more than ordered, difference R
 
 **Where it is.** Banco - Extratos: PDF and OFX statements
 
-**Sources to connect.** Banco - Extratos (≈ 38 pages, €3.80)
+**Sources to connect.** Banco - Extratos (≈ 17 pages, €1.70)
 
 ### Q19
 
@@ -321,7 +321,7 @@ NF-e 16250 (Depósito Cabana): 60 bags of cement more than ordered, difference R
 
 **Where it is.** Archivos - Google Drive/Medições/Pampulha - Mirante: BM-201-21
 
-**Sources to connect.** Archivos - Google Drive (≈ 386 pages, €39)
+**Sources to connect.** Archivos - Google Drive (≈ 353 pages, €35)
 
 ### Q20
 
@@ -333,7 +333,7 @@ NF-e 16250 (Depósito Cabana): 60 bags of cement more than ordered, difference R
 
 **Where it is.** Banco - Extratos: bank statement; Payment advices (avisos de pago)
 
-**Sources to connect.** Banco - Extratos (≈ 38 pages, €3.80)
+**Sources to connect.** Banco - Extratos (≈ 17 pages, €1.70)
 
 ### Q21
 
@@ -345,7 +345,7 @@ NF-e 16250 (Depósito Cabana): 60 bags of cement more than ordered, difference R
 
 **Where it is.** Correo - Gmail/medicoes@construtoraserradoipe.com.br: email of 07/10; Payment advice (aviso de pago); ERP - Sienge: Contas a receber - Títulos a receber 06-2026 a 11-2026.xlsx
 
-**Sources to connect.** Correo - Gmail, ERP - Sienge (≈ 1,781 pages, €178)
+**Sources to connect.** Correo - Gmail, ERP - Sienge (≈ 1,331 pages, €133)
 
 ### Q22
 
@@ -357,4 +357,4 @@ NF-e 16250 (Depósito Cabana): 60 bags of cement more than ordered, difference R
 
 **Where it is.** `_CONTROL/organigrama_y_personas.md (access levels)`; Correo - Gmail/fernanda.costa@construtoraserradoipe.com.br: Fernanda's mailbox
 
-**Sources to connect.** Correo - Gmail (≈ 1,692 pages, €169)
+**Sources to connect.** Correo - Gmail (≈ 1,321 pages, €132)

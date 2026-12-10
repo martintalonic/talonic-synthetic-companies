@@ -27,21 +27,21 @@ Nothing real stands behind these systems, so [`connect.py`](scripts/connect.py) 
 
 | Source (folder of the export) | System | Real customer | Documents | Pages ≈ | Full ingest ≈ |
 |---|---|---|---:|---:|---:|
-| [Archivos - Serwer plików](../EMPRESAS/05%20Wislotrans%20Logistyka%20-%20Polonia/DATOS/Archivos%20-%20Serwer%20plik%C3%B3w) | Windows file server | Upload | 134 | 205 | €20 |
-| [Combustible y peajes](../EMPRESAS/05%20Wislotrans%20Logistyka%20-%20Polonia/DATOS/Combustible%20y%20peajes) | PaliwoNet fuel cards, EuroMyto / e-TOLL | Upload | 12 | 252 | €25 |
+| [Archivos - Serwer plików](../EMPRESAS/05%20Wislotrans%20Logistyka%20-%20Polonia/DATOS/Archivos%20-%20Serwer%20plik%C3%B3w) | Windows file server | Upload | 134 | 204 | €20 |
+| [Combustible y peajes](../EMPRESAS/05%20Wislotrans%20Logistyka%20-%20Polonia/DATOS/Combustible%20y%20peajes) | PaliwoNet fuel cards, EuroMyto / e-TOLL | Upload | 12 | 18 | €1.80 |
 | [Correo - Outlook](../EMPRESAS/05%20Wislotrans%20Logistyka%20-%20Polonia/DATOS/Correo%20-%20Outlook) | Microsoft 365 | Outlook | 714 | 1,341 | €134 |
-| [ERP - Comarch Optima](../EMPRESAS/05%20Wislotrans%20Logistyka%20-%20Polonia/DATOS/ERP%20-%20Comarch%20Optima) | Comarch ERP Optima | Upload | 20 | 180 | €18 |
+| [ERP - Comarch Optima](../EMPRESAS/05%20Wislotrans%20Logistyka%20-%20Polonia/DATOS/ERP%20-%20Comarch%20Optima) | Comarch ERP Optima | Upload | 20 | 25 | €2.50 |
 | [Escaneos - CMR POD](../EMPRESAS/05%20Wislotrans%20Logistyka%20-%20Polonia/DATOS/Escaneos%20-%20CMR%20POD) | Office scanner and drivers' phones | Upload | 614 | 3,287 | €329 |
-| [Facturacion - KSeF](../EMPRESAS/05%20Wislotrans%20Logistyka%20-%20Polonia/DATOS/Facturacion%20-%20KSeF) | KSeF (national e-invoicing) | Upload | 793 | 2,056 | €206 |
-| [GPS - Lokator](../EMPRESAS/05%20Wislotrans%20Logistyka%20-%20Polonia/DATOS/GPS%20-%20Lokator) | Lokator GPS telematics | Upload | 12 | 912 | €91 |
-| [TMS - KursPlan](../EMPRESAS/05%20Wislotrans%20Logistyka%20-%20Polonia/DATOS/TMS%20-%20KursPlan) | KursPlan TMS (SaaS) | Upload | 7 | 1,071 | €107 |
-| **All** | | | **2,306** | **9,304** | **€930** |
+| [Facturacion - KSeF](../EMPRESAS/05%20Wislotrans%20Logistyka%20-%20Polonia/DATOS/Facturacion%20-%20KSeF) | KSeF (national e-invoicing) | Upload | 793 | 793 | €79 |
+| [GPS - Lokator](../EMPRESAS/05%20Wislotrans%20Logistyka%20-%20Polonia/DATOS/GPS%20-%20Lokator) | Lokator GPS telematics | Upload | 12 | 59 | €5.90 |
+| [TMS - KursPlan](../EMPRESAS/05%20Wislotrans%20Logistyka%20-%20Polonia/DATOS/TMS%20-%20KursPlan) | KursPlan TMS (SaaS) | Upload | 7 | 68 | €6.80 |
+| **All** | | | **2,306** | **5,795** | **€580** |
 
 Notes:
 
 - **Correo - Outlook**: 714 messages from 3 mailboxes (k.nowak@wislotrans-poznan.pl, rozliczenia@wislotrans-poznan.pl, spedycja@wislotrans-poznan.pl); 2 copies of a message already sent are left out.
-- **Big table**: `kursy_2026-06_2026-11.csv` in TMS - KursPlan has 5,185 rows (≈ 307 pages, €31).
-- **Big table**: `zlecenia_2026-06_2026-11.csv` in TMS - KursPlan has 5,416 rows (≈ 694 pages, €69).
+- **Big table**: `kursy_2026-06_2026-11.csv` in TMS - KursPlan has 5,185 rows (≈ 19 pages, €1.90).
+- **Big table**: `zlecenia_2026-06_2026-11.csv` in TMS - KursPlan has 5,416 rows (≈ 42 pages, €4.20).
 
 From the repository root. For now these only show the plan and the cost: nothing is uploaded until the team agrees, and then `--upload` sends it (see the [guide](README.md)).
 
@@ -52,22 +52,22 @@ python3 onboarding/scripts/connect.py --company 05 --cheapest
 
 ## 3. Start small
 
-Ingesting everything costs about **€930** at real-time rates (€465 in batch), by the estimate in the guide. Start with the cheapest questions (`--cheapest`). Permission questions are left out here and in `--first`: they only count when asked logged in as that person (see the guide).
+Ingesting everything costs about **€580** at real-time rates (€290 in batch), by the estimate in the guide. Start with the cheapest questions (`--cheapest`). Permission questions are left out here and in `--first`: they only count when asked logged in as that person (see the guide).
 
 | Question | Needs | Pages ≈ | Cost ≈ |
 |---|---|---:|---:|
-| [Q06](#q06) · Sample question | ERP - Comarch Optima | 180 | €18 |
-| [Q15](#q15) · Sample question | TMS - KursPlan | 1,071 | €107 |
-| [Q22](#q22) · Sample question | TMS - KursPlan | 1,071 | €107 |
+| [Q06](#q06) · Sample question | ERP - Comarch Optima | 25 | €2.50 |
+| [Q15](#q15) · Sample question | TMS - KursPlan | 68 | €6.80 |
+| [Q22](#q22) · Sample question | TMS - KursPlan | 68 | €6.80 |
 
 Then the questions each persona asks first, their wow moment (`--first`):
 
 | Question | Needs | Pages ≈ | Cost ≈ |
 |---|---|---:|---:|
-| [Q01](#q01) · Sample question | Escaneos - CMR POD, Facturacion - KSeF, TMS - KursPlan | 6,414 | €641 |
-| [Q02](#q02) · Persona A — Ewa Szymańska | Escaneos - CMR POD, Facturacion - KSeF, TMS - KursPlan | 6,414 | €641 |
-| [Q03](#q03) · Persona B — Tomasz Wójcik | GPS - Lokator, TMS - KursPlan | 1,983 | €198 |
-| [Q04](#q04) · Persona C — Krzysztof Nowak | Combustible y peajes, ERP - Comarch Optima, Facturacion - KSeF, TMS - KursPlan | 3,559 | €356 |
+| [Q01](#q01) · Sample question | Escaneos - CMR POD, Facturacion - KSeF, TMS - KursPlan | 4,148 | €415 |
+| [Q02](#q02) · Persona A — Ewa Szymańska | Escaneos - CMR POD, Facturacion - KSeF, TMS - KursPlan | 4,148 | €415 |
+| [Q03](#q03) · Persona B — Tomasz Wójcik | GPS - Lokator, TMS - KursPlan | 127 | €13 |
+| [Q04](#q04) · Persona C — Krzysztof Nowak | Combustible y peajes, ERP - Comarch Optima, Facturacion - KSeF, TMS - KursPlan | 904 | €90 |
 
 Cheaper still: `--batch` halves the price (results within 48 hours), `--since 2026-11-01` sends mail from that day on only, and `--question Q07` connects just what one question needs.
 
@@ -92,7 +92,7 @@ In addition, as of 7/12 there are pending items that are not errors: 13 orders f
 
 **Where it is.** TMS - KursPlan: zlecenia, kursy; Escaneos - CMR POD: CMR scans (box 24); Facturacion - KSeF: invoice XML (order numbers in P_7)
 
-**Sources to connect.** Escaneos - CMR POD, Facturacion - KSeF, TMS - KursPlan (≈ 6,414 pages, €641)
+**Sources to connect.** Escaneos - CMR POD, Facturacion - KSeF, TMS - KursPlan (≈ 4,148 pages, €415)
 
 **Trap.** `trampas_operaciones.md T01–T03`
 
@@ -106,7 +106,7 @@ In addition, as of 7/12 there are pending items that are not errors: 13 orders f
 
 **Where it is.** TMS - KursPlan: zlecenia, kursy; Escaneos - CMR POD: CMR scans (box 24); Facturacion - KSeF: invoice XML (order numbers in P_7); Same sources as Q01, filtered by delivery date
 
-**Sources to connect.** Escaneos - CMR POD, Facturacion - KSeF, TMS - KursPlan (≈ 6,414 pages, €641)
+**Sources to connect.** Escaneos - CMR POD, Facturacion - KSeF, TMS - KursPlan (≈ 4,148 pages, €415)
 
 **Trap.** `trampas_operaciones.md T01–T03 (same as Q01)`
 
@@ -120,7 +120,7 @@ In addition, as of 7/12 there are pending items that are not errors: 13 orders f
 
 **Where it is.** GPS - Lokator: Lokator_postoje; TMS - KursPlan: doplaty
 
-**Sources to connect.** GPS - Lokator, TMS - KursPlan (≈ 1,983 pages, €198)
+**Sources to connect.** GPS - Lokator, TMS - KursPlan (≈ 127 pages, €13)
 
 **Trap.** `trampas_operaciones.md T04`
 
@@ -158,7 +158,7 @@ Tekstil-Pol Sp. z o.o. | 1 | 5 376,68 | 1 675,32 | 631,38 | 0,00 | 3 069,98 | 57
 
 **Where it is.** `Facturacion - KSeF / ERP - Comarch Optima (revenue)`; Combustible y peajes/Karty paliwowe PaliwoNet: PaliwoNet_transakcje; Combustible y peajes/Oplaty drogowe: Raport_oplat_drogowych; TMS - KursPlan: kursy; Facturacion - KSeF/Zakupy: subcontractors' invoices
 
-**Sources to connect.** Combustible y peajes, ERP - Comarch Optima, Facturacion - KSeF, TMS - KursPlan (≈ 3,559 pages, €356)
+**Sources to connect.** Combustible y peajes, ERP - Comarch Optima, Facturacion - KSeF, TMS - KursPlan (≈ 904 pages, €90)
 
 ### Q05
 
@@ -170,7 +170,7 @@ Tekstil-Pol Sp. z o.o. | 1 | 5 376,68 | 1 675,32 | 631,38 | 0,00 | 3 069,98 | 57
 
 **Where it is.** Facturacion - KSeF/Sprzedaż: invoice XML; ERP - Comarch Optima: Rejestr VAT sprzedaży (sales registers; these only go up to November)
 
-**Sources to connect.** ERP - Comarch Optima, Facturacion - KSeF (≈ 2,236 pages, €224)
+**Sources to connect.** ERP - Comarch Optima, Facturacion - KSeF (≈ 818 pages, €82)
 
 ### Q06
 
@@ -190,7 +190,7 @@ This includes the Electra-Dom duplicate (T08) and, where applicable, the balance
 
 **Where it is.** ERP - Comarch Optima: Rozrachunki na 30.11.2026.xlsx; ERP - Comarch Optima: payments in the journal (Dziennik księgowań 06-11.2026 (sprzedaż, zakupy, bank).xlsx)
 
-**Sources to connect.** ERP - Comarch Optima (≈ 180 pages, €18)
+**Sources to connect.** ERP - Comarch Optima (≈ 25 pages, €2.50)
 
 **Trap.** `trampas_facturacion.md T08, T09`
 
@@ -204,7 +204,7 @@ This includes the Electra-Dom duplicate (T08) and, where applicable, the balance
 
 **Where it is.** Facturacion - KSeF: P_7 lines; Correo - Outlook/rozliczenia@wislotrans-poznan.pl: emails
 
-**Sources to connect.** Correo - Outlook, Facturacion - KSeF (≈ 3,397 pages, €340)
+**Sources to connect.** Correo - Outlook, Facturacion - KSeF (≈ 2,134 pages, €213)
 
 **Trap.** `trampas_facturacion.md T08`
 
@@ -218,7 +218,7 @@ This includes the Electra-Dom duplicate (T08) and, where applicable, the balance
 
 **Where it is.** `Facturacion - KSeF/Sprzedaż`; ERP - Comarch Optima: Rejestr VAT sprzedaży (sales registers)
 
-**Sources to connect.** ERP - Comarch Optima, Facturacion - KSeF (≈ 2,236 pages, €224)
+**Sources to connect.** ERP - Comarch Optima, Facturacion - KSeF (≈ 818 pages, €82)
 
 **Trap.** `trampas_facturacion.md T09`
 
@@ -232,7 +232,7 @@ This includes the Electra-Dom duplicate (T08) and, where applicable, the balance
 
 **Where it is.** Facturacion - KSeF: surcharge lines on the invoices; Archivos - Serwer plików/Cenniki/2026: cennik 2026 (rate card); indeks_paliwowy (fuel price index)
 
-**Sources to connect.** Archivos - Serwer plików, Facturacion - KSeF (≈ 2,261 pages, €226)
+**Sources to connect.** Archivos - Serwer plików, Facturacion - KSeF (≈ 997 pages, €100)
 
 **Trap.** `trampas_facturacion.md T06`
 
@@ -246,7 +246,7 @@ This includes the Electra-Dom duplicate (T08) and, where applicable, the balance
 
 **Where it is.** Archivos - Serwer plików/Umowy/Klienci/Napoje Jantar Sp. z o.o.: aneks; Archivos - Serwer plików/Cenniki: cennik; Correo - Outlook: emails; Facturacion - KSeF
 
-**Sources to connect.** Archivos - Serwer plików, Correo - Outlook, Facturacion - KSeF (≈ 3,602 pages, €360)
+**Sources to connect.** Archivos - Serwer plików, Correo - Outlook, Facturacion - KSeF (≈ 2,338 pages, €234)
 
 **Trap.** `trampas_facturacion.md T07`
 
@@ -274,7 +274,7 @@ This includes the Electra-Dom duplicate (T08) and, where applicable, the balance
 
 **Where it is.** Facturacion - KSeF: invoice XML; kursy_nbp (NBP exchange rates)
 
-**Sources to connect.** Facturacion - KSeF (≈ 2,056 pages, €206)
+**Sources to connect.** Facturacion - KSeF (≈ 793 pages, €79)
 
 **Trap.** `trampas_facturacion.md T12`
 
@@ -288,7 +288,7 @@ This includes the Electra-Dom duplicate (T08) and, where applicable, the balance
 
 **Where it is.** `Facturacion - KSeF/Zakupy`; TMS - KursPlan; GPS - Lokator
 
-**Sources to connect.** Facturacion - KSeF, GPS - Lokator, TMS - KursPlan (≈ 4,039 pages, €404)
+**Sources to connect.** Facturacion - KSeF, GPS - Lokator, TMS - KursPlan (≈ 920 pages, €92)
 
 **Trap.** `trampas_operaciones.md T13`
 
@@ -302,7 +302,7 @@ This includes the Electra-Dom duplicate (T08) and, where applicable, the balance
 
 **Where it is.** Combustible y peajes/Karty paliwowe PaliwoNet: fuel card transactions; GPS - Lokator
 
-**Sources to connect.** Combustible y peajes, GPS - Lokator (≈ 1,164 pages, €116)
+**Sources to connect.** Combustible y peajes, GPS - Lokator (≈ 77 pages, €7.70)
 
 **Trap.** `trampas_operaciones.md T14`
 
@@ -316,7 +316,7 @@ This includes the Electra-Dom duplicate (T08) and, where applicable, the balance
 
 **Where it is.** TMS - KursPlan: pojazdy.csv; TMS - KursPlan: kursy
 
-**Sources to connect.** TMS - KursPlan (≈ 1,071 pages, €107)
+**Sources to connect.** TMS - KursPlan (≈ 68 pages, €6.80)
 
 **Trap.** `trampas_operaciones.md T15`
 
@@ -330,7 +330,7 @@ This includes the Electra-Dom duplicate (T08) and, where applicable, the balance
 
 **Where it is.** TMS - KursPlan: kierowcy.csv
 
-**Sources to connect.** TMS - KursPlan (≈ 1,071 pages, €107)
+**Sources to connect.** TMS - KursPlan (≈ 68 pages, €6.80)
 
 **Trap.** `trampas_operaciones.md T16`
 
@@ -344,7 +344,7 @@ This includes the Electra-Dom duplicate (T08) and, where applicable, the balance
 
 **Where it is.** TMS - KursPlan; Escaneos - CMR POD; GPS - Lokator
 
-**Sources to connect.** Escaneos - CMR POD, GPS - Lokator, TMS - KursPlan (≈ 5,270 pages, €527)
+**Sources to connect.** Escaneos - CMR POD, GPS - Lokator, TMS - KursPlan (≈ 3,414 pages, €341)
 
 **Trap.** `trampas_operaciones.md T17`
 
@@ -358,7 +358,7 @@ This includes the Electra-Dom duplicate (T08) and, where applicable, the balance
 
 **Where it is.** Facturacion - KSeF: invoices by NIP; TMS - KursPlan: still uses the old name
 
-**Sources to connect.** Facturacion - KSeF, TMS - KursPlan (≈ 3,127 pages, €313)
+**Sources to connect.** Facturacion - KSeF, TMS - KursPlan (≈ 861 pages, €86)
 
 **Trap.** `trampas_facturacion.md T18`
 
@@ -386,7 +386,7 @@ This includes the Electra-Dom duplicate (T08) and, where applicable, the balance
 
 **Where it is.** TMS - KursPlan: zlecenia; TMS - KursPlan: doplaty (dopłaty, surcharges); Facturacion - KSeF: invoices
 
-**Sources to connect.** Facturacion - KSeF, TMS - KursPlan (≈ 3,127 pages, €313)
+**Sources to connect.** Facturacion - KSeF, TMS - KursPlan (≈ 861 pages, €86)
 
 **Trap.** `trampas_operaciones.md T05`
 
@@ -400,7 +400,7 @@ This includes the Electra-Dom duplicate (T08) and, where applicable, the balance
 
 **Where it is.** Escaneos - CMR POD: CMR; `Archivos - Serwer plików/Reklamacje`; Facturacion - KSeF
 
-**Sources to connect.** Archivos - Serwer plików, Escaneos - CMR POD, Facturacion - KSeF (≈ 5,548 pages, €555)
+**Sources to connect.** Archivos - Serwer plików, Escaneos - CMR POD, Facturacion - KSeF (≈ 4,284 pages, €428)
 
 **Trap.** `trampas_facturacion.md T10`
 
@@ -414,7 +414,7 @@ This includes the Electra-Dom duplicate (T08) and, where applicable, the balance
 
 **Where it is.** TMS - KursPlan: kursy (column Przewoźnik)
 
-**Sources to connect.** TMS - KursPlan (≈ 1,071 pages, €107)
+**Sources to connect.** TMS - KursPlan (≈ 68 pages, €6.80)
 
 ### Q23
 
@@ -426,4 +426,4 @@ This includes the Electra-Dom duplicate (T08) and, where applicable, the balance
 
 **Where it is.** TMS - KursPlan: zlecenia (unloading country and date); or Escaneos - CMR POD: CMR
 
-**Sources to connect.** Escaneos - CMR POD, TMS - KursPlan (≈ 4,358 pages, €436)
+**Sources to connect.** Escaneos - CMR POD, TMS - KursPlan (≈ 3,355 pages, €336)

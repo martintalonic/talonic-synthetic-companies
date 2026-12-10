@@ -27,22 +27,22 @@ Nothing real stands behind these systems, so [`connect.py`](scripts/connect.py) 
 
 | Source (folder of the export) | System | Real customer | Documents | Pages ≈ | Full ingest ≈ |
 |---|---|---|---:|---:|---:|
-| [DE / Correo - Outlook](../EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia/DATOS/DE%20-%20Lindqvist%20Deutschland%20GmbH/Correo%20-%20Outlook) | Microsoft 365 | Outlook | 268 | 545 | €54 |
-| [DE / ERP - SAP](../EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia/DATOS/DE%20-%20Lindqvist%20Deutschland%20GmbH/ERP%20-%20SAP) | SAP S/4HANA, company code LQDE | Upload | 19 | 508 | €51 |
+| [DE / Correo - Outlook](../EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia/DATOS/DE%20-%20Lindqvist%20Deutschland%20GmbH/Correo%20-%20Outlook) | Microsoft 365 | Outlook | 268 | 513 | €51 |
+| [DE / ERP - SAP](../EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia/DATOS/DE%20-%20Lindqvist%20Deutschland%20GmbH/ERP%20-%20SAP) | SAP S/4HANA, company code LQDE | Upload | 19 | 46 | €4.60 |
 | [ES / Documentación enviada (PDF)](../EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia/DATOS/ES%20-%20Lindqvist%20Ib%C3%A9rica%20S.L./Documentaci%C3%B3n%20enviada%20%28PDF%29) | None: what Carmen Ruiz sends by email or drops in the shared folder | Upload | 77 | 95 | €9.50 |
-| [Intercompany](../EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia/DATOS/Intercompany) | Shared folder of group finance | Upload | 134 | 166 | €17 |
-| [SE / Archivos - SharePoint](../EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia/DATOS/SE%20-%20Lindqvist%20Nordic%20Group%20AB%20och%20Lindqvist%20Sverige%20AB/Archivos%20-%20SharePoint) | SharePoint (*Ekonomi*) | SharePoint | 19 | 114 | €11 |
-| [SE / Correo - Outlook](../EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia/DATOS/SE%20-%20Lindqvist%20Nordic%20Group%20AB%20och%20Lindqvist%20Sverige%20AB/Correo%20-%20Outlook) | Microsoft 365 | Outlook | 520 | 778 | €78 |
-| [SE / ERP - Fortnox](../EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia/DATOS/SE%20-%20Lindqvist%20Nordic%20Group%20AB%20och%20Lindqvist%20Sverige%20AB/ERP%20-%20Fortnox) | Fortnox, one company each for NG and SE | Upload | 400 | 716 | €72 |
-| [SE / Konsolidering - Excel](../EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia/DATOS/SE%20-%20Lindqvist%20Nordic%20Group%20AB%20och%20Lindqvist%20Sverige%20AB/Konsolidering%20-%20Excel) | Excel on SharePoint | SharePoint | 8 | 42 | €4.20 |
+| [Intercompany](../EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia/DATOS/Intercompany) | Shared folder of group finance | Upload | 134 | 164 | €16 |
+| [SE / Archivos - SharePoint](../EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia/DATOS/SE%20-%20Lindqvist%20Nordic%20Group%20AB%20och%20Lindqvist%20Sverige%20AB/Archivos%20-%20SharePoint) | SharePoint (*Ekonomi*) | SharePoint | 19 | 112 | €11 |
+| [SE / Correo - Outlook](../EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia/DATOS/SE%20-%20Lindqvist%20Nordic%20Group%20AB%20och%20Lindqvist%20Sverige%20AB/Correo%20-%20Outlook) | Microsoft 365 | Outlook | 520 | 746 | €75 |
+| [SE / ERP - Fortnox](../EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia/DATOS/SE%20-%20Lindqvist%20Nordic%20Group%20AB%20och%20Lindqvist%20Sverige%20AB/ERP%20-%20Fortnox) | Fortnox, one company each for NG and SE | Upload | 400 | 415 | €42 |
+| [SE / Konsolidering - Excel](../EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia/DATOS/SE%20-%20Lindqvist%20Nordic%20Group%20AB%20och%20Lindqvist%20Sverige%20AB/Konsolidering%20-%20Excel) | Excel on SharePoint | SharePoint | 8 | 8 | €0.80 |
 | [UK / Archivos - OneDrive](../EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia/DATOS/UK%20-%20Lindqvist%20UK%20Ltd/Archivos%20-%20OneDrive) | OneDrive (Amy Collins) | OneDrive | 13 | 13 | €1.30 |
-| [UK / Contabilidad - Sage](../EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia/DATOS/UK%20-%20Lindqvist%20UK%20Ltd/Contabilidad%20-%20Sage) | Sage 50 Accounts | Upload | 24 | 106 | €11 |
-| **All** | | | **1,482** | **3,083** | **€308** |
+| [UK / Contabilidad - Sage](../EMPRESAS/09%20Lindqvist%20Nordic%20Group%20-%20Suecia/DATOS/UK%20-%20Lindqvist%20UK%20Ltd/Contabilidad%20-%20Sage) | Sage 50 Accounts | Upload | 24 | 28 | €2.80 |
+| **All** | | | **1,482** | **2,140** | **€214** |
 
 Notes:
 
 - **DE / Correo - Outlook**: 268 messages from 2 mailboxes (Claudia Richter, buchhaltung (Gruppenpostfach)).
-- **Big table**: `Hauptbuch Einzelposten FAGLL03 LQDE GJ2026 Periode 01-06.xlsx` in DE / ERP - SAP has 5,886 rows (≈ 322 pages, €32).
+- **Big table**: `Hauptbuch Einzelposten FAGLL03 LQDE GJ2026 Periode 01-06.xlsx` in DE / ERP - SAP has 5,886 rows (≈ 20 pages, €2.00).
 - **SE / Correo - Outlook**: 520 messages from 4 mailboxes (Erik Johansson, Karin Andersson, Maria Nilsson, ekonomi (delad brevlåda)); 42 copies of a message already sent are left out.
 - **SE / ERP - Fortnox**: 2 files (.vtt, .ofx, .n43, .se) go in as text.
 
@@ -55,22 +55,22 @@ python3 onboarding/scripts/connect.py --company 09 --cheapest
 
 ## 3. Start small
 
-Ingesting everything costs about **€308** at real-time rates (€154 in batch), by the estimate in the guide. Start with the cheapest questions (`--cheapest`). Permission questions are left out here and in `--first`: they only count when asked logged in as that person (see the guide).
+Ingesting everything costs about **€214** at real-time rates (€107 in batch), by the estimate in the guide. Start with the cheapest questions (`--cheapest`). Permission questions are left out here and in `--first`: they only count when asked logged in as that person (see the guide).
 
 | Question | Needs | Pages ≈ | Cost ≈ |
 |---|---|---:|---:|
-| [Q12](#q12) · Sample question | SE / Konsolidering - Excel | 42 | €4.20 |
-| [Q11](#q11) · Sample question | ES / Documentación enviada (PDF) | 95 | €9.50 |
-| [Q20](#q20) · Sample question | ES / Documentación enviada (PDF) | 95 | €9.50 |
+| [Q12](#q12) · Sample question | SE / Konsolidering - Excel | 8 | €0.80 |
+| [Q19](#q19) · Sample question | UK / Archivos - OneDrive, UK / Contabilidad - Sage | 41 | €4.10 |
+| [Q17](#q17) · Sample question | DE / ERP - SAP | 46 | €4.60 |
 
 Then the questions each persona asks first, their wow moment (`--first`):
 
 | Question | Needs | Pages ≈ | Cost ≈ |
 |---|---|---:|---:|
-| [Q01](#q01) · Sample question | DE / ERP - SAP, ES / Documentación enviada (PDF), Intercompany, SE / ERP - Fortnox, UK / Contabilidad - Sage | 1,591 | €159 |
-| [Q02](#q02) · Persona A — Erik Johansson | Intercompany | 166 | €17 |
-| [Q03](#q03) · Persona B — Carmen Ruiz | DE / Correo - Outlook, ES / Documentación enviada (PDF), SE / Correo - Outlook | 1,418 | €142 |
-| [Q04](#q04) · Persona C — Johan Lindqvist | Intercompany, UK / Archivos - OneDrive | 179 | €18 |
+| [Q01](#q01) · Sample question | DE / ERP - SAP, ES / Documentación enviada (PDF), Intercompany, SE / ERP - Fortnox, UK / Contabilidad - Sage | 748 | €75 |
+| [Q02](#q02) · Persona A — Erik Johansson | Intercompany | 164 | €16 |
+| [Q03](#q03) · Persona B — Carmen Ruiz | DE / Correo - Outlook, ES / Documentación enviada (PDF), SE / Correo - Outlook | 1,354 | €135 |
+| [Q04](#q04) · Persona C — Johan Lindqvist | Intercompany, UK / Archivos - OneDrive | 177 | €18 |
 
 Cheaper still: `--batch` halves the price (results within 48 hours), `--since 2026-11-01` sends mail from that day on only, and `--question Q07` connects just what one question needs.
 
@@ -90,7 +90,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** `_CONTROL/verdad/conciliacion_ic.csv (ground truth)`; SE / ERP - Fortnox: Kundreskontra; DE / ERP - SAP: Kreditorenposten; UK / Contabilidad - Sage: Aged Creditors; ES / Documentación enviada (PDF): Spain's PDFs; `_CONTROL/trampas_intercompany.md`
 
-**Sources to connect.** DE / ERP - SAP, ES / Documentación enviada (PDF), Intercompany, SE / ERP - Fortnox, UK / Contabilidad - Sage (≈ 1,591 pages, €159)
+**Sources to connect.** DE / ERP - SAP, ES / Documentación enviada (PDF), Intercompany, SE / ERP - Fortnox, UK / Contabilidad - Sage (≈ 748 pages, €75)
 
 **Trap.** `trampas_intercompany.md T02, T03, T04, T05, T06, T07, T08, T09, T10, T15, T19, T21`
 
@@ -104,7 +104,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** `_CONTROL/verdad/conciliacion_ic.csv (ground truth, 2026-11)`
 
-**Sources to connect.** Intercompany (≈ 166 pages, €17)
+**Sources to connect.** Intercompany (≈ 164 pages, €16)
 
 ### Q03
 
@@ -116,7 +116,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** SE / Correo - Outlook: Erik's email of 04/12/2026; ES / Documentación enviada (PDF): folder 2026-11 Cierre noviembre
 
-**Sources to connect.** DE / Correo - Outlook, ES / Documentación enviada (PDF), SE / Correo - Outlook (≈ 1,418 pages, €142)
+**Sources to connect.** DE / Correo - Outlook, ES / Documentación enviada (PDF), SE / Correo - Outlook (≈ 1,354 pages, €135)
 
 ### Q04
 
@@ -128,7 +128,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** `_CONTROL/verdad/margenes_trimestrales.csv (ground truth)`; UK / Archivos - OneDrive: UK management accounts (Management Accounts); UK / Archivos - OneDrive: UK board minutes of 19/11 (Board); UK / Archivos - OneDrive: Ashworth agreement (Customers); Intercompany: Internprislista
 
-**Sources to connect.** Intercompany, UK / Archivos - OneDrive (≈ 179 pages, €18)
+**Sources to connect.** Intercompany, UK / Archivos - OneDrive (≈ 177 pages, €18)
 
 ### Q05
 
@@ -140,7 +140,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** `_CONTROL/verdad/management_fees.csv (ground truth)`; Intercompany: MSA Annex 1 FY2026-27 (Avtal/MSA Annex 1 - fee schedule FY2026-27.pdf); SE / ERP - Fortnox: NG Kundfakturor (Lindqvist Nordic Group AB)
 
-**Sources to connect.** Intercompany, SE / ERP - Fortnox (≈ 882 pages, €88)
+**Sources to connect.** Intercompany, SE / ERP - Fortnox (≈ 579 pages, €58)
 
 ### Q06
 
@@ -152,7 +152,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** UK / Contabilidad - Sage: Audit Trail; SE / ERP - Fortnox: NG (Lindqvist Nordic Group AB)
 
-**Sources to connect.** SE / ERP - Fortnox, UK / Contabilidad - Sage (≈ 822 pages, €82)
+**Sources to connect.** SE / ERP - Fortnox, UK / Contabilidad - Sage (≈ 443 pages, €44)
 
 **Trap.** `trampas_intercompany.md T07`
 
@@ -166,7 +166,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** Intercompany: interest note of 30/09 (Fakturor); Intercompany: Loan Agreement NG-DE 2024.pdf
 
-**Sources to connect.** Intercompany (≈ 166 pages, €17)
+**Sources to connect.** Intercompany (≈ 164 pages, €16)
 
 ### Q08
 
@@ -178,7 +178,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** DE / ERP - SAP: Hauptbuch; SE / ERP - Fortnox: SIE4 NG; DE / Correo - Outlook and SE / Correo - Outlook: Claudia's email on the October close
 
-**Sources to connect.** DE / Correo - Outlook, DE / ERP - SAP, SE / Correo - Outlook, SE / ERP - Fortnox (≈ 2,547 pages, €255)
+**Sources to connect.** DE / Correo - Outlook, DE / ERP - SAP, SE / Correo - Outlook, SE / ERP - Fortnox (≈ 1,720 pages, €172)
 
 ### Q09
 
@@ -190,7 +190,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** Intercompany: invoice PDF (Fakturor); SE / Correo - Outlook: emails between Maria and Carmen; SE / ERP - Fortnox: Kundreskontra
 
-**Sources to connect.** DE / Correo - Outlook, Intercompany, SE / Correo - Outlook, SE / ERP - Fortnox (≈ 2,205 pages, €220)
+**Sources to connect.** DE / Correo - Outlook, Intercompany, SE / Correo - Outlook, SE / ERP - Fortnox (≈ 1,838 pages, €184)
 
 ### Q10
 
@@ -202,7 +202,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** SE / Correo - Outlook: emails of 31/08 and 03/09; Intercompany: invoice and credit note PDFs (Fakturor); SE / ERP - Fortnox: Momsdeklaration 2026-08 and 2026-09
 
-**Sources to connect.** DE / Correo - Outlook, Intercompany, SE / Correo - Outlook, SE / ERP - Fortnox (≈ 2,205 pages, €220)
+**Sources to connect.** DE / Correo - Outlook, Intercompany, SE / Correo - Outlook, SE / ERP - Fortnox (≈ 1,838 pages, €184)
 
 ### Q11
 
@@ -226,7 +226,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** `_CONTROL/verdad/consolidacion.csv (ground truth; 2026-11, correct)`; SE / Konsolidering - Excel: Koncernkonsolidering 2026-11.xlsx
 
-**Sources to connect.** SE / Konsolidering - Excel (≈ 42 pages, €4.20)
+**Sources to connect.** SE / Konsolidering - Excel (≈ 8 pages, €0.80)
 
 ### Q13
 
@@ -238,7 +238,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** SE / ERP - Fortnox: Kundfakturor; DE / ERP - SAP: Debitorenposten; UK / Contabilidad - Sage: Audit Trail; `_CONTROL/trampas_consolidacion.md T13`
 
-**Sources to connect.** DE / ERP - SAP, SE / ERP - Fortnox, UK / Contabilidad - Sage (≈ 1,330 pages, €133)
+**Sources to connect.** DE / ERP - SAP, SE / ERP - Fortnox, UK / Contabilidad - Sage (≈ 489 pages, €49)
 
 **Trap.** `trampas_consolidacion.md T13`
 
@@ -252,7 +252,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** SE / Konsolidering - Excel: Koncernkonsolidering 2026-10.xlsx, sheet Kurser; SE / Archivos - SharePoint: Valutakurser 2026-27.xlsx
 
-**Sources to connect.** SE / Archivos - SharePoint, SE / Konsolidering - Excel (≈ 156 pages, €16)
+**Sources to connect.** SE / Archivos - SharePoint, SE / Konsolidering - Excel (≈ 120 pages, €12)
 
 ### Q15
 
@@ -264,7 +264,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** SE / Konsolidering - Excel: Koncernkonsolidering 2026-11.xlsx; DE / ERP - SAP: Saldenliste LQDE 2026-11.xlsx
 
-**Sources to connect.** DE / ERP - SAP, SE / Konsolidering - Excel (≈ 550 pages, €55)
+**Sources to connect.** DE / ERP - SAP, SE / Konsolidering - Excel (≈ 54 pages, €5.40)
 
 ### Q16
 
@@ -276,7 +276,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** UK / Contabilidad - Sage: Audit Trail; Intercompany: credit note PDF (Fakturor); SE / Correo - Outlook: Amy's email of 09/09
 
-**Sources to connect.** DE / Correo - Outlook, Intercompany, SE / Correo - Outlook, UK / Contabilidad - Sage (≈ 1,595 pages, €160)
+**Sources to connect.** DE / Correo - Outlook, Intercompany, SE / Correo - Outlook, UK / Contabilidad - Sage (≈ 1,451 pages, €145)
 
 ### Q17
 
@@ -288,7 +288,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** DE / ERP - SAP: Kreditorenposten
 
-**Sources to connect.** DE / ERP - SAP (≈ 508 pages, €51)
+**Sources to connect.** DE / ERP - SAP (≈ 46 pages, €4.60)
 
 ### Q18
 
@@ -300,7 +300,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** DE / Correo - Outlook: emails of 21/09; SE / ERP - Fortnox: Kundreskontra
 
-**Sources to connect.** DE / Correo - Outlook, SE / Correo - Outlook, SE / ERP - Fortnox (≈ 2,039 pages, €204)
+**Sources to connect.** DE / Correo - Outlook, SE / Correo - Outlook, SE / ERP - Fortnox (≈ 1,674 pages, €167)
 
 ### Q19
 
@@ -312,7 +312,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** UK / Archivos - OneDrive: VAT Return Aug-Oct 2026 - submission receipt.pdf; UK / Contabilidad - Sage: VAT Return 102026.csv
 
-**Sources to connect.** UK / Archivos - OneDrive, UK / Contabilidad - Sage (≈ 119 pages, €12)
+**Sources to connect.** UK / Archivos - OneDrive, UK / Contabilidad - Sage (≈ 41 pages, €4.10)
 
 ### Q20
 
@@ -348,7 +348,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** SE / ERP - Fortnox: Kundreskontra; DE / ERP - SAP: Debitorenposten; UK / Contabilidad - Sage: Aged Debtors; ES / Documentación enviada (PDF): Spain provides no ageing report (books only)
 
-**Sources to connect.** DE / ERP - SAP, ES / Documentación enviada (PDF), SE / ERP - Fortnox, UK / Contabilidad - Sage (≈ 1,425 pages, €142)
+**Sources to connect.** DE / ERP - SAP, ES / Documentación enviada (PDF), SE / ERP - Fortnox, UK / Contabilidad - Sage (≈ 584 pages, €58)
 
 ### Q23
 
@@ -360,7 +360,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** Intercompany: SE→UK invoice PDFs (Fakturor); Intercompany: Internprislista; Intercompany: TP Agreement (Avtal/Transfer Pricing Agreement 2023 - Lindqvist Sverige - signed.pdf)
 
-**Sources to connect.** Intercompany (≈ 166 pages, €17)
+**Sources to connect.** Intercompany (≈ 164 pages, €16)
 
 ### Q24
 
@@ -372,4 +372,4 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** SE / Archivos - SharePoint: Styrelseprotokoll 2026-11-26 KONFIDENTIELLT.pdf; `_CONTROL/organigrama_y_personas.md`
 
-**Sources to connect.** SE / Archivos - SharePoint (≈ 114 pages, €11)
+**Sources to connect.** SE / Archivos - SharePoint (≈ 112 pages, €11)

@@ -27,15 +27,15 @@ Nothing real stands behind these systems, so [`connect.py`](scripts/connect.py) 
 
 | Source (folder of the export) | System | Real customer | Documents | Pages ≈ | Full ingest ≈ |
 |---|---|---|---:|---:|---:|
-| [Archivos - Google Drive](../EMPRESAS/03%20Tulpwerk%20Software%20-%20Paises%20Bajos/DATOS/Archivos%20-%20Google%20Drive) | Google Drive | Google Drive | 89 | 221 | €22 |
-| [CRM - HubSpot](../EMPRESAS/03%20Tulpwerk%20Software%20-%20Paises%20Bajos/DATOS/CRM%20-%20HubSpot) | HubSpot Sales and Service Hub | HubSpot | 6 | 135 | €14 |
-| [Cobros - Stripe](../EMPRESAS/03%20Tulpwerk%20Software%20-%20Paises%20Bajos/DATOS/Cobros%20-%20Stripe) | Stripe Billing | Upload | 226 | 365 | €36 |
-| [Contabilidad - Exact Online](../EMPRESAS/03%20Tulpwerk%20Software%20-%20Paises%20Bajos/DATOS/Contabilidad%20-%20Exact%20Online) | Exact Online | Upload | 15 | 198 | €20 |
+| [Archivos - Google Drive](../EMPRESAS/03%20Tulpwerk%20Software%20-%20Paises%20Bajos/DATOS/Archivos%20-%20Google%20Drive) | Google Drive | Google Drive | 89 | 214 | €21 |
+| [CRM - HubSpot](../EMPRESAS/03%20Tulpwerk%20Software%20-%20Paises%20Bajos/DATOS/CRM%20-%20HubSpot) | HubSpot Sales and Service Hub | HubSpot | 6 | 11 | €1.10 |
+| [Cobros - Stripe](../EMPRESAS/03%20Tulpwerk%20Software%20-%20Paises%20Bajos/DATOS/Cobros%20-%20Stripe) | Stripe Billing | Upload | 226 | 232 | €23 |
+| [Contabilidad - Exact Online](../EMPRESAS/03%20Tulpwerk%20Software%20-%20Paises%20Bajos/DATOS/Contabilidad%20-%20Exact%20Online) | Exact Online | Upload | 15 | 25 | €2.50 |
 | [Contratos - DocuSign](../EMPRESAS/03%20Tulpwerk%20Software%20-%20Paises%20Bajos/DATOS/Contratos%20-%20DocuSign) | DocuSign | Upload | 471 | 1,449 | €145 |
-| [Correo - Gmail](../EMPRESAS/03%20Tulpwerk%20Software%20-%20Paises%20Bajos/DATOS/Correo%20-%20Gmail) | Google Workspace | Gmail | 457 | 672 | €67 |
-| [Llamadas de venta - Zoom](../EMPRESAS/03%20Tulpwerk%20Software%20-%20Paises%20Bajos/DATOS/Llamadas%20de%20venta%20-%20Zoom) | Zoom cloud recordings | Upload | 34 | 192 | €19 |
-| [Mensajería - Slack](../EMPRESAS/03%20Tulpwerk%20Software%20-%20Paises%20Bajos/DATOS/Mensajer%C3%ADa%20-%20Slack) | Slack (Business+) | Slack | 1,203 | 6,842 | €684 |
-| **All** | | | **2,501** | **10,074** | **€1,007** |
+| [Correo - Gmail](../EMPRESAS/03%20Tulpwerk%20Software%20-%20Paises%20Bajos/DATOS/Correo%20-%20Gmail) | Google Workspace | Gmail | 457 | 670 | €67 |
+| [Llamadas de venta - Zoom](../EMPRESAS/03%20Tulpwerk%20Software%20-%20Paises%20Bajos/DATOS/Llamadas%20de%20venta%20-%20Zoom) | Zoom cloud recordings | Upload | 34 | 34 | €3.40 |
+| [Mensajería - Slack](../EMPRESAS/03%20Tulpwerk%20Software%20-%20Paises%20Bajos/DATOS/Mensajer%C3%ADa%20-%20Slack) | Slack (Business+) | Slack | 1,203 | 1,225 | €122 |
+| **All** | | | **2,501** | **3,860** | **€386** |
 
 Notes:
 
@@ -51,21 +51,21 @@ python3 onboarding/scripts/connect.py --company 03 --cheapest
 
 ## 3. Start small
 
-Ingesting everything costs about **€1,007** at real-time rates (€504 in batch), by the estimate in the guide. Start with the cheapest questions (`--cheapest`). Permission questions are left out here and in `--first`: they only count when asked logged in as that person (see the guide).
+Ingesting everything costs about **€386** at real-time rates (€193 in batch), by the estimate in the guide. Start with the cheapest questions (`--cheapest`). Permission questions are left out here and in `--first`: they only count when asked logged in as that person (see the guide).
 
 | Question | Needs | Pages ≈ | Cost ≈ |
 |---|---|---:|---:|
-| [Q10](#q10) · Sample question | Contabilidad - Exact Online | 198 | €20 |
-| [Q14](#q14) · Sample question | Contabilidad - Exact Online | 198 | €20 |
-| [Q05](#q05) · Sample question | Cobros - Stripe | 365 | €36 |
+| [Q10](#q10) · Sample question | Contabilidad - Exact Online | 25 | €2.50 |
+| [Q14](#q14) · Sample question | Contabilidad - Exact Online | 25 | €2.50 |
+| [Q05](#q05) · Sample question | Cobros - Stripe | 232 | €23 |
 
 Then the questions each persona asks first, their wow moment (`--first`):
 
 | Question | Needs | Pages ≈ | Cost ≈ |
 |---|---|---:|---:|
-| [Q01](#q01) · Sample question | CRM - HubSpot, Cobros - Stripe, Contabilidad - Exact Online | 698 | €70 |
-| [Q02](#q02) · Persona C — Milan van Dijk | Archivos - Google Drive, Cobros - Stripe, Contratos - DocuSign | 2,035 | €204 |
-| [Q03](#q03) · Persona B — Eva Meijer | CRM - HubSpot, Cobros - Stripe, Contratos - DocuSign | 1,949 | €195 |
+| [Q01](#q01) · Sample question | CRM - HubSpot, Cobros - Stripe, Contabilidad - Exact Online | 268 | €27 |
+| [Q02](#q02) · Persona C — Milan van Dijk | Archivos - Google Drive, Cobros - Stripe, Contratos - DocuSign | 1,895 | €190 |
+| [Q03](#q03) · Persona B — Eva Meijer | CRM - HubSpot, Cobros - Stripe, Contratos - DocuSign | 1,692 | €169 |
 
 Cheaper still: `--batch` halves the price (results within 48 hours), `--since 2026-11-01` sends mail from that day on only, and `--question Q07` connects just what one question needs.
 
@@ -90,7 +90,7 @@ Caveats: Kuipers did pay, but into Tulpwerk's bank account on 04/08 (visible onl
 
 **Where it is.** CRM - HubSpot: deals (pipeline Renewals); Cobros - Stripe: invoices/charges; Contabilidad - Exact Online: bank journal (for Kuipers)
 
-**Sources to connect.** CRM - HubSpot, Cobros - Stripe, Contabilidad - Exact Online (≈ 698 pages, €70)
+**Sources to connect.** CRM - HubSpot, Cobros - Stripe, Contabilidad - Exact Online (≈ 268 pages, €27)
 
 ### Q02
 
@@ -107,7 +107,7 @@ These do not count as "indexation not applied": Lindeboom (agreed price ramp, T2
 
 **Where it is.** Contratos - DocuSign: Abonnementsovereenkomst, article 8; Cobros - Stripe: invoices; `Archivos - Google Drive/Financiën/Indexatie 2026.xlsx`
 
-**Sources to connect.** Archivos - Google Drive, Cobros - Stripe, Contratos - DocuSign (≈ 2,035 pages, €204)
+**Sources to connect.** Archivos - Google Drive, Cobros - Stripe, Contratos - DocuSign (≈ 1,895 pages, €190)
 
 ### Q03
 
@@ -125,7 +125,7 @@ Trap: in HubSpot Wachtpost has a contract end date of 31/03/2027 (outside the wi
 
 **Where it is.** CRM - HubSpot: tickets and deals; Contratos - DocuSign; Cobros - Stripe: invoices
 
-**Sources to connect.** CRM - HubSpot, Cobros - Stripe, Contratos - DocuSign (≈ 1,949 pages, €195)
+**Sources to connect.** CRM - HubSpot, Cobros - Stripe, Contratos - DocuSign (≈ 1,692 pages, €169)
 
 ### Q04
 
@@ -137,7 +137,7 @@ Trap: in HubSpot Wachtpost has a contract end date of 31/03/2027 (outside the wi
 
 **Where it is.** `_CONTROL/verdad/mrr_mensual.csv (ground-truth table, not a DATOS source)`; `Archivos - Google Drive/Financiën/MRR-overzicht 2026.xlsx (reflects what Stripe bills)`
 
-**Sources to connect.** Archivos - Google Drive, Cobros - Stripe (≈ 586 pages, €59)
+**Sources to connect.** Archivos - Google Drive, Cobros - Stripe (≈ 446 pages, €45)
 
 ### Q05
 
@@ -149,7 +149,7 @@ Trap: in HubSpot Wachtpost has a contract end date of 31/03/2027 (outside the wi
 
 **Where it is.** `Cobros - Stripe/invoices.csv`
 
-**Sources to connect.** Cobros - Stripe (≈ 365 pages, €36)
+**Sources to connect.** Cobros - Stripe (≈ 232 pages, €23)
 
 ### Q06
 
@@ -161,7 +161,7 @@ Trap: in HubSpot Wachtpost has a contract end date of 31/03/2027 (outside the wi
 
 **Where it is.** Correo - Gmail (eva.meijer@); Cobros - Stripe: charges
 
-**Sources to connect.** Cobros - Stripe, Correo - Gmail (≈ 1,037 pages, €104)
+**Sources to connect.** Cobros - Stripe, Correo - Gmail (≈ 902 pages, €90)
 
 ### Q07
 
@@ -173,7 +173,7 @@ Trap: in HubSpot Wachtpost has a contract end date of 31/03/2027 (outside the wi
 
 **Where it is.** Contratos - DocuSign: OF-2026-002; CRM - HubSpot: deals; Cobros - Stripe: invoices
 
-**Sources to connect.** CRM - HubSpot, Cobros - Stripe, Contratos - DocuSign (≈ 1,949 pages, €195)
+**Sources to connect.** CRM - HubSpot, Cobros - Stripe, Contratos - DocuSign (≈ 1,692 pages, €169)
 
 ### Q08
 
@@ -185,7 +185,7 @@ Trap: in HubSpot Wachtpost has a contract end date of 31/03/2027 (outside the wi
 
 **Where it is.** Cobros - Stripe: customers/invoices/refunds/credit_notes; Contabilidad - Exact Online: debtors and openstaande posten; Correo - Gmail (finance@)
 
-**Sources to connect.** Cobros - Stripe, Contabilidad - Exact Online, Correo - Gmail (≈ 1,235 pages, €124)
+**Sources to connect.** Cobros - Stripe, Contabilidad - Exact Online, Correo - Gmail (≈ 927 pages, €93)
 
 ### Q09
 
@@ -197,7 +197,7 @@ Trap: in HubSpot Wachtpost has a contract end date of 31/03/2027 (outside the wi
 
 **Where it is.** `Cobros - Stripe/invoices.csv`; `Contabilidad - Exact Online/Verkoopboek 2026.xlsx`
 
-**Sources to connect.** Cobros - Stripe, Contabilidad - Exact Online (≈ 563 pages, €56)
+**Sources to connect.** Cobros - Stripe, Contabilidad - Exact Online (≈ 257 pages, €26)
 
 ### Q10
 
@@ -209,7 +209,7 @@ Trap: in HubSpot Wachtpost has a contract end date of 31/03/2027 (outside the wi
 
 **Where it is.** `Contabilidad - Exact Online/Openstaande posten/Openstaande posten debiteuren 30-11-2026.xlsx`
 
-**Sources to connect.** Contabilidad - Exact Online (≈ 198 pages, €20)
+**Sources to connect.** Contabilidad - Exact Online (≈ 25 pages, €2.50)
 
 ### Q11
 
@@ -224,7 +224,7 @@ Trap: in HubSpot Wachtpost has a contract end date of 31/03/2027 (outside the wi
 
 **Where it is.** Contratos - DocuSign: Order Forms; Cobros - Stripe: subscriptions/invoices
 
-**Sources to connect.** Cobros - Stripe, Contratos - DocuSign (≈ 1,814 pages, €181)
+**Sources to connect.** Cobros - Stripe, Contratos - DocuSign (≈ 1,681 pages, €168)
 
 ### Q12
 
@@ -236,7 +236,7 @@ Trap: in HubSpot Wachtpost has a contract end date of 31/03/2027 (outside the wi
 
 **Where it is.** Cobros - Stripe: invoices; Contabilidad - Exact Online: grootboekmutaties (dagboek 20); Correo - Gmail (finance@); Mensajería - Slack: DM Ruben–Sophie
 
-**Sources to connect.** Cobros - Stripe, Contabilidad - Exact Online, Correo - Gmail, Mensajería - Slack (≈ 8,077 pages, €808)
+**Sources to connect.** Cobros - Stripe, Contabilidad - Exact Online, Correo - Gmail, Mensajería - Slack (≈ 2,152 pages, €215)
 
 ### Q13
 
@@ -248,7 +248,7 @@ Trap: in HubSpot Wachtpost has a contract end date of 31/03/2027 (outside the wi
 
 **Where it is.** Contratos - DocuSign (certificate of the declined envelope); Correo - Gmail (milan.vandijk@); Llamadas de venta - Zoom: kick-off
 
-**Sources to connect.** Contratos - DocuSign, Correo - Gmail, Llamadas de venta - Zoom (≈ 2,313 pages, €231)
+**Sources to connect.** Contratos - DocuSign, Correo - Gmail, Llamadas de venta - Zoom (≈ 2,153 pages, €215)
 
 ### Q14
 
@@ -260,7 +260,7 @@ Trap: in HubSpot Wachtpost has a contract end date of 31/03/2027 (outside the wi
 
 **Where it is.** `Contabilidad - Exact Online/Btw/Btw-aangifte 2026 Q3.pdf`; Contabilidad - Exact Online/Btw: ICP
 
-**Sources to connect.** Contabilidad - Exact Online (≈ 198 pages, €20)
+**Sources to connect.** Contabilidad - Exact Online (≈ 25 pages, €2.50)
 
 ### Q15
 
@@ -272,7 +272,7 @@ Trap: in HubSpot Wachtpost has a contract end date of 31/03/2027 (outside the wi
 
 **Where it is.** Contratos - DocuSign: Order Form; Cobros - Stripe: invoice; Correo - Gmail (milan@)
 
-**Sources to connect.** Cobros - Stripe, Contratos - DocuSign, Correo - Gmail (≈ 2,486 pages, €249)
+**Sources to connect.** Cobros - Stripe, Contratos - DocuSign, Correo - Gmail (≈ 2,351 pages, €235)
 
 ### Q16
 
@@ -284,7 +284,7 @@ Trap: in HubSpot Wachtpost has a contract end date of 31/03/2027 (outside the wi
 
 **Where it is.** Correo - Gmail (lotte@); Mensajería - Slack: DM; Llamadas de venta - Zoom; Cobros - Stripe: invoices
 
-**Sources to connect.** Cobros - Stripe, Correo - Gmail, Llamadas de venta - Zoom, Mensajería - Slack (≈ 8,071 pages, €807)
+**Sources to connect.** Cobros - Stripe, Correo - Gmail, Llamadas de venta - Zoom, Mensajería - Slack (≈ 2,161 pages, €216)
 
 ### Q17
 
@@ -296,7 +296,7 @@ Trap: in HubSpot Wachtpost has a contract end date of 31/03/2027 (outside the wi
 
 **Where it is.** Contratos - DocuSign/2023: Orderformulier OF-2023-012 Wachtpost Beveiliging.pdf (2023 envelope); CRM - HubSpot: companies/deals; Correo - Gmail (eva@)
 
-**Sources to connect.** CRM - HubSpot, Contratos - DocuSign, Correo - Gmail (≈ 2,256 pages, €226)
+**Sources to connect.** CRM - HubSpot, Contratos - DocuSign, Correo - Gmail (≈ 2,130 pages, €213)
 
 ### Q18
 
@@ -308,7 +308,7 @@ Trap: in HubSpot Wachtpost has a contract end date of 31/03/2027 (outside the wi
 
 **Where it is.** Correo - Gmail (milan@): letter of 26/08; Contratos - DocuSign; CRM - HubSpot; Cobros - Stripe
 
-**Sources to connect.** CRM - HubSpot, Cobros - Stripe, Contratos - DocuSign, Correo - Gmail (≈ 2,621 pages, €262)
+**Sources to connect.** CRM - HubSpot, Cobros - Stripe, Contratos - DocuSign, Correo - Gmail (≈ 2,362 pages, €236)
 
 ### Q19
 
@@ -320,7 +320,7 @@ Trap: in HubSpot Wachtpost has a contract end date of 31/03/2027 (outside the wi
 
 **Where it is.** Cobros - Stripe: subscriptions (three subscriptions); CRM - HubSpot: companies; Contabilidad - Exact Online: debiteuren
 
-**Sources to connect.** CRM - HubSpot, Cobros - Stripe, Contabilidad - Exact Online (≈ 698 pages, €70)
+**Sources to connect.** CRM - HubSpot, Cobros - Stripe, Contabilidad - Exact Online (≈ 268 pages, €27)
 
 ### Q20
 
@@ -332,7 +332,7 @@ Trap: in HubSpot Wachtpost has a contract end date of 31/03/2027 (outside the wi
 
 **Where it is.** CRM - HubSpot: deals; Cobros - Stripe: subscriptions
 
-**Sources to connect.** CRM - HubSpot, Cobros - Stripe (≈ 500 pages, €50)
+**Sources to connect.** CRM - HubSpot, Cobros - Stripe (≈ 243 pages, €24)
 
 ### Q21
 
@@ -344,7 +344,7 @@ Trap: in HubSpot Wachtpost has a contract end date of 31/03/2027 (outside the wi
 
 **Where it is.** Cobros - Stripe: invoices; Correo - Gmail (finance@)
 
-**Sources to connect.** Cobros - Stripe, Correo - Gmail (≈ 1,037 pages, €104)
+**Sources to connect.** Cobros - Stripe, Correo - Gmail (≈ 902 pages, €90)
 
 ### Q22
 
@@ -356,7 +356,7 @@ Trap: in HubSpot Wachtpost has a contract end date of 31/03/2027 (outside the wi
 
 **Where it is.** Cobros - Stripe: invoices; Contratos - DocuSign: Order Form; CRM - HubSpot: deals; Mensajería - Slack: #finance-ops
 
-**Sources to connect.** CRM - HubSpot, Cobros - Stripe, Contratos - DocuSign, Mensajería - Slack (≈ 8,791 pages, €879)
+**Sources to connect.** CRM - HubSpot, Cobros - Stripe, Contratos - DocuSign, Mensajería - Slack (≈ 2,917 pages, €292)
 
 ### Q23
 
@@ -368,7 +368,7 @@ Trap: in HubSpot Wachtpost has a contract end date of 31/03/2027 (outside the wi
 
 **Where it is.** `Archivos - Google Drive/HR`; `Archivos - Google Drive/Bestuur`; Mensajería - Slack: DMs; Org chart (organigrama)
 
-**Sources to connect.** Archivos - Google Drive, Mensajería - Slack (≈ 7,063 pages, €706)
+**Sources to connect.** Archivos - Google Drive, Mensajería - Slack (≈ 1,439 pages, €144)
 
 ### Q24
 
@@ -380,7 +380,7 @@ Trap: in HubSpot Wachtpost has a contract end date of 31/03/2027 (outside the wi
 
 **Where it is.** `Cobros - Stripe/payouts.csv`; Cobros - Stripe: itemised balance; Contabilidad - Exact Online: journal 20 (diario 20)
 
-**Sources to connect.** Cobros - Stripe, Contabilidad - Exact Online (≈ 563 pages, €56)
+**Sources to connect.** Cobros - Stripe, Contabilidad - Exact Online (≈ 257 pages, €26)
 
 ### Q25
 
@@ -392,4 +392,4 @@ Trap: in HubSpot Wachtpost has a contract end date of 31/03/2027 (outside the wi
 
 **Where it is.** Cobros - Stripe: invoices/charges; Contabilidad - Exact Online: openstaande posten; Correo - Gmail (finance@): bankruptcy trustee
 
-**Sources to connect.** Cobros - Stripe, Contabilidad - Exact Online, Correo - Gmail (≈ 1,235 pages, €124)
+**Sources to connect.** Cobros - Stripe, Contabilidad - Exact Online, Correo - Gmail (≈ 927 pages, €93)

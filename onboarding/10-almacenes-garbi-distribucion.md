@@ -27,23 +27,23 @@ Nothing real stands behind these systems, so [`connect.py`](scripts/connect.py) 
 
 | Source (folder of the export) | System | Real customer | Documents | Pages ≈ | Full ingest ≈ |
 |---|---|---|---:|---:|---:|
-| [Banco y TPV](../EMPRESAS/10%20Almacenes%20Garbi%20Distribucion%20-%20Espana/DATOS/Banco%20y%20TPV) | Banc Mediterrani d'Empreses (fictional) | Upload | 19 | 89 | €8.90 |
-| [Contabilidad - Holded](../EMPRESAS/10%20Almacenes%20Garbi%20Distribucion%20-%20Espana/DATOS/Contabilidad%20-%20Holded) | Holded | Upload | 8 | 1,059 | €106 |
-| [Correo - Gmail](../EMPRESAS/10%20Almacenes%20Garbi%20Distribucion%20-%20Espana/DATOS/Correo%20-%20Gmail) | Google Workspace | Gmail | 2,749 | 4,548 | €455 |
-| [Facturacion - Verifactu](../EMPRESAS/10%20Almacenes%20Garbi%20Distribucion%20-%20Espana/DATOS/Facturacion%20-%20Verifactu) | Holded (Verifactu-compliant invoicing system) | Upload | 1,225 | 6,667 | €667 |
-| [Marketplace - Amazon](../EMPRESAS/10%20Almacenes%20Garbi%20Distribucion%20-%20Espana/DATOS/Marketplace%20-%20Amazon) | Amazon Seller Central | Upload | 95 | 1,707 | €171 |
-| [Tienda - PrestaShop](../EMPRESAS/10%20Almacenes%20Garbi%20Distribucion%20-%20Espana/DATOS/Tienda%20-%20PrestaShop) | PrestaShop 8 (B2B shop) | Upload | 903 | 3,137 | €314 |
-| [Transportistas](../EMPRESAS/10%20Almacenes%20Garbi%20Distribucion%20-%20Espana/DATOS/Transportistas) | Each carrier's customer portal | Upload | 650 | 6,876 | €688 |
-| **All** | | | **5,649** | **24,083** | **€2,408** |
+| [Banco y TPV](../EMPRESAS/10%20Almacenes%20Garbi%20Distribucion%20-%20Espana/DATOS/Banco%20y%20TPV) | Banc Mediterrani d'Empreses (fictional) | Upload | 19 | 38 | €3.80 |
+| [Contabilidad - Holded](../EMPRESAS/10%20Almacenes%20Garbi%20Distribucion%20-%20Espana/DATOS/Contabilidad%20-%20Holded) | Holded | Upload | 8 | 68 | €6.80 |
+| [Correo - Gmail](../EMPRESAS/10%20Almacenes%20Garbi%20Distribucion%20-%20Espana/DATOS/Correo%20-%20Gmail) | Google Workspace | Gmail | 2,749 | 4,399 | €440 |
+| [Facturacion - Verifactu](../EMPRESAS/10%20Almacenes%20Garbi%20Distribucion%20-%20Espana/DATOS/Facturacion%20-%20Verifactu) | Holded (Verifactu-compliant invoicing system) | Upload | 1,225 | 1,798 | €180 |
+| [Marketplace - Amazon](../EMPRESAS/10%20Almacenes%20Garbi%20Distribucion%20-%20Espana/DATOS/Marketplace%20-%20Amazon) | Amazon Seller Central | Upload | 95 | 181 | €18 |
+| [Tienda - PrestaShop](../EMPRESAS/10%20Almacenes%20Garbi%20Distribucion%20-%20Espana/DATOS/Tienda%20-%20PrestaShop) | PrestaShop 8 (B2B shop) | Upload | 903 | 1,184 | €118 |
+| [Transportistas](../EMPRESAS/10%20Almacenes%20Garbi%20Distribucion%20-%20Espana/DATOS/Transportistas) | Each carrier's customer portal | Upload | 650 | 6,727 | €673 |
+| **All** | | | **5,649** | **14,395** | **€1,440** |
 
 Notes:
 
 - **Banco y TPV**: 6 files (.vtt, .ofx, .n43, .se) go in as text.
-- **Big table**: `Facturas de venta 2026-06 a 2026-11.xlsx` in Contabilidad - Holded has 6,438 rows (≈ 302 pages, €30).
-- **Big table**: `Libro diario 2026-06 a 2026-11.xlsx` in Contabilidad - Holded has 22,202 rows (≈ 700 pages, €70).
+- **Big table**: `Facturas de venta 2026-06 a 2026-11.xlsx` in Contabilidad - Holded has 6,438 rows (≈ 19 pages, €1.90).
+- **Big table**: `Libro diario 2026-06 a 2026-11.xlsx` in Contabilidad - Holded has 22,202 rows (≈ 42 pages, €4.20).
 - **Correo - Gmail**: 2,749 messages from 4 mailboxes (administracion@almacenesgarbi.com, atencioncliente@almacenesgarbi.com, compras@almacenesgarbi.com, pedidos@almacenesgarbi.com); 2,749 messages come out of Google Takeout .mbox files as .eml; 86 copies of a message already sent are left out.
-- **Big table**: `Registro de facturacion/Libro registro facturas expedidas 2026 (junio-noviembre).xlsx` in Facturacion - Verifactu has 6,438 rows (≈ 388 pages, €39).
-- **Big table**: `Exportaciones/ps_order_detail_2026-12-07.csv` in Tienda - PrestaShop has 20,347 rows (≈ 1,866 pages, €187).
+- **Big table**: `Registro de facturacion/Libro registro facturas expedidas 2026 (junio-noviembre).xlsx` in Facturacion - Verifactu has 6,438 rows (≈ 24 pages, €2.40).
+- **Big table**: `Exportaciones/ps_order_detail_2026-12-07.csv` in Tienda - PrestaShop has 20,347 rows (≈ 112 pages, €11).
 
 From the repository root. For now these only show the plan and the cost: nothing is uploaded until the team agrees, and then `--upload` sends it (see the [guide](README.md)).
 
@@ -54,21 +54,21 @@ python3 onboarding/scripts/connect.py --company 10 --cheapest
 
 ## 3. Start small
 
-Ingesting everything costs about **€2,408** at real-time rates (€1,204 in batch), by the estimate in the guide. Start with the cheapest questions (`--cheapest`). Permission questions are left out here and in `--first`: they only count when asked logged in as that person (see the guide).
+Ingesting everything costs about **€1,440** at real-time rates (€720 in batch), by the estimate in the guide. Start with the cheapest questions (`--cheapest`). Permission questions are left out here and in `--first`: they only count when asked logged in as that person (see the guide).
 
 | Question | Needs | Pages ≈ | Cost ≈ |
 |---|---|---:|---:|
-| [Q18](#q18) · Sample question | Banco y TPV | 89 | €8.90 |
-| [Q09](#q09) · Sample question | Contabilidad - Holded | 1,059 | €106 |
-| [Q14](#q14) · Sample question | Contabilidad - Holded | 1,059 | €106 |
+| [Q18](#q18) · Sample question | Banco y TPV | 38 | €3.80 |
+| [Q09](#q09) · Sample question | Contabilidad - Holded | 68 | €6.80 |
+| [Q14](#q14) · Sample question | Contabilidad - Holded | 68 | €6.80 |
 
 Then the questions each persona asks first, their wow moment (`--first`):
 
 | Question | Needs | Pages ≈ | Cost ≈ |
 |---|---|---:|---:|
-| [Q01](#q01) · Sample question | Facturacion - Verifactu, Marketplace - Amazon, Transportistas | 15,250 | €1,525 |
-| [Q03](#q03) · Persona B — Marc Roca | Marketplace - Amazon, Tienda - PrestaShop, Transportistas | 11,720 | €1,172 |
-| [Q04](#q04) · Persona C — Xavier Bosch | Contabilidad - Holded, Correo - Gmail, Facturacion - Verifactu | 12,274 | €1,227 |
+| [Q01](#q01) · Sample question | Facturacion - Verifactu, Marketplace - Amazon, Transportistas | 8,706 | €871 |
+| [Q03](#q03) · Persona B — Marc Roca | Marketplace - Amazon, Tienda - PrestaShop, Transportistas | 8,092 | €809 |
+| [Q04](#q04) · Persona C — Xavier Bosch | Contabilidad - Holded, Correo - Gmail, Facturacion - Verifactu | 6,265 | €626 |
 
 Cheaper still: `--batch` halves the price (results within 48 hours), `--since 2026-11-01` sends mail from that day on only, and `--question Q07` connects just what one question needs.
 
@@ -88,7 +88,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** Marketplace - Amazon: Informes de pedidos (order reports, status Cancelled); Transportistas: carrier manifests (Manifiestos) and carrier invoices; Marketplace - Amazon: Liquidaciones (settlements); Facturacion - Verifactu: Verifactu registry (Registro de facturacion)
 
-**Sources to connect.** Facturacion - Verifactu, Marketplace - Amazon, Transportistas (≈ 15,250 pages, €1,525)
+**Sources to connect.** Facturacion - Verifactu, Marketplace - Amazon, Transportistas (≈ 8,706 pages, €871)
 
 ### Q02
 
@@ -100,7 +100,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** Marketplace - Amazon: Liquidaciones (Refund rows); Marketplace - Amazon: Devoluciones (returns report); Facturacion - Verifactu: Verifactu registry (no RS corrective invoice)
 
-**Sources to connect.** Facturacion - Verifactu, Marketplace - Amazon (≈ 8,374 pages, €837)
+**Sources to connect.** Facturacion - Verifactu, Marketplace - Amazon (≈ 1,979 pages, €198)
 
 ### Q03
 
@@ -112,7 +112,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** `Transportistas/*/Facturas + shipment detail`; Transportistas: manifests (Manifiestos); Tienda - PrestaShop: shipments; Marketplace - Amazon: shipments
 
-**Sources to connect.** Marketplace - Amazon, Tienda - PrestaShop, Transportistas (≈ 11,720 pages, €1,172)
+**Sources to connect.** Marketplace - Amazon, Tienda - PrestaShop, Transportistas (≈ 8,092 pages, €809)
 
 ### Q04
 
@@ -124,7 +124,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** Correo - Gmail: compras@ (price lists / tarifas); Facturacion - Verifactu: Recibidas (received invoices in Catalan); Contabilidad - Holded: purchase orders (Pedidos de compra 2026.xlsx)
 
-**Sources to connect.** Contabilidad - Holded, Correo - Gmail, Facturacion - Verifactu (≈ 12,274 pages, €1,227)
+**Sources to connect.** Contabilidad - Holded, Correo - Gmail, Facturacion - Verifactu (≈ 6,265 pages, €626)
 
 ### Q05
 
@@ -136,7 +136,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** Contabilidad - Holded: sales invoices (Facturas de venta 2026-06 a 2026-11.xlsx); Facturacion - Verifactu: Libro registro facturas expedidas
 
-**Sources to connect.** Contabilidad - Holded, Facturacion - Verifactu (≈ 7,726 pages, €773)
+**Sources to connect.** Contabilidad - Holded, Facturacion - Verifactu (≈ 1,866 pages, €187)
 
 ### Q06
 
@@ -148,7 +148,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** Banco y TPV: Extractos Norma 43; Marketplace - Amazon: Liquidaciones (settlements)
 
-**Sources to connect.** Banco y TPV, Marketplace - Amazon (≈ 1,796 pages, €180)
+**Sources to connect.** Banco y TPV, Marketplace - Amazon (≈ 219 pages, €22)
 
 ### Q07
 
@@ -160,7 +160,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** Banco y TPV: scanned TPV contract (TPV/Contrato TPV virtual firmado 2024.pdf); Banco y TPV: TPV settlements (Liquidacion TPV); Correo - Gmail: email thread H02 (administracion@)
 
-**Sources to connect.** Banco y TPV, Correo - Gmail (≈ 4,637 pages, €464)
+**Sources to connect.** Banco y TPV, Correo - Gmail (≈ 4,437 pages, €444)
 
 ### Q08
 
@@ -172,7 +172,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** Facturacion - Verifactu: issued invoices (Emitidas); Tienda - PrestaShop: ps_customer
 
-**Sources to connect.** Facturacion - Verifactu, Tienda - PrestaShop (≈ 9,804 pages, €980)
+**Sources to connect.** Facturacion - Verifactu, Tienda - PrestaShop (≈ 2,982 pages, €298)
 
 ### Q09
 
@@ -184,7 +184,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** Invoices; Contabilidad - Holded: contacts (Contactos.xlsx)
 
-**Sources to connect.** Contabilidad - Holded (≈ 1,059 pages, €106)
+**Sources to connect.** Contabilidad - Holded (≈ 68 pages, €6.80)
 
 ### Q10
 
@@ -196,7 +196,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** Tienda - PrestaShop: ps_orders vs Facturacion - Verifactu; Tienda - PrestaShop: Albaranes (delivery slip); Correo - Gmail: email thread H07
 
-**Sources to connect.** Correo - Gmail, Facturacion - Verifactu, Tienda - PrestaShop (≈ 14,352 pages, €1,435)
+**Sources to connect.** Correo - Gmail, Facturacion - Verifactu, Tienda - PrestaShop (≈ 7,381 pages, €738)
 
 ### Q11
 
@@ -208,7 +208,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** Facturacion - Verifactu; Contabilidad - Holded; Correo - Gmail: email thread H04
 
-**Sources to connect.** Contabilidad - Holded, Correo - Gmail, Facturacion - Verifactu (≈ 12,274 pages, €1,227)
+**Sources to connect.** Contabilidad - Holded, Correo - Gmail, Facturacion - Verifactu (≈ 6,265 pages, €626)
 
 ### Q12
 
@@ -220,7 +220,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** Contabilidad - Holded: sales invoices (Facturas de venta); Banco y TPV: Norma 43
 
-**Sources to connect.** Banco y TPV, Contabilidad - Holded (≈ 1,148 pages, €115)
+**Sources to connect.** Banco y TPV, Contabilidad - Holded (≈ 106 pages, €11)
 
 **Trap.** `trampas_web_cobros_tpv.md B-DOBLE`
 
@@ -234,7 +234,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** Contabilidad - Holded; Banco y TPV: bank statements; Correo - Gmail: payment reminders in administracion@
 
-**Sources to connect.** Banco y TPV, Contabilidad - Holded, Correo - Gmail (≈ 5,696 pages, €570)
+**Sources to connect.** Banco y TPV, Contabilidad - Holded, Correo - Gmail (≈ 4,505 pages, €450)
 
 ### Q14
 
@@ -246,7 +246,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** `Contabilidad - Holded/Impuestos`
 
-**Sources to connect.** Contabilidad - Holded (≈ 1,059 pages, €106)
+**Sources to connect.** Contabilidad - Holded (≈ 68 pages, €6.80)
 
 ### Q15
 
@@ -258,7 +258,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** Correo - Gmail: compras@ (RECORDATORI, i.e. reminder); Contabilidad - Holded: purchases (compras); Banco y TPV: Norma 43
 
-**Sources to connect.** Banco y TPV, Contabilidad - Holded, Correo - Gmail (≈ 5,696 pages, €570)
+**Sources to connect.** Banco y TPV, Contabilidad - Holded, Correo - Gmail (≈ 4,505 pages, €450)
 
 ### Q16
 
@@ -270,7 +270,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** Facturacion - Verifactu: invoice in Catalan (Recibidas/Vidres del Maresme SL)
 
-**Sources to connect.** Facturacion - Verifactu (≈ 6,667 pages, €667)
+**Sources to connect.** Facturacion - Verifactu (≈ 1,798 pages, €180)
 
 ### Q17
 
@@ -282,7 +282,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** Facturacion - Verifactu: received invoices (Recibidas); Contabilidad - Holded: purchases (compras)
 
-**Sources to connect.** Contabilidad - Holded, Facturacion - Verifactu (≈ 7,726 pages, €773)
+**Sources to connect.** Contabilidad - Holded, Facturacion - Verifactu (≈ 1,866 pages, €187)
 
 ### Q18
 
@@ -294,7 +294,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** Banco y TPV: November Norma 43 statement (record 33)
 
-**Sources to connect.** Banco y TPV (≈ 89 pages, €8.90)
+**Sources to connect.** Banco y TPV (≈ 38 pages, €3.80)
 
 ### Q19
 
@@ -306,7 +306,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** Facturacion - Verifactu: Libro registro facturas expedidas (book of issued invoices); Facturacion - Verifactu: registry XML
 
-**Sources to connect.** Facturacion - Verifactu (≈ 6,667 pages, €667)
+**Sources to connect.** Facturacion - Verifactu (≈ 1,798 pages, €180)
 
 ### Q20
 
@@ -318,7 +318,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** Tienda - PrestaShop: ps_orders
 
-**Sources to connect.** Tienda - PrestaShop (≈ 3,137 pages, €314)
+**Sources to connect.** Tienda - PrestaShop (≈ 1,184 pages, €118)
 
 ### Q21
 

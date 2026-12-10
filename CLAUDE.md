@@ -28,7 +28,7 @@ This repository holds ten fictional companies built to test Talonic (see `README
 4. **Connect, only once the team has agreed to upload.** The same command with `--upload`. Each folder of the export becomes a Talonic source with its name, and its files are uploaded into it. Run it again if it stops: it resumes.
 5. **Watch the ingest** with `talonic_ingest_queue_status`, or in the app (Sources); `connect.py` with the same choice and `--check` shows what Talonic made of each document. Ask questions once the documents are processed.
 
-To try every kind of file before a whole company, `connect.py --sample` plans 25 files of all ten companies (`onboarding/sample.json`, about €11). With `--upload` they go into a test workspace, never a company's, since they mix companies.
+To try every kind of file before a whole company, `connect.py --sample` plans 25 files of all ten companies (`onboarding/sample.json`, about €4). With `--upload` they go into a test workspace, never a company's, since they mix companies.
 
 ## Run the test questions ("run the questions of 05")
 

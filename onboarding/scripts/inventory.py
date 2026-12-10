@@ -5,13 +5,16 @@ Talonic charges ingestion per page (talonic_get_pricing: EUR 0.10 per page in re
 time, half in batch). This script counts what connecting each source with connect.py
 would send, so a tester can pick a small, cheap slice first.
 
-How pages are counted (an estimate, not Talonic's own rule):
+How pages are counted: the way Talonic counted them for the format sample of
+10 Dec 2026 (onboarding/results/sample-2026-12-10.md), not a rule Talonic publishes:
   PDF                    its real page count
-  Email                  1 page for the mail + the pages of each attachment (a message
-                         exported twice, as .eml and in a Takeout .mbox, counts once)
   JPG / JPEG             1 page
-  CSV, XLSX, XML, JSON,  extracted text / 3,000 characters (a dense printed page),
-  DOCX, VTT, TXT, OFX…   at least 1 per file
+  DOCX                   one page per 3,000 characters (Talonic reads it as a printed document)
+  CSV, XLSX, XML, JSON,  one page per 50,000 characters of text, at least 1 per file
+  VTT, TXT, OFX…         (Talonic counted 31,396 characters as 1 page and 77,473 as 2)
+  Email                  1 page for the mail, 1 for each message nested in it, and each
+                         attachment by its own rule (a message exported twice, as .eml and
+                         in a Takeout .mbox, counts once)
   Signed .p7m            the pages of the signed content (XML or PDF)
   OPUS (voice notes)     not sent, so not counted
 
@@ -35,7 +38,8 @@ from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[2]
 EMP = ROOT / "EMPRESAS"
-CHARS_PER_PAGE = 3000
+CHARS_PER_PAGE = 50000  # text and tables, as Talonic counted them
+PRINTED_CHARS_PER_PAGE = 3000  # DOCX, which Talonic reads as a printed document
 BIG_TABLE_ROWS = 5000
 
 csv.field_size_limit(sys.maxsize)
@@ -43,6 +47,10 @@ csv.field_size_limit(sys.maxsize)
 
 def text_pages(n_chars):
     return max(1, math.ceil(n_chars / CHARS_PER_PAGE))
+
+
+def printed_pages(n_chars):
+    return max(1, math.ceil(n_chars / PRINTED_CHARS_PER_PAGE))
 
 
 def pdf_pages(data):
@@ -101,7 +109,7 @@ def file_stats(name, data):
         rows, chars = csv_stats(data)
         return {"pages": text_pages(chars), "rows": rows, "chars": chars}
     if ext == "docx":
-        return {"pages": text_pages(docx_chars(data))}
+        return {"pages": printed_pages(docx_chars(data))}
     if ext == "eml":
         return eml_stats(data)
     if ext == "p7m":
@@ -118,9 +126,12 @@ SEEN_IDS = set()  # a mailbox exported twice (.eml and Takeout .mbox) is counted
 
 
 def msg_pages(msg):
-    """Pages of one email: 1 for the mail, plus the pages of each attachment."""
+    """Pages of one email: 1 for the mail and for each message nested in it, plus each attachment."""
     pages, attach = 1, 0
     for part in msg.walk():
+        if part is not msg and part.get_content_type() == "message/rfc822":
+            pages += 1
+            continue
         fn = part.get_filename()
         if not fn or part.is_multipart():
             continue

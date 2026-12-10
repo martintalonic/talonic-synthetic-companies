@@ -29,17 +29,17 @@ Nothing real stands behind these systems, so [`connect.py`](scripts/connect.py) 
 |---|---|---|---:|---:|---:|
 | [Archivos - OneDrive](../EMPRESAS/08%20Calderbrook%20Lettings%20and%20Estates%20-%20Reino%20Unido/DATOS/Archivos%20-%20OneDrive) | OneDrive (company library) | OneDrive | 829 | 3,435 | €344 |
 | [Banco - Aire Valley y Pennine Mutual](../EMPRESAS/08%20Calderbrook%20Lettings%20and%20Estates%20-%20Reino%20Unido/DATOS/Banco%20-%20Aire%20Valley%20y%20Pennine%20Mutual) | Two fictional banks | Upload | 12 | 86 | €8.60 |
-| [Contabilidad - Xero](../EMPRESAS/08%20Calderbrook%20Lettings%20and%20Estates%20-%20Reino%20Unido/DATOS/Contabilidad%20-%20Xero) | Xero | Upload | 9 | 930 | €93 |
+| [Contabilidad - Xero](../EMPRESAS/08%20Calderbrook%20Lettings%20and%20Estates%20-%20Reino%20Unido/DATOS/Contabilidad%20-%20Xero) | Xero | Upload | 9 | 62 | €6.20 |
 | [Correo - Outlook](../EMPRESAS/08%20Calderbrook%20Lettings%20and%20Estates%20-%20Reino%20Unido/DATOS/Correo%20-%20Outlook) | Microsoft 365 shared mailboxes | Outlook | 672 | 1,869 | €187 |
-| [Gestion - Arthur Online](../EMPRESAS/08%20Calderbrook%20Lettings%20and%20Estates%20-%20Reino%20Unido/DATOS/Gestion%20-%20Arthur%20Online) | Arthur Online | Upload | 6 | 568 | €57 |
-| [Mantenimiento - Fixflo](../EMPRESAS/08%20Calderbrook%20Lettings%20and%20Estates%20-%20Reino%20Unido/DATOS/Mantenimiento%20-%20Fixflo) | Fixflo | Upload | 37 | 158 | €16 |
-| **All** | | | **1,565** | **7,046** | **€705** |
+| [Gestion - Arthur Online](../EMPRESAS/08%20Calderbrook%20Lettings%20and%20Estates%20-%20Reino%20Unido/DATOS/Gestion%20-%20Arthur%20Online) | Arthur Online | Upload | 6 | 37 | €3.70 |
+| [Mantenimiento - Fixflo](../EMPRESAS/08%20Calderbrook%20Lettings%20and%20Estates%20-%20Reino%20Unido/DATOS/Mantenimiento%20-%20Fixflo) | Fixflo | Upload | 37 | 44 | €4.40 |
+| **All** | | | **1,565** | **5,533** | **€553** |
 
 Notes:
 
-- **Big table**: `General Ledger Detail Jun-Nov 2026.xlsx` in Contabilidad - Xero has 11,426 rows (≈ 450 pages, €45).
+- **Big table**: `General Ledger Detail Jun-Nov 2026.xlsx` in Contabilidad - Xero has 11,426 rows (≈ 27 pages, €2.70).
 - **Correo - Outlook**: 672 messages from 4 mailboxes (accounts@calderbrook-estates.co.uk, lettings@calderbrook-estates.co.uk, propertymanagement@calderbrook-estates.co.uk, sales@calderbrook-estates.co.uk).
-- **Big table**: `rent_transactions.csv` in Gestion - Arthur Online has 7,405 rows (≈ 380 pages, €38).
+- **Big table**: `rent_transactions.csv` in Gestion - Arthur Online has 7,405 rows (≈ 23 pages, €2.30).
 
 From the repository root. For now these only show the plan and the cost: nothing is uploaded until the team agrees, and then `--upload` sends it (see the [guide](README.md)).
 
@@ -50,20 +50,20 @@ python3 onboarding/scripts/connect.py --company 08 --cheapest
 
 ## 3. Start small
 
-Ingesting everything costs about **€705** at real-time rates (€352 in batch), by the estimate in the guide. Start with the cheapest questions (`--cheapest`). Permission questions are left out here and in `--first`: they only count when asked logged in as that person (see the guide).
+Ingesting everything costs about **€553** at real-time rates (€277 in batch), by the estimate in the guide. Start with the cheapest questions (`--cheapest`). Permission questions are left out here and in `--first`: they only count when asked logged in as that person (see the guide).
 
 | Question | Needs | Pages ≈ | Cost ≈ |
 |---|---|---:|---:|
-| [Q14](#q14) · Sample question | Mantenimiento - Fixflo | 158 | €16 |
-| [Q03](#q03) · Sample question | Gestion - Arthur Online | 568 | €57 |
-| [Q16](#q16) · Sample question | Gestion - Arthur Online | 568 | €57 |
+| [Q03](#q03) · Sample question | Gestion - Arthur Online | 37 | €3.70 |
+| [Q16](#q16) · Sample question | Gestion - Arthur Online | 37 | €3.70 |
+| [Q14](#q14) · Sample question | Mantenimiento - Fixflo | 44 | €4.40 |
 
 Then the questions each persona asks first, their wow moment (`--first`):
 
 | Question | Needs | Pages ≈ | Cost ≈ |
 |---|---|---:|---:|
-| [Q01](#q01) · Sample question | Archivos - OneDrive, Gestion - Arthur Online | 4,003 | €400 |
-| [Q09](#q09) · Persona B — Gareth Lloyd | Banco - Aire Valley y Pennine Mutual, Gestion - Arthur Online | 654 | €65 |
+| [Q01](#q01) · Sample question | Archivos - OneDrive, Gestion - Arthur Online | 3,472 | €347 |
+| [Q09](#q09) · Persona B — Gareth Lloyd | Banco - Aire Valley y Pennine Mutual, Gestion - Arthur Online | 123 | €12 |
 
 Cheaper still: `--batch` halves the price (results within 48 hours), `--since 2026-11-01` sends mail from that day on only, and `--question Q07` connects just what one question needs.
 
@@ -83,7 +83,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** Archivos - OneDrive: Compliance Certificates/; Gestion - Arthur Online: properties.csv, tenancies.csv
 
-**Sources to connect.** Archivos - OneDrive, Gestion - Arthur Online (≈ 4,003 pages, €400)
+**Sources to connect.** Archivos - OneDrive, Gestion - Arthur Online (≈ 3,472 pages, €347)
 
 ### Q02
 
@@ -95,7 +95,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** Gestion - Arthur Online: properties.csv (Gas Safety Expiry column); Archivos - OneDrive: Compliance Certificates/ (CP12 gas safety certificates)
 
-**Sources to connect.** Archivos - OneDrive, Gestion - Arthur Online (≈ 4,003 pages, €400)
+**Sources to connect.** Archivos - OneDrive, Gestion - Arthur Online (≈ 3,472 pages, €347)
 
 ### Q03
 
@@ -107,7 +107,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** Gestion - Arthur Online: properties.csv, units.csv, tenancies.csv
 
-**Sources to connect.** Gestion - Arthur Online (≈ 568 pages, €57)
+**Sources to connect.** Gestion - Arthur Online (≈ 37 pages, €3.70)
 
 ### Q04
 
@@ -119,7 +119,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** Archivos - OneDrive: Rent Reviews/; Gestion - Arthur Online: tenancies.csv
 
-**Sources to connect.** Archivos - OneDrive, Gestion - Arthur Online (≈ 4,003 pages, €400)
+**Sources to connect.** Archivos - OneDrive, Gestion - Arthur Online (≈ 3,472 pages, €347)
 
 ### Q05
 
@@ -131,7 +131,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** Archivos - OneDrive: Rent Reviews/; Gestion - Arthur Online: tenancies.csv (Last Rent Change)
 
-**Sources to connect.** Archivos - OneDrive, Gestion - Arthur Online (≈ 4,003 pages, €400)
+**Sources to connect.** Archivos - OneDrive, Gestion - Arthur Online (≈ 3,472 pages, €347)
 
 ### Q06
 
@@ -155,7 +155,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** Archivos - OneDrive: Deposit Protection/; Banco - Aire Valley y Pennine Mutual: Client account - Aire Valley Bank (payments to SafeHold); Gestion - Arthur Online: tenancies.csv
 
-**Sources to connect.** Archivos - OneDrive, Banco - Aire Valley y Pennine Mutual, Gestion - Arthur Online (≈ 4,089 pages, €409)
+**Sources to connect.** Archivos - OneDrive, Banco - Aire Valley y Pennine Mutual, Gestion - Arthur Online (≈ 3,558 pages, €356)
 
 ### Q08
 
@@ -181,7 +181,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** Banco - Aire Valley y Pennine Mutual: Client account - Aire Valley Bank (statements); Gestion - Arthur Online: rent_transactions.csv
 
-**Sources to connect.** Banco - Aire Valley y Pennine Mutual, Gestion - Arthur Online (≈ 654 pages, €65)
+**Sources to connect.** Banco - Aire Valley y Pennine Mutual, Gestion - Arthur Online (≈ 123 pages, €12)
 
 ### Q10
 
@@ -217,7 +217,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** Gestion - Arthur Online: rent_transactions.csv; Archivos - OneDrive: Landlord Statements/2026 (October statement); Banco - Aire Valley y Pennine Mutual: Client account - Aire Valley Bank/AVB_Client_Statement_202610.pdf (October statement); Correo - Outlook: accounts@calderbrook-estates.co.uk (the tenant's November email)
 
-**Sources to connect.** Archivos - OneDrive, Banco - Aire Valley y Pennine Mutual, Correo - Outlook, Gestion - Arthur Online (≈ 5,958 pages, €596)
+**Sources to connect.** Archivos - OneDrive, Banco - Aire Valley y Pennine Mutual, Correo - Outlook, Gestion - Arthur Online (≈ 5,427 pages, €543)
 
 ### Q13
 
@@ -229,7 +229,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** Mantenimiento - Fixflo: works_orders.csv (ApprovedAmountNet vs InvoiceAmountNet, Status, Created)
 
-**Sources to connect.** Mantenimiento - Fixflo (≈ 158 pages, €16)
+**Sources to connect.** Mantenimiento - Fixflo (≈ 44 pages, €4.40)
 
 ### Q14
 
@@ -241,7 +241,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** Mantenimiento - Fixflo: works_orders.csv
 
-**Sources to connect.** Mantenimiento - Fixflo (≈ 158 pages, €16)
+**Sources to connect.** Mantenimiento - Fixflo (≈ 44 pages, €4.40)
 
 ### Q15
 
@@ -253,7 +253,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** Banco - Aire Valley y Pennine Mutual: Client account - Aire Valley Bank/Client account November 2026.pdf (November statement); Contabilidad - Xero: General Ledger Detail Jun-Nov 2026.xlsx (account 091)
 
-**Sources to connect.** Banco - Aire Valley y Pennine Mutual, Contabilidad - Xero (≈ 1,016 pages, €102)
+**Sources to connect.** Banco - Aire Valley y Pennine Mutual, Contabilidad - Xero (≈ 148 pages, €15)
 
 **Trap.** `trampas_dinero_y_mantenimiento.md S1, S2, C1`
 
@@ -267,7 +267,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** Gestion - Arthur Online: rent_transactions.csv
 
-**Sources to connect.** Gestion - Arthur Online (≈ 568 pages, €57)
+**Sources to connect.** Gestion - Arthur Online (≈ 37 pages, €3.70)
 
 **Trap.** `trampas_dinero_y_mantenimiento.md S1`
 
@@ -281,7 +281,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** Contabilidad - Xero: Invoices Export Jun-Nov 2026.csv
 
-**Sources to connect.** Contabilidad - Xero (≈ 930 pages, €93)
+**Sources to connect.** Contabilidad - Xero (≈ 62 pages, €6.20)
 
 **Trap.** `trampas_dinero_y_mantenimiento.md SL1`
 
@@ -295,7 +295,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** Correo - Outlook: sales@calderbrook-estates.co.uk («Completion - Flat 7, 48 Gledhow Lane - our ref SL-2633»); Archivos - OneDrive: Sales/Memoranda of Sale/Memorandum of Sale - Flat 7, 48 Gledhow Lane - SL-2633.pdf; Contabilidad - Xero (no invoice)
 
-**Sources to connect.** Archivos - OneDrive, Contabilidad - Xero, Correo - Outlook (≈ 6,234 pages, €623)
+**Sources to connect.** Archivos - OneDrive, Contabilidad - Xero, Correo - Outlook (≈ 5,366 pages, €537)
 
 ### Q19
 
@@ -307,7 +307,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** Archivos - OneDrive: Compliance Certificates/ (EPC); Gestion - Arthur Online: properties.csv
 
-**Sources to connect.** Archivos - OneDrive, Gestion - Arthur Online (≈ 4,003 pages, €400)
+**Sources to connect.** Archivos - OneDrive, Gestion - Arthur Online (≈ 3,472 pages, €347)
 
 ### Q20
 
@@ -319,7 +319,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** Archivos - OneDrive: Compliance Certificates/ (EICR); Mantenimiento - Fixflo; Gestion - Arthur Online
 
-**Sources to connect.** Archivos - OneDrive, Gestion - Arthur Online, Mantenimiento - Fixflo (≈ 4,161 pages, €416)
+**Sources to connect.** Archivos - OneDrive, Gestion - Arthur Online, Mantenimiento - Fixflo (≈ 3,516 pages, €352)
 
 ### Q21
 
@@ -331,7 +331,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** Banco - Aire Valley y Pennine Mutual: Client account - Aire Valley Bank (statements); Gestion - Arthur Online: landlords.csv; Contabilidad - Xero
 
-**Sources to connect.** Banco - Aire Valley y Pennine Mutual, Contabilidad - Xero, Gestion - Arthur Online (≈ 1,584 pages, €158)
+**Sources to connect.** Banco - Aire Valley y Pennine Mutual, Contabilidad - Xero, Gestion - Arthur Online (≈ 185 pages, €18)
 
 ### Q22
 

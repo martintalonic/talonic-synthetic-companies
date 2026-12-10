@@ -28,7 +28,7 @@ The **[onboarding kit](onboarding/README.md)** turns each company into a test cu
 
 - **One card per company** (`onboarding/NN-<name>.md`): who signs up, the sources and what ingesting them costs, the questions to start with, and the test questions with their expected answers, in English (232 in all).
 - **[`connect.py`](onboarding/scripts/connect.py)** connects a company: each folder of its export becomes a source in its Talonic workspace, and the files are uploaded into it through Talonic's API. For now it only shows the plan and the cost: nothing is uploaded until the team agrees.
-- **Cost before connecting:** ingesting everything would be about 85,000 pages (≈ €8,500), so each card names the cheapest questions to start with, most of them under €50.
+- **Cost before connecting:** ingesting everything would be about 53,400 pages (≈ €5,340, counted the way Talonic counts them), so each card names the cheapest questions to start with, most of them under €50.
 - **[`CLAUDE.md`](CLAUDE.md)** lets Claude Code do the setup and run the questions through Talonic's MCP.
 
 The repository is public, so tools and agents can read it directly (for example through GitHub's MCP server).

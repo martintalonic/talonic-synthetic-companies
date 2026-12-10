@@ -28,13 +28,13 @@ Nothing real stands behind these systems, so [`connect.py`](scripts/connect.py) 
 | Source (folder of the export) | System | Real customer | Documents | Pages ≈ | Full ingest ≈ |
 |---|---|---|---:|---:|---:|
 | [Archivos - SharePoint](../EMPRESAS/04%20Delorme%20Vasseur%20Conseil%20-%20Francia/DATOS/Archivos%20-%20SharePoint) | SharePoint | SharePoint | 144 | 819 | €82 |
-| [Contabilidad - Pennylane](../EMPRESAS/04%20Delorme%20Vasseur%20Conseil%20-%20Francia/DATOS/Contabilidad%20-%20Pennylane) | Pennylane | Upload | 5 | 111 | €11 |
+| [Contabilidad - Pennylane](../EMPRESAS/04%20Delorme%20Vasseur%20Conseil%20-%20Francia/DATOS/Contabilidad%20-%20Pennylane) | Pennylane | Upload | 5 | 10 | €1.00 |
 | [Correo - Outlook](../EMPRESAS/04%20Delorme%20Vasseur%20Conseil%20-%20Francia/DATOS/Correo%20-%20Outlook) | Microsoft 365 / Outlook | Outlook | 261 | 591 | €59 |
-| [Facturacion](../EMPRESAS/04%20Delorme%20Vasseur%20Conseil%20-%20Francia/DATOS/Facturacion) | Pennylane invoicing / Email / Pennylane e-invoicing / Chorus Pro (public e-invoicing portal) | Upload | 152 | 197 | €20 |
-| [Horas - Harvest](../EMPRESAS/04%20Delorme%20Vasseur%20Conseil%20-%20Francia/DATOS/Horas%20-%20Harvest) | Harvest | Upload | 11 | 683 | €68 |
-| [RRHH - PayFit](../EMPRESAS/04%20Delorme%20Vasseur%20Conseil%20-%20Francia/DATOS/RRHH%20-%20PayFit) | PayFit | Upload | 365 | 379 | €38 |
-| [Reuniones - Teams](../EMPRESAS/04%20Delorme%20Vasseur%20Conseil%20-%20Francia/DATOS/Reuniones%20-%20Teams) | Microsoft Teams | Microsoft Teams | 44 | 265 | €26 |
-| **All** | | | **982** | **3,045** | **€304** |
+| [Facturacion](../EMPRESAS/04%20Delorme%20Vasseur%20Conseil%20-%20Francia/DATOS/Facturacion) | Pennylane invoicing / Email / Pennylane e-invoicing / Chorus Pro (public e-invoicing portal) | Upload | 152 | 195 | €20 |
+| [Horas - Harvest](../EMPRESAS/04%20Delorme%20Vasseur%20Conseil%20-%20Francia/DATOS/Horas%20-%20Harvest) | Harvest | Upload | 11 | 48 | €4.80 |
+| [RRHH - PayFit](../EMPRESAS/04%20Delorme%20Vasseur%20Conseil%20-%20Francia/DATOS/RRHH%20-%20PayFit) | PayFit | Upload | 365 | 365 | €36 |
+| [Reuniones - Teams](../EMPRESAS/04%20Delorme%20Vasseur%20Conseil%20-%20Francia/DATOS/Reuniones%20-%20Teams) | Microsoft Teams | Microsoft Teams | 44 | 44 | €4.40 |
+| **All** | | | **982** | **2,072** | **€207** |
 
 Notes:
 
@@ -50,21 +50,21 @@ python3 onboarding/scripts/connect.py --company 04 --cheapest
 
 ## 3. Start small
 
-Ingesting everything costs about **€304** at real-time rates (€152 in batch), by the estimate in the guide. Start with the cheapest questions (`--cheapest`). Permission questions are left out here and in `--first`: they only count when asked logged in as that person (see the guide).
+Ingesting everything costs about **€207** at real-time rates (€104 in batch), by the estimate in the guide. Start with the cheapest questions (`--cheapest`). Permission questions are left out here and in `--first`: they only count when asked logged in as that person (see the guide).
 
 | Question | Needs | Pages ≈ | Cost ≈ |
 |---|---|---:|---:|
-| [Q04](#q04) · Sample question | Contabilidad - Pennylane | 111 | €11 |
-| [Q15](#q15) · Sample question | Contabilidad - Pennylane | 111 | €11 |
-| [Q22](#q22) · Sample question | Contabilidad - Pennylane | 111 | €11 |
+| [Q04](#q04) · Sample question | Contabilidad - Pennylane | 10 | €1.00 |
+| [Q15](#q15) · Sample question | Contabilidad - Pennylane | 10 | €1.00 |
+| [Q22](#q22) · Sample question | Contabilidad - Pennylane | 10 | €1.00 |
 
 Then the questions each persona asks first, their wow moment (`--first`):
 
 | Question | Needs | Pages ≈ | Cost ≈ |
 |---|---|---:|---:|
-| [Q01](#q01) · Sample question | Horas - Harvest | 683 | €68 |
-| [Q02](#q02) · Persona B — Julien Moreau | Archivos - SharePoint, Horas - Harvest | 1,502 | €150 |
-| [Q03](#q03) · Persona C — Sophie Fournier | Facturacion | 197 | €20 |
+| [Q01](#q01) · Sample question | Horas - Harvest | 48 | €4.80 |
+| [Q02](#q02) · Persona B — Julien Moreau | Archivos - SharePoint, Horas - Harvest | 867 | €87 |
+| [Q03](#q03) · Persona C — Sophie Fournier | Facturacion | 195 | €20 |
 
 Cheaper still: `--batch` halves the price (results within 48 hours), `--since 2026-11-01` sends mail from that day on only, and `--question Q07` connects just what one question needs.
 
@@ -100,7 +100,7 @@ The normal cases are the November régie (time and materials, invoiced on 08/12)
 
 **Where it is.** `Horas - Harvest/harvest_time_report_from2026-*.csv (columns Billable?, Invoiced?, Billable Amount)`; `Horas - Harvest/harvest_projects.csv`
 
-**Sources to connect.** Horas - Harvest (≈ 683 pages, €68)
+**Sources to connect.** Horas - Harvest (≈ 48 pages, €4.80)
 
 **Trap.** `trampas_horas_y_facturacion.md T01, T08`
 
@@ -120,7 +120,7 @@ STR-2603 has been closed since 30/09, but Thomas Mercier kept logging hours to i
 
 **Where it is.** `Horas - Harvest/harvest_projects.csv (Budget, Budget Spent, Budget Remaining)`; `Archivos - SharePoint/Lettres de mission/<client>/`
 
-**Sources to connect.** Archivos - SharePoint, Horas - Harvest (≈ 1,502 pages, €150)
+**Sources to connect.** Archivos - SharePoint, Horas - Harvest (≈ 867 pages, €87)
 
 **Trap.** `trampas_horas_y_facturacion.md T08`
 
@@ -138,7 +138,7 @@ The two rejected invoices were cancelled with an avoir (credit note) and submitt
 
 **Where it is.** `Facturacion/Chorus Pro/Export factures émises - Chorus Pro - 07-12-2026.csv`; `Facturacion/Chorus Pro/Historique des statuts - Chorus Pro - 07-12-2026.csv`
 
-**Sources to connect.** Facturacion (≈ 197 pages, €20)
+**Sources to connect.** Facturacion (≈ 195 pages, €20)
 
 ### Q04
 
@@ -150,7 +150,7 @@ The two rejected invoices were cancelled with an avoir (credit note) and submitt
 
 **Where it is.** `Contabilidad - Pennylane/Export factures clients 07-12-2026.xlsx`; Contabilidad - Pennylane: FEC (accounts 706100 and 708500)
 
-**Sources to connect.** Contabilidad - Pennylane (≈ 111 pages, €11)
+**Sources to connect.** Contabilidad - Pennylane (≈ 10 pages, €1.00)
 
 ### Q05
 
@@ -162,7 +162,7 @@ The two rejected invoices were cancelled with an avoir (credit note) and submitt
 
 **Where it is.** `Facturacion/Factures clients/FAC-2026-0206.pdf`; `Facturacion/Factures clients/FAC-2026-0220.pdf`; `Archivos - SharePoint/Lettres de mission/Ferroux/LDM Ferroux TRF-2605 - signée électroniquement.pdf`
 
-**Sources to connect.** Archivos - SharePoint, Facturacion (≈ 1,016 pages, €102)
+**Sources to connect.** Archivos - SharePoint, Facturacion (≈ 1,014 pages, €101)
 
 ### Q06
 
@@ -174,7 +174,7 @@ The two rejected invoices were cancelled with an avoir (credit note) and submitt
 
 **Where it is.** Horas - Harvest/harvest_projects.csv (STR-2605: negative Budget Remaining); `Archivos - SharePoint/Lettres de mission/Revermont/LDM Revermont 2026 signée.pdf`
 
-**Sources to connect.** Archivos - SharePoint, Horas - Harvest (≈ 1,502 pages, €150)
+**Sources to connect.** Archivos - SharePoint, Horas - Harvest (≈ 867 pages, €87)
 
 ### Q07
 
@@ -186,7 +186,7 @@ The two rejected invoices were cancelled with an avoir (credit note) and submitt
 
 **Where it is.** `Facturacion/Factures clients/FAC-2026-0243.pdf`; Correo - Outlook/comptabilite@delorme-vasseur-conseil.fr/Boîte de réception · «TR: Cibles supplémentaires» (2026-10-21)
 
-**Sources to connect.** Correo - Outlook, Facturacion (≈ 788 pages, €79)
+**Sources to connect.** Correo - Outlook, Facturacion (≈ 786 pages, €79)
 
 ### Q08
 
@@ -198,7 +198,7 @@ The two rejected invoices were cancelled with an avoir (credit note) and submitt
 
 **Where it is.** `Facturacion/Factures clients/FAC-2026-0206.pdf (expenses annex)`; `Facturacion/Factures clients/FAC-2026-0220.pdf`
 
-**Sources to connect.** Facturacion (≈ 197 pages, €20)
+**Sources to connect.** Facturacion (≈ 195 pages, €20)
 
 ### Q09
 
@@ -210,7 +210,7 @@ The two rejected invoices were cancelled with an avoir (credit note) and submitt
 
 **Where it is.** `Horas - Harvest/harvest_expense_report_from2026-06-01to2026-11-30.csv`; `Facturacion/Factures clients/FAC-2026-0222.pdf`
 
-**Sources to connect.** Facturacion, Horas - Harvest (≈ 880 pages, €88)
+**Sources to connect.** Facturacion, Horas - Harvest (≈ 243 pages, €24)
 
 ### Q10
 
@@ -222,7 +222,7 @@ The two rejected invoices were cancelled with an avoir (credit note) and submitt
 
 **Where it is.** `Horas - Harvest/harvest_time_report_from2026-10-01to2026-10-31.csv`
 
-**Sources to connect.** Horas - Harvest (≈ 683 pages, €68)
+**Sources to connect.** Horas - Harvest (≈ 48 pages, €4.80)
 
 ### Q11
 
@@ -234,7 +234,7 @@ The two rejected invoices were cancelled with an avoir (credit note) and submitt
 
 **Where it is.** `Horas - Harvest/harvest_time_report_from2026-08-01to2026-08-31.csv`; `Correo - Outlook/antoine.roux@delorme-vasseur-conseil.fr/Boîte de réception · «Temps d'août Berthier» (2026-09-14)`
 
-**Sources to connect.** Correo - Outlook, Horas - Harvest (≈ 1,274 pages, €127)
+**Sources to connect.** Correo - Outlook, Horas - Harvest (≈ 639 pages, €64)
 
 ### Q12
 
@@ -246,7 +246,7 @@ The two rejected invoices were cancelled with an avoir (credit note) and submitt
 
 **Where it is.** `Facturacion/Factures clients/FAC-2026-0235.pdf`
 
-**Sources to connect.** Facturacion (≈ 197 pages, €20)
+**Sources to connect.** Facturacion (≈ 195 pages, €20)
 
 ### Q13
 
@@ -270,7 +270,7 @@ The two rejected invoices were cancelled with an avoir (credit note) and submitt
 
 **Where it is.** `Facturacion/Chorus Pro/Historique des statuts - Chorus Pro - 07-12-2026.csv`; `Correo - Outlook/sophie.fournier@delorme-vasseur-conseil.fr/Éléments envoyés · «Facture FAC-2026-0215 - mission d'audit organisationnel» (2026-11-10)`
 
-**Sources to connect.** Correo - Outlook, Facturacion (≈ 788 pages, €79)
+**Sources to connect.** Correo - Outlook, Facturacion (≈ 786 pages, €79)
 
 ### Q15
 
@@ -282,7 +282,7 @@ The two rejected invoices were cancelled with an avoir (credit note) and submitt
 
 **Where it is.** `Contabilidad - Pennylane/Export factures clients 07-12-2026.xlsx (Statut, Reste à payer)`
 
-**Sources to connect.** Contabilidad - Pennylane (≈ 111 pages, €11)
+**Sources to connect.** Contabilidad - Pennylane (≈ 10 pages, €1.00)
 
 ### Q16
 
@@ -294,7 +294,7 @@ The two rejected invoices were cancelled with an avoir (credit note) and submitt
 
 **Where it is.** `RRHH - PayFit/Registre unique du personnel - 07-12-2026.xlsx`; `Horas - Harvest/harvest_people.csv`
 
-**Sources to connect.** Horas - Harvest, RRHH - PayFit (≈ 1,062 pages, €106)
+**Sources to connect.** Horas - Harvest, RRHH - PayFit (≈ 413 pages, €41)
 
 ### Q17
 
@@ -306,7 +306,7 @@ The two rejected invoices were cancelled with an avoir (credit note) and submitt
 
 **Where it is.** `Contabilidad - Pennylane/Export factures fournisseurs 07-12-2026.xlsx`; `Facturacion/Factures fournisseurs/2026-09/`
 
-**Sources to connect.** Contabilidad - Pennylane, Facturacion (≈ 308 pages, €31)
+**Sources to connect.** Contabilidad - Pennylane, Facturacion (≈ 205 pages, €20)
 
 ### Q18
 
@@ -318,7 +318,7 @@ The two rejected invoices were cancelled with an avoir (credit note) and submitt
 
 **Where it is.** `Facturacion/Factures fournisseurs/2026-11/ (FA Conseil, October)`; `Facturacion/Factures fournisseurs/2026-10/DD-202610.pdf (embedded XML)`
 
-**Sources to connect.** Facturacion (≈ 197 pages, €20)
+**Sources to connect.** Facturacion (≈ 195 pages, €20)
 
 ### Q19
 
@@ -330,7 +330,7 @@ The two rejected invoices were cancelled with an avoir (credit note) and submitt
 
 **Where it is.** `Archivos - SharePoint/Lettres de mission/Brouilly/Lettre de mission Brouilly - signée.pdf`; `Horas - Harvest/harvest_projects.csv`
 
-**Sources to connect.** Archivos - SharePoint, Horas - Harvest (≈ 1,502 pages, €150)
+**Sources to connect.** Archivos - SharePoint, Horas - Harvest (≈ 867 pages, €87)
 
 ### Q20
 
@@ -342,7 +342,7 @@ The two rejected invoices were cancelled with an avoir (credit note) and submitt
 
 **Where it is.** `Archivos - SharePoint/Lettres de mission/Rhodanienne/LDM Rhodanienne 2026 signée.pdf`; `Horas - Harvest/harvest_time_report_from2026-09-01to2026-09-30.csv`
 
-**Sources to connect.** Archivos - SharePoint, Horas - Harvest (≈ 1,502 pages, €150)
+**Sources to connect.** Archivos - SharePoint, Horas - Harvest (≈ 867 pages, €87)
 
 ### Q21
 
@@ -366,7 +366,7 @@ The two rejected invoices were cancelled with an avoir (credit note) and submitt
 
 **Where it is.** `Contabilidad - Pennylane/509760559FEC20270531.txt`
 
-**Sources to connect.** Contabilidad - Pennylane (≈ 111 pages, €11)
+**Sources to connect.** Contabilidad - Pennylane (≈ 10 pages, €1.00)
 
 ### Q23
 
@@ -378,7 +378,7 @@ The two rejected invoices were cancelled with an avoir (credit note) and submitt
 
 **Where it is.** `RRHH - PayFit/Journal de paie/`
 
-**Sources to connect.** RRHH - PayFit (≈ 379 pages, €38)
+**Sources to connect.** RRHH - PayFit (≈ 365 pages, €36)
 
 ### Q24
 

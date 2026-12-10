@@ -27,22 +27,22 @@ Nothing real stands behind these systems, so [`connect.py`](scripts/connect.py) 
 
 | Source (folder of the export) | System | Real customer | Documents | Pages ≈ | Full ingest ≈ |
 |---|---|---|---:|---:|---:|
-| [Archivos - SharePoint](../EMPRESAS/02%20Kleinert%20Vogt%20Praezisionsteile%20-%20Alemania/DATOS/Archivos%20-%20SharePoint) | SharePoint | SharePoint | 430 | 769 | €77 |
-| [CRM - HubSpot](../EMPRESAS/02%20Kleinert%20Vogt%20Praezisionsteile%20-%20Alemania/DATOS/CRM%20-%20HubSpot) | HubSpot | HubSpot | 4 | 209 | €21 |
-| [Contabilidad - DATEV](../EMPRESAS/02%20Kleinert%20Vogt%20Praezisionsteile%20-%20Alemania/DATOS/Contabilidad%20-%20DATEV) | DATEV accounting (chart of accounts SKR04) | Upload | 50 | 1,189 | €119 |
-| [Correo - Outlook](../EMPRESAS/02%20Kleinert%20Vogt%20Praezisionsteile%20-%20Alemania/DATOS/Correo%20-%20Outlook) | Microsoft 365 | Outlook | 973 | 2,372 | €237 |
-| [ERP - SAP Business One](../EMPRESAS/02%20Kleinert%20Vogt%20Praezisionsteile%20-%20Alemania/DATOS/ERP%20-%20SAP%20Business%20One) | SAP Business One | Upload | 22 | 1,854 | €185 |
-| [Facturacion - XRechnung ZUGFeRD](../EMPRESAS/02%20Kleinert%20Vogt%20Praezisionsteile%20-%20Alemania/DATOS/Facturacion%20-%20XRechnung%20ZUGFeRD) | E-invoice archive | Upload | 667 | 1,523 | €152 |
-| [RRHH - Personio](../EMPRESAS/02%20Kleinert%20Vogt%20Praezisionsteile%20-%20Alemania/DATOS/RRHH%20-%20Personio) | Personio | Upload | 3 | 234 | €23 |
-| [Reuniones - Teams](../EMPRESAS/02%20Kleinert%20Vogt%20Praezisionsteile%20-%20Alemania/DATOS/Reuniones%20-%20Teams) | Microsoft Teams | Microsoft Teams | 56 | 372 | €37 |
-| **All** | | | **2,205** | **8,522** | **€852** |
+| [Archivos - SharePoint](../EMPRESAS/02%20Kleinert%20Vogt%20Praezisionsteile%20-%20Alemania/DATOS/Archivos%20-%20SharePoint) | SharePoint | SharePoint | 430 | 742 | €74 |
+| [CRM - HubSpot](../EMPRESAS/02%20Kleinert%20Vogt%20Praezisionsteile%20-%20Alemania/DATOS/CRM%20-%20HubSpot) | HubSpot | HubSpot | 4 | 15 | €1.50 |
+| [Contabilidad - DATEV](../EMPRESAS/02%20Kleinert%20Vogt%20Praezisionsteile%20-%20Alemania/DATOS/Contabilidad%20-%20DATEV) | DATEV accounting (chart of accounts SKR04) | Upload | 50 | 100 | €10 |
+| [Correo - Outlook](../EMPRESAS/02%20Kleinert%20Vogt%20Praezisionsteile%20-%20Alemania/DATOS/Correo%20-%20Outlook) | Microsoft 365 | Outlook | 973 | 1,643 | €164 |
+| [ERP - SAP Business One](../EMPRESAS/02%20Kleinert%20Vogt%20Praezisionsteile%20-%20Alemania/DATOS/ERP%20-%20SAP%20Business%20One) | SAP Business One | Upload | 22 | 124 | €12 |
+| [Facturacion - XRechnung ZUGFeRD](../EMPRESAS/02%20Kleinert%20Vogt%20Praezisionsteile%20-%20Alemania/DATOS/Facturacion%20-%20XRechnung%20ZUGFeRD) | E-invoice archive | Upload | 667 | 708 | €71 |
+| [RRHH - Personio](../EMPRESAS/02%20Kleinert%20Vogt%20Praezisionsteile%20-%20Alemania/DATOS/RRHH%20-%20Personio) | Personio | Upload | 3 | 15 | €1.50 |
+| [Reuniones - Teams](../EMPRESAS/02%20Kleinert%20Vogt%20Praezisionsteile%20-%20Alemania/DATOS/Reuniones%20-%20Teams) | Microsoft Teams | Microsoft Teams | 56 | 60 | €6.00 |
+| **All** | | | **2,205** | **3,407** | **€341** |
 
 Notes:
 
 - **Correo - Outlook**: 973 messages from 8 mailboxes (florian.neumann@kv-praezision.de, joerg.hofmann@kv-praezision.de, katrin.wagner@kv-praezision.de, melanie.schroeder@kv-praezision.de, petra.lange@kv-praezision.de, rechnungseingang@kv-praezision.de, sabine.vogt@kv-praezision.de, thomas.becker@kv-praezision.de); 183 copies of a message already sent are left out.
-- **Big table**: `DLN1.csv` in ERP - SAP Business One has 11,418 rows (≈ 345 pages, €34).
-- **Big table**: `INV1.csv` in ERP - SAP Business One has 12,063 rows (≈ 383 pages, €38).
-- **Big table**: `RDR1.csv` in ERP - SAP Business One has 10,182 rows (≈ 320 pages, €32).
+- **Big table**: `DLN1.csv` in ERP - SAP Business One has 11,418 rows (≈ 21 pages, €2.10).
+- **Big table**: `INV1.csv` in ERP - SAP Business One has 12,063 rows (≈ 23 pages, €2.30).
+- **Big table**: `RDR1.csv` in ERP - SAP Business One has 10,182 rows (≈ 20 pages, €2.00).
 - **Reuniones - Teams**: 28 files (.vtt, .ofx, .n43, .se) go in as text.
 
 From the repository root. For now these only show the plan and the cost: nothing is uploaded until the team agrees, and then `--upload` sends it (see the [guide](README.md)).
@@ -54,21 +54,21 @@ python3 onboarding/scripts/connect.py --company 02 --cheapest
 
 ## 3. Start small
 
-Ingesting everything costs about **€852** at real-time rates (€426 in batch), by the estimate in the guide. Start with the cheapest questions (`--cheapest`). Permission questions are left out here and in `--first`: they only count when asked logged in as that person (see the guide).
+Ingesting everything costs about **€341** at real-time rates (€170 in batch), by the estimate in the guide. Start with the cheapest questions (`--cheapest`). Permission questions are left out here and in `--first`: they only count when asked logged in as that person (see the guide).
 
 | Question | Needs | Pages ≈ | Cost ≈ |
 |---|---|---:|---:|
-| [Q03](#q03) · Sample question | Archivos - SharePoint | 769 | €77 |
-| [Q07](#q07) · Persona B — Melanie Schröder | Contabilidad - DATEV | 1,189 | €119 |
-| [Q08](#q08) · Sample question | Contabilidad - DATEV | 1,189 | €119 |
+| [Q07](#q07) · Persona B — Melanie Schröder | Contabilidad - DATEV | 100 | €10 |
+| [Q08](#q08) · Sample question | Contabilidad - DATEV | 100 | €10 |
+| [Q09](#q09) · Sample question | Contabilidad - DATEV | 100 | €10 |
 
 Then the questions each persona asks first, their wow moment (`--first`):
 
 | Question | Needs | Pages ≈ | Cost ≈ |
 |---|---|---:|---:|
-| [Q01](#q01) · Persona A — Sabine Vogt | Archivos - SharePoint, ERP - SAP Business One | 2,623 | €262 |
-| [Q06](#q06) · Persona B — Melanie Schröder | ERP - SAP Business One, Facturacion - XRechnung ZUGFeRD | 3,377 | €338 |
-| [Q13](#q13) · Persona C — Florian Neumann | Archivos - SharePoint, ERP - SAP Business One | 2,623 | €262 |
+| [Q01](#q01) · Persona A — Sabine Vogt | Archivos - SharePoint, ERP - SAP Business One | 866 | €87 |
+| [Q06](#q06) · Persona B — Melanie Schröder | ERP - SAP Business One, Facturacion - XRechnung ZUGFeRD | 832 | €83 |
+| [Q13](#q13) · Persona C — Florian Neumann | Archivos - SharePoint, ERP - SAP Business One | 866 | €87 |
 
 Cheaper still: `--batch` halves the price (results within 48 hours), `--since 2026-11-01` sends mail from that day on only, and `--question Q07` connects just what one question needs.
 
@@ -88,7 +88,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** Archivos - SharePoint/Verträge: Nachtrag 2 Hessler, RV-2025-007; `ERP - SAP Business One/INV1.csv`
 
-**Sources to connect.** Archivos - SharePoint, ERP - SAP Business One (≈ 2,623 pages, €262)
+**Sources to connect.** Archivos - SharePoint, ERP - SAP Business One (≈ 866 pages, €87)
 
 **Trap.** `trampas_ventas_contratos.md V1–V5`
 
@@ -112,7 +112,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** Archivos - SharePoint/Qualitätsmanagement: 8D-2025-007
 
-**Sources to connect.** Archivos - SharePoint (≈ 769 pages, €77)
+**Sources to connect.** Archivos - SharePoint (≈ 742 pages, €74)
 
 **Trap.** `trampas_ventas_contratos.md V1`
 
@@ -126,7 +126,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** ERP - SAP Business One: OINV / ORIN; Contabilidad - DATEV: 2025
 
-**Sources to connect.** Contabilidad - DATEV, ERP - SAP Business One (≈ 3,043 pages, €304)
+**Sources to connect.** Contabilidad - DATEV, ERP - SAP Business One (≈ 224 pages, €22)
 
 ### Q05
 
@@ -138,7 +138,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** `ERP - SAP Business One/OCRD.csv`; `Contabilidad - DATEV/Stammdaten/EXTF_Debitoren_Kreditoren_731.csv`
 
-**Sources to connect.** Contabilidad - DATEV, ERP - SAP Business One (≈ 3,043 pages, €304)
+**Sources to connect.** Contabilidad - DATEV, ERP - SAP Business One (≈ 224 pages, €22)
 
 **Trap.** `trampas_compras_sistemas.md S1`
 
@@ -152,7 +152,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** `Facturacion - XRechnung ZUGFeRD/Eingangsrechnungen/2026-11`; ERP - SAP Business One: POR1 / PDN1
 
-**Sources to connect.** ERP - SAP Business One, Facturacion - XRechnung ZUGFeRD (≈ 3,377 pages, €338)
+**Sources to connect.** ERP - SAP Business One, Facturacion - XRechnung ZUGFeRD (≈ 832 pages, €83)
 
 **Trap.** `trampas_compras_sistemas.md C2`
 
@@ -164,7 +164,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Expected answer.** Yes: CNC-Service Hohenlohe, RE-2026-04374, EUR 14.131,46, paid on 31.03.2026 and again on 07.04.2026 (received once as ZUGFeRD and once as a PDF).
 
-**Sources to connect.** Contabilidad - DATEV (≈ 1,189 pages, €119)
+**Sources to connect.** Contabilidad - DATEV (≈ 100 pages, €10)
 
 **Trap.** `trampas_compras_sistemas.md C3`
 
@@ -176,7 +176,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Expected answer.** EUR 23.471,29 across 15 invoices: Kranprüfung Peters 25035065 (6.911,70), Passivierung Alb 2025/6344 (22,64), Druckluftzubehör Stöckle 25062772 (658,86), Galvanotechnik Murrtal 2025/5292 (111,14), Stahlkontor Süd 00002238 (1.679,14), Präzisrohr Kocher RE-2025-21925 (402,27), Edelstahl Brehm 2025/5793 (1.441,01), Edelstahl Brehm 2025/5927 (2.068,34), Alu-Profil Westerwald R0077103 (1.325,61), Stahlkontor Süd 00002690 (648,09), Schleiferei Fils 26-52788 (1.015,12), Edelstahl Brehm 2026/6476 (1.061,86), Sondermetalle Alb R0072909 (235,93), Alu-Profil Westerwald R0077796 (1.248,43), Lohnhärterei Haas 26-68588 (4.641,15). On top of that comes the double payment from Q07 (EUR 14.131,46), which is counted separately.
 
-**Sources to connect.** Contabilidad - DATEV (≈ 1,189 pages, €119)
+**Sources to connect.** Contabilidad - DATEV (≈ 100 pages, €10)
 
 **Trap.** `trampas_compras_sistemas.md C1`
 
@@ -188,7 +188,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Expected answer.** EUR 14.683,00 across 33 invoices.
 
-**Sources to connect.** Contabilidad - DATEV (≈ 1,189 pages, €119)
+**Sources to connect.** Contabilidad - DATEV (≈ 100 pages, €10)
 
 **Trap.** `trampas_compras_sistemas.md C4`
 
@@ -200,7 +200,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Expected answer.** EUR 283.480,82 gross across 10 invoices (2630493, 2630508, 2630541, 2630563, 2630576, 2630588, 2630618, 2630660, 2630693, 2630719), the first one dated 06.07.2026. Last payment 11.08.2026, last delivery 06.10.2026; insolvency filed on 12.10.2026.
 
-**Sources to connect.** CRM - HubSpot, Contabilidad - DATEV (≈ 1,398 pages, €140)
+**Sources to connect.** CRM - HubSpot, Contabilidad - DATEV (≈ 115 pages, €12)
 
 **Trap.** `trampas_ventas_contratos.md V6`
 
@@ -222,7 +222,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Expected answer.** Only Spedition Ammertal: signed letter dated 05.10.2026, verified by phone, changed in SAP on 08.10.2026 (new IBAN DE19 6403 8665 4798 5470 72). The request of 17.09.2026 from stahlkontor-sud.de was a fraud attempt and the bank details were not changed (requested IBAN DE76 6309 7728 5772 8709 55).
 
-**Sources to connect.** Contabilidad - DATEV (≈ 1,189 pages, €119)
+**Sources to connect.** Contabilidad - DATEV (≈ 100 pages, €10)
 
 **Trap.** `trampas_compras_sistemas.md C5`
 
@@ -236,7 +236,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** ERP - SAP Business One; `Archivos - SharePoint/Verträge`; `Archivos - SharePoint/Qualitätsmanagement/8D-Reports`
 
-**Sources to connect.** Archivos - SharePoint, ERP - SAP Business One (≈ 2,623 pages, €262)
+**Sources to connect.** Archivos - SharePoint, ERP - SAP Business One (≈ 866 pages, €87)
 
 **Trap.** `trampas_ventas_contratos.md V10`
 
@@ -250,7 +250,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** RRHH - Personio
 
-**Sources to connect.** RRHH - Personio (≈ 234 pages, €23)
+**Sources to connect.** RRHH - Personio (≈ 15 pages, €1.50)
 
 **Trap.** `trampas_compras_sistemas.md R3`
 
@@ -264,7 +264,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** RRHH - Personio; Correo - Outlook/sabine.vogt@kv-praezision.de: mail K15
 
-**Sources to connect.** Correo - Outlook, RRHH - Personio (≈ 2,606 pages, €261)
+**Sources to connect.** Correo - Outlook, RRHH - Personio (≈ 1,658 pages, €166)
 
 **Trap.** `trampas_compras_sistemas.md R1`
 
@@ -278,7 +278,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** `Facturacion - XRechnung ZUGFeRD/Ausgangsrechnungen`; Correo - Outlook: mail K20
 
-**Sources to connect.** Correo - Outlook, Facturacion - XRechnung ZUGFeRD (≈ 3,895 pages, €390)
+**Sources to connect.** Correo - Outlook, Facturacion - XRechnung ZUGFeRD (≈ 2,351 pages, €235)
 
 ### Q17
 
@@ -320,7 +320,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** `Facturacion - XRechnung ZUGFeRD/Eingangsrechnungen`; ERP - SAP Business One: OPCH.U_Eingangsformat
 
-**Sources to connect.** ERP - SAP Business One, Facturacion - XRechnung ZUGFeRD (≈ 3,377 pages, €338)
+**Sources to connect.** ERP - SAP Business One, Facturacion - XRechnung ZUGFeRD (≈ 832 pages, €83)
 
 ### Q21
 
@@ -352,7 +352,7 @@ Ask in English or in the company's language. A pass needs the same figures, docu
 
 **Where it is.** `Contabilidad - DATEV/OPOS/OPOS-Liste 2026-11 (30.11.2026).xlsx`; ERP - SAP Business One: OINV
 
-**Sources to connect.** Contabilidad - DATEV, ERP - SAP Business One (≈ 3,043 pages, €304)
+**Sources to connect.** Contabilidad - DATEV, ERP - SAP Business One (≈ 224 pages, €22)
 
 ### Q24
 
