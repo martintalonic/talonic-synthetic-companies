@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="claude:search" content="Synthetic companies dashboard: 10 test companies for Talonic, their files, sectors, sizes and the real systems their data comes from.">
+<meta name="claude:search" content="Synthetic companies dashboard: 10 test companies for Talonic, their files, sectors, sizes and the real systems their data comes from. An onboarding kit tab shows what each company would cost to load, its test questions and the steps to set it up, in Spanish or English.">
 <title>Synthetic Companies · Talonic</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -346,10 +346,34 @@ dialog.wide .db{max-height:none;display:block;padding:0}
 .cl-foot .key{display:inline-flex;align-items:center;gap:8px}
 .cl-foot .key i{display:inline-block;border:1px solid var(--line-2);border-radius:5px;background:#fff}
 @media (max-width:900px){.inv-k{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.ghlink span{display:none}.ghlink{padding:7px}.nav-in{flex-wrap:wrap;height:auto;padding:10px 0;row-gap:10px}.tabs{order:3;flex:1 1 100%}.tabbtn{flex:1;text-align:center}}
+@media (max-width:1180px){.nav-tag,.pill-int{display:none}}
+@media (max-width:860px){.nav-in{flex-wrap:wrap;height:auto;padding:10px 0;row-gap:10px}.tabs{order:3;flex:1 1 100%}.tabbtn{flex:1;text-align:center}}
+@media (max-width:560px){.ghlink span{display:none}.ghlink{padding:7px}}
 @media (max-width:720px){.nav-in{gap:10px}.tabbtn{padding:8px 9px;font-size:12.5px}.cloud{gap:14px 12px;padding:28px 10px}}
 @media (max-width:600px){.inv-t{min-width:0}.inv-t,.inv-t tbody,.inv-t tfoot{display:block;width:100%}.inv-t thead{display:none}.inv-t tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 14px;border-bottom:1px solid var(--divider)}.inv-t td{border:0;padding:0}.inv-t td.r{text-align:left;white-space:normal}.inv-t td[data-l]::before{content:attr(data-l) " ";color:var(--ink-3);font-size:12px}.inv-t td.c-name{grid-column:1/-1}.inv-t td.c-files{grid-column:1/-1}.fbar{min-width:0}.inv-t tfoot tr{display:flex;flex-wrap:wrap;gap:4px 14px}}
 @media (prefers-reduced-motion:reduce){.sys,.sys .tl,.inv-t tbody tr,.systip{transition:none}}
+/* onboarding kit tab */
+.kit-hold{margin-top:28px;max-width:78ch;font-size:15px}
+.kit-ask th:nth-child(1){width:34%}.kit-ask th:nth-child(2){width:128px}
+.kit-ask td{vertical-align:top}.kit-ask .q{font-weight:600}
+.st{display:inline-flex;align-items:center;gap:7px;font:500 12.5px/1 var(--sans);padding:6px 10px;border-radius:999px;white-space:nowrap}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.st.ok{color:var(--ok);background:#22774a14}.st.part{color:#8a5300;background:#b7791f1c}
+.kit-a{display:inline-block;margin-top:6px;color:var(--accent);font-weight:500;text-decoration:none}
+.kit-a:hover{text-decoration:underline}.kit-a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.kit-co .q{font:500 11.5px/1.4 var(--mono);color:var(--ink-2);display:block;margin-top:3px}
+.kit-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kit-steps li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 18px 20px;display:flex;flex-direction:column}
+.kit-steps .n{font:600 13px/1 var(--display);color:var(--accent)}
+.kit-steps h3{font:600 18px/1.25 var(--display);letter-spacing:-.01em;margin:10px 0 6px}
+.kit-steps p{margin:0;color:var(--ink-2);font-size:14px}
+.kit-steps code{display:block;margin-top:auto;padding:9px 11px;font:500 12px/1.5 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere;color:var(--ink)}
+.kit-steps p+code{margin-top:14px}
+.kit-open{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kit-open li{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--surface)}
+.kit-open b{display:block;font:600 16px/1.3 var(--display);margin-bottom:4px}.kit-open span{color:var(--ink-2);font-size:14px}
+@media (max-width:1000px){.kit-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.kit-steps,.kit-open{grid-template-columns:minmax(0,1fr)}.inv-t td.full{grid-column:1/-1}.kit-ask th{width:auto}}
 @media (prefers-reduced-motion:reduce){.co{transition:none}}
 @media print{.nav{position:static}.seg,.filters{display:none}.co{break-inside:avoid}}
 </style>
@@ -359,7 +383,7 @@ dialog.wide .db{max-height:none;display:block;padding:0}
   <div class="wrap nav-in">
     <a class="brand" href="https://talonic.com" target="_blank" rel="noopener"><img src="talonic-logo-nav.png" alt="Talonic" id="logo"></a>
     <span class="nav-tag" data-t="navTag"></span>
-    <div class="tabs" role="tablist" id="tabs"><button type="button" class="tabbtn" role="tab" id="tab-plan" data-tab="plan" aria-controls="pane-plan" data-t="tabPlan"></button><button type="button" class="tabbtn" role="tab" id="tab-inv" data-tab="inv" aria-controls="pane-inv" data-t="tabInv"></button></div>
+    <div class="tabs" role="tablist" id="tabs"><button type="button" class="tabbtn" role="tab" id="tab-plan" data-tab="plan" aria-controls="pane-plan" data-t="tabPlan"></button><button type="button" class="tabbtn" role="tab" id="tab-inv" data-tab="inv" aria-controls="pane-inv" data-t="tabInv"></button><button type="button" class="tabbtn" role="tab" id="tab-kit" data-tab="kit" aria-controls="pane-kit" data-t="tabKit"></button></div>
     <div class="nav-r">
       <a class="ghlink" id="ghTop" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
       <span class="pill-int" data-t="internal"></span>
@@ -443,6 +467,31 @@ dialog.wide .db{max-height:none;display:block;padding:0}
     <div class="dtg" id="dtGrid"></div>
   </section>
 </div>
+<div id="pane-kit" role="tabpanel" aria-labelledby="tab-kit" hidden>
+  <section class="wrap inv-top">
+    <p class="eyebrow" data-t="kitEyebrow"></p>
+    <h1 data-t="kitTitle"></h1>
+    <p class="lede" data-t="kitLede"></p>
+    <div class="callout kit-hold" id="kitHold"></div>
+    <div class="inv-k" id="kitK"></div>
+  </section>
+  <section class="sec wrap" style="padding-top:56px">
+    <div class="sec-head"><div><h2 data-t="kitAskTitle"></h2><p class="sec-note" data-t="kitAskNote"></p></div></div>
+    <div class="tbl-wrap"><table class="inv-t kit-ask" id="kitAsk"></table></div>
+  </section>
+  <section class="sec wrap" style="padding-top:56px">
+    <div class="sec-head"><div><h2 data-t="kitCoTitle"></h2><p class="sec-note" data-t="kitCoNote"></p></div></div>
+    <div class="tbl-wrap"><table class="inv-t kit-co" id="kitTbl"></table></div>
+  </section>
+  <section class="sec wrap" style="padding-top:56px">
+    <div class="sec-head"><div><h2 data-t="kitHowTitle"></h2><p class="sec-note" data-t="kitHowNote"></p></div></div>
+    <ol class="kit-steps" id="kitSteps"></ol>
+  </section>
+  <section class="sec wrap" style="padding-top:56px">
+    <div class="sec-head"><div><h2 data-t="kitOpenTitle"></h2></div></div>
+    <ul class="kit-open" id="kitOpen"></ul>
+  </section>
+</div>
 </main>
 
 <footer><div class="wrap"><span data-t="foot"></span><a class="ghfoot" id="ghFoot" target="_blank" rel="noopener"></a><span data-t="footR"></span></div></footer>
@@ -452,6 +501,7 @@ dialog.wide .db{max-height:none;display:block;padding:0}
 <script src="organigramas.js"></script>
 <script src="archivos.js"></script>
 <script src="ejemplos.js"></script>
+<script src="kit.js"></script>
 <script>
 const L=(es,en)=>({es,en});
 const T={
@@ -461,7 +511,7 @@ const T={
   heroTitle:L('10 empresas ficticias para medir cuánto tarda Talonic en estar listo','10 fictional companies to measure how fast Talonic goes live'),
   heroLede:L('Cada empresa simula un tipo de cliente real: sus sistemas, sus documentos, su idioma y sus errores. Las cargamos en Talonic, medimos y comparamos contra respuestas que ya conocemos.','Each company simulates a real customer type: its systems, documents, language and mistakes. We load them into Talonic, measure, and compare against answers we already know.'),
   owner:L('Responsable: Martin','Owner: Martin'),
-  updated:L('Actualizado: 8 dic 2026','Updated: 8 Dec 2026'),
+  updated:L('Actualizado: 10 dic 2026','Updated: 10 Dec 2026'),
   launch:L('Lanzamiento: vie 11 dic','Launch: Fri 11 Dec'),
   kCo:L('Empresas','Companies'),kCoS:L('En 5 lotes de 2','In 5 batches of 2'),
   kCc:L('Países','Countries'),
@@ -486,7 +536,7 @@ const T={
   callout:L('Cada empresa tiene dos carpetas: <code>_CONTROL</code> (verdad, trampas y resultados; <b>no se sube a Talonic</b>) y <code>DATOS</code> (lo que la empresa le entrega a Talonic, por sistema).','Each company has two folders: <code>_CONTROL</code> (ground truth, traps and results; <b>never uploaded to Talonic</b>) and <code>DATOS</code> (what the company hands to Talonic, by system).'),
   pending:L('Pendiente · se mide al cargar cada lote','Pending · measured as each batch loads'),
   foot:L('Documento interno de Talonic. Todas las empresas, personas y datos de esta página son ficticios.','Internal Talonic document. All companies, people and data on this page are fictional.'),
-  footR:L('Responsable: Martin · Actualizado: 8 dic 2026','Owner: Martin · Updated: 8 Dec 2026'),
+  footR:L('Responsable: Martin · Actualizado: 10 dic 2026','Owner: Martin · Updated: 10 Dec 2026'),
   city:L('Ciudad','City'),emp:L('Empleados','Employees'),cur:L('Moneda','Currency'),langs:L('Idiomas','Languages'),
   hands:L('Qué entrega','What it hands over'),sample:L('Pregunta de ejemplo (borrador)','Sample question (draft)'),
   folder:L('Carpeta','Folder'),ghCo:L('Ver en GitHub','View on GitHub'),ghTitle:L('Documentos, generadores y respuestas de control en GitHub','Documents, generators and answer keys on GitHub'),ghFoot:L('Repositorio en GitHub','GitHub repository'),ghFile:L('Abrir el archivo en GitHub','Open the file on GitHub'),
@@ -526,7 +576,25 @@ const T={
   dtFind:L('Qué se encuentra','What you find'),dtEx:L('Ejemplos','Examples'),
   exNone:L('Todavía no hay ejemplos para esta empresa.','No examples for this company yet.'),
   noFi:L('No se pudo cargar archivos.js.','Could not load archivos.js.'),
-  tabPlan:L('Plan y avance','Plan & progress'),tabInv:L('Empresas y fuentes','Companies & sources'),
+  tabPlan:L('Plan y avance','Plan & progress'),tabInv:L('Empresas y fuentes','Companies & sources'),tabKit:L('Kit de onboarding','Onboarding kit'),
+  kitEyebrow:L('Kit de onboarding','Onboarding kit'),
+  kitTitle:L('Cada empresa, lista para probar el onboarding','Each company, ready for an onboarding test'),
+  kitLede:L('Lo que pidieron Niklas y Holger en la reunión del 9 de diciembre: una forma fácil, con Claude Code, de crear el espacio de cada empresa, conectar sus fuentes y hacerle preguntas al agente. Todo es ficticio, así que no hace falta crear ninguna cuenta real.','What Niklas and Holger asked for in the 9 December meeting: an easy way, with Claude Code, to create each company’s workspace, connect its sources and ask the agent questions. Everything is fictional, so no real account has to be created.'),
+  kitHold:L('<b>Por ahora no se sube nada a Talonic.</b> El equipo decidió no cargar datos todavía. El script solo muestra qué subiría y cuánto costaría; para subir hay que agregar <code>--upload</code>.','<b>For now nothing is uploaded to Talonic.</b> The team decided not to load data yet. The script only shows what it would upload and what it would cost; uploading takes <code>--upload</code>.'),
+  kitKQ:L('Preguntas de prueba','Test questions'),kitKQS:L('con su respuesta exacta, en inglés','each with its exact answer, in English'),
+  kitKS:L('Fuentes','Sources'),kitKSS:L('cada carpeta, una fuente en Talonic','each folder becomes a Talonic source'),
+  kitKC:L('Cargar todo costaría','Loading everything would cost'),kitKCS:L('≈ {p} páginas · {d} documentos','≈ {p} pages · {d} documents'),
+  kitKU:L('Subido a Talonic','Uploaded to Talonic'),kitKUS:L('decisión del equipo, por ahora','team decision, for now'),
+  kitAskTitle:L('Lo que se pidió y cómo quedó','What was asked, and where it stands'),
+  kitAskNote:L('Cada pedido de la reunión, con lo que hay hoy y dónde verlo en GitHub.','Each request from the meeting, what exists today and where to see it on GitHub.'),
+  kitThAsk:L('Pedido','Request'),kitThSt:L('Estado','Status'),kitThWhat:L('Qué hay','What there is'),
+  kitDone:L('Hecho','Done'),kitPart:L('Parcial','Partial'),
+  kitCoTitle:L('Las 10 empresas en el kit','The 10 companies in the kit'),
+  kitCoNote:L('Costos estimados a €0,10 por página. «Para empezar» es lo que cuestan las fuentes de las 3 preguntas más baratas de cada empresa. Cada ficha, en inglés, trae las personas, las fuentes y todas las preguntas con su respuesta.','Costs estimated at €0.10 a page. “To start” is what the sources of each company’s 3 cheapest questions cost. Each card, in English, has the people, the sources and every question with its answer.'),
+  kitThSrc:L('Fuentes','Sources'),kitThDocs:L('Documentos','Documents'),kitThAll:L('Cargar todo ≈','Full ingest ≈'),kitThStart:L('Para empezar ≈','To start ≈'),kitThQ:L('Preguntas','Questions'),kitThCard:L('Ficha','Card'),kitCard:L('Ver ficha →','Open card →'),
+  kitHowTitle:L('Cómo se usa','How to use it'),
+  kitHowNote:L('Desde la raíz del repositorio, o pidiéndoselo a Claude Code, que sigue el CLAUDE.md.','From the repository root, or by asking Claude Code, which follows CLAUDE.md.'),
+  kitOpenTitle:L('Lo que falta','What is still open'),
   invEyebrow:L('Inventario','Inventory'),
   invTitle:L('{c} empresas, {f} archivos y {s} sistemas reales','{c} companies, {f} files and {s} real systems'),
   invLede:L('Lo que ya está generado: quiénes son las empresas, cuánto pesa cada una y de qué sistemas salen sus datos.','What is already generated: who the companies are, how big each one is and which systems their data comes from.'),
@@ -931,7 +999,7 @@ const fmt=n=>n.toLocaleString(loc());
 let tab='plan';
 function renderTab(){
   document.querySelectorAll('.tabbtn').forEach(b=>{const on=b.dataset.tab===tab;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
-  $('pane-plan').hidden=tab!=='plan';$('pane-inv').hidden=tab!=='inv';
+  ['plan','inv','kit'].forEach(p=>{$('pane-'+p).hidden=tab!==p});
 }
 /* document kinds for the sources tab: [title, formats, systems, what they hold, examples as [company, part of the example's path, label]] */
 const DT=[
@@ -1028,7 +1096,60 @@ document.addEventListener('mouseover',e=>{const r=e.target.closest&&e.target.clo
 document.addEventListener('focusin',e=>{const r=e.target.closest('#invTbl tr[data-co]');const l=e.target.closest('.sys');hiCo(r?r.dataset.co:null);hiSys(l);if(tab==='inv')showTip(l)});
 document.addEventListener('focusout',e=>{if(e.target.closest&&e.target.closest('.sys'))showTip(null)});
 const clRO=new ResizeObserver(()=>{if(tab==='inv')renderCloud()});clRO.observe($('cloud'));
-function renderAll(){renderStatic();renderKpis();renderWhy();renderFilters();renderRows();renderMatrix();renderFiles();renderOrg();renderTab();renderInv()}
+/* onboarding kit tab: [request, ok|part, what there is, link label, path in the repository] */
+const KIT_ASK=[
+ [L('Una forma fácil, con Claude Code, de armar cada empresa','An easy way, with Claude Code, to set up each company'),'ok',
+  L('El CLAUDE.md le enseña dos pedidos: “set up company 05” y “run the questions of 05”.','CLAUDE.md teaches it two requests: “set up company 05” and “run the questions of 05”.'),'CLAUDE.md','blob/main/CLAUDE.md'],
+ [L('Fuentes “en algún lado”, para hacer clic y conectar: “mi SAP, mi Google Drive”','Sources “sitting somewhere”, to click and connect: “my SAP, my Google Drive”'),'ok',
+  L('connect.py hace de conector: cada carpeta (SAP, Gmail, TMS…) aparece como una fuente en Talonic. Sin cuentas reales.','connect.py stands in for the connectors: each folder (SAP, Gmail, TMS…) shows up as a Talonic source. No real accounts.'),'connect.py','blob/main/onboarding/scripts/connect.py'],
+ [L('Casos de prueba: preguntas para el agente después del onboarding','Test cases: questions for the agent after onboarding'),'ok',
+  L('{q} preguntas en inglés, cada una con la respuesta esperada, dónde está la información, qué fuentes necesita y cuánto cuestan.','{q} questions in English, each with the expected answer, where the information is, which sources it needs and what they cost.'),'test-cases','tree/main/onboarding/test-cases'],
+ [L('Entrar con una cuenta y el nombre de la empresa','Log in with an account and the company name'),'ok',
+  L('Cada ficha dice con qué nombre registrarse, como qué persona y con qué mail (un alias propio). El espacio lo crea una persona en Talonic.','Each card gives the name to sign up with, the person to sign up as and the email to use (your own alias). A person creates the workspace in Talonic.'),L('Guía','Guide'),'blob/main/onboarding/README.md'],
+ [L('Que los CSV no salgan carísimos','CSVs must not be crazy expensive'),'part',
+  L('Hay costo estimado por fuente y por pregunta, con las tablas grandes marcadas. La prueba real con un CSV chico (Mercado Pago, ≈ €5) espera a que se pueda subir.','There is an estimated cost per source and per question, with big tables flagged. The real test on a small CSV (Mercado Pago, ≈ €5) waits until uploading is allowed.'),L('Costos','Cost'),'blob/main/onboarding/README.md#cost'],
+ [L('No cargar todo','Don’t ingest everything'),'ok',
+  L('Cada empresa tiene sus 3 preguntas más baratas: en {u} de las {n} alcanza con menos de €50. Arriba de €50 el script frena.','Each company has its 3 cheapest questions: {u} of the {n} need less than €50. Above €50 the script stops.'),L('Guía','Guide'),'blob/main/onboarding/README.md#2-connect-the-sources'],
+ [L('No subir nada todavía','Upload nothing yet'),'ok',
+  L('El script solo muestra el plan y el costo. Para subir hay que agregar --upload, a propósito.','The script only shows the plan and the cost. Uploading takes --upload, on purpose.'),'connect.py','blob/main/onboarding/scripts/connect.py']
+];
+const KIT_STEPS=[
+ [L('Crear el espacio','Create the workspace'),L('Un espacio de Talonic por empresa, con el nombre de la ficha, registrado como una de sus personas.','One Talonic workspace per company, with the name on its card, signed up as one of its people.'),''],
+ [L('Ver el plan y el costo','See the plan and the cost'),L('Muestra qué subiría y cuánto costaría. No sube nada ni pide clave.','Shows what it would upload and what it would cost. Uploads nothing and needs no key.'),'python3 onboarding/scripts/connect.py --company 05 --cheapest'],
+ [L('Subir, cuando el equipo diga','Upload, once the team agrees'),L('Con la clave de API del espacio. Cada carpeta queda como una fuente con su nombre.','With the workspace’s API key. Each folder becomes a source with its name.'),'… --company 05 --cheapest --upload'],
+ [L('Preguntar y calificar','Ask and grade'),L('Claude Code hace las preguntas con el MCP de Talonic, las compara con la respuesta esperada y escribe un informe.','Claude Code asks the questions through Talonic’s MCP, compares the answers with the expected ones and writes a report.'),'run the questions of 05']
+];
+const KIT_OPEN=[
+ [L('El costo real de los CSV','The real cost of CSVs'),L('Se mide recién cuando se pueda subir: ¿Talonic cobra una tabla por página, por fila o por celda?','Measured once uploading is allowed: does Talonic bill a table per page, per row or per cell?')],
+ [L('Preguntas de permisos','Permission questions'),L('Lo subido lo ve todo el espacio; un buzón real lo ve solo su dueño. Sirven recién cuando se limita qué ve cada persona.','Uploaded documents are visible to the whole workspace, while a real mailbox is only visible to its owner. They only make sense once what each person sees is limited.')],
+ [L('Los conectores en sí','The connectors themselves'),L('La prueba cubre lo que Talonic hace con los documentos, no el inicio de sesión ni la sincronización de cada conector.','The test covers what Talonic does with the documents, not each connector’s sign-in or sync.')],
+ [L('Nada probado contra Talonic','Nothing tested against Talonic'),L('El script se probó contra una API falsa que imita la de Talonic, porque todavía no se sube nada.','The script was tested against a fake API that mimics Talonic’s, since nothing is uploaded yet.')]
+];
+function renderKit(){
+  const K=window.KIT||[], sum=f=>K.reduce((a,c)=>a+f(c),0), eurs=p=>'€'+fmt(Math.round(p*0.1));
+  const pages=sum(c=>c.pages), docs=sum(c=>c.docs), qs=sum(c=>c.questions), srcs=sum(c=>c.sources);
+  const under=sum(c=>c.under50), cheapN=sum(c=>c.cheap.length), maxP=Math.max(...K.map(c=>c.pages),1);
+  $('kitHold').innerHTML=t('kitHold');
+  $('kitK').innerHTML=[[t('kitKQ'),fmt(qs),t('kitKQS')],[t('kitKS'),fmt(srcs),t('kitKSS')],
+    [t('kitKC'),'≈ '+eurs(pages),t('kitKCS').replace('{p}',fmt(pages)).replace('{d}',fmt(docs))],[t('kitKU'),'0',t('kitKUS')]]
+    .map(([l,v,su])=>`<div class="tile"><div class="lbl">${esc(l)}</div><div class="val">${esc(v)}</div><div class="sub">${esc(su)}</div></div>`).join('');
+  const gh=p=>REPO+'/'+p;
+  $('kitAsk').innerHTML=`<thead><tr><th>${esc(t('kitThAsk'))}</th><th>${esc(t('kitThSt'))}</th><th>${esc(t('kitThWhat'))}</th></tr></thead><tbody>`+
+    KIT_ASK.map(([a,s,w,lb,p])=>`<tr><td class="c-name q">${esc(tr(a))}</td><td data-l=""><span class="st ${s}">${esc(t(s==='ok'?'kitDone':'kitPart'))}</span></td>
+      <td class="full">${esc(tr(w).replace('{q}',fmt(qs)).replace('{u}',under).replace('{n}',cheapN))}<br><a class="kit-a" href="${gh(p)}" target="_blank" rel="noopener">${esc(tr(lb))} →</a></td></tr>`).join('')+'</tbody>';
+  const th=k=>`<th class="r">${esc(t(k))}</th>`;
+  $('kitTbl').innerHTML=`<thead><tr><th>${esc(t('thCo'))}</th>${th('kitThSrc')}${th('kitThDocs')}<th>${esc(t('kitThAll'))}</th>${th('kitThStart')}${th('kitThQ')}<th>${esc(t('kitThCard'))}</th></tr></thead><tbody>`+
+    K.map(c=>`<tr><td class="c-name"><span class="id">${esc(c.id)}</span> <span class="nm">${esc(c.name)}</span></td>
+      <td class="r" data-l="${esc(t('kitThSrc'))}">${fmt(c.sources)}</td><td class="r" data-l="${esc(t('kitThDocs'))}">${fmt(c.docs)}</td>
+      <td class="c-files" data-l="${esc(t('kitThAll'))}"><div class="fbar"><i style="width:calc((100% - 62px) * ${(c.pages/maxP).toFixed(4)})"></i><b>${esc(eurs(c.pages))}</b></div></td>
+      <td class="r" data-l="${esc(t('kitThStart'))}">${esc(eurs(c.cheapPages))}<span class="q">${esc(c.cheap.join(', '))}</span></td>
+      <td class="r" data-l="${esc(t('kitThQ'))}">${fmt(c.questions)}</td>
+      <td data-l=""><a class="kit-a" style="margin:0" href="${gh('blob/main/'+c.card)}" target="_blank" rel="noopener">${esc(t('kitCard'))}</a></td></tr>`).join('')+
+    `</tbody><tfoot><tr><td>${esc(t('totRow'))}: ${K.length}</td><td class="r">${fmt(srcs)}</td><td class="r">${fmt(docs)}</td><td>≈ ${esc(eurs(pages))}</td><td></td><td class="r">${fmt(qs)}</td><td></td></tr></tfoot>`;
+  $('kitSteps').innerHTML=KIT_STEPS.map(([h,p,c],i)=>`<li><span class="n">${i+1}</span><h3>${esc(tr(h))}</h3><p>${esc(tr(p))}</p>${c?`<code>${esc(c)}</code>`:''}</li>`).join('');
+  $('kitOpen').innerHTML=KIT_OPEN.map(([h,p])=>`<li><b>${esc(tr(h))}</b><span>${esc(tr(p))}</span></li>`).join('');
+}
+function renderAll(){renderStatic();renderKpis();renderWhy();renderFilters();renderRows();renderMatrix();renderFiles();renderOrg();renderTab();renderInv();renderKit()}
 
 function streaks(){
   let p='';
@@ -1047,7 +1168,7 @@ document.addEventListener('click',e=>{
   const exk=e.target.closest('[data-exk]');
   if(exk){openEx(exk.dataset.exid,exk.dataset.exk==='all'?null:+exk.dataset.exk);return}
   const tb=e.target.closest('.tabbtn');
-  if(tb){tab=tb.dataset.tab;history.replaceState(null,'',tab==='inv'?'#fuentes':location.pathname+location.search);renderTab();if(tab==='inv')renderCloud();window.scrollTo({top:0});return}
+  if(tb){tab=tb.dataset.tab;history.replaceState(null,'',tab==='inv'?'#fuentes':tab==='kit'?'#kit':location.pathname+location.search);renderTab();if(tab==='inv')renderCloud();window.scrollTo({top:0});return}
   const lb=e.target.closest('.seg button');
   if(lb){lang=lb.dataset.lang;try{localStorage.setItem('tl-synth-lang',lang)}catch(_){};renderAll();return}
   const fi=e.target.closest('[data-fi]');
@@ -1067,13 +1188,14 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{
   const tb=e.target.closest&&e.target.closest('.tabbtn');
-  if(tb&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){const o=tb.dataset.tab==='plan'?'inv':'plan';document.querySelector(`.tabbtn[data-tab="${o}"]`).click();document.querySelector(`.tabbtn[data-tab="${o}"]`).focus();return}
+  if(tb&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){const TB=['plan','inv','kit'],o=TB[(TB.indexOf(tb.dataset.tab)+(e.key==='ArrowRight'?1:2))%3];document.querySelector(`.tabbtn[data-tab="${o}"]`).click();document.querySelector(`.tabbtn[data-tab="${o}"]`).focus();return}
   const co=e.target.closest&&e.target.closest('.co');
   if(co&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openCo(co.dataset.id)}
 });
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 $('logo').addEventListener('error',function(){const s=document.createElement('span');s.className='wordmark';s.textContent='Talonic';this.replaceWith(s)});
 if(/^#(fuentes|inventario|sources)$/.test(location.hash))tab='inv';
+if(/^#(kit|onboarding)$/.test(location.hash))tab='kit';
 streaks();renderAll();
 </script>
 </body>
