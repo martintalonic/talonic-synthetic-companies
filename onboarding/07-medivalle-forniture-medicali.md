@@ -40,11 +40,10 @@ Notes:
 - **Correo - Outlook**: 330 messages from 4 mailboxes (amministrazione@medivalle-forniture.it, commerciale@medivalle-forniture.it, gare@medivalle-forniture.it, qualita@medivalle-forniture.it); 4 copies of a message already sent are left out.
 - **Facturacion - FatturaPA SdI**: 34 signed .p7m files go in as their signed content (XML, PDF).
 
-From the repository root, with the workspace's API key in `TALONIC_API_KEY` (see the [guide](README.md)):
+From the repository root. For now these only show the plan and the cost: nothing is uploaded until the team agrees, and then `--upload` sends it (see the [guide](README.md)).
 
 ```bash
 python3 onboarding/scripts/connect.py --company 07 --list
-python3 onboarding/scripts/connect.py --company 07 --cheapest --dry-run
 python3 onboarding/scripts/connect.py --company 07 --cheapest
 ```
 

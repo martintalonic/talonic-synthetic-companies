@@ -41,11 +41,10 @@ Notes:
 - **Correo - Outlook**: 672 messages from 4 mailboxes (accounts@calderbrook-estates.co.uk, lettings@calderbrook-estates.co.uk, propertymanagement@calderbrook-estates.co.uk, sales@calderbrook-estates.co.uk).
 - **Big table**: `rent_transactions.csv` in Gestion - Arthur Online has 7,405 rows (≈ 380 pages, €38).
 
-From the repository root, with the workspace's API key in `TALONIC_API_KEY` (see the [guide](README.md)):
+From the repository root. For now these only show the plan and the cost: nothing is uploaded until the team agrees, and then `--upload` sends it (see the [guide](README.md)).
 
 ```bash
 python3 onboarding/scripts/connect.py --company 08 --list
-python3 onboarding/scripts/connect.py --company 08 --cheapest --dry-run
 python3 onboarding/scripts/connect.py --company 08 --cheapest
 ```
 

@@ -45,11 +45,10 @@ Notes:
 - **Big table**: `Registro de facturacion/Libro registro facturas expedidas 2026 (junio-noviembre).xlsx` in Facturacion - Verifactu has 6,438 rows (≈ 388 pages, €39).
 - **Big table**: `Exportaciones/ps_order_detail_2026-12-07.csv` in Tienda - PrestaShop has 20,347 rows (≈ 1,866 pages, €187).
 
-From the repository root, with the workspace's API key in `TALONIC_API_KEY` (see the [guide](README.md)):
+From the repository root. For now these only show the plan and the cost: nothing is uploaded until the team agrees, and then `--upload` sends it (see the [guide](README.md)).
 
 ```bash
 python3 onboarding/scripts/connect.py --company 10 --list
-python3 onboarding/scripts/connect.py --company 10 --cheapest --dry-run
 python3 onboarding/scripts/connect.py --company 10 --cheapest
 ```
 

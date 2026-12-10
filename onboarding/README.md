@@ -5,7 +5,7 @@ Use any of the ten synthetic companies as a customer that signs up for Talonic. 
 What is in this folder:
 
 - **One card per company** (table below): who signs up, the sources and what they cost, the questions to start with, and every test question with its expected answer.
-- [`scripts/connect.py`](scripts/connect.py): stands in for the connectors. It uploads a company's sources into its Talonic workspace.
+- [`scripts/connect.py`](scripts/connect.py): stands in for the connectors. It plans, and once agreed uploads, a company's sources into its Talonic workspace.
 - [`test-cases/NN.json`](test-cases): the questions as JSON, 232 in total, for running them with an agent.
 - [`companies.json`](companies.json): everything in the cards, for scripts and agents.
 - [`../CLAUDE.md`](../CLAUDE.md): instructions for Claude Code, so it can do the setup and run the questions for you.
@@ -39,15 +39,22 @@ export TALONIC_API_KEY=tlnc_...
 
 ## 2. Connect the sources
 
+**For now nothing is uploaded.** The team agreed not to put the data into Talonic yet. Without `--upload`, the script only shows what it would send and what that would cost.
+
 You need Python 3, the packages of `requirements.txt` (`pip install -r requirements.txt`, for the page estimate) and openssl, which macOS and Linux already have. From the repository root:
 
 ```bash
 python3 onboarding/scripts/connect.py --company 05 --list
-python3 onboarding/scripts/connect.py --company 05 --cheapest --dry-run
 python3 onboarding/scripts/connect.py --company 05 --cheapest
 ```
 
-`--list` shows the company's sources, what each costs and which questions need it. `--cheapest` connects what the three cheapest questions need, and `--first` what each persona's first question needs. `--dry-run` shows the documents, pages and cost without uploading anything.
+`--list` shows the company's sources, what each costs and which questions need it. `--cheapest` plans what the three cheapest questions need, and `--first` what each persona's first question needs: documents, pages and cost, without uploading anything and without an API key.
+
+Once the team agrees to upload, the same command with `--upload` sends it, using the key of step 1:
+
+```bash
+python3 onboarding/scripts/connect.py --company 05 --cheapest --upload
+```
 
 What the script does:
 
@@ -59,7 +66,7 @@ What the script does:
   - signed `.p7m` files go in as their signed content, the FatturaPA XML or the PDF (07);
   - `.vtt`, `.ofx`, `.n43` and `.se` files go in as text;
   - voice notes (`.opus`) are left out: Talonic does not read audio, and no test question needs them.
-- **It asks before spending**: above an estimated €50 it stops unless you add `--yes`.
+- **It asks before spending**: nothing goes out without `--upload`, and above an estimated €50 it stops unless you add `--yes`.
 - **Run it again and it resumes**: it skips what is already uploaded. Talonic also refuses a file it already has.
 
 Other ways to pick what to connect: `--question Q07` (what one question needs), `--source "TMS - KursPlan"` (repeatable) and `--all`. `--batch` halves the price, with results within 48 hours, and `--since 2026-11-01` sends only the mail from that day on.
@@ -84,8 +91,10 @@ How pages are estimated by `scripts/inventory.py`; this is not Talonic's own rul
 **Check the CSV cost first.** Tables are where the estimate is least sure, and where it is biggest. The `ps_order_detail` CSV of PrestaShop (company 10) has 20,347 rows: about 1,866 pages, ≈ €187, as much as a whole mailbox. Before connecting big tables, measure what Talonic really charges for a small table source: Mercado Pago of company 01, 23 CSV files with 699 rows, estimated at 53 pages (≈ €5). Note the credit balance (`talonic_get_balance`), connect it, wait until it is processed, and compare what it cost with the estimate:
 
 ```bash
-python3 onboarding/scripts/connect.py --company 01 --source "Pagos - Mercado Pago"
+python3 onboarding/scripts/connect.py --company 01 --source "Pagos - Mercado Pago" --upload
 ```
+
+Like any upload, this waits until the team agrees to put data into Talonic.
 
 If Talonic charges per row or per cell rather than per page, the estimates in the cards are wrong for tables, and the cards should be rebuilt with the real rule (`inventory.py`, `CHARS_PER_PAGE`).
 

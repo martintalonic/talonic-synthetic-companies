@@ -45,11 +45,10 @@ Notes:
 - **Big table**: `RDR1.csv` in ERP - SAP Business One has 10,182 rows (≈ 320 pages, €32).
 - **Reuniones - Teams**: 28 files (.vtt, .ofx, .n43, .se) go in as text.
 
-From the repository root, with the workspace's API key in `TALONIC_API_KEY` (see the [guide](README.md)):
+From the repository root. For now these only show the plan and the cost: nothing is uploaded until the team agrees, and then `--upload` sends it (see the [guide](README.md)).
 
 ```bash
 python3 onboarding/scripts/connect.py --company 02 --list
-python3 onboarding/scripts/connect.py --company 02 --cheapest --dry-run
 python3 onboarding/scripts/connect.py --company 02 --cheapest
 ```
 

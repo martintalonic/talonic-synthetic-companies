@@ -46,11 +46,10 @@ Notes:
 - **SE / Correo - Outlook**: 520 messages from 4 mailboxes (Erik Johansson, Karin Andersson, Maria Nilsson, ekonomi (delad brevlåda)); 42 copies of a message already sent are left out.
 - **SE / ERP - Fortnox**: 2 files (.vtt, .ofx, .n43, .se) go in as text.
 
-From the repository root, with the workspace's API key in `TALONIC_API_KEY` (see the [guide](README.md)):
+From the repository root. For now these only show the plan and the cost: nothing is uploaded until the team agrees, and then `--upload` sends it (see the [guide](README.md)).
 
 ```bash
 python3 onboarding/scripts/connect.py --company 09 --list
-python3 onboarding/scripts/connect.py --company 09 --cheapest --dry-run
 python3 onboarding/scripts/connect.py --company 09 --cheapest
 ```
 

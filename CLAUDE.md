@@ -7,6 +7,7 @@ This repository holds ten fictional companies built to test Talonic (see `README
 - **Never put `_CONTROL/` into Talonic.** It is the answer key: the ground truth, the traps and the expected answers.
 - **Never write a password, token or key into the repository.** The Talonic API key lives in the environment (`TALONIC_API_KEY`) and nowhere else.
 - **Nothing real is created.** The companies, their people and their systems are fictional: there is no Gmail, SharePoint or ERP to connect, and none should be created. `onboarding/scripts/connect.py` stands in for the connectors.
+- **Do not upload anything to Talonic yet.** The team agreed not to put the data into the platform for now. Run `connect.py` without `--upload`, which only shows the plan and the cost, and do not call Talonic tools that create sources or add documents (`talonic_request_upload`, `talonic_sources_import`…), until the person says the team has agreed.
 - **Ingesting costs money:** €0.10 per page, and €0.10 per agent question. Before you connect or import anything:
   - say what it will cost, using the `pages` figures in `onboarding/companies.json`;
   - start with the sources the cheapest questions need (section 3 of the company's card, `--cheapest`);
@@ -21,10 +22,10 @@ This repository holds ten fictional companies built to test Talonic (see `README
 3. **Show the plan and the cost:**
    ```bash
    python3 onboarding/scripts/connect.py --company 05 --list
-   python3 onboarding/scripts/connect.py --company 05 --cheapest --dry-run
+   python3 onboarding/scripts/connect.py --company 05 --cheapest
    ```
    Other picks: `--first`, `--question QNN`, `--source "LABEL"`, `--all`. Cheaper: `--batch` (half price, within 48 hours), `--since YYYY-MM-DD` (mail only).
-4. **Connect.** The same command without `--dry-run`. Each folder of the export becomes a Talonic source with its name, and its files are uploaded into it. Run it again if it stops: it resumes.
+4. **Connect, only once the team has agreed to upload.** The same command with `--upload`. Each folder of the export becomes a Talonic source with its name, and its files are uploaded into it. Run it again if it stops: it resumes.
 5. **Watch the ingest** with `talonic_ingest_queue_status`, or in the app (Sources). Ask questions once the documents are processed.
 
 ## Run the test questions ("run the questions of 05")

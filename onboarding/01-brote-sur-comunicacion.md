@@ -40,11 +40,10 @@ Notes:
 - **Big table**: `Planillas/Horas por cliente.xlsx` in Archivos - Google Drive has 10,402 rows (≈ 166 pages, €17).
 - **Correo - Gmail**: 1,965 messages from 3 mailboxes (administracion@brotesur.com.ar, julieta@brotesur.com.ar, valeria@brotesur.com.ar); 2,309 copies of a message already sent are left out.
 
-From the repository root, with the workspace's API key in `TALONIC_API_KEY` (see the [guide](README.md)):
+From the repository root. For now these only show the plan and the cost: nothing is uploaded until the team agrees, and then `--upload` sends it (see the [guide](README.md)).
 
 ```bash
 python3 onboarding/scripts/connect.py --company 01 --list
-python3 onboarding/scripts/connect.py --company 01 --cheapest --dry-run
 python3 onboarding/scripts/connect.py --company 01 --cheapest
 ```
 

@@ -42,11 +42,10 @@ Notes:
 - **Correo - Gmail**: 457 messages from 4 mailboxes (eva.meijer@tulpwerk.nl, finance@tulpwerk.nl, lotte.mulder@tulpwerk.nl, milan.vandijk@tulpwerk.nl); 615 copies of a message already sent are left out.
 - **Llamadas de venta - Zoom**: 17 files (.vtt, .ofx, .n43, .se) go in as text.
 
-From the repository root, with the workspace's API key in `TALONIC_API_KEY` (see the [guide](README.md)):
+From the repository root. For now these only show the plan and the cost: nothing is uploaded until the team agrees, and then `--upload` sends it (see the [guide](README.md)).
 
 ```bash
 python3 onboarding/scripts/connect.py --company 03 --list
-python3 onboarding/scripts/connect.py --company 03 --cheapest --dry-run
 python3 onboarding/scripts/connect.py --company 03 --cheapest
 ```
 

@@ -43,11 +43,10 @@ Notes:
 - **Big table**: `kursy_2026-06_2026-11.csv` in TMS - KursPlan has 5,185 rows (≈ 307 pages, €31).
 - **Big table**: `zlecenia_2026-06_2026-11.csv` in TMS - KursPlan has 5,416 rows (≈ 694 pages, €69).
 
-From the repository root, with the workspace's API key in `TALONIC_API_KEY` (see the [guide](README.md)):
+From the repository root. For now these only show the plan and the cost: nothing is uploaded until the team agrees, and then `--upload` sends it (see the [guide](README.md)).
 
 ```bash
 python3 onboarding/scripts/connect.py --company 05 --list
-python3 onboarding/scripts/connect.py --company 05 --cheapest --dry-run
 python3 onboarding/scripts/connect.py --company 05 --cheapest
 ```
 

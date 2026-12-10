@@ -7,13 +7,16 @@ of the company (DATOS/<source>, e.g. "Correo - Outlook" or "TMS - KursPlan") bec
 a source of the same name in the Talonic workspace, and its files are uploaded into
 it with Talonic's API, the way the real connector would bring them in.
 
+By default it only shows the plan and what it would cost: nothing is sent to Talonic
+without --upload. For now nothing is uploaded: the team agreed not to put the data
+into Talonic yet.
+
   python3 onboarding/scripts/connect.py --company 05 --list
-  python3 onboarding/scripts/connect.py --company 05 --cheapest --dry-run
   python3 onboarding/scripts/connect.py --company 05 --cheapest
   python3 onboarding/scripts/connect.py --company 05 --first
   python3 onboarding/scripts/connect.py --company 05 --source "TMS - KursPlan" --source "Correo - Outlook"
   python3 onboarding/scripts/connect.py --company 05 --question Q07 --batch
-  python3 onboarding/scripts/connect.py --company 05 --all --batch --yes
+  python3 onboarding/scripts/connect.py --company 05 --cheapest --upload      (only once agreed)
 
 What to connect (one of them):
   --list            the company's sources: files, pages, cost, and the questions that need each
@@ -24,13 +27,13 @@ What to connect (one of them):
   --all             every source
 
 Options:
-  --dry-run         show what would be uploaded and what it costs; needs no key
+  --upload          really create the sources and upload the files (needs the key)
   --batch           Talonic's batch mode: half price, processed within 48 hours
   --since DATE      mail only: messages from that day on (YYYY-MM-DD), for a cheaper first ingest
   --yes             go ahead when the estimate is above EUR 50 (otherwise the script stops)
   --workers N       uploads in parallel (default 4)
 
-The key: create an API key in the company's Talonic workspace (the app's API key
+The key (only for --upload): create an API key in the company's Talonic workspace (the app's API key
 settings, or talonic_create_api_key) and put it in the environment, never in a file of this
 repository:  export TALONIC_API_KEY=tlnc_...   (TALONIC_API_URL to use another server)
 
@@ -297,7 +300,8 @@ def main():
     ap.add_argument("--question", action="append")
     ap.add_argument("--source", action="append")
     ap.add_argument("--all", action="store_true")
-    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--upload", action="store_true")
+    ap.add_argument("--dry-run", action="store_true", help=argparse.SUPPRESS)  # the default: kept for old commands
     ap.add_argument("--batch", action="store_true")
     ap.add_argument("--since", type=dt.date.fromisoformat)
     ap.add_argument("--yes", action="store_true")
@@ -311,8 +315,9 @@ def main():
     if not srcs:
         sys.exit("Nothing to connect.")
 
+    dry = not a.upload
     key = os.environ.get("TALONIC_API_KEY", "")
-    if not a.dry_run and not key:
+    if not dry and not key:
         sys.exit("Set TALONIC_API_KEY first: an API key of the company's Talonic workspace (onboarding/README.md, step 1).")
     url = os.environ.get("TALONIC_API_URL", "https://api.talonic.com")
     ws = hashlib.sha256(f"{url} {key}".encode()).hexdigest()[:16]
@@ -323,7 +328,7 @@ def main():
 
     # plan: what each source sends, what is left, what it costs
     plan, pages, left_pages = [], 0, 0
-    print(f"{c['id']} · {c['name']}" + (" — dry run, nothing is uploaded" if a.dry_run else ""))
+    print(f"{c['id']} · {c['name']}" + (" — plan only, nothing is uploaded" if dry else ""))
     for s in srcs:
         its = list(items(ROOT / s["path"], a.since))
         send = [x for x in its if "skip" not in x]
@@ -346,7 +351,8 @@ def main():
     cost = left_pages * rate
     print(f"  {'To upload':42} {sum(len(t) for _, t in plan):6,} docs {left_pages:7,} pages  ≈ {eur(cost)}"
           f" ({'batch' if a.batch else 'real time'}; estimate, €0.10 a page in real time, half in batch)")
-    if a.dry_run:
+    if dry:
+        print("\nNothing was uploaded. Add --upload to send it, once the team has agreed to put data into Talonic.")
         return
     if cost > ASK_ABOVE_EUR and not a.yes:
         sys.exit(f"That is above €{ASK_ABOVE_EUR}. Run again with --yes to go ahead, or pick fewer sources, "

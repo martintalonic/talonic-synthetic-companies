@@ -27,7 +27,7 @@ Each company folder has a README with a short description and its **sources**: o
 The **[onboarding kit](onboarding/README.md)** turns each company into a test customer: sign up as one of its people, connect "your" mailbox, drive and ERP, and ask the agent questions whose exact answers are known. Everything is fictional, so nothing real is created: a script stands in for the connectors.
 
 - **One card per company** (`onboarding/NN-<name>.md`): who signs up, the sources and what ingesting them costs, the questions to start with, and the test questions with their expected answers, in English (232 in all).
-- **[`connect.py`](onboarding/scripts/connect.py)** connects a company: each folder of its export becomes a source in its Talonic workspace, and the files are uploaded into it through Talonic's API.
+- **[`connect.py`](onboarding/scripts/connect.py)** connects a company: each folder of its export becomes a source in its Talonic workspace, and the files are uploaded into it through Talonic's API. For now it only shows the plan and the cost: nothing is uploaded until the team agrees.
 - **Cost before connecting:** ingesting everything would be about 85,000 pages (≈ €8,500), so each card names the cheapest questions to start with, most of them under €50.
 - **[`CLAUDE.md`](CLAUDE.md)** lets Claude Code do the setup and run the questions through Talonic's MCP.
 

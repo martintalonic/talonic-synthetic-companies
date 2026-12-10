@@ -42,11 +42,10 @@ Notes:
 - **Correo - Gmail**: 677 messages from 4 mailboxes (compras@construtoraserradoipe.com.br, fernanda.costa@construtoraserradoipe.com.br, financeiro@construtoraserradoipe.com.br, medicoes@construtoraserradoipe.com.br); 677 messages come out of Google Takeout .mbox files as .eml; 7 copies of a message already sent are left out.
 - **Mensajería - WhatsApp**: 310 voice notes (.opus) are left out: Talonic does not read audio.
 
-From the repository root, with the workspace's API key in `TALONIC_API_KEY` (see the [guide](README.md)):
+From the repository root. For now these only show the plan and the cost: nothing is uploaded until the team agrees, and then `--upload` sends it (see the [guide](README.md)).
 
 ```bash
 python3 onboarding/scripts/connect.py --company 06 --list
-python3 onboarding/scripts/connect.py --company 06 --cheapest --dry-run
 python3 onboarding/scripts/connect.py --company 06 --cheapest
 ```
 

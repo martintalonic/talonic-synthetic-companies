@@ -109,11 +109,10 @@ def main():
             L.append("Notes:\n")
             L += notes
             L.append("")
-        L.append("From the repository root, with the workspace's API key in `TALONIC_API_KEY` "
-                 "(see the [guide](README.md)):\n")
+        L.append("From the repository root. For now these only show the plan and the cost: nothing is uploaded "
+                 "until the team agrees, and then `--upload` sends it (see the [guide](README.md)).\n")
         L.append("```bash")
         L.append(f"python3 onboarding/scripts/connect.py --company {c['id']} --list")
-        L.append(f"python3 onboarding/scripts/connect.py --company {c['id']} --cheapest --dry-run")
         L.append(f"python3 onboarding/scripts/connect.py --company {c['id']} --cheapest")
         L.append("```\n")
 
