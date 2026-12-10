@@ -1,0 +1,30 @@
+{
+  "about": "A small sample of every kind of file the ten companies export, for checking how Talonic reads each kind before connecting whole companies. connect.py --sample shows it and what it costs; with --upload it goes into one source, 'Format sample', of a test workspace (it mixes companies, so never a company's own workspace). Audio is left out: connect.py skips it, since Talonic does not read audio.",
+  "files": [
+    {"company": "01", "source": "Correo - Gmail", "file": "administracion@brotesur.com.ar/eml/2026-11-17 1520 - Faro Films - Factura A 0001-00000482.eml", "kind": "Mail", "lang": "es-AR", "why": "Supplier invoice as a PDF attachment"},
+    {"company": "10", "source": "Correo - Gmail", "file": "compras@almacenesgarbi.com/Takeout/Correo/Recibidos/2026-08-13 Factura 20260087.eml#Todo el correo, incluido Spam y Papelera.mbox:118", "kind": "Mail", "lang": "es", "why": "Message taken out of a Gmail Takeout mailbox, with a scanned invoice"},
+    {"company": "05", "source": "Correo - Outlook", "file": "spedycja@wislotrans-poznan.pl/2026-09-08 1115 - PZ-2609-0152 – CMR Września.eml", "kind": "Mail", "lang": "pl", "why": "Phone photo of a CMR attached"},
+    {"company": "07", "source": "Correo - PEC", "file": "medivalle@pec.medivalle-forniture.it/Posta in arrivo/2026-11-10 0905 - CONSEGNA RICHIAMO DI LOTTO - Medicazione in schiuma con bordo 10x10 Ke.eml", "kind": "Mail", "lang": "it", "why": "Certified-mail receipt: the original message nested inside, signed"},
+    {"company": "09", "source": "SE / Correo - Outlook", "file": "ekonomi (delad brevlåda)/2026-06-01 1102 - Betalningsavisering Nordvik Food Machinery AB 2026-06-01.eml", "kind": "Mail", "lang": "sv", "why": "Payment advice in the body, no attachment"},
+    {"company": "05", "source": "Facturacion - KSeF", "file": "Sprzedaż/2026-11/7798067992-20261116-D94E42D9D51C-7D.xml", "kind": "E-invoice", "lang": "pl", "why": "KSeF XML (FA(2))"},
+    {"company": "02", "source": "Facturacion - XRechnung ZUGFeRD", "file": "Eingangsrechnungen/2026-07/Verpackungsmittel_Neckar-Alb_Rechnung_VR26-6266.xml", "kind": "E-invoice", "lang": "de", "why": "XRechnung XML, no PDF"},
+    {"company": "02", "source": "Facturacion - XRechnung ZUGFeRD", "file": "Ausgangsrechnungen/2026-07/RE_2630493_Kornmayer.pdf", "kind": "E-invoice", "lang": "de", "why": "ZUGFeRD: a PDF with the XML inside"},
+    {"company": "07", "source": "Facturacion - FatturaPA SdI", "file": "Fatture passive/2026-09/IT12181590337_005U1.xml.p7m", "kind": "E-invoice", "lang": "it", "why": "Signed FatturaPA (.p7m): the script opens the signature"},
+    {"company": "06", "source": "Facturacion - NF-e NFS-e", "file": "Recebidas/NF-e/2026-10/31261017887414000187550010000065231772112216-nfe.xml", "kind": "E-invoice", "lang": "pt-BR", "why": "NF-e XML"},
+    {"company": "03", "source": "Mensajería - Slack", "file": "D05AE4F23EF/2026-08-05.json", "kind": "Chat", "lang": "en/nl", "why": "One day of a Slack conversation, as JSON"},
+    {"company": "06", "source": "Mensajería - WhatsApp", "file": "Alto Buritis - Entrega/Conversa do WhatsApp com Alto Buritis - Entrega.txt", "kind": "Chat", "lang": "pt-BR", "why": "Exported WhatsApp group chat"},
+    {"company": "02", "source": "Reuniones - Teams", "file": "Jörg Hofmann/Aufzeichnungen/Rechnungsprüfung November-20261125_100038-Besprechungstranskript.vtt", "kind": "Meeting", "lang": "de", "why": "Teams transcript (.vtt), sent as text"},
+    {"company": "01", "source": "Reuniones - Google Meet", "file": "agustina@brotesur.com.ar/Meet Recordings/Brote Sur x Cuesta Alta - Status semanal - 2025_12_11 10_30 GMT-03_00 - Notas de Gemini.docx", "kind": "Meeting", "lang": "es-AR", "why": "Meeting notes as Word"},
+    {"company": "10", "source": "Banco y TPV", "file": "Extractos Norma 43/149702317508359604_202608.n43", "kind": "Bank file", "lang": "es", "why": "Norma 43 bank statement, sent as text"},
+    {"company": "09", "source": "SE / ERP - Fortnox", "file": "Lindqvist Nordic Group AB/LQNG_SIE4_20260601-20261130.se", "kind": "Bank file", "lang": "sv", "why": "SIE 4 ledger export, sent as text"},
+    {"company": "05", "source": "Escaneos - CMR POD", "file": "Koperty kierowców/2026-06/20260623090852_KM-C3550i.pdf", "kind": "Scan or photo", "lang": "pl", "why": "Office scanner PDF: no text layer"},
+    {"company": "05", "source": "Escaneos - CMR POD", "file": "Zdjęcia od kierowców/2026-07/IMG_20260723_142500.jpg", "kind": "Scan or photo", "lang": "pl", "why": "Driver's phone photo of a CMR"},
+    {"company": "06", "source": "Escaneos - Diário de obra", "file": "Vita Mater/2026-07/WhatsApp Image 2026-07-15 at 16.56.01.jpeg", "kind": "Scan or photo", "lang": "pt-BR", "why": "Photo of a handwritten site diary page"},
+    {"company": "01", "source": "Pagos - Mercado Pago", "file": "Mercado Pago - resumen de cuenta 2025-12.csv", "kind": "Table", "lang": "es-AR", "why": "Account statement CSV"},
+    {"company": "02", "source": "Contabilidad - DATEV", "file": "Buchungsstapel/EXTF_Buchungsstapel_2025-01_731.csv", "kind": "Table", "lang": "de", "why": "DATEV export: an extra header line, semicolons, decimal commas. Its page count shows how Talonic counts a table"},
+    {"company": "05", "source": "ERP - Comarch Optima", "file": "Rejestr VAT sprzedaży 2026-06.xlsx", "kind": "Table", "lang": "pl", "why": "VAT register as Excel"},
+    {"company": "03", "source": "Contratos - DocuSign", "file": "2019/Contract Tulpwerk Van Dam Verhuizingen 2019 (F1C0F748)/Abonnementsovereenkomst Tulpwerk - Van Dam Verhuizingen (def).pdf", "kind": "PDF", "lang": "nl", "why": "Signed contract, several pages"},
+    {"company": "04", "source": "RRHH - PayFit", "file": "Bulletins de paie/2026-09/2026-09 - Bulletin de paie - Benali Sarah.pdf", "kind": "PDF", "lang": "fr", "why": "Payslip"},
+    {"company": "10", "source": "Facturacion - Verifactu", "file": "Emitidas/2026-09/F2026-1356.pdf", "kind": "PDF", "lang": "es", "why": "Invoice with a Verifactu QR code"}
+  ]
+}

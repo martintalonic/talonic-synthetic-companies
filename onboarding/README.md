@@ -73,6 +73,20 @@ What the script does:
 
 Other ways to pick what to connect: `--question Q07` (what one question needs), `--source "TMS - KursPlan"` (repeatable) and `--all`. `--batch` halves the price, with results within 48 hours, and `--since 2026-11-01` sends only the mail from that day on.
 
+After an upload, `--check` with the same choice shows what Talonic made of each document: its status, the pages Talonic counted against the script's estimate, the type and language it detected and how many fields it extracted. It only reads.
+
+### A sample of every kind of file
+
+Before connecting whole companies, `--sample` tries every kind of file at once: 25 files from the ten companies (`onboarding/sample.json`), with mail, e-invoices in XML, chats, meeting transcripts, bank files, scans and photos, tables and PDFs, in nine languages. They cost about €11 and go into one source, "Format sample".
+
+```bash
+python3 onboarding/scripts/connect.py --sample
+python3 onboarding/scripts/connect.py --sample --upload     # into a test workspace, never a company's
+python3 onboarding/scripts/connect.py --sample --check
+```
+
+The sample mixes companies, so it goes into a test workspace of its own, not into one of the companies' workspaces.
+
 **Without the script.** In the Talonic app, open Sources and drop a folder of the export on the upload zone, typing the folder's name in *Tag this upload*. That works for every source except the `.mbox` and `.p7m` files above.
 
 ## 3. Ask the agent

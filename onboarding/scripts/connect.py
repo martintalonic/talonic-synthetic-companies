@@ -17,6 +17,7 @@ into Talonic yet.
   python3 onboarding/scripts/connect.py --company 05 --source "TMS - KursPlan" --source "Correo - Outlook"
   python3 onboarding/scripts/connect.py --company 05 --question Q07 --batch
   python3 onboarding/scripts/connect.py --company 05 --cheapest --upload      (only once agreed)
+  python3 onboarding/scripts/connect.py --sample                              (one file of each kind)
 
 What to connect (one of them):
   --list            the company's sources: files, pages, cost, and the questions that need each
@@ -26,6 +27,9 @@ What to connect (one of them):
   --question QNN    the sources that question needs (repeatable)
   --source LABEL    one source by its folder name (repeatable)
   --all             every source
+  --sample          instead of a company: one or two files of each kind, from all ten companies
+                    (onboarding/sample.json), into one source "Format sample" of a test workspace,
+                    to see how Talonic reads each kind. It mixes companies: never a company's workspace.
 
 Options:
   --upload          really create the sources and upload the files (needs the key)
@@ -33,6 +37,8 @@ Options:
   --since DATE      mail only: messages from that day on (YYYY-MM-DD), for a cheaper first ingest
   --yes             go ahead when the estimate is above EUR 50 (otherwise the script stops)
   --workers N       uploads in parallel (default 4)
+  --check           after an upload: what Talonic made of each document (status, pages it counted
+                    against the estimate, type, language, fields). Reads only; needs the key
 
 The key (only for --upload): create an API key in the company's Talonic workspace (the app's API key
 settings, or talonic_create_api_key) and put it in the environment, never in a file of this
@@ -80,6 +86,7 @@ ASK_ABOVE_EUR = 50
 USER_AGENT = "talonic-synthetic-connect/1.0"
 AS_TEXT = {"vtt", "ofx", "n43", "se"}
 AUDIO = {"opus", "ogg", "mp3", "m4a", "wav"}
+SAMPLE_SOURCE = "Format sample"
 
 
 def slug(s):
@@ -116,12 +123,12 @@ def safe_name(s, n=80):
     return re.sub(r"\s+", " ", s)[:n].strip() or "message"
 
 
-def items(folder, since=None):
+def items(folder, since=None, only=None):
     """Every document a source sends to Talonic, in a stable order.
 
     Yields dicts: rel (path in the export, unique), name (file name sent), data (bytes),
     pages (estimate), how (as-is | from-mbox | unsigned | as-text), date (mail);
-    or rel and skip (the reason) for what is not sent.
+    or rel and skip (the reason) for what is not sent. With only (a set of rel), just those.
     """
     folder = Path(folder)
     files = sorted(f for f in folder.rglob("*") if f.is_file() and not f.name.startswith("."))
@@ -143,7 +150,7 @@ def items(folder, since=None):
         rel = str(f.relative_to(folder))
         low = f.name.lower()
         ext = low.rsplit(".", 1)[-1] if "." in low else ""
-        if ext == "mbox":
+        if ext == "mbox" or (only is not None and rel not in only):
             continue
         if ext in AUDIO:
             yield {"rel": rel, "skip": "audio"}
@@ -170,6 +177,8 @@ def items(folder, since=None):
         if not f.name.lower().endswith(".mbox"):
             continue
         base = str(f.parent.relative_to(folder))
+        if only is not None and not any(f"#{f.name}:" in o and (base == "." or o.startswith(base + "/")) for o in only):
+            continue
         names = set()
         for i, m in enumerate(mailbox.mbox(str(f))):
             raw = m.as_bytes()
@@ -180,8 +189,9 @@ def items(folder, since=None):
             while name in names:
                 name = name[:-4] + "_.eml"
             names.add(name)
-            rel = "/".join(p for p in (base if base != "." else "", label, name) if p)
-            yield mail(f"{rel}#{f.name}:{i}", name, raw, "from-mbox")
+            rel = "/".join(p for p in (base if base != "." else "", label, name) if p) + f"#{f.name}:{i}"
+            if only is None or rel in only:
+                yield mail(rel, name, raw, "from-mbox")
 
 
 # ---------------------------------------------------------------- the company and its questions
@@ -241,6 +251,27 @@ def show_list(c):
     print(f"Cheapest questions: {', '.join(c.get('cheapest_cases', []))}  (--cheapest)")
 
 
+def sample_files():
+    """The files of onboarding/sample.json, each read the way its source sends it."""
+    spec = json.loads((ROOT / "onboarding" / "sample.json").read_text())["files"]
+    comps = {c["id"]: c for c in json.loads((ROOT / "onboarding" / "companies.json").read_text())}
+    out = []
+    for e in spec:
+        c = comps[e["company"]]
+        s = next((s for s in c["sources"] if s["source"] == e["source"]), None)
+        if not s:
+            sys.exit(f"sample.json: {e['company']} has no source {e['source']!r}.")
+        x = next(items(ROOT / s["path"], only={e["file"]}), None)
+        if x is None or "skip" in x:
+            sys.exit(f"sample.json: {e['company']} · {e['source']}: {e['file']} "
+                     + ("is not there." if x is None else f"is not sent ({x['skip']})."))
+        x.update(rel=f"{c['id']}/{e['source']}/{e['file']}", path=e["file"].split("#")[0], entry=e,
+                 meta={"company": f"{c['id']} {c['name']}", "source": e["source"], "system": s["system"],
+                       "stands_for": s["connector"], "kind": e["kind"], "language": e["lang"]})
+        out.append(x)
+    return out
+
+
 # ---------------------------------------------------------------- Talonic API
 
 class Talonic:
@@ -279,6 +310,15 @@ class Talonic:
                 return s["id"]
         return self.call("POST", "/v1/sources", json.dumps({"name": name}).encode(), "application/json")["id"]
 
+    def documents(self, sid):
+        out, cur = [], None
+        while True:
+            r = self.call("GET", f"/v1/sources/{sid}/documents?limit=100" + (f"&cursor={cur}" if cur else ""))
+            out += r.get("data", [])
+            cur = (r.get("pagination") or {}).get("next_cursor")
+            if not cur:
+                return out
+
     def upload(self, sid, name, data, fields, idem):
         b = uuid.uuid4().hex
         parts = []
@@ -292,12 +332,52 @@ class Talonic:
                          f"multipart/form-data; boundary={b}", idem)
 
 
+# ---------------------------------------------------------------- after the upload
+
+def check(api, state, plan):
+    """What Talonic made of each uploaded document. Reads only."""
+    tot = {"docs": 0, "est": 0, "talonic": 0}
+    states = {}
+    for s, _, _, sent in plan:
+        label = s["source"]
+        sid = state["sources"].get(label)
+        if not sid:
+            print(f"\n{label}: not uploaded to this workspace yet.")
+            continue
+        ids = state["done"].get(label, {})
+        by_id = {v: k for k, v in ids.items()}
+        est = {x["rel"]: x for x in sent}
+        docs = api.documents(sid)
+        print(f"\n{label}: {len(docs)} documents in Talonic, {len(ids)} uploaded from here")
+        print(f"  {'status':10} {'est':>4} {'Tal.':>4} {'lang':5} {'text':7} {'fields':>6}  {'type detected':34} file")
+        for d in sorted(docs, key=lambda d: d.get("filename") or ""):
+            full = api.call("GET", f"/v1/documents/{d['id']}") if len(docs) <= 300 else d
+            x = est.get(by_id.get(d["id"], ""), {})
+            p_est, p_tal = x.get("pages"), full.get("pages")
+            states[full.get("status")] = states.get(full.get("status"), 0) + 1
+            tot["docs"] += 1
+            if p_est is not None and p_tal is not None:
+                tot["est"] += p_est
+                tot["talonic"] += p_tal
+            text = (full.get("text_source") or "")[:7] + ("!" if full.get("text_degraded") else "")
+            print(f"  {str(full.get('status')):10} {'' if p_est is None else p_est:>4} {'' if p_tal is None else p_tal:>4} "
+                  f"{(full.get('language_detected') or '')[:5]:5} {text:7} {str(full.get('field_count') or ''):>6}  "
+                  f"{(full.get('type_detected') or '')[:34]:34} {(full.get('filename') or '')[:50]}")
+            if full.get("error"):
+                print(f"  {'':10} ↳ {str(full['error'])[:150]}")
+    if tot["docs"]:
+        print(f"\n{tot['docs']} documents: " + ", ".join(f"{n} {k}" for k, n in states.items())
+              + f". Pages: {tot['est']} estimated here, {tot['talonic']} counted by Talonic"
+              + " (est = this script's estimate, Tal. = Talonic's count; text ! = Talonic flags the text as degraded).")
+
+
 # ---------------------------------------------------------------- main
 
 def main():
     sys.stdout.reconfigure(line_buffering=True)
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--company", required=True, help="01 to 10")
+    ap.add_argument("--company", help="01 to 10")
+    ap.add_argument("--sample", action="store_true")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--first", action="store_true")
     ap.add_argument("--cheapest", action="store_true")
@@ -310,50 +390,81 @@ def main():
     ap.add_argument("--since", type=dt.date.fromisoformat)
     ap.add_argument("--yes", action="store_true")
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
-    c = company(f"{int(a.company):02d}")
-    if a.list or not (a.first or a.cheapest or a.question or a.source or a.all):
-        show_list(c)
-        return
-    srcs = pick(c, a)
-    if not srcs:
-        sys.exit("Nothing to connect.")
+    if a.sample:
+        c = None
+        state_file = OUT / "connect-sample.json"
+    else:
+        if not a.company:
+            ap.error("say which company (--company 01 to 10), or --sample")
+        c = company(f"{int(a.company):02d}")
+        if a.list or not (a.first or a.cheapest or a.question or a.source or a.all):
+            show_list(c)
+            return
+        srcs = pick(c, a)
+        if not srcs:
+            sys.exit("Nothing to connect.")
+        state_file = OUT / f"connect-{c['id']}.json"
 
     dry = not a.upload
     key = os.environ.get("TALONIC_API_KEY", "")
-    if not dry and not key:
-        sys.exit("Set TALONIC_API_KEY first: an API key of the company's Talonic workspace (onboarding/README.md, step 1).")
+    if (a.upload or a.check) and not key:
+        sys.exit("Set TALONIC_API_KEY first: an API key of the Talonic workspace (onboarding/README.md, step 1).")
     url = os.environ.get("TALONIC_API_URL", "https://api.talonic.com")
     ws = hashlib.sha256(f"{url} {key}".encode()).hexdigest()[:16]
-    state_file = OUT / f"connect-{c['id']}.json"
     state = json.loads(state_file.read_text()) if state_file.exists() else {}
-    if state.get("workspace") != ws:
+    if key and state.get("workspace") != ws:
         state = {"workspace": ws, "sources": {}, "done": {}}
+    state.setdefault("sources", {})
+    state.setdefault("done", {})
 
     # plan: what each source sends, what is left, what it costs
     plan, pages, left_pages = [], 0, 0
-    print(f"{c['id']} · {c['name']}" + (" — plan only, nothing is uploaded" if dry else ""))
-    for s in srcs:
-        its = list(items(ROOT / s["path"], a.since))
-        send = [x for x in its if "skip" not in x]
-        done = state["done"].get(s["source"], {})
-        todo = [x for x in send if x["rel"] not in done]
-        p, lp = sum(x["pages"] for x in send), sum(x["pages"] for x in todo)
-        pages, left_pages = pages + p, left_pages + lp
-        how, skip = {}, {}
-        for x in its:
-            if "skip" in x:
-                skip[x["skip"]] = skip.get(x["skip"], 0) + 1
-            elif x["how"] != "as-is":
-                how[x["how"]] = how.get(x["how"], 0) + 1
-        extra = ", ".join([f"{n} {k}" for k, n in how.items()] + [f"{n} skipped ({k})" for k, n in skip.items()])
-        print(f"  {s['source']:42} {len(send):6,} docs {p:7,} pages"
-              + (f", {len(send) - len(todo):,} already there" if len(todo) < len(send) else "")
-              + (f"  [{extra}]" if extra else ""))
-        plan.append((s, todo))
+    if a.sample:
+        xs = sample_files()
+        done = state["done"].get(SAMPLE_SOURCE, {}) if key else {}
+        todo = [x for x in xs if x["rel"] not in done]
+        pages, left_pages = sum(x["pages"] for x in xs), sum(x["pages"] for x in todo)
+        print(f"Format sample: {len(xs)} files of the ten companies, into one source {SAMPLE_SOURCE!r}"
+              + (" — plan only, nothing is uploaded" if dry and not a.check else ""))
+        print(f"\n  {'kind':14} {'co':3} {'language':8} {'pages':>5}  {'sent as':10} file")
+        for x in xs:
+            e = x["entry"]
+            print(f"  {e['kind']:14} {e['company']:3} {e['lang']:8} {x['pages']:5}  {x['how']:10} {x['name'][:58]}"
+                  + ("  (already there)" if x["rel"] in done else ""))
+            print(f"  {'':14} {'':3} {'':8} {'':5}  {'':10} ↳ {e['why']}")
+        plan.append(({"source": SAMPLE_SOURCE}, "sample", todo, xs))
+    else:
+        print(f"{c['id']} · {c['name']}" + (" — plan only, nothing is uploaded" if dry and not a.check else ""))
+        for s in srcs:
+            its = list(items(ROOT / s["path"], a.since))
+            send = [x for x in its if "skip" not in x]
+            base = {"company": f"{c['id']} {c['name']}", "source": s["source"], "system": s["system"],
+                    "stands_for": s["connector"]}
+            for x in send:
+                x.update(meta=base, path=x["rel"].split("#")[0])
+            done = state["done"].get(s["source"], {})
+            todo = [x for x in send if x["rel"] not in done]
+            p, lp = sum(x["pages"] for x in send), sum(x["pages"] for x in todo)
+            pages, left_pages = pages + p, left_pages + lp
+            how, skip = {}, {}
+            for x in its:
+                if "skip" in x:
+                    skip[x["skip"]] = skip.get(x["skip"], 0) + 1
+                elif x["how"] != "as-is":
+                    how[x["how"]] = how.get(x["how"], 0) + 1
+            extra = ", ".join([f"{n} {k}" for k, n in how.items()] + [f"{n} skipped ({k})" for k, n in skip.items()])
+            print(f"  {s['source']:42} {len(send):6,} docs {p:7,} pages"
+                  + (f", {len(send) - len(todo):,} already there" if len(todo) < len(send) else "")
+                  + (f"  [{extra}]" if extra else ""))
+            plan.append((s, f"{c['id']}-{slug(s['source'])}", todo, send))
+    if a.check:
+        check(Talonic(url, key), state, plan)
+        return
     rate = EUR_PER_PAGE / (2 if a.batch else 1)
     cost = left_pages * rate
-    print(f"  {'To upload':42} {sum(len(t) for _, t in plan):6,} docs {left_pages:7,} pages  ≈ {eur(cost)}"
+    print(f"  {'To upload':42} {sum(len(t) for _, _, t, _ in plan):6,} docs {left_pages:7,} pages  ≈ {eur(cost)}"
           f" ({'batch' if a.batch else 'real time'}; estimate, €0.10 a page in real time, half in batch)")
     if dry:
         print("\nNothing was uploaded. Add --upload to send it, once the team has agreed to put data into Talonic.")
@@ -372,7 +483,7 @@ def main():
         tmp.replace(state_file)
 
     errors = []
-    for s, todo in plan:
+    for s, batch, todo, _ in plan:
         label = s["source"]
         try:
             sid = state["sources"].get(label) or api.source_id(label)
@@ -390,15 +501,13 @@ def main():
         if not todo:
             print(f"{label}: already uploaded")
             continue
-        base = {"company": f"{c['id']} {c['name']}", "source": label, "system": s["system"],
-                "stands_for": s["connector"]}
 
         def send(x):
-            meta = dict(base, path=x["rel"].split("#")[0])
+            meta = dict(x["meta"], path=x["path"])
             if x.get("date"):
                 meta["date"] = x["date"]
             fields = {"processing_mode": "batch" if a.batch else "realtime",
-                      "batch_id": f"{c['id']}-{slug(label)}", "metadata": json.dumps(meta, ensure_ascii=False)}
+                      "batch_id": batch, "metadata": json.dumps(meta)}  # \u escapes: safe whatever the charset
             idem = hashlib.sha256(f"{sid} {x['rel']}".encode()).hexdigest()
             return x, api.upload(sid, x["name"], x["data"], fields, idem)
 
