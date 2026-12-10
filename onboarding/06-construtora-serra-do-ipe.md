@@ -51,7 +51,7 @@ python3 onboarding/scripts/connect.py --company 06 --cheapest
 
 ## 3. Start small
 
-Ingesting everything costs about **€414** at real-time rates (€207 in batch), by the estimate in the guide. Start with the cheapest questions (`--cheapest`):
+Ingesting everything costs about **€414** at real-time rates (€207 in batch), by the estimate in the guide. Start with the cheapest questions (`--cheapest`). Permission questions are left out here and in `--first`: they only count when asked logged in as that person (see the guide).
 
 | Question | Needs | Pages ≈ | Cost ≈ |
 |---|---|---:|---:|
@@ -66,7 +66,6 @@ Then the questions each persona asks first, their wow moment (`--first`):
 | [Q01](#q01) · Sample question | Archivos - Google Drive, Escaneos - Diário de obra, Facturacion - NF-e NFS-e, Mensajería - WhatsApp | 2,318 | €232 |
 | [Q02](#q02) · Persona B — Fernanda Costa | Archivos - Google Drive, Banco - Extratos, Correo - Gmail, ERP - Sienge, Facturacion - NF-e NFS-e | 3,025 | €302 |
 | [Q03](#q03) · Persona C — Patrícia Lima | Correo - Gmail, ERP - Sienge, Facturacion - NF-e NFS-e | 2,601 | €260 |
-| [Q22](#q22) · Persona A — Carlos Pereira | Correo - Gmail | 1,692 | €169 |
 
 Cheaper still: `--batch` halves the price (results within 48 hours), `--since 2026-11-01` sends mail from that day on only, and `--question Q07` connects just what one question needs.
 

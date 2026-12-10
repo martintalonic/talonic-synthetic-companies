@@ -118,7 +118,8 @@ def main():
 
         L.append("## 3. Start small\n")
         L.append(f"Ingesting everything costs about **{eur(tot * 0.1)}** at real-time rates ({eur(tot * 0.05)} in batch), "
-                 "by the estimate in the guide. Start with the cheapest questions (`--cheapest`):\n")
+                 "by the estimate in the guide. Start with the cheapest questions (`--cheapest`). Permission questions are "
+                 "left out here and in `--first`: they only count when asked logged in as that person (see the guide).\n")
         byid = {x["id"]: x for x in tc["cases"]}
 
         def rows(ids):

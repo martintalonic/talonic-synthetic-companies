@@ -22,6 +22,7 @@ What to connect (one of them):
   --list            the company's sources: files, pages, cost, and the questions that need each
   --first           the sources the first questions need (section 3 of the company's card)
   --cheapest        the sources the three cheapest questions need (also in section 3)
+                    (both leave out permission questions: they need that person's login)
   --question QNN    the sources that question needs (repeatable)
   --source LABEL    one source by its folder name (repeatable)
   --all             every source

@@ -10,7 +10,7 @@ This repository holds ten fictional companies built to test Talonic (see `README
 - **Do not upload anything to Talonic yet.** The team agreed not to put the data into the platform for now. Run `connect.py` without `--upload`, which only shows the plan and the cost, and do not call Talonic tools that create sources or add documents (`talonic_request_upload`, `talonic_sources_import`…), until the person says the team has agreed.
 - **Ingesting costs money:** €0.10 per page, and €0.10 per agent question. Before you connect or import anything:
   - say what it will cost, using the `pages` figures in `onboarding/companies.json`;
-  - start with the sources the cheapest questions need (section 3 of the company's card, `--cheapest`);
+  - start with the sources the cheapest questions need (section 3 of the company's card, `--cheapest`; it leaves out the permission questions);
   - get a yes before any ingest above €50 (`connect.py` stops there unless it gets `--yes`).
 - **One company per workspace**, so answers never mix companies.
 - **Do not edit `DATOS` or `_CONTROL` by hand.** They come from the generators (`README.md` › Regenerate).

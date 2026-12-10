@@ -50,7 +50,7 @@ python3 onboarding/scripts/connect.py --company 04 --cheapest
 
 ## 3. Start small
 
-Ingesting everything costs about **€304** at real-time rates (€152 in batch), by the estimate in the guide. Start with the cheapest questions (`--cheapest`):
+Ingesting everything costs about **€304** at real-time rates (€152 in batch), by the estimate in the guide. Start with the cheapest questions (`--cheapest`). Permission questions are left out here and in `--first`: they only count when asked logged in as that person (see the guide).
 
 | Question | Needs | Pages ≈ | Cost ≈ |
 |---|---|---:|---:|

@@ -54,13 +54,13 @@ python3 onboarding/scripts/connect.py --company 02 --cheapest
 
 ## 3. Start small
 
-Ingesting everything costs about **€852** at real-time rates (€426 in batch), by the estimate in the guide. Start with the cheapest questions (`--cheapest`):
+Ingesting everything costs about **€852** at real-time rates (€426 in batch), by the estimate in the guide. Start with the cheapest questions (`--cheapest`). Permission questions are left out here and in `--first`: they only count when asked logged in as that person (see the guide).
 
 | Question | Needs | Pages ≈ | Cost ≈ |
 |---|---|---:|---:|
-| [Q14](#q14) · Sample question | RRHH - Personio | 234 | €23 |
 | [Q03](#q03) · Sample question | Archivos - SharePoint | 769 | €77 |
 | [Q07](#q07) · Persona B — Melanie Schröder | Contabilidad - DATEV | 1,189 | €119 |
+| [Q08](#q08) · Sample question | Contabilidad - DATEV | 1,189 | €119 |
 
 Then the questions each persona asks first, their wow moment (`--first`):
 

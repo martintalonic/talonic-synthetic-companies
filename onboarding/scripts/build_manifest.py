@@ -53,10 +53,18 @@ def mailboxes(src_path):
     return sorted(p.name for p in (ROOT / src_path).iterdir() if p.is_dir())
 
 
+def is_permission(case):
+    """A permission question only counts when asked logged in as that person, so it is no place to start."""
+    return bool(re.search("permission", case.get("type") or "", re.I))
+
+
 def first_cases(cases):
-    """Q01 and the first question of each persona: section 3 of the card, connect.py --first."""
+    """Q01 and the first question of each persona, leaving out permission questions:
+    section 3 of the card, connect.py --first."""
     out, seen = [], set()
     for x in cases:
+        if is_permission(x):
+            continue
         m = re.match(r"Persona ([ABC])", x.get("asked_by") or "")
         if x["id"] == "Q01" or (m and m.group(1) not in seen):
             if m:
@@ -148,11 +156,13 @@ def main():
                 if not need:  # last resort: the systems the question and answer mention
                     need = evidence_sources(c["question"] + " " + c["answer"], srcs)
                 need = sorted(need)
-                comp["cases"].append({"id": c["id"], "asked_by": c.get("asked_by"), "sources": need,
+                comp["cases"].append({"id": c["id"], "asked_by": c.get("asked_by"),
+                                      "permissions": is_permission(c), "sources": need,
                                       "pages": sum(pages[x] for x in need),
                                       "cost_eur": round(sum(pages[x] for x in need) * EUR_PER_PAGE, 2)})
-            # the three cheapest questions to try (connect.py --cheapest)
-            comp["cheapest_cases"] = [x["id"] for x in sorted((x for x in comp["cases"] if x["sources"]),
+            # the three cheapest questions to try (connect.py --cheapest), permission questions left out
+            comp["cheapest_cases"] = [x["id"] for x in sorted((x for x in comp["cases"]
+                                                               if x["sources"] and not x["permissions"]),
                                                               key=lambda x: (x["cost_eur"], x["id"]))[:3]]
         out.append(comp)
         print(cid, name, stack, comp["full_ingest"])

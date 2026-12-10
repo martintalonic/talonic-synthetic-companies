@@ -50,13 +50,13 @@ python3 onboarding/scripts/connect.py --company 08 --cheapest
 
 ## 3. Start small
 
-Ingesting everything costs about **€705** at real-time rates (€352 in batch), by the estimate in the guide. Start with the cheapest questions (`--cheapest`):
+Ingesting everything costs about **€705** at real-time rates (€352 in batch), by the estimate in the guide. Start with the cheapest questions (`--cheapest`). Permission questions are left out here and in `--first`: they only count when asked logged in as that person (see the guide).
 
 | Question | Needs | Pages ≈ | Cost ≈ |
 |---|---|---:|---:|
-| [Q13](#q13) · Persona C — Daniel Hughes | Mantenimiento - Fixflo | 158 | €16 |
 | [Q14](#q14) · Sample question | Mantenimiento - Fixflo | 158 | €16 |
 | [Q03](#q03) · Sample question | Gestion - Arthur Online | 568 | €57 |
+| [Q16](#q16) · Sample question | Gestion - Arthur Online | 568 | €57 |
 
 Then the questions each persona asks first, their wow moment (`--first`):
 
@@ -64,7 +64,6 @@ Then the questions each persona asks first, their wow moment (`--first`):
 |---|---|---:|---:|
 | [Q01](#q01) · Sample question | Archivos - OneDrive, Gestion - Arthur Online | 4,003 | €400 |
 | [Q09](#q09) · Persona B — Gareth Lloyd | Banco - Aire Valley y Pennine Mutual, Gestion - Arthur Online | 654 | €65 |
-| [Q13](#q13) · Persona C — Daniel Hughes | Mantenimiento - Fixflo | 158 | €16 |
 
 Cheaper still: `--batch` halves the price (results within 48 hours), `--since 2026-11-01` sends mail from that day on only, and `--question Q07` connects just what one question needs.
 

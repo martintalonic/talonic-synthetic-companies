@@ -14,19 +14,19 @@ What is in this folder:
 | | Company | Sources | Documents | Pages ≈ | Full ingest ≈ | Cheapest 3 ≈ | First questions ≈ | Questions |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | 01 | [Brote Sur Comunicación S.R.L.](01-brote-sur-comunicacion.md) | 6 | 4,019 | 11,448 | €1,145 | €422 | €547 | 22 |
-| 02 | [Kleinert & Vogt Präzisionsteile GmbH](02-kleinert-vogt-praezisionsteile.md) | 8 | 2,205 | 8,522 | €852 | €219 | €415 | 24 |
+| 02 | [Kleinert & Vogt Präzisionsteile GmbH](02-kleinert-vogt-praezisionsteile.md) | 8 | 2,205 | 8,522 | €852 | €196 | €415 | 24 |
 | 03 | [Tulpwerk Software B.V.](03-tulpwerk-software.md) | 8 | 2,501 | 10,074 | €1,007 | €56 | €237 | 25 |
 | 04 | [Delorme & Vasseur Conseil](04-delorme-vasseur-conseil.md) | 7 | 982 | 3,045 | €304 | €11 | €170 | 24 |
 | 05 | [Wisłotrans Logistyka Sp. z o.o.](05-wislotrans-logistyka.md) | 8 | 2,306 | 9,304 | €930 | €125 | €776 | 23 |
 | 06 | [Construtora Serra do Ipê Ltda.](06-construtora-serra-do-ipe.md) | 7 | 2,054 | 4,137 | €414 | €42 | €414 | 22 |
 | 07 | [Medivalle Forniture Medicali S.r.l.](07-medivalle-forniture-medicali.md) | 5 | 1,835 | 4,614 | €461 | €29 | €413 | 23 |
-| 08 | [Calderbrook Lettings & Estates Ltd](08-calderbrook-lettings-and-estates.md) | 6 | 1,565 | 7,046 | €705 | €73 | €425 | 23 |
+| 08 | [Calderbrook Lettings & Estates Ltd](08-calderbrook-lettings-and-estates.md) | 6 | 1,565 | 7,046 | €705 | €73 | €409 | 23 |
 | 09 | [Lindqvist Nordic Group AB](09-lindqvist-nordic-group.md) | 10 | 1,482 | 3,083 | €308 | €14 | €293 | 24 |
 | 10 | [Almacenes Garbí Distribución S.L.](10-almacenes-garbi-distribucion.md) | 7 | 5,649 | 24,083 | €2,408 | €115 | €2,399 | 22 |
 | | **Total** | 72 | 24,598 | **85,356** | **€8,536** | | | 232 |
 <!-- companies:end -->
 
-*Cheapest 3* is what the sources of the company's three cheapest questions cost, and *First questions* what the sources of each persona's first question cost (section 3 of each card), at real-time rates.
+*Cheapest 3* is what the sources of the company's three cheapest questions cost, and *First questions* what the sources of each persona's first question cost (section 3 of each card), at real-time rates. Both leave out the permission questions, which only count when asked logged in as that person (see *Known gaps*).
 
 ## 1. Sign up
 
