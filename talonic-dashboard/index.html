@@ -374,6 +374,45 @@ dialog.wide .db{max-height:none;display:block;padding:0}
 .kit-open b{display:block;font:600 16px/1.3 var(--display);margin-bottom:4px}.kit-open span{color:var(--ink-2);font-size:14px}
 @media (max-width:1000px){.kit-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.kit-steps,.kit-open{grid-template-columns:minmax(0,1fr)}.inv-t td.full{grid-column:1/-1}.kit-ask th{width:auto}}
+/* setup and connect flow */
+.fl-pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.fl-fig{margin:0}
+.fl-key{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13px;color:var(--ink-2);margin-bottom:10px}
+.fl-key span{display:inline-flex;align-items:center;gap:8px}
+.fl-key svg{flex:none}
+.fl-canvas{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background-color:var(--bg);background-image:radial-gradient(var(--line-2) 1px,transparent 1.3px);background-size:20px 20px;padding:10px}
+.fl-canvas svg{display:block;width:100%;height:auto;min-width:900px}
+.fl-hint{display:none;font-size:12.5px;color:var(--ink-3);margin:8px 0 0}
+.fl-fig figcaption{margin-top:12px;font-size:13.5px;color:var(--ink-2);max-width:92ch}
+.fl-lane{fill:#ffffffc7;stroke:var(--line)}
+.fl-lh{font:600 11px var(--mono);letter-spacing:.12em;fill:var(--accent)}
+.fl-cap{font:500 10.5px var(--mono);letter-spacing:.06em;fill:var(--ink-3)}
+.fl-n rect.b{fill:var(--surface);stroke:var(--line-2)}
+.fl-n:hover rect.b{stroke:var(--ink-3)}
+.fl-n.on rect.b{stroke:var(--accent);stroke-width:1.5}
+.fl-n.soon rect.b{stroke-dasharray:5 4}
+.fl-n .tile{fill:var(--accent-tint)}
+.fl-n.soon .tile{fill:var(--bg-deep)}
+.fl-ic{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.fl-n.soon .fl-ic{stroke:var(--ink-2)}
+.fl-t{font:600 13px var(--sans);fill:var(--ink)}
+.fl-s{font:400 12px var(--sans);fill:var(--ink-2)}
+.fl-m{font:400 11px var(--mono);fill:var(--ink-2)}
+.fl-h{fill:var(--surface);stroke:var(--ink-3);stroke-width:1.2}
+.fl-e{fill:none;stroke:var(--ink-3);stroke-width:1.5}
+.fl-e.on{stroke:var(--accent);stroke-width:2}
+.fl-e.soon{stroke-dasharray:5 4}
+.fl-ah{fill:var(--ink-3)}.fl-ah.on{fill:var(--accent)}
+.fl-bd rect{fill:var(--accent)}.fl-bd text{font:600 10px var(--mono);fill:#fff}
+.fl-under{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:16px}
+.fl-under>div{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--surface);min-width:0}
+.fl-under b{display:block;font:600 16px/1.3 var(--display);margin-bottom:8px}
+.fl-under ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:14px}
+.fl-under li::marker{color:var(--accent)}
+.fl-under pre{margin:0;padding:10px 12px;font:500 12px/1.7 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow-x:auto;color:var(--ink)}
+.fl-under pre i{font-style:normal;color:var(--ink-3)}
+@media (max-width:940px){.fl-hint{display:block}}
+@media (max-width:760px){.fl-under{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.co{transition:none}}
 @media print{.nav{position:static}.seg,.filters{display:none}.co{break-inside:avoid}}
 </style>
@@ -487,6 +526,17 @@ dialog.wide .db{max-height:none;display:block;padding:0}
     <div class="sec-head"><div><h2 data-t="kitHowTitle"></h2><p class="sec-note" data-t="kitHowNote"></p></div></div>
     <ol class="kit-steps" id="kitSteps"></ol>
   </section>
+  <section class="sec wrap" style="padding-top:56px" id="kitFlow">
+    <div class="sec-head"><div><h2 data-t="flowTitle"></h2><p class="sec-note" data-t="flowNote"></p></div></div>
+    <div class="fl-pick" id="flowPick" role="group"></div>
+    <figure class="fl-fig">
+      <div class="fl-key" id="flowKey"></div>
+      <div class="fl-canvas" id="flowCanvas"></div>
+      <p class="fl-hint" data-t="flowHint"></p>
+      <figcaption id="flowCap"></figcaption>
+    </figure>
+    <div class="fl-under" id="flowUnder"></div>
+  </section>
   <section class="sec wrap" style="padding-top:56px">
     <div class="sec-head"><div><h2 data-t="kitOpenTitle"></h2></div></div>
     <ul class="kit-open" id="kitOpen"></ul>
@@ -595,6 +645,48 @@ const T={
   kitHowTitle:L('Cómo se usa','How to use it'),
   kitHowNote:L('Desde la raíz del repositorio, o pidiéndoselo a Claude Code, que sigue el CLAUDE.md.','From the repository root, or by asking Claude Code, which follows CLAUDE.md.'),
   kitOpenTitle:L('Lo que falta','What is still open'),
+  flowTitle:L('Pasos 1 y 2, como flujo','Steps 1 and 2, as a flow'),
+  flowNote:L('Elegí una empresa. Arriba, cómo se crea su espacio; abajo, cómo se conectan sus fuentes. Pasá el mouse por un nodo para ver el detalle.','Pick a company. On top, how its workspace is set up; below, how its sources are connected. Hover a node for the details.'),
+  flowHint:L('Deslizá hacia el costado para ver el flujo entero →','Swipe sideways to see the whole flow →'),
+  flowKeyOn:L('lo que toma --cheapest: las fuentes de sus 3 preguntas más baratas (la etiqueta dice cuáles)','what --cheapest takes: the sources of its 3 cheapest questions (the tag says which)'),
+  flowKeyAll:L('las demás fuentes, con --all','the other sources, with --all'),
+  flowKeySoon:L('solo con --upload, cuando el equipo diga','only with --upload, once the team agrees'),
+  flowL1:L('1 · Crear el espacio','1 · Create the workspace'),
+  flowL2:L('2 · Conectar las fuentes','2 · Connect the sources'),
+  flowFirst:L('primero: ','first: '),
+  flowCapSign:L('como una de las tres','as one of the three'),
+  flowSign:L('Registrarse en Talonic','Sign up to Talonic'),
+  flowKeyT:L('Clave de API','API key'),
+  flowKeyS:L('por el MCP o en la app','via the MCP or in the app'),
+  flowCapKey:L('solo hace falta para subir','only needed to upload'),
+  flowCapCon:L('cada carpeta → una fuente','each folder → one source'),
+  flowConS:L('hace de conector','plays the connectors'),
+  flowCapPlan:L('hoy: muestra, no sube nada','today: shows, uploads nothing'),
+  flowPlan:L('Plan y costo','Plan and cost'),
+  flowSrc1:L('fuente','source'),flowSrcN:L('fuentes','sources'),
+  flowCapUp:L('con --upload, cuando el equipo diga','with --upload, once the team agrees'),
+  flowGuard:L('Freno de €50','€50 stop'),
+  flowGuardS:L('más de €50 pide --yes','over €50 needs --yes'),
+  flowGuardM:L('--batch: mitad de precio','--batch: half price'),
+  flowTal:L('Espacio en Talonic','Talonic workspace'),
+  flowTalS:L('{n} fuentes, mismo nombre','{n} sources, same names'),
+  flowTalM:L('€0,10 por página','€0.10 a page'),
+  flowReal:L('En un cliente real: ','A real customer would use: '),
+  flowUploadWord:L('subida manual','manual upload'),
+  flowNeeds:L('La necesitan: ','Needed by: '),
+  flowPages:L('págs','pages'),
+  flowWhat:L('Qué hace connect.py con {c}','What connect.py does with {c}'),
+  flowEach:L('Cada carpeta queda como una fuente de Talonic con el mismo nombre.','Each folder becomes a Talonic source with the same name.'),
+  flowMbox:L('{n} mails vienen en .mbox (Google Takeout): cada uno se sube como un .eml.','{n} messages come in .mbox files (Google Takeout): each goes in as one .eml.'),
+  flowP7m:L('{n} archivos firmados (.p7m): se sube lo firmado, sin el sobre de la firma.','{n} signed .p7m files: the signed content goes in, without the signature wrapper.'),
+  flowText:L('{n} archivos .vtt, .ofx, .n43 o .se: se suben como texto.','{n} .vtt, .ofx, .n43 or .se files go in as text.'),
+  flowDup:L('{n} copias de un mail ya enviado: no se suben dos veces.','{n} copies of a message already sent are left out.'),
+  flowAudio:L('{n} audios (.opus): no se suben, Talonic no lee audio.','{n} voice notes (.opus) are left out: Talonic does not read audio.'),
+  flowResume:L('Si se corta, se vuelve a correr y sigue donde quedó.','If it stops, run it again: it picks up where it left off.'),
+  flowCmd:L('Los comandos','The commands'),
+  flowLater:L('# cuando el equipo diga:','# once the team agrees:'),
+  flowCaption:L('Paso 1, arriba: alguien del equipo se registra en Talonic con el nombre de {c}, como una de sus tres personas y con un alias de su propio mail; la clave de API solo hace falta para subir. Paso 2, abajo: connect.py toma cada carpeta del export como una fuente. Hoy termina en el plan y el costo; la rama punteada es la que se usa cuando el equipo diga.','Step 1, on top: someone on the team signs up to Talonic with the name {c}, as one of its three people and with an alias of their own email; the API key is only needed to upload. Step 2, below: connect.py takes each folder of the export as a source. Today it ends at the plan and the cost; the dashed branch is the one used once the team agrees.'),
+  flowAria:L('Flujo de {c}: tres personas posibles llevan a registrarse en Talonic y a la clave de API; {n} fuentes entran a connect.py, que hoy solo muestra el plan y el costo y, con --upload, pasa por el freno de €50 y sube al espacio de Talonic.','Flow for {c}: three possible people lead to signing up to Talonic and to the API key; {n} sources go into connect.py, which today only shows the plan and the cost and, with --upload, passes the €50 stop and uploads to the Talonic workspace.'),
   invEyebrow:L('Inventario','Inventory'),
   invTitle:L('{c} empresas, {f} archivos y {s} sistemas reales','{c} companies, {f} files and {s} real systems'),
   invLede:L('Lo que ya está generado: quiénes son las empresas, cuánto pesa cada una y de qué sistemas salen sus datos.','What is already generated: who the companies are, how big each one is and which systems their data comes from.'),
@@ -1149,7 +1241,136 @@ function renderKit(){
   $('kitSteps').innerHTML=KIT_STEPS.map(([h,p,c],i)=>`<li><span class="n">${i+1}</span><h3>${esc(tr(h))}</h3><p>${esc(tr(p))}</p>${c?`<code>${esc(c)}</code>`:''}</li>`).join('');
   $('kitOpen').innerHTML=KIT_OPEN.map(([h,p])=>`<li><b>${esc(tr(h))}</b><span>${esc(tr(p))}</span></li>`).join('');
 }
-function renderAll(){renderStatic();renderKpis();renderWhy();renderFilters();renderRows();renderMatrix();renderFiles();renderOrg();renderTab();renderInv();renderKit()}
+let flowSel='05', FLF, _cv;
+const FLOW_IC={
+ person:'<circle cx="10" cy="6.5" r="3.5"/><path d="M3.5 17.5c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/>',
+ signup:'<rect x="2.5" y="3.5" width="15" height="13" rx="2.5"/><path d="M7 10h6M10 7v6"/>',
+ key:'<circle cx="6.5" cy="10" r="3.5"/><path d="M10 10h7.5M15 10v3M17.5 10v2"/>',
+ term:'<rect x="2.5" y="3.5" width="15" height="13" rx="2"/><path d="M6 8l3 2.2L6 12.4M10.5 13h4"/>',
+ plan:'<path d="M5 2.5h7l3.5 3.5v11.5H5z"/><path d="M8 9h5M8 12h5M8 15h3"/>',
+ stop:'<path d="M7 2.5h6L17.5 7v6L13 17.5H7L2.5 13V7z"/><path d="M10 6.5v4.5M10 13.6v.1"/>',
+ talonic:'<path d="M10 2.5l7.5 4-7.5 4-7.5-4z"/><path d="M2.5 10l7.5 4 7.5-4M2.5 13.5l7.5 4 7.5-4"/>',
+ mail:'<rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="M3 5.5l7 5.5 7-5.5"/>',
+ folder:'<path d="M2.5 5.5A1.5 1.5 0 0 1 4 4h3.5l2 2H16a1.5 1.5 0 0 1 1.5 1.5V15a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 15z"/>',
+ table:'<rect x="2.5" y="3.5" width="15" height="13" rx="2"/><path d="M2.5 8h15M2.5 12.3h15M8 8v8.5"/>',
+ invoice:'<path d="M5 2.5h10v15l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3z"/><path d="M8 7h4M8 10h4M8 13h2"/>',
+ scan:'<path d="M3 7V4.5A1.5 1.5 0 0 1 4.5 3H7M13 3h2.5A1.5 1.5 0 0 1 17 4.5V7M17 13v2.5a1.5 1.5 0 0 1-1.5 1.5H13M7 17H4.5A1.5 1.5 0 0 1 3 15.5V13M3 10h14"/>',
+ video:'<rect x="2.5" y="5" width="10.5" height="10" rx="2"/><path d="M13 8.5l4.5-2.5v8L13 11.5"/>',
+ chat:'<path d="M3 5.5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3a2 2 0 0 1-2-2z"/>',
+ bank:'<path d="M2.5 8L10 3.5 17.5 8zM4.5 8v6.5M8 8v6.5M12 8v6.5M15.5 8v6.5M2.5 16.5h15"/>',
+ truck:'<path d="M2.5 5h9v8.5h-9zM11.5 8h3.5l2.5 3v2.5h-6"/><circle cx="6" cy="15" r="1.6"/><circle cx="14.5" cy="15" r="1.6"/>',
+ sign:'<path d="M5 2.5h7l3.5 3.5v11.5H5z"/><path d="M7.5 14c1.2-2.5 2.2-2.5 2.5-.6.3 1.6 1.4 1.4 2.5 0"/>'
+};
+function flowKind(f){
+  f=f.replace(/^[A-Z]{2} \/ /,'');
+  if(/^Correo/.test(f))return 'mail';
+  if(/^(Archivos|Documentaci|Intercompany)/.test(f))return 'folder';
+  if(/^Facturacion/.test(f))return 'invoice';
+  if(/^Escaneos/.test(f))return 'scan';
+  if(/^(Reuniones|Llamadas)/.test(f))return 'video';
+  if(/^Mensajer/.test(f))return 'chat';
+  if(/^(Pagos|Cobros|Banco)/.test(f))return 'bank';
+  if(/^(Combustible|GPS|Transportistas)/.test(f))return 'truck';
+  if(/^Contratos/.test(f))return 'sign';
+  return 'table';
+}
+function flF(){
+  if(!FLF){const cs=getComputedStyle(document.documentElement),sa=cs.getPropertyValue('--sans').trim(),mo=cs.getPropertyValue('--mono').trim();
+    FLF={t:'600 13px '+sa,s:'400 12px '+sa,m:'400 11px '+mo,b:'600 10px '+mo}}
+  return FLF;
+}
+function textW(s,font){_cv=_cv||document.createElement('canvas').getContext('2d');_cv.font=font;return _cv.measureText(s).width}
+function fit(s,cls,max){
+  s=String(s);const f=flF()[cls];if(textW(s,f)<=max)return s;
+  while(s.length>1&&textW(s+'…',f)>max)s=s.slice(0,-1);
+  return s.trimEnd()+'…';
+}
+function flNode(o){
+  const {x,y,w,h=64,ic,lines,cls='',tip,badge}=o, tw=w-68;
+  const ys=lines.length===3?[23,40,55]:[28,45];
+  let s=`<g class="fl-n ${cls}"><title>${esc(tip)}</title><rect class="b" x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/>`+
+    `<rect class="tile" x="${x+12}" y="${y+(h-32)/2}" width="32" height="32" rx="8"/><g class="fl-ic" transform="translate(${x+18} ${y+h/2-10})">${FLOW_IC[ic]}</g>`+
+    lines.map(([c,tx],i)=>`<text class="fl-${c}" x="${x+56}" y="${y+ys[i]}">${esc(fit(tx,c,tw))}</text>`).join('');
+  (o.handles||[]).forEach(([hx,hy])=>{s+=`<circle class="fl-h" cx="${hx}" cy="${hy}" r="3.5"/>`});
+  if(badge){const bw=Math.ceil(textW(badge,flF().b))+14;
+    s+=`<g class="fl-bd"><rect x="${x+w-bw-10}" y="${y-8}" width="${bw}" height="16" rx="8"/><text x="${x+w-10-bw/2}" y="${y+3.5}" text-anchor="middle">${esc(badge)}</text></g>`}
+  return s+'</g>';
+}
+function flE(x1,y1,x2,y2,cls=''){
+  const dx=Math.max(20,(x2-x1)/2);
+  return `<path class="fl-e ${cls}" d="M${x1} ${y1}C${x1+dx} ${y1} ${x2-dx} ${y2} ${x2-5} ${y2}" marker-end="url(#${/\bon\b/.test(cls)?'flAon':'flA'})"/>`;
+}
+const flCap=(x,y,k)=>`<text class="fl-cap" x="${x}" y="${y}">${esc(t(k).toUpperCase())}</text>`;
+function renderFlow(){
+  const K=window.KIT||[], c=K.find(k=>k.id===flowSel)||K[0];
+  if(!c)return;
+  const shortOf=id=>{const x=C.find(z=>z.id===id);return x?x.short:id};
+  $('flowPick').setAttribute('aria-label',t('thCo'));
+  $('flowPick').innerHTML=K.map(k=>`<button type="button" class="chipbtn" data-flow="${k.id}" aria-pressed="${k.id===c.id}">${k.id} · ${esc(shortOf(k.id))}</button>`).join('');
+  const eur=p=>'€'+fmt(Math.round(p*0.1)), sw=n=>n+' '+t(n===1?'flowSrc1':'flowSrcN');
+  const W=1170, H=64, G=12, AX=20, AW=280, CX=370, CW=200, BX=630, KX=910, KW=240, SX=370, SW=360;
+  const N=c.src.length, cheapN=c.src.filter(s=>s[5].length).length;
+  const L1=8, p0=L1+46, P3=3*H+2*G, cy1=p0+P3/2, L1h=p0+P3+22-L1;
+  const L2=L1+L1h+18, s0=L2+46, SH=N*H+(N-1)*G, cy2=s0+SH/2, L2h=s0+SH+22-L2, TH=L2+L2h+8;
+  let lanes=`<rect class="fl-lane" x="8" y="${L1}" width="${W-16}" height="${L1h}" rx="14"/><text class="fl-lh" x="24" y="${L1+27}">${esc(t('flowL1').toUpperCase())}</text>`+
+    `<rect class="fl-lane" x="8" y="${L2}" width="${W-16}" height="${L2h}" rx="14"/><text class="fl-lh" x="24" y="${L2+27}">${esc(t('flowL2').toUpperCase())}</text>`;
+  let e='', eOn='', g='', cap='';
+  // step 1: create the workspace
+  c.people.forEach(([p,nm,role,acc,first],i)=>{
+    const y=p0+i*(H+G);
+    g+=flNode({x:AX,y,w:AW,ic:'person',lines:[['t',p+' · '+nm],['s',role+' · '+acc],['s',t('flowFirst')+first]],
+      tip:`${p} · ${nm}\n${role} · ${acc}\n${t('flowFirst')}${first}`,handles:[[AX+AW,y+H/2]]});
+    e+=flE(AX+AW,y+H/2,SX,cy1);
+  });
+  const mail=`you+${c.alias}@yourcompany.com`;
+  g+=flNode({x:SX,y:cy1-H/2,w:SW,ic:'signup',lines:[['t',t('flowSign')],['s',c.name],['m',mail]],
+    tip:`${t('flowSign')}\n${c.name}\n${mail}`,handles:[[SX,cy1],[SX+SW,cy1]]});
+  cap+=flCap(SX,cy1-H/2-9,'flowCapSign');
+  e+=flE(SX+SW,cy1,KX,cy1);
+  g+=flNode({x:KX,y:cy1-H/2,w:KW,ic:'key',lines:[['t',t('flowKeyT')],['s',t('flowKeyS')],['m','export TALONIC_API_KEY']],
+    tip:`${t('flowKeyT')}\ntalonic_create_api_key\nexport TALONIC_API_KEY=…`,handles:[[KX,cy1],[KX+KW/2,cy1+H/2]]});
+  cap+=flCap(KX,cy1-H/2-9,'flowCapKey');
+  // step 2: connect the sources
+  c.src.forEach(([f,sys,conn,docs,pages,qs],i)=>{
+    const y=s0+i*(H+G), on=qs.length>0;
+    g+=flNode({x:AX,y,w:AW,ic:flowKind(f),cls:on?'on':'',badge:on?qs.join(' · '):'',
+      lines:[['t',f],['s',sys],['m',`${fmt(docs)} docs · ≈ ${eur(pages)}`]],
+      tip:`${f}\n${sys}\n${t('flowReal')}${conn==='Upload'?t('flowUploadWord'):conn}\n${fmt(docs)} docs · ${fmt(pages)} ${t('flowPages')} · ≈ ${eur(pages)}`+(on?`\n${t('flowNeeds')}${qs.join(', ')}`:''),
+      handles:[[AX+AW,y+H/2]]});
+    if(on)eOn+=flE(AX+AW,y+H/2,CX,cy2,'on');else e+=flE(AX+AW,y+H/2,CX,cy2);
+  });
+  g+=flNode({x:CX,y:cy2-H/2,w:CW,ic:'term',lines:[['t','connect.py'],['s',t('flowConS')],['m','--company '+c.id]],
+    tip:`connect.py --company ${c.id}\n${t('flowEach')}`,handles:[[CX,cy2],[CX+CW,cy2-12],[CX+CW,cy2+12]]});
+  cap+=flCap(CX,cy2-H/2-9,'flowCapCon');
+  const PW=300, py=cy2-70-H/2;
+  g+=flNode({x:BX,y:py,w:PW,ic:'plan',cls:'on',lines:[['t',t('flowPlan')],['m',`--cheapest: ${sw(cheapN)} ≈ ${eur(c.cheapPages)}`],['m',`--all: ${sw(N)} ≈ ${eur(c.pages)}`]],
+    tip:`${t('flowPlan')}\n--cheapest: ${sw(cheapN)} · ${fmt(c.cheapPages)} ${t('flowPages')} ≈ ${eur(c.cheapPages)}\n--all: ${sw(N)} · ${fmt(c.pages)} ${t('flowPages')} ≈ ${eur(c.pages)}`,handles:[[BX,py+H/2]]});
+  cap+=flCap(BX,py-9,'flowCapPlan');
+  eOn+=flE(CX+CW,cy2-12,BX,py+H/2,'on');
+  const GW=220, gy=cy2+70-H/2;
+  g+=flNode({x:BX,y:gy,w:GW,ic:'stop',cls:'soon',lines:[['t',t('flowGuard')],['s',t('flowGuardS')],['s',t('flowGuardM')]],
+    tip:`${t('flowGuard')}\n${t('flowGuardS')}\n${t('flowGuardM')}`,handles:[[BX,gy+H/2],[BX+GW,gy+H/2]]});
+  cap+=flCap(BX,gy-9,'flowCapUp');
+  e+=flE(CX+CW,cy2+12,BX,gy+H/2,'soon');
+  e+=flE(BX+GW,gy+H/2,KX,gy+H/2,'soon');
+  g+=flNode({x:KX,y:gy,w:KW,ic:'talonic',cls:'soon',lines:[['t',t('flowTal')],['s',t('flowTalS').replace('{n}',N)],['s',t('flowTalM')]],
+    tip:`${t('flowTal')}\n${t('flowTalS').replace('{n}',N)}\n${t('flowTalM')}`,handles:[[KX,gy+H/2],[KX+KW/2,gy]]});
+  e+=`<path class="fl-e soon" d="M${KX+KW/2} ${cy1+H/2}V${gy-5}" marker-end="url(#flA)"/>`;
+  const defs=`<defs><marker id="flA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path class="fl-ah" d="M0 1L9 5L0 9z"/></marker>`+
+    `<marker id="flAon" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="fl-ah on" d="M0 1L9 5L0 9z"/></marker></defs>`;
+  const aria=t('flowAria').replace('{c}',c.name).replace('{n}',N);
+  $('flowCanvas').innerHTML=`<svg viewBox="0 0 ${W} ${TH}" role="img" aria-label="${esc(aria)}">${defs}${lanes}${e}${eOn}${g}${cap}</svg>`;
+  const sample=(cls,dash)=>`<svg width="34" height="12" aria-hidden="true"><path d="M1 6H33" fill="none" stroke="${cls}" stroke-width="2"${dash?' stroke-dasharray="5 4"':''}/></svg>`;
+  $('flowKey').innerHTML=`<span>${sample('#6b43c9')}${esc(t('flowKeyOn'))}</span><span>${sample('#85858e')}${esc(t('flowKeyAll'))}</span><span>${sample('#85858e',1)}${esc(t('flowKeySoon'))}</span>`;
+  $('flowCap').textContent=t('flowCaption').replace('{c}',c.name);
+  const cv=c.conv||{}, li=[t('flowEach')];
+  [['mbox','flowMbox'],['p7m','flowP7m'],['text','flowText'],['dup','flowDup'],['audio','flowAudio']].forEach(([k,s])=>{if(cv[k])li.push(t(s).replace('{n}',fmt(cv[k])))});
+  li.push(t('flowResume'));
+  const cmd='python3 onboarding/scripts/connect.py --company '+c.id;
+  $('flowUnder').innerHTML=`<div><b>${esc(t('flowWhat').replace('{c}',shortOf(c.id)))}</b><ul>${li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`+
+    `<div><b>${esc(t('flowCmd'))}</b><pre>${esc(cmd)} --list\n${esc(cmd)} --cheapest\n<i>${esc(t('flowLater'))}</i>\n${esc(cmd)} --cheapest --upload</pre></div>`;
+}
+function renderAll(){renderStatic();renderKpis();renderWhy();renderFilters();renderRows();renderMatrix();renderFiles();renderOrg();renderTab();renderInv();renderKit();renderFlow()}
 
 function streaks(){
   let p='';
@@ -1181,6 +1402,8 @@ document.addEventListener('click',e=>{
   if(ob){orgSel=ob.dataset.org;renderOrg();return}
   const go=e.target.closest('[data-goorg]');
   if(go){orgSel=go.dataset.goorg;$('dlg').close();renderOrg();$('org').scrollIntoView({behavior:'smooth'});return}
+  const fl=e.target.closest('[data-flow]');
+  if(fl){flowSel=fl.dataset.flow;history.replaceState(null,'','#kit-'+flowSel);renderFlow();return}
   const fb=e.target.closest('.chipbtn');
   if(fb){filt=+fb.dataset.f;renderFilters();renderRows();renderMatrix();return}
   const co=e.target.closest('.co');
@@ -1196,7 +1419,9 @@ $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 $('logo').addEventListener('error',function(){const s=document.createElement('span');s.className='wordmark';s.textContent='Talonic';this.replaceWith(s)});
 if(/^#(fuentes|inventario|sources)$/.test(location.hash))tab='inv';
 if(/^#(kit|onboarding)$/.test(location.hash))tab='kit';
+{const m=location.hash.match(/^#kit-(\d\d)$/);if(m&&(window.KIT||[]).some(k=>k.id===m[1])){tab='kit';flowSel=m[1]}}
 streaks();renderAll();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{FLF=null;renderFlow()});
 </script>
 </body>
 </html>
