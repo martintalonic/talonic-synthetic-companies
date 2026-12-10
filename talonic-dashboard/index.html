@@ -1278,10 +1278,10 @@ const KIT_STEPS=[
  [L('Preguntar y calificar','Ask and grade'),L('Claude Code hace las preguntas con el MCP de Talonic, las compara con la respuesta esperada y escribe un informe.','Claude Code asks the questions through Talonic’s MCP, compares the answers with the expected ones and writes a report.'),'run the questions of 05']
 ];
 const KIT_OPEN=[
- [L('El costo real de los CSV','The real cost of CSVs'),L('Se mide recién cuando se pueda subir: ¿Talonic cobra una tabla por página, por fila o por celda?','Measured once uploading is allowed: does Talonic bill a table per page, per row or per cell?')],
+ [L('El costo real de los CSV','The real cost of CSVs'),L('Todavía sin medir: ¿Talonic cobra una tabla por página, por fila o por celda?','Not measured yet: does Talonic bill a table per page, per row or per cell?')],
  [L('Preguntas de permisos','Permission questions'),L('Lo subido lo ve todo el espacio; un buzón real lo ve solo su dueño. Sirven recién cuando se limita qué ve cada persona.','Uploaded documents are visible to the whole workspace, while a real mailbox is only visible to its owner. They only make sense once what each person sees is limited.')],
  [L('Los conectores en sí','The connectors themselves'),L('La prueba cubre lo que Talonic hace con los documentos, no el inicio de sesión ni la sincronización de cada conector.','The test covers what Talonic does with the documents, not each connector’s sign-in or sync.')],
- [L('Nada probado contra Talonic','Nothing tested against Talonic'),L('El script se probó contra una API falsa que imita la de Talonic, porque todavía no se sube nada.','The script was tested against a fake API that mimics Talonic’s, since nothing is uploaded yet.')]
+ [L('Probado una sola vez','Tested only once'),L('El 10 de diciembre el script subió 13 archivos de 09 a un espacio de prueba y Talonic los procesó en un minuto. Ese espacio no descontó créditos, y la fuente mostró 26 documentos en vez de 13.','On 10 December the script uploaded 13 files of 09 to a test workspace and Talonic processed them in a minute. That workspace charged no credits, and the source showed 26 documents instead of 13.')]
 ];
 function renderKit(){
   const K=window.KIT||[], sum=f=>K.reduce((a,c)=>a+f(c),0), eurs=p=>'€'+fmt(Math.round(p*0.1));

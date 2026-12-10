@@ -76,6 +76,8 @@ import inventory  # noqa: E402  (the page rules)
 OUT = ROOT / "onboarding" / "out"
 EUR_PER_PAGE = 0.10
 ASK_ABOVE_EUR = 50
+# Talonic sits behind Cloudflare, which refuses Python's default client name (error 1010)
+USER_AGENT = "talonic-synthetic-connect/1.0"
 AS_TEXT = {"vtt", "ofx", "n43", "se"}
 AUDIO = {"opus", "ogg", "mp3", "m4a", "wav"}
 
@@ -249,6 +251,7 @@ class Talonic:
         for i in range(tries):
             req = urllib.request.Request(self.url + path, data=body, method=method)
             req.add_header("Authorization", f"Bearer {self.key}")
+            req.add_header("User-Agent", USER_AGENT)
             req.add_header("Accept", "application/json")
             if ctype:
                 req.add_header("Content-Type", ctype)
@@ -374,8 +377,12 @@ def main():
         try:
             sid = state["sources"].get(label) or api.source_id(label)
         except RuntimeError as e:
-            hint = (" Check TALONIC_API_KEY: it must be a key of this workspace, allowed to upload."
-                    if re.search(r"HTTP 40[13]", str(e)) else "")
+            if re.search(r"cloudflare|error 1010", str(e), re.I):
+                hint = " Cloudflare blocked the request before it reached Talonic."
+            elif re.search(r"HTTP 40[13]", str(e)):
+                hint = " Check TALONIC_API_KEY: it must be a key of this workspace, allowed to upload."
+            else:
+                hint = ""
             sys.exit(f"Talonic refused to create the source {label!r}: {e}.{hint}")
         state["sources"][label] = sid
         state["done"].setdefault(label, {})

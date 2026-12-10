@@ -37,6 +37,8 @@ What is in this folder:
 export TALONIC_API_KEY=tlnc_...
 ```
 
+If your workspace has its own address (`app-<name>.talonic.com`), the key only works there: also `export TALONIC_API_URL=https://app-<name>.talonic.com`.
+
 ## 2. Connect the sources
 
 **For now nothing is uploaded.** The team agreed not to put the data into Talonic yet. Without `--upload`, the script only shows what it would send and what that would cost.
@@ -100,6 +102,7 @@ If Talonic charges per row or per cell rather than per page, the estimates in th
 
 ## Known gaps
 
+- **Tested against Talonic once.** On 10 Dec 2026 `connect.py` uploaded the 13 files of 09's *UK / Archivos - OneDrive* to a test workspace, and Talonic processed all 13 in about a minute. That workspace charged no credits, so the real cost per page, and of a CSV, is still to be measured. Its source listed 26 documents for the 13 files uploaded.
 - **Not real connectors.** The test covers what Talonic does with a company's documents: reading, linking, answering. It does not test the connectors themselves (sign-in, sync, folder picking).
 - **Permissions.** Uploaded documents are visible to the whole workspace, while a real mailbox is only visible to its owner. The permission questions (type `Permissions`) only make sense once you limit what a person sees, for example by assigning that person a collection; otherwise skip them.
 - **Answers that rely on ground truth only.** Some answers name the ground truth (`_CONTROL/verdad/…`) as evidence. Talonic never sees those tables: the answer has to be built from the documents.
